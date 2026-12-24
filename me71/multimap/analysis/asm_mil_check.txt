@@ -1,4 +1,0 @@
-df0e                                      2  bset 0xfd1c.13
-de0e                                      2  bclr 0xfd1c.13
-8a0e7cd0                                  4  jb 0xfd1c.13,0x8aa100
-; total bytes 8

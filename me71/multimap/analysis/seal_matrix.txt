@@ -1,6 +1,0 @@
-sealing matrix - delta 0x1E, lit mode, mm_seal + ME7Check vs me7sum
-
-variant          ME7Check  me7sum               seal_bad
-banks_only       PASS      fails (UNDEFINED)    0
-redirect_only    PASS      fails                0
-banks+redirect   PASS      fails (UNDEFINED)    0
