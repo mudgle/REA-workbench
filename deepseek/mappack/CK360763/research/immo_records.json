@@ -1,0 +1,597 @@
+{
+  "structure_base": {
+    "cpu": "0xF2FBC",
+    "file": "0x72FBC",
+    "pointer_source": {
+      "table_cpu": "0xF138A",
+      "table_file": "0x7138A",
+      "stored_pointer": "0x2FBC"
+    },
+    "note": "The word at 0xF138A is a 16-bit near pointer 0x2FBC; DPP0=0x3C maps it to CPU 0xF2FBC."
+  },
+  "copy": {
+    "cpu": "0xD2FBC",
+    "file": "0x52FBC"
+  },
+  "fields": [
+    {
+      "offset": "0x00",
+      "cpu": "0xF2FBC",
+      "file": "0x72FBC",
+      "word": "0x0016"
+    },
+    {
+      "offset": "0x02",
+      "cpu": "0xF2FBE",
+      "file": "0x72FBE",
+      "word": "0x0002"
+    },
+    {
+      "offset": "0x04",
+      "cpu": "0xF2FC0",
+      "file": "0x72FC0",
+      "word": "0x0016"
+    },
+    {
+      "offset": "0x06",
+      "cpu": "0xF2FC2",
+      "file": "0x72FC2",
+      "word": "0x0020"
+    },
+    {
+      "offset": "0x08",
+      "cpu": "0xF2FC4",
+      "file": "0x72FC4",
+      "word": "0x1770"
+    },
+    {
+      "offset": "0x0A",
+      "cpu": "0xF2FC6",
+      "file": "0x72FC6",
+      "word": "0x1770"
+    },
+    {
+      "offset": "0x0C",
+      "cpu": "0xF2FC8",
+      "file": "0x72FC8",
+      "word": "0x7530"
+    },
+    {
+      "offset": "0x0E",
+      "cpu": "0xF2FCA",
+      "file": "0x72FCA",
+      "word": "0x0008"
+    },
+    {
+      "offset": "0x10",
+      "cpu": "0xF2FCC",
+      "file": "0x72FCC",
+      "word": "0x012C"
+    },
+    {
+      "offset": "0x12",
+      "cpu": "0xF2FCE",
+      "file": "0x72FCE",
+      "word": "0x0008"
+    },
+    {
+      "offset": "0x14",
+      "cpu": "0xF2FD0",
+      "file": "0x72FD0",
+      "word": "0xCC05"
+    },
+    {
+      "offset": "0x16",
+      "cpu": "0xF2FD2",
+      "file": "0x72FD2",
+      "word": "0x1770"
+    },
+    {
+      "offset": "0x18",
+      "cpu": "0xF2FD4",
+      "file": "0x72FD4",
+      "word": "0x2EE0"
+    },
+    {
+      "offset": "0x1A",
+      "cpu": "0xF2FD6",
+      "file": "0x72FD6",
+      "word": "0x01F4"
+    },
+    {
+      "offset": "0x1C",
+      "cpu": "0xF2FD8",
+      "file": "0x72FD8",
+      "word": "0x00C8"
+    },
+    {
+      "offset": "0x1E",
+      "cpu": "0xF2FDA",
+      "file": "0x72FDA",
+      "word": "0x0012"
+    },
+    {
+      "offset": "0x20",
+      "cpu": "0xF2FDC",
+      "file": "0x72FDC",
+      "word": "0x0008"
+    },
+    {
+      "offset": "0x22",
+      "cpu": "0xF2FDE",
+      "file": "0x72FDE",
+      "word": "0x0008"
+    },
+    {
+      "offset": "0x24",
+      "cpu": "0xF2FE0",
+      "file": "0x72FE0",
+      "word": "0x0037"
+    },
+    {
+      "offset": "0x26",
+      "cpu": "0xF2FE2",
+      "file": "0x72FE2",
+      "word": "0x0018"
+    },
+    {
+      "offset": "0x28",
+      "cpu": "0xF2FE4",
+      "file": "0x72FE4",
+      "word": "0x0474"
+    },
+    {
+      "offset": "0x2A",
+      "cpu": "0xF2FE6",
+      "file": "0x72FE6",
+      "word": "0x0064"
+    },
+    {
+      "offset": "0x2C",
+      "cpu": "0xF2FE8",
+      "file": "0x72FE8",
+      "word": "0x004B"
+    },
+    {
+      "offset": "0x2E",
+      "cpu": "0xF2FEA",
+      "file": "0x72FEA",
+      "word": "0xC302"
+    },
+    {
+      "offset": "0x30",
+      "cpu": "0xF2FEC",
+      "file": "0x72FEC",
+      "word": "0x00C8"
+    },
+    {
+      "offset": "0x32",
+      "cpu": "0xF2FEE",
+      "file": "0x72FEE",
+      "word": "0x07D0"
+    },
+    {
+      "offset": "0x34",
+      "cpu": "0xF2FF0",
+      "file": "0x72FF0",
+      "word": "0x0014"
+    },
+    {
+      "offset": "0x36",
+      "cpu": "0xF2FF2",
+      "file": "0x72FF2",
+      "word": "0x03E8"
+    },
+    {
+      "offset": "0x38",
+      "cpu": "0xF2FF4",
+      "file": "0x72FF4",
+      "word": "0x00C8"
+    },
+    {
+      "offset": "0x3A",
+      "cpu": "0xF2FF6",
+      "file": "0x72FF6",
+      "word": "0x002F"
+    },
+    {
+      "offset": "0x3C",
+      "cpu": "0xF2FF8",
+      "file": "0x72FF8",
+      "word": "0x0014"
+    },
+    {
+      "offset": "0x3E",
+      "cpu": "0xF2FFA",
+      "file": "0x72FFA",
+      "word": "0x0101"
+    }
+  ],
+  "claims_checked": {
+    "prior_record_start_cpu": "0xF2FC4",
+    "prior_record_start_file": "0x72FC4",
+    "prior_record_start_is_offset_8_of_structure": true,
+    "prior_bytes": "70 17 70 17 30 75 08 00 2C 01 08 00",
+    "prior_state_byte_offset_9_value": "0x01",
+    "finding": "Byte +9 from 0xF2FC4 is the high byte of the 16-bit little-endian word 0x012C at 0xF2FCC (structure+0x10). It is not accessed as a byte or compared with 0x01/0xFF by any reference found. No writes to this block exist in flash."
+  },
+  "readers": [
+    {
+      "reference_from": "0a58ca",
+      "target": "0f2fc6",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0xa]",
+      "function_entry": "0a5810",
+      "function_name": "FUN_0a5810"
+    },
+    {
+      "reference_from": "0a58d4",
+      "target": "0f2fc8",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0xc]",
+      "function_entry": "0a5810",
+      "function_name": "FUN_0a5810"
+    },
+    {
+      "reference_from": "0a59f8",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0x10]",
+      "function_entry": "0a59dc",
+      "function_name": "FUN_0a59dc"
+    },
+    {
+      "reference_from": "0a5a46",
+      "target": "0f2fca",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0xe]",
+      "function_entry": "0a59dc",
+      "function_name": "FUN_0a59dc"
+    },
+    {
+      "reference_from": "0a5a6a",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r5,[r4+#0x10]",
+      "function_entry": "0a59dc",
+      "function_name": "FUN_0a59dc"
+    },
+    {
+      "reference_from": "0a5a92",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r5,[r4+#0x10]",
+      "function_entry": "0a59dc",
+      "function_name": "FUN_0a59dc"
+    },
+    {
+      "reference_from": "0a5aae",
+      "target": "0f2fd0",
+      "type": "READ",
+      "instruction": "movb RL5,[r4+#0x14]",
+      "function_entry": "0a59dc",
+      "function_name": "FUN_0a59dc"
+    },
+    {
+      "reference_from": "0a5e4c",
+      "target": "0f2fc4",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0x8]",
+      "function_entry": "0a5d4e",
+      "function_name": "task63_main"
+    },
+    {
+      "reference_from": "0a5e84",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r5,[r4+#0x10]",
+      "function_entry": "0a5d4e",
+      "function_name": "task63_main"
+    },
+    {
+      "reference_from": "0a6166",
+      "target": "0f2fd1",
+      "type": "READ",
+      "instruction": "movb RL5,[r4+#0x15]",
+      "function_entry": "0a605a",
+      "function_name": "task62_init"
+    },
+    {
+      "reference_from": "0a6562",
+      "target": "0f2fd1",
+      "type": "READ",
+      "instruction": "movb RL5,[r4+#0x15]",
+      "function_entry": "0a6544",
+      "function_name": "FUN_0a6544"
+    },
+    {
+      "reference_from": "0a6684",
+      "target": "0f2fd1",
+      "type": "READ",
+      "instruction": "movb RL5,[r4+#0x15]",
+      "function_entry": "0a6544",
+      "function_name": "FUN_0a6544"
+    },
+    {
+      "reference_from": "0a66e6",
+      "target": "0f2fce",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0x12]",
+      "function_entry": "0a66a6",
+      "function_name": "FUN_0a66a6"
+    },
+    {
+      "reference_from": "0a68f2",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0x10]",
+      "function_entry": "0a68d6",
+      "function_name": "FUN_0a68d6"
+    },
+    {
+      "reference_from": "0a6940",
+      "target": "0f2fca",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0xe]",
+      "function_entry": "0a68d6",
+      "function_name": "FUN_0a68d6"
+    },
+    {
+      "reference_from": "0a6964",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r5,[r4+#0x10]",
+      "function_entry": "0a68d6",
+      "function_name": "FUN_0a68d6"
+    },
+    {
+      "reference_from": "0a699c",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r5,[r4+#0x10]",
+      "function_entry": "0a68d6",
+      "function_name": "FUN_0a68d6"
+    },
+    {
+      "reference_from": "0a69b8",
+      "target": "0f2fd0",
+      "type": "READ",
+      "instruction": "movb RL5,[r4+#0x14]",
+      "function_entry": "0a68d6",
+      "function_name": "FUN_0a68d6"
+    },
+    {
+      "reference_from": "0a7562",
+      "target": "0f2fc4",
+      "type": "READ",
+      "instruction": "mov r2,[r5+#0x8]",
+      "function_entry": "0a746a",
+      "function_name": "task62_main"
+    },
+    {
+      "reference_from": "0a759a",
+      "target": "0f2fcc",
+      "type": "READ",
+      "instruction": "mov r5,[r4+#0x10]",
+      "function_entry": "0a746a",
+      "function_name": "task62_main"
+    },
+    {
+      "reference_from": "0a76d8",
+      "target": "0f2fd1",
+      "type": "READ",
+      "instruction": "movb RL5,[r4+#0x15]",
+      "function_entry": "0a746a",
+      "function_name": "task62_main"
+    },
+    {
+      "reference_from": "0a8782",
+      "target": "0f2fe6",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0xe]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a93ea",
+      "target": "0f2fd8",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x0]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9412",
+      "target": "0f2fda",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x2]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a943c",
+      "target": "0f2fdc",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x4]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9480",
+      "target": "0f2fde",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x6]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a94aa",
+      "target": "0f2fde",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x6]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a94d4",
+      "target": "0f2fde",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x6]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9508",
+      "target": "0f2fe0",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x8]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9544",
+      "target": "0f2fe0",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x8]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a958c",
+      "target": "0f2fe4",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0xc]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a95ea",
+      "target": "0f2fe4",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0xc]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a963c",
+      "target": "0f2fe0",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x8]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a96ea",
+      "target": "0f2fde",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x6]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a974a",
+      "target": "0f2fe2",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0xa]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9772",
+      "target": "0f2fde",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x6]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a97ba",
+      "target": "0f2fe0",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x8]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a97fe",
+      "target": "0f2fe0",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x8]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9988",
+      "target": "0f2fbc",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x0]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a99aa",
+      "target": "0f2fc0",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x4]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a99ca",
+      "target": "0f2fc2",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x6]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9a5a",
+      "target": "0f2fbc",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x0]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9b0a",
+      "target": "0f2fbc",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x0]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9b2c",
+      "target": "0f2fbe",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x2]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9ba8",
+      "target": "0f2fbe",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x2]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9bea",
+      "target": "0f2fbc",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x0]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    },
+    {
+      "reference_from": "0a9c4a",
+      "target": "0f2fbc",
+      "type": "READ",
+      "instruction": "mov r1,[r2+#0x0]",
+      "function_entry": "0a84aa",
+      "function_name": "task59_main"
+    }
+  ],
+  "function_count": 9
+}

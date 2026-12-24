@@ -1,0 +1,18 @@
+== 4B0907551G (yours)  size=0x100000
+   last non-FF: CPU 0x8FFFE7
+   DPP0 writes: [(516, 37), (64247, 10), (63735, 7)]
+   DPP1 writes: [(517, 5)]
+   pointer pairs=743  in cal bank=484  pages=[('0x206', 402), ('0x207', 82)]
+   helper signatures at 0x803FCE.. match: 6/6
+== 4B0907551T (A6 auto)  size=0x100000
+   last non-FF: CPU 0x8FFFE7
+   DPP0 writes: [(516, 37), (63735, 10), (64247, 10)]
+   DPP1 writes: [(517, 5)]
+   pointer pairs=784  in cal bank=508  pages=[('0x206', 414), ('0x207', 94)]
+   helper signatures at 0x803FCE.. match: 0/6
+== 8D0907551L (S4 auto, verified)  size=0x100000
+   last non-FF: CPU 0x8FFFE7
+   DPP0 writes: [(516, 37), (63735, 5), (64247, 3)]
+   DPP1 writes: [(517, 5)]
+   pointer pairs=772  in cal bank=510  pages=[('0x206', 414), ('0x207', 96)]
+   helper signatures at 0x803FCE.. match: 0/6

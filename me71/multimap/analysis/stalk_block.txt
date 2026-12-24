@@ -1,0 +1,28 @@
+; ===== range 5c7a0-5c8a0 =====
+05C7A0  F7 00 3D 10             movb 0x103d,0xfe00
+05C7A4  9A 40 0E 50             jnb 0xfd80,0x5,0x05c7c4
+05C7A8  6E EA                   bclr 0xffd4,0x6
+05C7AA  E0 04                   mov r4,0x0
+05C7AC  88 40                   mov [-r0],r4
+05C7AE  E0 5C                   mov r12,0x5
+05C7B0  E6 FD 2A C5             mov r13,#0xc52a
+05C7B4  E6 FE 85 00             mov r14,#0x85
+05C7B8  E6 FF BC 00             mov r15,#0xbc
+05C7BC  DA 00 C6 1B             calls 0x001bc6
+05C7C0  08 02                   add r0,#0x2
+05C7C2  DB 00                   rets
+05C7C4  C2 F4 27 A6             movbz r4,0xa627
+05C7C8  46 F4 F9 00             cmp r4,#0xf9
+05C7CC  3D 26                   jmpr cc_NE,0x05c81a
+05C7CE  9A 40 24 50             jnb 0xfd80,0x5,0x05c81a
+05C7D2  5E EA                   bclr 0xffd4,0x5
+05C7D4  E0 04                   mov r4,0x0
+05C7D6  88 40                   mov [-r0],r4
+05C7D8  E0 5C                   mov r12,0x5
+05C7DA  E6 FD 2E C5             mov r13,#0xc52e
+05C7DE  E6 FE 85 00             mov r14,#0x85
+05C7E2  E6 FF BC 00             mov r15,#0xbc
+05C7E6  DA 00 C6 1B             calls 0x001bc6
+05C7EA  08 02                   add r0,#0x2
+05C7EC  DB 00                   rets
+05C81A  DB 00                   rets

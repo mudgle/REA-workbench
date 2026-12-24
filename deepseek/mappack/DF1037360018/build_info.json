@@ -1,0 +1,47 @@
+{
+  "source": "C:/Users/redacted/Downloads/038906019DF_1037360018_tuned (2).bin",
+  "source_sha256": "e8b0a6d6afdcf9267abe86b0538f0255fe99f1aad644662305a1e0e4cb747458",
+  "size": 524288,
+  "maps_preserved": [
+    {
+      "offset": "0x50000",
+      "sha256": "2471767c2b89ca35868d28ec1570471728b666178e6b5e5ff269ac8d8dc02259"
+    },
+    {
+      "offset": "0x60000",
+      "sha256": "3c47307366d89b72553e242d7954fbe056ad4f960be7a4675bf982dd2dd8d427"
+    },
+    {
+      "offset": "0x70000",
+      "sha256": "68c9855ba980af72abb593fcd25b85bf8aa2b924034e42c292b3d5fde060d960"
+    }
+  ],
+  "files": {
+    "038906019DF_1037360018_multimap_gauge.bin": {
+      "sha256": "6339d3d8b8671c9814f50fe9c8e119143fe20185c9f3155192d50f407a2222dc",
+      "encodedSet": 50039,
+      "encodedClutch": 50030,
+      "encodedCancel": 50041,
+      "stub": 286976,
+      "hook": 83486,
+      "verify": {
+        "mode": "dev013",
+        "blocks": 10,
+        "bad": []
+      }
+    },
+    "038906019DF_1037360018_multimap_gauge_bench_nopersist.bin": {
+      "sha256": "2a6ebaf9ab20b1599c8a5d00854efa537092afb8e8ea31361e18b631973687c8",
+      "encodedSet": 50039,
+      "encodedClutch": 50030,
+      "encodedCancel": 50041,
+      "stub": 286976,
+      "hook": 83486,
+      "verify": {
+        "mode": "dev013",
+        "blocks": 10,
+        "bad": []
+      }
+    }
+  }
+}

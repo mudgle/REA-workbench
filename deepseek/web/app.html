@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDC15P Multimap Studio</title>
+<style>
+  :root{
+    --bg:#0f0c0d; --panel:#1a1517; --panel2:#231a1c; --line:#3a2b2e;
+    --fg:#f2e9ea; --dim:#a89497; --accent:#3fb950; --accent2:#e5484d;
+    --warn:#d29922; --bad:#f85149; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -20%,#2a181a 0%,var(--bg) 60%);
+       color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+  header{max-width:1160px;margin:0 auto;padding:34px 20px 10px}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:14px;max-width:760px}
+  main{max-width:1160px;margin:0 auto;padding:10px 20px 60px}
+  .card{background:linear-gradient(180deg,var(--panel) 0%,#141922 100%);border:1px solid var(--line);
+        border-radius:var(--radius);padding:18px 20px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .card h2{font-size:15px;margin:0 0 12px;letter-spacing:.02em;text-transform:uppercase;color:#c9d4e3}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .hidden{display:none !important}
+  
+  #drop{border:1.5px dashed #4a3336;text-align:center;padding:38px 20px;cursor:pointer;transition:.15s}
+  #drop:hover,#drop.over{border-color:var(--accent2);background:#141c29}
+  #drop b{color:var(--accent2)}
+  #drop .small{color:var(--dim);font-size:13px;margin-top:6px}
+  
+  .kv{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;font-size:14px}
+  .kv dt{color:var(--dim)}
+  .kv dd{margin:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px}
+  .big{font-size:20px;font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
+  .tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+  .tag.ok{background:rgba(63,185,80,.12);color:#56d364;border-color:rgba(63,185,80,.35)}
+  .tag.warn{background:rgba(210,153,34,.12);color:#e3b341;border-color:rgba(210,153,34,.35)}
+  .tag.bad{background:rgba(248,81,73,.12);color:#ff7b72;border-color:rgba(248,81,73,.35)}
+  .tag.info{background:rgba(229,72,77,.12);color:#ff9ba0;border-color:rgba(229,72,77,.35)}
+  
+  button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);padding:10px 16px;
+         background:#212a37;color:var(--fg);cursor:pointer;transition:.12s}
+  button:hover:not(:disabled){background:#2a3647;transform:translateY(-1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:linear-gradient(180deg,#2ea043,#238636);border-color:#2ea043}
+  button.primary:hover:not(:disabled){background:linear-gradient(180deg,#3fb950,#2ea043)}
+  button.blue{background:linear-gradient(180deg,#e5484d,#c93c43);border-color:#e5484d}
+  button.danger{background:#3a1d1d;border-color:#6e2b2b;color:#ffa198}
+  button.ghost{background:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .spacer{flex:1}
+  
+  .opt{display:grid;grid-template-columns:26px 1fr;gap:12px;border:1px solid var(--line);border-radius:12px;
+       padding:12px 14px;margin:8px 0;cursor:pointer;background:var(--panel2)}
+  .opt:hover{border-color:#5a4145}
+  .opt.sel{border-color:var(--accent);box-shadow:0 0 0 1px rgba(63,185,80,.35) inset}
+  .opt input{margin-top:3px;accent-color:var(--accent)}
+  .opt b{display:block;font-size:14px}
+  .opt .d{color:var(--dim);font-size:13px}
+  
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th{text-align:left;color:var(--dim);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:7px 8px;border-bottom:1px solid #1f2836;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  .bar{height:7px;background:#0b1017;border-radius:6px;overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#3fb950)}
+  
+  label{font-size:13.5px}
+  select{font:inherit;background:#0f1520;color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .warnbox{border-left:3px solid var(--warn);background:rgba(210,153,34,.07);padding:10px 14px;border-radius:8px;
+           font-size:13.5px;color:#e3d3a8;margin:12px 0}
+  .notebox{border-left:3px solid var(--accent2);background:rgba(229,72,77,.08);padding:10px 14px;border-radius:8px;
+           font-size:13.5px;color:#f0b8bb;margin:12px 0}
+  
+  #log{background:#0b0809;border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:150px;
+       overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#a9b7c9;white-space:pre-wrap}
+  #log .ok{color:#56d364} #log .err{color:#ff7b72} #log .hi{color:#ff9ba0}
+  footer{max-width:1160px;margin:0 auto;padding:0 20px 50px;color:var(--dim);font-size:12.5px}
+  .pill{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  code{font-family:ui-monospace,Consolas,monospace;color:#c9d4e3}
+</style>
+</head>
+<body>
+<header>
+  <h1>EDC15P <span>Multimap Studio</span></h1>
+  <div class="sub">Three maps switched from the driver's seat, VIN-free, checksums re-sealed.
+    The file is parsed and patched entirely in this browser tab — nothing is uploaded anywhere.</div>
+</header>
+
+<main>
+  <section id="drop" class="card">
+    <div style="font-size:30px;margin-bottom:6px">⇪</div>
+    <div><b>Drop a 512 KB EDC15P .bin here</b> or click to choose a file</div>
+    <div class="small">038906019… / 0281010… — EDC15P, EDC15V, C167. Your original stays untouched.</div>
+    <input type="file" id="file" accept=".bin,application/octet-stream" class="hidden">
+  </section>
+
+  <section id="fileCard" class="card hidden">
+    <div class="row" style="margin-bottom:10px">
+      <h2 style="margin:0">Image</h2><span class="spacer"></span>
+      <span id="modBadge" class="tag info hidden">modified</span>
+      <span id="ckBadge" class="tag"></span>
+    </div>
+    <div class="big" id="ecuLine">—</div>
+    <dl class="kv" id="kv"></dl>
+  </section>
+
+  <div class="grid">
+    <section id="mmCard" class="card hidden">
+      <h2>Multimap</h2>
+      <div id="mmBody"></div>
+    </section>
+
+    <section id="cbCard" class="card hidden">
+      <h2>Codeblocks (DPP banks)</h2>
+      <div id="cbBody"></div>
+    </section>
+  </div>
+
+  <section class="card hidden" id="logCard">
+    <div class="row" style="margin-bottom:10px">
+      <h2 style="margin:0">Operations</h2><span class="spacer"></span>
+      <button id="btnReset" class="ghost">Reset to original</button>
+      <button id="btnDownload" class="primary" disabled>Download .bin</button>
+    </div>
+    <div id="log"></div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Read before flashing.</b> Work on a copy, never your only dump. Checksums are re-sealed for the
+  layout the file already used, but a bench test is still required: boot, map switching, gauge toggle,
+  key-off persistence. The switch inputs and the coding of the car cannot be validated from a flash image;
+  EEPROM byte 0x20 is the reserved free byte on every EDC15.</p>
+  <p>Not affiliated with Bosch, VAG or any tuning vendor. Use at your own risk.</p>
+</footer>
+
+<script src="mm_core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { name: null, orig: null, buf: null, lay: null, info: null, gauge: true };
+
+  function hex(n, w) { return "0x" + (n >>> 0).toString(16).toUpperCase().padStart(w || 6, "0"); }
+  function bytes(n) { return (n / 1024).toFixed(0) + " KB"; }
+  function log(msg, cls) {
+    var d = document.createElement("div");
+    d.className = cls || "";
+    var t = new Date().toLocaleTimeString();
+    d.textContent = "[" + t + "] " + msg;
+    var box = $("#log"); box.appendChild(d); box.scrollTop = box.scrollHeight;
+  }
+
+  
+  $("#drop").addEventListener("click", function () { $("#file").click(); });
+  $("#file").addEventListener("change", function (e) { if (e.target.files[0]) readFile(e.target.files[0]); });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    $("#drop").addEventListener(ev, function (e) { e.preventDefault(); $("#drop").classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    $("#drop").addEventListener(ev, function (e) { e.preventDefault(); $("#drop").classList.remove("over"); });
+  });
+  $("#drop").addEventListener("drop", function (e) {
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) readFile(f);
+  });
+
+  function readFile(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      var buf = new Uint8Array(r.result);
+      if (buf.length !== MM.IMAGE_SIZE) {
+        alert("This is not a 512 KB EDC15P image (" + buf.length + " bytes).");
+        return;
+      }
+      state.name = file.name.replace(/\.bin$/i, "");
+      state.orig = buf.slice(0);
+      state.buf = buf.slice(0);
+      state.lay = MM.derive(state.buf);
+      state.info = MM.analyze(state.buf, state.lay);
+      state.gauge = true;
+      $("#log").innerHTML = "";
+      log("loaded " + file.name + " (" + bytes(buf.length) + ")", "hi");
+      log("checksum layout: " + (state.lay.complete
+        ? (state.lay.family || "derived") + " / " + state.lay.blocks.length + " blocks"
+        : "incomplete (not sealed)"));
+      if (!state.info.hook) log("hook signature not found — this software version is not supported", "err");
+      if (state.info.installed) log("a multimap is already installed at " + hex(state.info.stubOff + MM.FLASH_BASE));
+      render();
+    };
+    r.readAsArrayBuffer(file);
+  }
+
+  
+  function render() {
+    var inf = state.info;
+    $("#drop").classList.add("hidden");
+    $("#fileCard").classList.remove("hidden");
+    $("#mmCard").classList.remove("hidden");
+    $("#cbCard").classList.remove("hidden");
+    $("#logCard").classList.remove("hidden");
+
+    $("#ecuLine").textContent = (inf.part || "unknown part") + "  ·  " + (inf.sw || "unknown software");
+    var bad = state.lay.complete ? MM.verify(state.buf, state.lay) : null;
+    var ckb = $("#ckBadge");
+    if (!state.lay.complete) { ckb.className = "tag warn"; ckb.textContent = "checksums: not sealed"; }
+    else if (bad && bad.length) { ckb.className = "tag warn"; ckb.textContent = bad.length + " stale block" + (bad.length > 1 ? "s" : "") + " — repaired on apply"; }
+    else { ckb.className = "tag ok"; ckb.textContent = "checksums OK"; }
+    var changed = countDiff(state.orig, state.buf);
+    $("#modBadge").classList.toggle("hidden", changed === 0);
+    $("#modBadge").textContent = "modified · " + changed.toLocaleString() + " bytes";
+    $("#btnDownload").disabled = changed === 0;
+
+    var kv = "";
+    kv += "<dt>File</dt><dd>" + esc(state.name) + ".bin</dd>";
+    kv += "<dt>Hook site</dt><dd>" + (inf.hook ? hex(inf.hook.off + MM.FLASH_BASE) + " (CPU)" : "<span class='tag bad'>not found</span>") + "</dd>";
+    kv += "<dt>EEPROM write routine</dt><dd>" + (inf.eeCpu != null ? hex(inf.eeCpu) + " (CPU)" : "not found") + "</dd>";
+    kv += "<dt>Persistence slot</dt><dd>EEPROM byte " + hex(MM.EEPROM_SLOT, 2) + " (reserved free byte on all EDC15)</dd>";
+    kv += "<dt>Checksum layout</dt><dd>" + (state.lay.complete
+      ? (state.lay.family || "derived") + " · " + state.lay.blocks.map(function (b) { return hex(b.end); }).join(" ")
+      : "incomplete — bench / verify-off image") + "</dd>";
+    $("#kv").innerHTML = kv;
+
+    renderMultimap();
+    renderCodeblocks();
+  }
+
+  function renderMultimap() {
+    var inf = state.info, h = "";
+    if (!inf.hook) {
+      $("#mmBody").innerHTML = "<div class='warnbox'>This image does not contain the multimap hook " +
+        "(<code>08 04 F0 94 F7 F8 ?? ?? F0 49 BC 84</code>). Only EDC15P software with that cluster " +
+        "routine can take the patch.</div>";
+      return;
+    }
+    if (inf.installed) {
+      h += "<div class='notebox'><b>Installed.</b> CALLS at " + hex(inf.hook.off + MM.FLASH_BASE) +
+           " → stub " + hex(inf.stubOff + MM.FLASH_BASE) + " (CPU). VIN lock: <b>" +
+           (inf.vinGate === "removed" ? "removed" : "PRESENT") + "</b> · gauge toggle: <b>" +
+           (inf.gauge ? "on (rpm / IAT / boost)" : "off (tacho stays rpm)") +
+           "</b> · map saved to EEPROM byte 0x20.<br><br>" +
+           "Clutch + cruise <b>SET</b> steps map 1 → 2 → 3; the tacho flashes " +
+           "4000 / 8000 / 12000 rpm. Re-flash only after a bench test.</div>";
+      if (inf.vinGate !== "removed") {
+        h += "<div class='warnbox'>This stub is VIN-locked to the car it was built for. Removing the lock " +
+             "makes the multimap work on any car — it is a 4-byte gate plus the dead compare block.</div>" +
+             "<div class='row'><button id='btnStripVin' class='blue'>Remove VIN lock</button></div>";
+      }
+      $("#mmBody").innerHTML = h;
+      var b = $("#btnStripVin");
+      if (b) b.onclick = function () {
+        try {
+          var r = MM.stripVin(state.buf, state.lay);
+          log("VIN lock removed at stub+0x54; compare block neutralised", "ok");
+          if (r.checksumChanged) log("checksums resealed (" + r.checksumChanged + " changed)", "ok");
+          refresh();
+        } catch (e) { log("strip failed: " + e.message, "err"); }
+      };
+      return;
+    }
+    if (!state.lay.complete) {
+      $("#mmBody").innerHTML = "<div class='warnbox'>The checksum layout of this image cannot be derived " +
+        "(it arrived unsealed, e.g. a bench image with checksum verification disabled). Patching would " +
+        "leave it unsealed, so installation is disabled.</div>";
+      return;
+    }
+    if (!inf.free) {
+      $("#mmBody").innerHTML = "<div class='warnbox'>No erased flash region is large enough for the " +
+        MM.STUB_LEN + "-byte stub.</div>";
+      return;
+    }
+    h += "<label class='opt" + (state.gauge ? " sel" : "") + "' id='optGauge'>" +
+         "<input type='radio' name='gauge' value='1' " + (state.gauge ? "checked" : "") + ">" +
+         "<span><b>With gauge toggle</b><span class='d'>Clutch + cruise <b>CANCEL</b> cycles the tacho between " +
+         "rpm, intake-air temperature and boost. Clutch + cruise <b>SET</b> steps the map.</span></span></label>" +
+         "<label class='opt" + (!state.gauge ? " sel" : "") + "' id='optNoGauge'>" +
+         "<input type='radio' name='gauge' value='0' " + (!state.gauge ? "checked" : "") + ">" +
+         "<span><b>Without gauge toggle</b><span class='d'>Tacho always shows rpm. Clutch + cruise <b>SET</b> " +
+         "still steps the map; CANCEL does nothing.</span></span></label>";
+    h += "<div class='notebox'>Both variants save the active map to <b>EEPROM byte 0x20</b> through the " +
+         "ECU's own write routine, so the selection survives key-off. The VIN lock is removed.</div>";
+    h += "<div class='row'><button id='btnInstall' class='primary'>Install multimap</button>" +
+         "<span class='pill'>stub " + MM.STUB_LEN + " B</span>" +
+         "<span class='pill'>free flash at " + hex(inf.free.offset) + "</span>" +
+         "<span class='pill'>map flash 4000 / 8000 / 12000 rpm</span></div>";
+    $("#mmBody").innerHTML = h;
+    $("#optGauge").onclick = function () { state.gauge = true; renderMultimap(); };
+    $("#optNoGauge").onclick = function () { state.gauge = false; renderMultimap(); };
+    $("#btnInstall").onclick = function () {
+      try {
+        var r = MM.install(state.buf, state.lay, { gauge: state.gauge });
+        log("multimap installed: stub " + hex(r.stubOff + MM.FLASH_BASE) + " (CPU), CALLS " +
+            hex(r.target) + " at " + hex(r.hookOff + MM.FLASH_BASE) + ", gauge " + (state.gauge ? "on" : "off"), "ok");
+        log("checksums resealed (" + r.checksumChanged + " block(s) changed)", "ok");
+        refresh();
+      } catch (e) { log("install failed: " + e.message, "err"); }
+    };
+  }
+
+  function renderCodeblocks() {
+    var banks = state.info.banks;
+    var populated = banks.filter(function (b) { return !b.empty; });
+    var rows = banks.map(function (b) {
+      var pct = Math.max(0, 100 - b.c3pct - b.ffpct);
+      return "<tr><td>" + b.name + "</td><td>DPP " + hex(b.dpp, 2) + "</td><td>" + hex(b.off) + "</td>" +
+        "<td><div class='bar'><i style='width:" + pct.toFixed(1) + "%'></i></div></td>" +
+        "<td>" + pct.toFixed(1) + "% data</td>" +
+        "<td>" + (b.empty ? "<span class='tag'>empty</span>" : (b.dpp === 0x3C ? "<span class='tag ok'>start</span>" : "<span class='tag info'>data</span>")) + "</td></tr>";
+    }).join("");
+    var opts = banks.map(function (b) {
+      var label = b.name + " · DPP " + hex(b.dpp, 2) + (b.dpp === 0x3C ? " (start)" : "") +
+        (b.empty ? " — empty" : " — " + (100 - b.c3pct - b.ffpct).toFixed(0) + "% data");
+      return "<option value='" + b.dpp + "'" + (b.empty ? " disabled" : "") +
+        (b.dpp === 0x3C && !b.empty ? " selected" : "") + ">" + label + "</option>";
+    }).join("");
+    var targets = banks.filter(function (b) { return b.dpp !== 0x3C; }).map(function (b) {
+      return "<label style='margin-right:14px'><input type='checkbox' class='cbt' value='" + b.dpp + "' checked> " +
+        b.name + " (DPP " + hex(b.dpp, 2) + ")" + (b.empty ? " — empty" : " — <b>has data</b>") + "</label>";
+    }).join("");
+
+    var h = "<table><thead><tr><th>Slot</th><th>DPP</th><th>File</th><th>Occupancy</th><th></th><th></th></tr></thead><tbody>" +
+      rows + "</tbody></table>";
+    h += "<div class='notebox'>The ECU boots on <b>DPP 0x3C</b> (file 0x70000) on every image tested; " +
+         "the other two banks are alternates the multimap can switch to. <b>Which gearbox/equipment variant " +
+         "sits in which bank is decided by the car's coding, not by the file.</b></div>";
+    h += "<div class='row' style='margin:10px 0 6px'><label>Copy from</label><select id='cbSrc'>" + opts + "</select>" +
+         "<label style='margin-left:10px'>to</label></div>";
+    h += "<div class='row'>" + targets + "</div>";
+    h += "<div class='row' style='margin-top:8px'><label><input type='checkbox' id='cbForce'> allow overwriting populated codeblocks</label></div>";
+    h += "<div class='warnbox'><b>Your responsibility.</b> Read the ECU coding with a diagnostic tool first, " +
+         "then copy from the codeblock that matches the car. Copying replaces the whole calibration dataset in " +
+         "the target banks — a wrong source is a wrong tune for that car. Empty slots can always be filled " +
+         "safely; populated ones need the overwrite box.</div>";
+    h += "<div class='row'><button id='btnClone' class='blue'" + (populated.length < 2 ? " disabled" : "") +
+         ">Copy codeblock</button><span class='pill'>" + populated.length + " of 3 populated</span></div>";
+    $("#cbBody").innerHTML = h;
+
+    $("#btnClone").onclick = function () {
+      var src = parseInt($("#cbSrc").value, 10);
+      var tgs = [].slice.call(document.querySelectorAll(".cbt:checked")).map(function (c) { return parseInt(c.value, 10); });
+      if (!tgs.length) { log("no target codeblock selected", "err"); return; }
+      try {
+        var lines = MM.clone(state.buf, src, tgs, $("#cbForce").checked);
+        MM.reseal(state.buf, state.lay);
+        lines.forEach(function (l) { log(l, "ok"); });
+        log("codeblocks copied and checksums resealed", "ok");
+        refresh();
+      } catch (e) { log("copy failed: " + e.message, "err"); }
+    };
+  }
+
+  
+  function countDiff(a, b) {
+    var n = 0;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) n++;
+    return n;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+
+  function refresh() {
+    state.info = MM.analyze(state.buf, state.lay);
+    render();
+  }
+
+  $("#btnReset").onclick = function () {
+    state.buf = state.orig.slice(0);
+    log("reset to the file as loaded");
+    refresh();
+  };
+
+  $("#btnDownload").onclick = function () {
+    var inf = state.info;
+    var tag = inf.installed ? (inf.gauge ? "3map_gauge" : "3map_nogauge") : "edited";
+    var name = (inf.part || "EDC15P") + "_" + (inf.sw || "sw") + "_" + tag + ".bin";
+    var blob = new Blob([state.buf], { type: "application/octet-stream" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    log("downloaded " + name, "ok");
+  };
+})();
+</script>
+</body>
+</html>

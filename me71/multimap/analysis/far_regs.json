@@ -1,0 +1,174 @@
+{
+ "0x803d9a": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 39,
+  "callers_r15": 0
+ },
+ "0x803e1e": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 6,
+  "callers_r15": 0
+ },
+ "0x803f38": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 2,
+  "callers_r15": 0
+ },
+ "0x803fce": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 84,
+  "callers_r15": 0
+ },
+ "0x804042": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 46,
+  "callers_r15": 0
+ },
+ "0x8040bc": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 1,
+  "callers_r15": 0
+ },
+ "0x804134": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 5,
+  "callers_r15": 0
+ },
+ "0x8041ae": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 30,
+  "callers_r15": 0
+ },
+ "0x80429a": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 16,
+  "callers_r15": 0
+ },
+ "0x8043b6": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 15,
+  "callers_r15": 0
+ },
+ "0x804442": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 2,
+  "callers_r15": 0
+ },
+ "0x8044de": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 81,
+  "callers_r15": 0
+ },
+ "0x804504": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 16,
+  "callers_r15": 0
+ },
+ "0x804512": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 3,
+  "callers_r15": 0
+ },
+ "0x804522": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 2,
+  "callers_r15": 0
+ },
+ "0x804540": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 19,
+  "callers_r15": 0
+ },
+ "0x804566": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 21,
+  "callers_r15": 0
+ },
+ "0x804598": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 7,
+  "callers_r15": 0
+ },
+ "0x8045ca": {
+  "regs": [
+   "r13",
+   "r15"
+  ],
+  "callers_r13": 45,
+  "callers_r15": 34
+ },
+ "0x80463e": {
+  "regs": [
+   "r13",
+   "r15"
+  ],
+  "callers_r13": 10,
+  "callers_r15": 9
+ },
+ "0x8046b2": {
+  "regs": [
+   "r13",
+   "r15"
+  ],
+  "callers_r13": 15,
+  "callers_r15": 9
+ },
+ "0x80474e": {
+  "regs": [
+   "r13",
+   "r15"
+  ],
+  "callers_r13": 6,
+  "callers_r15": 6
+ },
+ "0x8047ea": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 5,
+  "callers_r15": 0
+ },
+ "0x804ea8": {
+  "regs": [
+   "r13"
+  ],
+  "callers_r13": 1,
+  "callers_r15": 0
+ }
+}

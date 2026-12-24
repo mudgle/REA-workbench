@@ -1,0 +1,13 @@
+; ===== range c6360-c63b0 =====
+0C6360  09 21                   addb RL1,#0x1
+0C6362  F7 F2 23 CB             movb 0xcb23,RL1
+0C6366  49 23                   cmpb RL1,#0x3
+0C6368  2D 10                   jmpr cc_EQ,0x0c638a
+0C636A  0D 13                   jmpr cc_UC,0x0c6392
+0C638A  E1 02                   movb RL1,0x0
+0C638C  F7 F2 23 CB             movb 0xcb23,RL1
+0C6390  0D 06                   jmpr cc_UC,0x0c639e
+0C6392  0D 05                   jmpr cc_UC,0x0c639e
+0C639E  08 04                   add r0,#0x4
+0C63A0  F0 94                   mov r9,r4
+0C63A2  DB 00                   rets

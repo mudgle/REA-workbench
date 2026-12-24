@@ -1,0 +1,9 @@
+; memory blocks
+; block XRAM 00e000-00e7ff init=false
+; block CAN 00ef00-00efff init=false
+; block ESFR 00f000-00f1ff init=false
+; block IRAM 00f600-00fdff init=false
+; block SFR 00fe00-00ffff init=false
+; block ram 800000-8fffff init=true
+; ===== DPP writes =====
+; ===== DPP histogram =====

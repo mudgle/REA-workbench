@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>suite ui test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function tab(d, v) { d.querySelector('.tab[data-v="' + v + '"]').click(); }
+
+document.getElementById("f").onload = async function () {
+  try {
+    var d = this.contentDocument;
+    var bytes = await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
+    var dt = new DataTransfer();
+    dt.items.add(new File([bytes], "df.bin", { type: "application/octet-stream" }));
+    var input = d.getElementById("file");
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (var i = 0; i < 60 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
+    await wait(1200);
+
+    tab(d, "dtc"); await wait(250);
+    var scan = d.getElementById("dtcScanBtn");
+    log("scan button: " + !!scan);
+    if (scan) { scan.click(); await wait(1200); }
+    var gchk = d.querySelectorAll(".gchk");
+    log("generic codes: " + gchk.length);
+    if (gchk.length) {
+      gchk[0].checked = true; gchk[0].dispatchEvent(new Event("change"));
+      await wait(200);
+      var ga = d.getElementById("gApply");
+      log("generic apply: " + !!ga);
+      if (ga) { ga.click(); await wait(400); }
+      log("after generic disable: " + d.getElementById("ckBadge").textContent);
+    }
+    // undo twice (disable + ...)
+    d.getElementById("btnUndo").click(); await wait(400);
+    log("after undo: " + d.getElementById("ckBadge").textContent + " modified=" + d.getElementById("modBadge").textContent);
+    d.getElementById("btnRedo").click(); await wait(300);
+    log("after redo: " + d.getElementById("modBadge").textContent);
+
+    tab(d, "maps"); await wait(300);
+    var mrows = d.querySelectorAll("#mapList .maprow[data-i]");
+    var pick = null;
+    for (var mi = 0; mi < mrows.length; mi++) {
+      var mm = /(\d+)x(\d+)/.exec(mrows[mi].textContent);
+      if (mm && +mm[1] > 2 && +mm[2] > 2) { pick = mrows[mi]; break; }
+    }
+    if (pick) { pick.click(); await wait(250); }
+    log("2D map picked: " + !!pick);
+    var axes = d.querySelectorAll("#mapEditor .axisin");
+    log("axis inputs: " + axes.length);
+    var firstAxis = Array.prototype.map.call(axes, function (a) { return a.value; }).join(",");
+    if (d.getElementById("linX")) { d.getElementById("linX").click(); await wait(300); }
+    var axes2 = d.querySelectorAll("#mapEditor .axisin");
+    var afterAxis = Array.prototype.map.call(axes2, function (a) { return a.value; }).join(",");
+    log("axis changed by linearise: " + (afterAxis !== firstAxis) + " checksums " + d.getElementById("ckBadge").textContent);
+
+    tab(d, "tools"); await wait(300);
+    log("immo buttons: " + (!!d.getElementById("immoOff")) + "/" + (!!d.getElementById("immoOn")));
+    if (d.getElementById("immoOff")) { d.getElementById("immoOff").click(); await wait(300); }
+    var immoTxt = d.querySelector("#toolsBody .card:last-child") ? d.querySelector("#toolsBody .card:last-child").textContent : "";
+    if (d.getElementById("ivBoth")) { d.getElementById("ivBoth").click(); await wait(300); }
+    if (d.getElementById("amApply")) { d.getElementById("amApply").click(); await wait(250); }
+    if (d.getElementById("cbSync")) { d.getElementById("cbSync").click(); await wait(250); }
+    log("tools after airmass+sync: " + d.getElementById("ckBadge").textContent);
+    log("immo switched: " + (immoTxt.indexOf("off") >= 0) + " " + d.getElementById("ckBadge").textContent);
+    log("map bar buttons: " + d.querySelectorAll("[data-mapbar]").length);
+    var b4 = d.querySelector("[data-mapbar='4']");
+    if (b4) { b4.click(); await wait(300); }
+    var mapCards = Array.prototype.filter.call(d.querySelectorAll("#toolsBody .card"), function (c) { return c.textContent.indexOf("MAP sensor range") >= 0; });
+    log("after 4 bar: " + d.getElementById("ckBadge").textContent + " curve=" + (mapCards.length ? (mapCards[0].textContent.indexOf("4000") >= 0) : "?"));
+    log("smoke button: " + !!d.getElementById("toolsSmoke") + " egr button: " + !!d.getElementById("toolsEgr"));
+    if (d.getElementById("toolsSmoke")) { d.getElementById("toolsSmoke").click(); await wait(300); }
+    log("after smoke dup: " + d.getElementById("ckBadge").textContent);
+
+    tab(d, "stage1"); await wait(400);
+    log("stage1 rows: " + d.querySelectorAll("#s1Body tbody tr").length);
+
+    tab(d, "maps"); await wait(300);
+    log("map rows: " + d.querySelectorAll("#mapList .maprow[data-i]").length);
+
+    tab(d, "compare"); await wait(200);
+    log("compare body: " + d.getElementById("cmpBody").textContent.slice(0, 60));
+
+    tab(d, "checksum"); await wait(200);
+    log("checksum rows: " + d.querySelectorAll("#ckBody tbody tr").length);
+    log("download enabled: " + !d.getElementById("btnDownload").disabled);
+    log("RESULT: " + (gchk.length > 0 && !d.getElementById("btnDownload").disabled ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>

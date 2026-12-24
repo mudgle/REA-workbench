@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEPROM editor — CK 360763 / Bosch ME7.5</title>
+<style>
+  :root {
+    --bg: #130f0e;
+    --bg2: #1b1513;
+    --panel: #211916;
+    --panel2: #2a201c;
+    --line: #3b2c26;
+    --text: #f2e9e3;
+    --muted: #b7a59b;
+    --accent: #ff7a59;
+    --accent2: #e9a15c;
+    --ok: #7ed6a0;
+    --bad: #ff7070;
+    --warn: #ffd166;
+    --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 550px at 8% -10%, rgba(255,122,89,.12), transparent 65%),
+      radial-gradient(900px 500px at 100% 0%, rgba(233,161,92,.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .page { max-width: 1320px; margin: 0 auto; padding: 26px 22px 60px; }
+  .topbar {
+    display: flex; gap: 20px; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 25px; letter-spacing: -.02em; font-weight: 650; }
+  .sub { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+    border-radius: 9px; padding: 8px 13px; font-size: 13px; cursor: pointer;
+    text-decoration: none; transition: border-color .15s, background .15s, transform .05s;
+    user-select: none; font-family: inherit;
+  }
+  .btn:hover { border-color: #6e4a3b; background: #32241f; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: linear-gradient(180deg, #ff8a65, #da5b3e); border-color: #ff8a65; color: #1a0f0b; font-weight: 650; }
+  .btn.primary:hover { background: linear-gradient(180deg, #ff9c7b, #e4684a); border-color: #ff9c7b; }
+  .btn.ghost { background: transparent; }
+  .btn:disabled { opacity: .38; cursor: not-allowed; }
+  .btn.small { padding: 6px 10px; font-size: 12px; }
+  .btn.danger { border-color: #7f3e35; background: #321b19; color: #ffd2c9; }
+  .btn.danger:hover { border-color: #c25d4f; background: #43221e; }
+  .btn.good { border-color: #3f6e54; background: #1e2e26; color: #c8f0d9; }
+  .dropzone {
+    border: 1px dashed #554139; border-radius: 12px; padding: 14px 16px; color: var(--muted);
+    background: rgba(255,255,255,.018); text-align: center; margin-bottom: 10px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .dropzone.dragover { border-color: var(--accent); background: rgba(255,122,89,.08); color: var(--text); }
+  .filemeta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 12px; margin: 4px 0 14px; }
+  #fileName { color: var(--text); }
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .badge {
+    display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 10px; background: rgba(255,255,255,.03); font-size: 12px; color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge.ok { color: #b9f0ce; border-color: #376a50; background: #18271f; }
+  .badge.bad { color: #ffd1cb; border-color: #7f3f37; background: #2c1a18; }
+  .badge.warn { color: #ffe4a2; border-color: #6e5a2f; background: #2b2315; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(180deg, rgba(255,255,255,.018), transparent), var(--panel);
+    padding: 16px 16px 15px; box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .card.wide { grid-column: 1 / -1; }
+  h2 { margin: 0 0 3px; font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+  .card-note { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+  .field { margin: 11px 0; }
+  .field-label { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .field-label strong { color: var(--text); font-weight: 600; }
+  .field-label .count { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  input[type=text], input[type=number], select {
+    width: 100%; background: #16110f; color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; outline: none;
+  }
+  input[type=text]:focus, input[type=number]:focus, select:focus { border-color: var(--accent2); box-shadow: 0 0 0 2px rgba(233,161,92,.12); }
+  input:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
+  input[readonly] { color: var(--muted); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row > * { min-width: 0; }
+  .row .grow { flex: 1 1 130px; }
+  .statusline { font-size: 12px; color: var(--muted); min-height: 18px; margin-top: 5px; }
+  .statusline .ok { color: var(--ok); }
+  .statusline .bad { color: var(--bad); }
+  .statusline .muted { color: var(--muted); }
+  .statusline .sep { color: #6e5b52; padding: 0 4px; }
+  .hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+  .hint code { font-family: var(--mono); color: #dfc4b6; }
+  .checkbox { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; cursor: pointer; user-select: none; }
+  .checkbox input { accent-color: var(--accent); width: 15px; height: 15px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; border-bottom: 1px solid #2d221e; padding: 5px 6px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 550; }
+  td.mono, th.mono { font-family: var(--mono); }
+  tr:last-child td { border-bottom: none; }
+  .ok-text { color: var(--ok); } .bad-text { color: var(--bad); }
+  .data-table td:nth-child(2) { font-family: var(--mono); color: #e9cfc0; word-break: break-all; }
+  .hexwrap { overflow: auto; max-height: 360px; border: 1px solid var(--line); border-radius: 10px; background: #120e0d; padding: 10px 12px; }
+  .hexdump { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.55; color: #d9c9c0; white-space: pre; }
+  .hexdump .hex-row { display: flex; gap: 12px; }
+  .hexdump .hex-off { color: #7e6a60; width: 34px; flex: 0 0 34px; }
+  .hexdump .hex-bytes { white-space: pre; }
+  .hexdump .changed { color: var(--accent); font-weight: 700; }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(18px);
+    background: #2b201c; color: var(--text); border: 1px solid #5b4237; border-radius: 10px;
+    padding: 9px 14px; font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transition: .18s; z-index: 20; max-width: min(680px, 90vw);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.bad { border-color: #7a3f37; color: #ffd6cf; }
+  .toast.ok { border-color: #3d6a50; color: #c9f0d7; }
+  footer { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+  footer strong { color: var(--text); }
+  .hidden { display: none !important; }
+  .toolbar select { width: auto; min-width: 176px; padding: 7px 9px; }
+  .toolbar .layout-label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+    .page { padding: 18px 14px 44px; }
+    h1 { font-size: 22px; }
+    .split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div>
+      <h1>EEPROM editor</h1>
+      <p class="sub">CK 360763 / 038 906 019 CK and Bosch ME7.5 95040 · 512-byte external serial EEPROM</p>
+    </div>
+    <div class="toolbar">
+      <label class="btn primary">Open EEPROM<input id="fileInput" type="file" accept=".bin,.eeprom,.rom" hidden></label>
+      <label class="layout-label">Layout
+        <select id="layoutSel" aria-label="EEPROM layout">
+          <option value="auto">Auto-detect</option>
+          <option value="ck">EDC15 CK 360763</option>
+          <option value="me75">Bosch ME7.5 (95040)</option>
+        </select>
+      </label>
+      <button id="saveBtn" class="btn" disabled>Save modified .bin</button>
+      <button id="resetBtn" class="btn ghost" disabled>Reset</button>
+    </div>
+  </header>
+
+  <div id="dropzone" class="dropzone">Drop a 512-byte EEPROM dump here · processing is local; nothing is uploaded</div>
+  <div class="filemeta"><span id="fileName">No file loaded</span><span id="fileState"></span></div>
+  <div id="summary" class="summary"></div>
+
+  <main class="grid">
+    <section class="card" id="identityCard">
+      <h2>Identity</h2>
+      <p class="card-note">Fields the ECU uses to identify the vehicle and the immobiliser data. Editing a field also updates its duplicate and check byte when auto-recalc is on.</p>
+
+      <div class="field">
+        <div class="field-label"><strong>VIN</strong><span class="count" id="vinLen">0 / 17</span></div>
+        <input id="vinInput" type="text" maxlength="17" spellcheck="false" autocomplete="off" disabled>
+        <div class="statusline" id="vinStatus"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Key / coding (14 chars)</strong><span class="count" id="keyLen">0 / 14</span></div>
+        <input id="keyInput" type="text" maxlength="14" spellcheck="false" autocomplete="off" disabled>
+        <div class="statusline" id="keyStatus"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Coding word</strong><span class="count" id="codingRaw">0x0000</span></div>
+        <input id="codingInput" type="text" maxlength="4" spellcheck="false" autocomplete="off" disabled>
+        <div class="statusline" id="codingStatus"></div>
+        <p class="hint">Field offset 352 · EEPROM <code>0x160</code> copy; edits sync the base field at <code>0x12E</code> and both check bytes.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Field 0x152 (3 bytes, unknown use)</strong><span class="count" id="f152Raw">0x000000</span></div>
+        <input id="f152Input" type="text" maxlength="6" spellcheck="false" autocomplete="off" disabled>
+        <div class="statusline" id="f152Status"></div>
+      </div>
+    </section>
+
+    <section class="card" id="immoCard">
+      <h2>Immobiliser</h2>
+      <p class="card-note">The real state byte is 0x1B0; 0x1DE is its copy. 0x60 = off, 0x73 = on/accepted, 0x53 = invalid.</p>
+
+      <div class="field">
+        <div class="field-label"><strong>State byte</strong><span class="count" id="stateLabel">0x00</span></div>
+        <div class="row">
+          <input id="stateInput" class="grow" type="text" maxlength="2" spellcheck="false" autocomplete="off" disabled>
+          <button id="immoOffBtn" class="btn danger small" disabled>Delete immobiliser (0x60)</button>
+          <button id="immoOnBtn" class="btn good small" disabled>Enable (0x73)</button>
+        </div>
+        <div class="statusline" id="stateStatus"></div>
+        <label class="checkbox" style="margin-top:8px"><input id="blankKeys" type="checkbox"> Also blank key/coding to 0xFF when deleting</label>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Immobiliser code</strong><span class="count" id="codeInfo">0x0000</span></div>
+        <div class="row">
+          <input id="codeInput" class="grow" type="text" maxlength="4" spellcheck="false" autocomplete="off" disabled>
+          <button id="codeApplyBtn" class="btn small" disabled>Apply to code + 3 copies</button>
+        </div>
+        <div class="statusline" id="codeStatus"></div>
+      </div>
+
+      <p class="hint">Turning off the immobiliser writes 0x60 to both state bytes. It does not erase the 16-bit code or change VIN/key data unless the blank-keys option is checked.</p>
+    </section>
+
+    <section class="card" id="mileageCard">
+      <h2>Mileage</h2>
+      <p class="card-note">31-bit little-endian value at 0x1BF–0x1C2, in 0.01 km units. Bit 7 of 0x1C2 is preserved as a flag.</p>
+      <div class="field">
+        <div class="field-label"><strong>Distance (km)</strong><span class="count" id="mileageRaw">raw 0x00000000</span></div>
+        <input id="mileageInput" type="number" min="0" max="21474836.47" step="0.01" disabled>
+        <div class="statusline" id="mileageStatus"></div>
+      </div>
+      <p class="hint">Encoding: <code>km = raw / 100</code>. Changing this value does not alter any check byte.</p>
+    </section>
+
+    <section class="card" id="checksCard">
+      <h2>Signature and check bytes</h2>
+      <p class="card-note">The ECU has no single global EEPROM checksum. It validates the signature, the XOR-checked identity fields, and the boot redundant-word/byte checks.</p>
+      <div class="row" style="margin-bottom:9px">
+        <span id="signatureBadge" class="badge">signature</span>
+        <span id="checksBadge" class="badge">checks</span>
+        <span id="copiesBadge" class="badge">copies</span>
+      </div>
+      <div class="btn-row">
+        <button id="recalcBtn" class="btn small" disabled>Recalculate check bytes</button>
+        <button id="syncBtn" class="btn small" disabled>Sync copies + recalc</button>
+        <button id="sigBtn" class="btn small" disabled>Set signature 0xD1</button>
+      </div>
+      <label class="checkbox" style="margin-top:10px"><input id="autoChecks" type="checkbox" checked> Auto-recalculate check bytes after edits</label>
+      <div id="bootTableWrap" style="margin-top:12px"></div>
+      <p class="hint">Field check bytes use <code>XOR(data) ^ constant</code>. Boot words use <code>((lo + hi + check_offset) &amp; 0xFF) ^ 0xDA</code>; byte 0x068 uses <code>((byte + 0x69) &amp; 0xFF) ^ 0xDA</code>. Uncheck auto-recalc if you need to edit a check byte manually.</p>
+    </section>
+
+    <section class="card" id="dataCard">
+      <h2>Other known fields</h2>
+      <p class="card-note">These are displayed from the EEPROM map; use the raw-byte editor below to change them.</p>
+      <div id="dataTableWrap"></div>
+    </section>
+
+    <section class="card hidden" id="me75IdentityCard">
+      <h2>Bosch ME7.5 identity</h2>
+      <p class="card-note">ME7.5 95040 layout: VIN split across <code>0xB5</code> and <code>0xD0</code>; Immo ID split across <code>0xDC</code> and <code>0xF0</code>. Backup rows are restored when checksums are repaired.</p>
+
+      <div class="field">
+        <div class="field-label"><strong>VIN</strong><span class="count" id="me75VinLen">0 / 17</span></div>
+        <input id="me75VinInput" type="text" maxlength="17" spellcheck="false" autocomplete="off" disabled>
+        <div class="statusline" id="me75VinStatus"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Immo ID</strong><span class="count" id="me75ImmoIdLen">0 / 14</span></div>
+        <input id="me75ImmoIdInput" type="text" maxlength="14" spellcheck="false" autocomplete="off" disabled>
+        <div class="statusline" id="me75ImmoIdStatus"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Secret key code (SKC / PIN)</strong><span class="count" id="me75SkcRaw">—</span></div>
+        <input id="me75SkcInput" type="text" readonly>
+        <div class="statusline" id="me75SkcStatus"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Cluster code</strong><span class="count">0x34–0x3A</span></div>
+        <input id="me75ClusterInput" type="text" readonly>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Soft coding</strong><span class="count">0x7A–0x7B</span></div>
+        <input id="me75SoftcodingInput" type="text" readonly>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>P0601 DTC</strong><span class="count">0x1C / 0x2C</span></div>
+        <input id="me75DtcInput" type="text" readonly>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Tuner tag</strong><span class="count">0x1E2–0x1E7</span></div>
+        <input id="me75TunerInput" type="text" readonly>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>Flash programming</strong><span class="count">success / attempts</span></div>
+        <input id="me75FlashInput" type="text" readonly>
+      </div>
+    </section>
+
+    <section class="card hidden" id="me75ImmoCard">
+      <h2>ME7.5 immobiliser</h2>
+      <p class="card-note">The real flags are <code>0x12</code> and <code>0x22</code>. <code>0x01</code> = on, <code>0x02</code> = off. Checksums are recalculated when auto-recalc is enabled.</p>
+
+      <div class="field">
+        <div class="field-label"><strong>Immobiliser state</strong><span class="count" id="me75ImmoRaw">0x00 / 0x00</span></div>
+        <div class="row">
+          <button id="me75ImmoOffBtn" class="btn danger small" disabled>Immobiliser OFF (0x02)</button>
+          <button id="me75ImmoOnBtn" class="btn good small" disabled>Immobiliser ON (0x01)</button>
+        </div>
+        <div class="statusline" id="me75ImmoStatus"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><strong>P0601 / flash failure DTC</strong><span class="count" id="me75DtcRaw">clear</span></div>
+        <div class="row">
+          <button id="me75ClearDtcBtn" class="btn small" disabled>Clear P0601 DTC</button>
+        </div>
+        <div class="statusline" id="me75DtcStatus"></div>
+      </div>
+
+      <p class="hint">Turning the immobiliser off changes only <code>0x12</code> and <code>0x22</code> (and the checksum bytes). It does not erase VIN, Immo ID, SKC or the security area.</p>
+    </section>
+
+    <section class="card wide hidden" id="me75ChecksCard">
+      <h2>ME7.5 95040 checksums</h2>
+      <p class="card-note">32 rows of 16 bytes. Each checked row carries a 16-bit checksum in bytes 14–15. Rows 0, 17, 18, 19 and 20 are skipped; backup rows copy the preceding row.</p>
+      <div class="row" style="margin-bottom:9px">
+        <span id="me75ChecksBadge" class="badge">checks</span>
+        <span id="me75ChecksInfo" class="badge">0 checks</span>
+      </div>
+      <div class="btn-row">
+        <button id="me75RecalcBtn" class="btn small" disabled>Recalculate 95040 checksums + backup rows</button>
+      </div>
+      <div id="me75ChecksTableWrap" style="margin-top:12px; max-height:320px; overflow:auto"></div>
+    </section>
+
+    <section class="card wide" id="rawCard">
+      <h2>Raw bytes (all 512 offsets)</h2>
+      <p class="card-note">Changed bytes are highlighted. The raw editor is for advanced changes; check bytes are recalculated automatically unless auto-recalc is off.</p>
+      <div class="hexwrap"><pre id="hexDump" class="hexdump"></pre></div>
+      <div class="field" style="margin-top:12px">
+        <div class="field-label"><strong>Write one byte</strong><span class="count">hex</span></div>
+        <div class="row">
+          <input id="rawOff" class="grow" type="text" maxlength="3" placeholder="offset e.g. 1B0" spellcheck="false" autocomplete="off" disabled>
+          <input id="rawVal" class="grow" type="text" maxlength="2" placeholder="value e.g. 60" spellcheck="false" autocomplete="off" disabled>
+          <button id="rawWriteBtn" class="btn small" disabled>Write raw byte</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Local-only editor.</strong> CK 360763 uses its field/boot check layout; Bosch ME7.5 uses the 95040 16-byte-row checksum layout and split identity fields. Always keep a backup and verify the modified dump on the bench. <br>
+    CK check-byte offsets follow the boot firmware: the word at 0x050 is checked at 0x05C; 0x05E belongs to the word at 0x046. Verify the CK signature 0x4F = 0xD1 before use. <br>
+    ME7.5: validate the VIN/Immo ID fields and the 95040 checksums after loading; the tool cannot prove electrical compatibility.
+  </footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script id="eeprom-core">
+(function (root) {
+  'use strict';
+
+  var SIZE = 512;
+
+  var FIELD_GROUPS = [
+    { name: 'field_012E', label: 'Field 0x12E / coding base', start: 0x12E, len: 2, check: 0x130, k: 0x55, copy: 0x160, copyCheck: 0x162 },
+    { name: 'key_coding', label: 'Key/coding', start: 0x131, len: 14, check: 0x13F, k: 0xBA, copy: 0x163, copyCheck: 0x171 },
+    { name: 'vin', label: 'VIN', start: 0x140, len: 17, check: 0x151, k: 0xAE, copy: 0x172, copyCheck: 0x183 },
+    { name: 'field_0152', label: 'Field 0x152', start: 0x152, len: 3, check: 0x155, k: 0xA5, copy: 0x184, copyCheck: 0x187 }
+  ];
+
+  var BOOT_WORD_CHECKS = [
+    { word: 0x040, check: 0x04E },
+    { word: 0x050, check: 0x05C },
+    { word: 0x060, check: 0x067 },
+    { word: 0x044, check: 0x05D },
+    { word: 0x046, check: 0x05E },
+    { word: 0x048, check: 0x05F },
+    { word: 0x04A, check: 0x064 },
+    { word: 0x04C, check: 0x065 },
+    { word: 0x062, check: 0x066 },
+    { word: 0x0C8, check: 0x0C7 }
+  ];
+  var BOOT_BYTE_CHECKS = [
+    { off: 0x068, check: 0x069 }
+  ];
+
+  function isBuf(d) { return d && typeof d.length === 'number' && d.length === SIZE; }
+  function u8(d, off) { return d[off] & 0xFF; }
+  function u16(d, off) { return (d[off] & 0xFF) | ((d[off + 1] & 0xFF) << 8); }
+  function hex2(n) { return (n & 0xFF).toString(16).padStart(2, '0').toUpperCase(); }
+  function hex3(n) { return (n & 0xFFF).toString(16).padStart(3, '0').toUpperCase(); }
+  function hex4(n) { return (n & 0xFFFF).toString(16).padStart(4, '0').toUpperCase(); }
+  function hex6(n) { return (n & 0xFFFFFF).toString(16).padStart(6, '0').toUpperCase(); }
+  function hex8(n) { return (n >>> 0).toString(16).padStart(8, '0').toUpperCase(); }
+
+  function hexBlock(d, off, len) {
+    var out = [];
+    for (var i = 0; i < len; i++) out.push(hex2(d[off + i]));
+    return out.join(' ');
+  }
+
+  function bytesToText(d, off, len) {
+    var s = '';
+    for (var i = 0; i < len; i++) {
+      var c = d[off + i];
+      if (c === 0xFF || c === 0x00) s += ' ';
+      else s += (c >= 0x20 && c <= 0x7E) ? String.fromCharCode(c) : '\u00B7';
+    }
+    return s;
+  }
+
+  function writeAscii(d, off, len, str) {
+    if (typeof str !== 'string' || str.length !== len) return false;
+    for (var i = 0; i < len; i++) {
+      var c = str.charCodeAt(i);
+      if (c > 0xFF) return false;
+      d[off + i] = c;
+    }
+    return true;
+  }
+
+  function writeU16(d, off, value) {
+    d[off] = value & 0xFF;
+    d[off + 1] = (value >> 8) & 0xFF;
+  }
+
+  function checkValue(d, start, len, k) {
+    var x = 0;
+    for (var i = 0; i < len; i++) x ^= d[start + i] & 0xFF;
+    return (x ^ k) & 0xFF;
+  }
+
+  function fieldStatuses(d) {
+    return FIELD_GROUPS.map(function (g) {
+      var baseExpected = checkValue(d, g.start, g.len, g.k);
+      var baseActual = u8(d, g.check);
+      var copyExpected = checkValue(d, g.copy, g.len, g.k);
+      var copyActual = u8(d, g.copyCheck);
+      var copiesEqual = true;
+      for (var i = 0; i < g.len; i++) {
+        if (d[g.start + i] !== d[g.copy + i]) { copiesEqual = false; break; }
+      }
+      return {
+        name: g.name, label: g.label, start: g.start, len: g.len,
+        check: g.check, copyCheck: g.copyCheck,
+        baseExpected: baseExpected, baseActual: baseActual, baseOk: baseExpected === baseActual,
+        copyExpected: copyExpected, copyActual: copyActual, copyOk: copyExpected === copyActual,
+        copiesEqual: copiesEqual
+      };
+    });
+  }
+
+  function bootStatuses(d) {
+    var items = [];
+    BOOT_WORD_CHECKS.forEach(function (p) {
+      var lo = u8(d, p.word), hi = u8(d, p.word + 1);
+      var expected = ((lo + hi + p.check) & 0xFF) ^ 0xDA;
+      var actual = u8(d, p.check);
+      items.push({
+        kind: 'word', word: p.word, check: p.check, value: lo | (hi << 8),
+        expected: expected, actual: actual, ok: expected === actual
+      });
+    });
+    BOOT_BYTE_CHECKS.forEach(function (p) {
+      var expected = ((u8(d, p.off) + p.check) & 0xFF) ^ 0xDA;
+      var actual = u8(d, p.check);
+      items.push({
+        kind: 'byte', off: p.off, check: p.check, value: u8(d, p.off),
+        expected: expected, actual: actual, ok: expected === actual
+      });
+    });
+    return items;
+  }
+
+  function majority16(values) {
+    var counts = {};
+    values.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+    var best = null, bestCount = 0;
+    Object.keys(counts).forEach(function (k) {
+      if (counts[k] > bestCount) { best = Number(k); bestCount = counts[k]; }
+    });
+    return bestCount >= 2 ? best : null;
+  }
+
+  function immoStateInfo(v) {
+    if (v === 0x60) return { label: 'off', cls: 'ok' };
+    if (v === 0x73) return { label: 'on / accepted', cls: 'ok' };
+    if (v === 0x33) return { label: 'active (0x33)', cls: 'warn' };
+    if (v === 0x53) return { label: 'invalid', cls: 'bad' };
+    return { label: 'unknown (0x' + hex2(v) + ')', cls: 'warn' };
+  }
+
+  function mileageInfo(d) {
+    var raw = (u8(d, 0x1BF)) | (u8(d, 0x1C0) << 8) | (u8(d, 0x1C1) << 16) | ((u8(d, 0x1C2) & 0x7F) << 24);
+    return { raw: raw >>> 0, km: raw / 100, flag: u8(d, 0x1C2) & 0x80 };
+  }
+
+  function setMileage(d, km) {
+    if (typeof km !== 'number' || !isFinite(km) || km < 0) return false;
+    var raw = Math.round(km * 100);
+    if (raw < 0) raw = 0;
+    if (raw > 0x7FFFFFFF) raw = 0x7FFFFFFF;
+    d[0x1BF] = raw & 0xFF;
+    d[0x1C0] = (raw >>> 8) & 0xFF;
+    d[0x1C1] = (raw >>> 16) & 0xFF;
+    d[0x1C2] = ((raw >>> 24) & 0x7F) | (d[0x1C2] & 0x80);
+    return true;
+  }
+
+  function getVin(d) { return bytesToText(d, 0x140, 17); }
+  function getKey(d) { return bytesToText(d, 0x131, 14); }
+  function getCodingWord(d) { return u16(d, 0x160); }
+  function getCodingBase(d) { return u16(d, 0x12E); }
+  function getField152(d) {
+    return (u8(d, 0x152)) | (u8(d, 0x153) << 8) | (u8(d, 0x154) << 16);
+  }
+
+  function setVin(d, str) {
+    if (!writeAscii(d, 0x140, 17, str)) return false;
+    writeAscii(d, 0x172, 17, str);
+    return true;
+  }
+  function setKey(d, str) {
+    if (!writeAscii(d, 0x131, 14, str)) return false;
+    writeAscii(d, 0x163, 14, str);
+    return true;
+  }
+  function setCodingWord(d, v) {
+    if (typeof v !== 'number' || !isFinite(v) || v < 0 || v > 0xFFFF) return false;
+    writeU16(d, 0x12E, v);
+    writeU16(d, 0x160, v);
+    return true;
+  }
+  function setField152(d, v) {
+    if (typeof v !== 'number' || !isFinite(v) || v < 0 || v > 0xFFFFFF) return false;
+    d[0x152] = v & 0xFF;
+    d[0x153] = (v >> 8) & 0xFF;
+    d[0x154] = (v >> 16) & 0xFF;
+    d[0x184] = v & 0xFF;
+    d[0x185] = (v >> 8) & 0xFF;
+    d[0x186] = (v >> 16) & 0xFF;
+    return true;
+  }
+
+  function getImmoCode(d) { return u16(d, 0x1AA); }
+  function getCodeCopies(d) { return [u16(d, 0x03E), u16(d, 0x042), u16(d, 0x052)]; }
+  function setImmoCode(d, v) {
+    if (typeof v !== 'number' || !isFinite(v) || v < 0 || v > 0xFFFF) return false;
+    writeU16(d, 0x1AA, v);
+    writeU16(d, 0x03E, v);
+    writeU16(d, 0x042, v);
+    writeU16(d, 0x052, v);
+    return true;
+  }
+  function setImmoState(d, v) {
+    if (typeof v !== 'number' || !isFinite(v) || v < 0 || v > 0xFF) return false;
+    d[0x1B0] = v;
+    d[0x1DE] = v;
+    return true;
+  }
+  function blankKeyFields(d) {
+    for (var i = 0; i < 14; i++) {
+      d[0x131 + i] = 0xFF;
+      d[0x163 + i] = 0xFF;
+    }
+  }
+
+  function fixFieldChecks(d) {
+    FIELD_GROUPS.forEach(function (g) {
+      d[g.check] = checkValue(d, g.start, g.len, g.k);
+      d[g.copyCheck] = checkValue(d, g.copy, g.len, g.k);
+    });
+  }
+  function fixBootChecks(d) {
+    BOOT_WORD_CHECKS.forEach(function (p) {
+      var exp = ((u8(d, p.word) + u8(d, p.word + 1) + p.check) & 0xFF) ^ 0xDA;
+      d[p.check] = exp;
+    });
+    BOOT_BYTE_CHECKS.forEach(function (p) {
+      d[p.check] = ((u8(d, p.off) + p.check) & 0xFF) ^ 0xDA;
+    });
+  }
+  function fixAllChecks(d) {
+    if (!isBuf(d)) return false;
+    fixFieldChecks(d);
+    fixBootChecks(d);
+    return true;
+  }
+
+  function syncFieldCopies(d) {
+    FIELD_GROUPS.forEach(function (g) {
+      for (var i = 0; i < g.len; i++) d[g.copy + i] = d[g.start + i];
+    });
+  }
+  function syncKnownCopies(d) {
+    if (!isBuf(d)) return false;
+    syncFieldCopies(d);
+    d[0x1DE] = d[0x1B0];
+    return true;
+  }
+
+  function validate(d) {
+    if (!isBuf(d)) return null;
+    var fields = fieldStatuses(d);
+    var bootItems = bootStatuses(d);
+    var allChecksOk = fields.every(function (f) { return f.baseOk && f.copyOk; }) &&
+      bootItems.every(function (b) { return b.ok; });
+    var identityCopiesOk = fields.every(function (f) { return f.copiesEqual; }) &&
+      (d[0x1B0] === d[0x1DE]);
+    var code = u16(d, 0x1AA);
+    var copies = getCodeCopies(d);
+    return {
+      signature: u8(d, 0x4F), signatureOk: u8(d, 0x4F) === 0xD1,
+      fields: fields, bootItems: bootItems, allChecksOk: allChecksOk, identityCopiesOk: identityCopiesOk,
+      allFieldChecksOk: fields.every(function (f) { return f.baseOk && f.copyOk; }),
+      bootChecksOk: bootItems.every(function (b) { return b.ok; }),
+      vin: getVin(d), key: getKey(d),
+      codingWord: getCodingWord(d), codingBase: getCodingBase(d),
+      field152: getField152(d),
+      state: u8(d, 0x1B0), stateCopy: u8(d, 0x1DE),
+      stateInfo: immoStateInfo(u8(d, 0x1B0)), stateCopyEqual: u8(d, 0x1B0) === u8(d, 0x1DE),
+      immoCode: code, codeCopies: copies, codeMajority: majority16(copies),
+      activeCode: code !== 0 ? code : (majority16(copies) || 0),
+      mileage: mileageInfo(d)
+    };
+  }
+
+  root.EEPROM_CORE = {
+    SIZE: SIZE, FIELD_GROUPS: FIELD_GROUPS, BOOT_WORD_CHECKS: BOOT_WORD_CHECKS, BOOT_BYTE_CHECKS: BOOT_BYTE_CHECKS,
+    u8: u8, u16: u16, hex2: hex2, hex3: hex3, hex4: hex4, hex6: hex6, hex8: hex8, hexBlock: hexBlock,
+    bytesToText: bytesToText, checkValue: checkValue, fieldStatuses: fieldStatuses, bootStatuses: bootStatuses,
+    majority16: majority16, immoStateInfo: immoStateInfo, mileageInfo: mileageInfo, setMileage: setMileage,
+    getVin: getVin, getKey: getKey, getCodingWord: getCodingWord, getCodingBase: getCodingBase,
+    getField152: getField152, setVin: setVin, setKey: setKey, setCodingWord: setCodingWord,
+    setField152: setField152, getImmoCode: getImmoCode, getCodeCopies: getCodeCopies,
+    setImmoCode: setImmoCode, setImmoState: setImmoState, blankKeyFields: blankKeyFields,
+    fixFieldChecks: fixFieldChecks, fixBootChecks: fixBootChecks, fixAllChecks: fixAllChecks,
+    syncFieldCopies: syncFieldCopies, syncKnownCopies: syncKnownCopies, validate: validate
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script id="me75-core">
+(function (root) {
+  'use strict';
+
+  var SIZE = 512;
+  var NO_CHECK_PAGES = [0, 17, 18, 19, 20];
+  var BACKUP_PAGES = [8, 10, 12, 14, 16, 31];
+
+  function isBuf(d) { return d && typeof d.length === 'number' && d.length === SIZE; }
+  function u8(d, off) { return d[off] & 0xFF; }
+  function u16(d, off) { return (d[off] & 0xFF) | ((d[off + 1] & 0xFF) << 8); }
+  function hex2(n) { return (n & 0xFF).toString(16).padStart(2, '0').toUpperCase(); }
+
+  function ascii(d, off, len) {
+    var s = '';
+    for (var i = 0; i < len; i++) {
+      var c = d[off + i];
+      if (c === 0xFF || c === 0x00) s += ' ';
+      else if (c >= 0x20 && c <= 0x7E) s += String.fromCharCode(c);
+      else s += '\u00B7';
+    }
+    return s;
+  }
+
+  function writeAscii(d, off, len, str) {
+    if (typeof str !== 'string' || str.length !== len) return false;
+    for (var i = 0; i < len; i++) {
+      var c = str.charCodeAt(i);
+      if (c > 0xFF) return false;
+    }
+    for (var j = 0; j < len; j++) d[off + j] = str.charCodeAt(j);
+    return true;
+  }
+
+  function looksLikeVin(s) { return /^[A-Za-z0-9]{17}$/.test(s); }
+  function looksLikeImmoId(s) { return /^[A-Za-z0-9]{14}$/.test(s); }
+
+  function getVin(d) {
+    return ascii(d, 0xB5, 5) + ascii(d, 0xD0, 12);
+  }
+
+  function getImmoId(d) {
+    return ascii(d, 0xDC, 1) + ascii(d, 0xF0, 13);
+  }
+
+  function getSkc(d) {
+    var n = (u8(d, 0x33) << 8) | u8(d, 0x32);
+    return '0' + String(n).padStart(4, '0');
+  }
+
+  function getImmoVersion(d) {
+    var first = u8(d, 0);
+    for (var i = 1; i < 5; i++) if (u8(d, i) !== first) return 2;
+    return 3;
+  }
+
+  function getClusterCode(d) {
+    var a = [];
+    for (var i = 0x34; i <= 0x3A; i++) a.push(hex2(d[i]));
+    return a.join(' ');
+  }
+
+  function getSoftcoding(d) { return u16(d, 0x7A); }
+  function getTunerTag(d) { return ascii(d, 0x1E2, 6).trim(); }
+  function getFlashCounts(d) { return { success: u8(d, 0x1E9), attempts: u8(d, 0x1EA) }; }
+
+  function getDtc(d) {
+    var a = u8(d, 0x1C), b = u8(d, 0x2C);
+    if (!a && !b) return '';
+    return hex2(a) + ' ' + hex2(b);
+  }
+
+  function clearDtc(d) {
+    if (!isBuf(d)) return false;
+    d[0x1C] = 0;
+    d[0x2C] = 0;
+    return true;
+  }
+
+  function immoInfo(d) {
+    var a = u8(d, 0x12), b = u8(d, 0x22);
+    if (a === 1 && b === 1) return { state: 'on', label: 'on', cls: 'ok', on: true, off: false, raw: [a, b], error: false };
+    if (a === 2 && b === 2) return { state: 'off', label: 'off', cls: 'ok', on: false, off: true, raw: [a, b], error: false };
+    return { state: 'error', label: 'inconsistent (0x' + hex2(a) + ' / 0x' + hex2(b) + ')', cls: 'bad', on: false, off: false, raw: [a, b], error: true };
+  }
+
+  function setImmo(d, on) {
+    if (!isBuf(d)) return false;
+    d[0x12] = on ? 1 : 2;
+    d[0x22] = on ? 1 : 2;
+    return true;
+  }
+
+  function copyPage(d, fromPage, toPage) {
+    for (var i = 0; i < 16; i++) d[toPage * 16 + i] = d[fromPage * 16 + i];
+  }
+
+  function setVin(d, str) {
+    if (!isBuf(d) || typeof str !== 'string' || str.length !== 17) return false;
+    if (!writeAscii(d, 0xB5, 5, str.slice(0, 5))) return false;
+    if (!writeAscii(d, 0xD0, 12, str.slice(5))) return false;
+    copyPage(d, 0xB, 0xC);
+    copyPage(d, 0xD, 0xE);
+    return true;
+  }
+
+  function setImmoId(d, str) {
+    if (!isBuf(d) || typeof str !== 'string' || str.length !== 14) return false;
+    if (!writeAscii(d, 0xDC, 1, str.slice(0, 1))) return false;
+    if (!writeAscii(d, 0xF0, 13, str.slice(1))) return false;
+    copyPage(d, 0xD, 0xE);
+    copyPage(d, 0xF, 0x10);
+    return true;
+  }
+
+  function checksumRow(d, p) {
+    if (NO_CHECK_PAGES.indexOf(p) >= 0) {
+      return { page: p, skip: true, backup: BACKUP_PAGES.indexOf(p) >= 0, ok: true };
+    }
+    var sum = 0;
+    for (var i = 0; i < 14; i++) sum += u8(d, p * 16 + i);
+    var minus = BACKUP_PAGES.indexOf(p) >= 0 ? 2 : 1;
+    var expected = (0xFFFF - (p - minus) - sum) & 0xFFFF;
+    var actual = u8(d, p * 16 + 14) | (u8(d, p * 16 + 15) << 8);
+    return {
+      page: p, skip: false, backup: BACKUP_PAGES.indexOf(p) >= 0, ok: actual === expected,
+      expected: expected, actual: actual
+    };
+  }
+
+  function checksumInfo(d) {
+    var pages = [];
+    for (var p = 0; p < 32; p++) pages.push(checksumRow(d, p));
+    var bad = pages.filter(function (x) { return !x.ok; }).length;
+    return { pages: pages, bad: bad, ok: bad === 0, checked: pages.filter(function (x) { return !x.skip; }).length };
+  }
+
+  function syncBackups(d) {
+    for (var i = 0; i < BACKUP_PAGES.length; i++) {
+      var p = BACKUP_PAGES[i];
+      copyPage(d, p - 1, p);
+    }
+  }
+
+  function fixChecksums(d) {
+    if (!isBuf(d)) return false;
+    syncBackups(d);
+    for (var p = 0; p < 32; p++) {
+      var row = checksumRow(d, p);
+      if (row.skip) continue;
+      d[p * 16 + 14] = row.expected & 0xFF;
+      d[p * 16 + 15] = (row.expected >> 8) & 0xFF;
+    }
+    return true;
+  }
+
+  function validate(d) {
+    if (!isBuf(d)) return null;
+    var cs = checksumInfo(d);
+    var immo = immoInfo(d);
+    var vin = getVin(d);
+    var immoId = getImmoId(d);
+    var tuner = getTunerTag(d);
+    var flash = getFlashCounts(d);
+    return {
+      layout: 'me75', version: 'Immo' + getImmoVersion(d),
+      vin: vin, vinLooks: looksLikeVin(vin),
+      immoId: immoId, immoIdLooks: looksLikeImmoId(immoId),
+      skc: getSkc(d), clusterCode: getClusterCode(d),
+      softcoding: getSoftcoding(d), dtc: getDtc(d),
+      tunerTag: tuner || 'Not set', flashCounts: flash,
+      immo: immo, checksum: cs, checksumOk: cs.ok
+    };
+  }
+
+  function looksLike(d) {
+    if (!isBuf(d)) return false;
+    var cs = checksumInfo(d);
+    if (cs.ok) return true;
+    return looksLikeVin(getVin(d)) || looksLikeImmoId(getImmoId(d));
+  }
+
+  root.EEPROM_ME75 = {
+    SIZE: SIZE, NO_CHECK_PAGES: NO_CHECK_PAGES, BACKUP_PAGES: BACKUP_PAGES,
+    isBuf: isBuf, u8: u8, u16: u16, hex2: hex2, ascii: ascii, writeAscii: writeAscii,
+    getVin: getVin, setVin: setVin, getImmoId: getImmoId, setImmoId: setImmoId,
+    getSkc: getSkc, getImmoVersion: getImmoVersion, getClusterCode: getClusterCode,
+    getSoftcoding: getSoftcoding, getTunerTag: getTunerTag, getFlashCounts: getFlashCounts,
+    getDtc: getDtc, clearDtc: clearDtc, immoInfo: immoInfo, setImmo: setImmo,
+    checksumRow: checksumRow, checksumInfo: checksumInfo, syncBackups: syncBackups,
+    fixChecksums: fixChecksums, validate: validate, looksLike: looksLike
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var C = window.EEPROM_CORE;
+  var M = window.EEPROM_ME75;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var original = null;
+  var buf = null;
+  var originalName = '';
+  var autoChecks = true;
+  var toastTimer = null;
+  var layoutManual = 'auto';
+  var currentMode = 'ck';
+
+  var editableIds = ['vinInput', 'keyInput', 'codingInput', 'f152Input', 'stateInput', 'codeInput', 'mileageInput', 'me75VinInput', 'me75ImmoIdInput', 'rawOff', 'rawVal'];
+  var readonlyIds = ['me75SkcInput', 'me75ClusterInput', 'me75SoftcodingInput', 'me75DtcInput', 'me75TunerInput', 'me75FlashInput'];
+  var actionIds = ['saveBtn', 'resetBtn', 'immoOffBtn', 'immoOnBtn', 'codeApplyBtn', 'recalcBtn', 'syncBtn', 'sigBtn', 'rawWriteBtn', 'me75ImmoOffBtn', 'me75ImmoOnBtn', 'me75ClearDtcBtn', 'me75RecalcBtn'];
+  var ckCardIds = ['identityCard', 'immoCard', 'mileageCard', 'checksCard', 'dataCard'];
+  var me75CardIds = ['me75IdentityCard', 'me75ImmoCard', 'me75ChecksCard'];
+
+  function toast(msg, cls) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (cls || '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+
+  function setIfNotActive(id, value) {
+    var el = $(id);
+    if (el && document.activeElement !== el) el.value = value;
+  }
+
+  function badge(ok, text) {
+    return '<span class="badge ' + (ok ? 'ok' : 'bad') + '">' + text + '</span>';
+  }
+
+  function checkText(f) {
+    var a = '<span class="' + (f.baseOk ? 'ok' : 'bad') + '">' + (f.baseOk ? 'base OK' : 'base BAD') + '</span>';
+    var b = '<span class="' + (f.copyOk ? 'ok' : 'bad') + '">' + (f.copyOk ? 'copy OK' : 'copy BAD') + '</span>';
+    var c = '<span class="' + (f.copiesEqual ? 'ok' : 'bad') + '">' + (f.copiesEqual ? 'copies match' : 'copies differ') + '</span>';
+    return a + '<span class="sep">·</span>' + b + '<span class="sep">·</span>' + c;
+  }
+
+  function setDisabled(disabled) {
+    editableIds.concat(readonlyIds).concat(actionIds).forEach(function (id) {
+      var el = $(id); if (el) el.disabled = disabled;
+    });
+  }
+
+  function showMode(mode) {
+    ckCardIds.forEach(function (id) {
+      var el = $(id); if (el) el.classList.toggle('hidden', mode !== 'ck');
+    });
+    me75CardIds.forEach(function (id) {
+      var el = $(id); if (el) el.classList.toggle('hidden', mode !== 'me75');
+    });
+  }
+
+  function detectLayout() {
+    if (!buf) return layoutManual === 'me75' ? 'me75' : 'ck';
+    var ck = C.validate(buf);
+    var me = M.validate(buf);
+    var meLikely = !!(me && (me.checksumOk || M.looksLike(buf)));
+    if (meLikely && !ck.allChecksOk) return 'me75';
+    if (ck.allChecksOk && !(me && me.checksumOk)) return 'ck';
+    if (meLikely) return 'me75';
+    return 'ck';
+  }
+
+  function resolveMode() {
+    if (layoutManual === 'ck' || layoutManual === 'me75') return layoutManual;
+    return detectLayout();
+  }
+
+  function activeFixChecks() {
+    if (!buf) return;
+    if (currentMode === 'me75') M.fixChecksums(buf);
+    else C.fixAllChecks(buf);
+  }
+
+  function fieldStatus(v, name) {
+    if (!v) return null;
+    for (var i = 0; i < v.fields.length; i++) if (v.fields[i].name === name) return v.fields[i];
+    return null;
+  }
+
+  function renderSummary(v) {
+    var el = $('summary');
+    var html = '';
+    html += v.signatureOk ? '<span class="badge ok">signature 0xD1</span>' : '<span class="badge bad">signature 0x' + C.hex2(v.signature) + ' (expected 0xD1)</span>';
+    html += v.allChecksOk ? '<span class="badge ok">check bytes OK</span>' : '<span class="badge bad">check bytes need repair</span>';
+    html += v.identityCopiesOk ? '<span class="badge ok">copies match</span>' : '<span class="badge warn">copies differ</span>';
+    html += '<span class="badge ' + v.stateInfo.cls + '">immobiliser ' + v.stateInfo.label + '</span>';
+    html += '<span class="badge ' + (v.identityCopiesOk ? 'ok' : 'warn') + '">mileage ' + v.mileage.km.toFixed(2) + ' km</span>';
+    el.innerHTML = html;
+
+    var sig = $('signatureBadge');
+    sig.className = 'badge ' + (v.signatureOk ? 'ok' : 'bad');
+    sig.textContent = 'signature 0x' + C.hex2(v.signature) + (v.signatureOk ? ' = 0xD1' : ' (expected 0xD1)');
+    var chk = $('checksBadge');
+    chk.className = 'badge ' + (v.allChecksOk ? 'ok' : 'bad');
+    chk.textContent = v.allChecksOk ? 'field + boot checks OK' : 'field + boot checks need repair';
+    var cp = $('copiesBadge');
+    cp.className = 'badge ' + (v.identityCopiesOk ? 'ok' : 'warn');
+    cp.textContent = v.identityCopiesOk ? 'identity copies match' : 'identity copies differ';
+  }
+
+  function renderBootTable(v) {
+    var rows = v.bootItems.map(function (b) {
+      var name = b.kind === 'word' ? 'word 0x' + C.hex2(b.word) : 'byte 0x' + C.hex2(b.off);
+      var value = b.kind === 'word' ? '0x' + C.hex4(b.value) : '0x' + C.hex2(b.value);
+      return '<tr><td>' + name + '</td><td class="mono">' + value + '</td><td class="mono">0x' + C.hex2(b.check) + '</td><td class="mono">' +
+        (b.ok ? '<span class="ok-text">0x' + C.hex2(b.actual) + '</span>' : '<span class="bad-text">0x' + C.hex2(b.actual) + '</span>') +
+        '</td><td class="mono">0x' + C.hex2(b.expected) + '</td></tr>';
+    }).join('');
+    $('bootTableWrap').innerHTML = '<table><thead><tr><th>Boot field</th><th>Value</th><th>Check offset</th><th>Actual</th><th>Expected</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function renderDataTable() {
+    var rows = [
+      ['0x03D', 'boot retry counter', '0x' + C.hex2(buf[0x03D])],
+      ['0x19B', '46-byte block selector', '0x' + C.hex2(buf[0x19B])],
+      ['0x19C–0x1C9', '46-byte block', C.hexBlock(buf, 0x19C, 46)],
+      ['0x1AC', '16-bit value', '0x' + C.hex4(C.u16(buf, 0x1AC))],
+      ['0x1AE', '16-bit value', '0x' + C.hex4(C.u16(buf, 0x1AE))],
+      ['0x1B1', 'byte copied to RAM', '0x' + C.hex2(buf[0x1B1])],
+      ['0x1C6', 'nibble-swapped byte', '0x' + C.hex2(buf[0x1C6])],
+      ['0x1F8–0x1FE', '7-byte block', C.hexBlock(buf, 0x1F8, 7)],
+      ['0x1FF', 'boot zeroed byte', '0x' + C.hex2(buf[0x1FF])]
+    ];
+    $('dataTableWrap').innerHTML = '<table class="data-table"><thead><tr><th>Offset</th><th>Value</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td class="mono">' + r[0] + '</td><td>' + r[2] + '<br><span style="color:var(--muted)">' + r[1] + '</span></td></tr>'; }).join('') +
+      '</tbody></table>';
+  }
+
+  function renderHex() {
+    var html = '';
+    for (var line = 0; line < 32; line++) {
+      var off = line * 16;
+      var parts = [];
+      for (var j = 0; j < 16; j++) {
+        var i = off + j;
+        var cls = (buf[i] !== original[i]) ? 'changed' : '';
+        parts.push('<span class="' + cls + '">' + C.hex2(buf[i]) + '</span>');
+      }
+      html += '<div class="hex-row"><span class="hex-off">' + C.hex3(off) + '</span><span class="hex-bytes">' + parts.join(' ') + '</span></div>';
+    }
+    $('hexDump').innerHTML = html;
+  }
+
+  function renderMe75Summary(v) {
+    var html = '';
+    html += v.checksumOk ? '<span class="badge ok">95040 checksums OK</span>' : '<span class="badge bad">95040 checksums need repair</span>';
+    html += '<span class="badge ' + v.immo.cls + '">immobiliser ' + v.immo.label + '</span>';
+    html += '<span class="badge">' + v.version + '</span>';
+    html += '<span class="badge ' + (v.vinLooks ? 'ok' : 'warn') + '">' + (v.vinLooks ? 'VIN decoded' : 'VIN layout not recognized') + '</span>';
+    $('summary').innerHTML = html;
+  }
+
+  function renderMe75Checks(v) {
+    var badge = $('me75ChecksBadge');
+    badge.className = 'badge ' + (v.checksumOk ? 'ok' : 'bad');
+    badge.textContent = v.checksumOk ? 'checksums OK' : v.checksum.bad + ' checksum' + (v.checksum.bad === 1 ? '' : 's') + ' bad';
+    $('me75ChecksInfo').textContent = v.checksum.checked + ' checked rows · ' + v.checksum.bad + ' bad';
+    var rows = v.checksum.pages.map(function (r) {
+      var kind = r.skip ? 'skip' : (r.backup ? 'backup' : 'check');
+      var actual = r.skip ? '—' : '0x' + C.hex4(r.actual);
+      var expected = r.skip ? '—' : '0x' + C.hex4(r.expected);
+      var status = r.skip ? '<span style="color:var(--muted)">skipped</span>' :
+        (r.ok ? '<span class="ok-text">OK</span>' : '<span class="bad-text">BAD</span>');
+      return '<tr><td class="mono">0x' + C.hex2(r.page * 16) + '</td><td>' + kind + '</td><td class="mono">' + actual +
+        '</td><td class="mono">' + expected + '</td><td>' + status + '</td></tr>';
+    }).join('');
+    $('me75ChecksTableWrap').innerHTML = '<table><thead><tr><th>Row</th><th>Kind</th><th>Actual</th><th>Expected</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function renderME75() {
+    var v = M.validate(buf);
+    renderMe75Summary(v);
+
+    setIfNotActive('me75VinInput', v.vin);
+    setIfNotActive('me75ImmoIdInput', v.immoId);
+    setIfNotActive('me75SkcInput', v.skc);
+    setIfNotActive('me75ClusterInput', v.clusterCode);
+    setIfNotActive('me75SoftcodingInput', v.softcoding + ' (0x' + C.hex4(v.softcoding) + ')');
+    setIfNotActive('me75DtcInput', v.dtc || 'not set');
+    setIfNotActive('me75TunerInput', v.tunerTag);
+    setIfNotActive('me75FlashInput', v.flashCounts.success + ' / ' + v.flashCounts.attempts);
+
+    $('me75VinLen').textContent = v.vin.length + ' / 17';
+    $('me75ImmoIdLen').textContent = v.immoId.length + ' / 14';
+    $('me75SkcRaw').textContent = '0x' + C.hex2(buf[0x32]) + ' 0x' + C.hex2(buf[0x33]);
+    $('me75ImmoRaw').textContent = '0x' + C.hex2(v.immo.raw[0]) + ' / 0x' + C.hex2(v.immo.raw[1]);
+    $('me75DtcRaw').textContent = v.dtc || 'clear';
+
+    $('me75VinStatus').innerHTML = v.vinLooks ?
+      '<span class="ok">17-character VIN decoded</span>' :
+      '<span class="bad">VIN layout not recognized</span><span class="sep">·</span><span class="muted">raw bytes remain editable</span>';
+    $('me75ImmoIdStatus').innerHTML = v.immoIdLooks ?
+      '<span class="ok">14-character Immo ID decoded</span>' :
+      '<span class="bad">Immo ID layout not recognized</span>';
+    $('me75SkcStatus').innerHTML = '<span class="muted">decoded from 0x32–0x33</span>';
+    $('me75ImmoStatus').innerHTML = '<span class="' + v.immo.cls + '">state ' + v.immo.label + '</span><span class="sep">·</span><span class="muted">flags 0x12 / 0x22</span>';
+    $('me75DtcStatus').innerHTML = v.dtc ?
+      '<span class="bad">DTC set: ' + v.dtc + '</span>' :
+      '<span class="ok">P0601 DTC not set</span>';
+
+    renderMe75Checks(v);
+    renderHex();
+  }
+
+  function render() {
+    var loaded = !!buf;
+    currentMode = resolveMode();
+    showMode(currentMode);
+    setDisabled(!loaded);
+    $('saveBtn').disabled = !loaded;
+    $('resetBtn').disabled = !loaded;
+    $('autoChecks').checked = autoChecks;
+    if (!loaded) {
+      $('fileName').textContent = 'No file loaded';
+      $('fileState').textContent = '512 bytes expected';
+      $('summary').innerHTML = '<span class="badge">no EEPROM loaded</span>';
+      $('vinStatus').textContent = '';
+      $('keyStatus').textContent = '';
+      $('codingStatus').textContent = '';
+      $('f152Status').textContent = '';
+      $('stateStatus').textContent = '';
+      $('codeStatus').textContent = '';
+      $('mileageStatus').textContent = '';
+      $('bootTableWrap').innerHTML = '';
+      $('dataTableWrap').innerHTML = '';
+      $('me75VinStatus').textContent = '';
+      $('me75ImmoIdStatus').textContent = '';
+      $('me75SkcStatus').textContent = '';
+      $('me75ImmoStatus').textContent = '';
+      $('me75DtcStatus').textContent = '';
+      $('me75ChecksTableWrap').innerHTML = '';
+      ['me75VinInput', 'me75ImmoIdInput', 'me75SkcInput', 'me75ClusterInput', 'me75SoftcodingInput', 'me75DtcInput', 'me75TunerInput', 'me75FlashInput'].forEach(function (id) {
+        var el = $(id); if (el) el.value = '';
+      });
+      $('hexDump').textContent = '';
+      return;
+    }
+
+    var dirty = 0;
+    for (var i = 0; i < buf.length; i++) if (buf[i] !== original[i]) dirty++;
+    $('fileName').textContent = originalName + ' · 512 bytes';
+    $('fileState').textContent = (currentMode === 'me75' ? 'Bosch ME7.5 95040' : 'EDC15 CK 360763') + ' · modified bytes: ' + dirty;
+
+    if (currentMode === 'me75') {
+      renderME75();
+      return;
+    }
+
+    var v = C.validate(buf);
+    renderSummary(v);
+
+    setIfNotActive('vinInput', v.vin);
+    setIfNotActive('keyInput', v.key);
+    setIfNotActive('codingInput', C.hex4(v.codingWord));
+    setIfNotActive('f152Input', C.hex6(v.field152));
+    setIfNotActive('stateInput', C.hex2(v.state));
+    setIfNotActive('codeInput', C.hex4(v.immoCode));
+    setIfNotActive('mileageInput', v.mileage.km.toFixed(2));
+
+    $('vinLen').textContent = v.vin.length + ' / 17';
+    $('keyLen').textContent = v.key.length + ' / 14';
+    $('codingRaw').textContent = 'base 0x' + C.hex4(v.codingBase) + ' · edit 0x160';
+    $('f152Raw').textContent = '0x' + C.hex6(v.field152);
+    $('stateLabel').textContent = '0x' + C.hex2(v.state) + ' · ' + v.stateInfo.label;
+    $('codeInfo').textContent = 'active 0x' + C.hex4(v.activeCode);
+    $('mileageRaw').textContent = 'raw 0x' + C.hex8(v.mileage.raw) + ' · flag ' + (v.mileage.flag ? '0x80' : '0x00');
+
+    var fVin = fieldStatus(v, 'vin'), fKey = fieldStatus(v, 'key_coding');
+    var fCod = fieldStatus(v, 'field_012E'), f152 = fieldStatus(v, 'field_0152');
+    $('vinStatus').innerHTML = checkText(fVin) + '<span class="sep">·</span><span class="muted">check 0x151 = 0x' + C.hex2(fVin.baseActual) + ' (expected 0x' + C.hex2(fVin.baseExpected) + ')</span>';
+    $('keyStatus').innerHTML = checkText(fKey) + '<span class="sep">·</span><span class="muted">check 0x13F = 0x' + C.hex2(fKey.baseActual) + ' (expected 0x' + C.hex2(fKey.baseExpected) + ')</span>';
+    $('codingStatus').innerHTML = checkText(fCod) + '<span class="sep">·</span><span class="muted">base 0x130 = 0x' + C.hex2(fCod.baseActual) + ' (expected 0x' + C.hex2(fCod.baseExpected) + ')</span>';
+    $('f152Status').innerHTML = checkText(f152) + '<span class="sep">·</span><span class="muted">check 0x155 = 0x' + C.hex2(f152.baseActual) + ' (expected 0x' + C.hex2(f152.baseExpected) + ')</span>';
+
+    $('stateStatus').innerHTML = '<span class="' + v.stateInfo.cls + '">state 0x' + C.hex2(v.state) + ' — ' + v.stateInfo.label + '</span><span class="sep">·</span>' +
+      (v.stateCopyEqual ? '<span class="ok">copy 0x1DE matches</span>' : '<span class="bad">copy 0x1DE = 0x' + C.hex2(v.stateCopy) + ' (differs)</span>');
+    $('codeStatus').innerHTML = '<span class="muted">copies 0x03E/0x042/0x052: 0x' + C.hex4(v.codeCopies[0]) + ' / 0x' + C.hex4(v.codeCopies[1]) + ' / 0x' + C.hex4(v.codeCopies[2]) + '</span>' +
+      '<span class="sep">·</span><span class="muted">majority 0x' + (v.codeMajority === null ? '------' : C.hex4(v.codeMajority)) + '</span>';
+    $('mileageStatus').innerHTML = '<span class="muted">' + v.mileage.km.toFixed(2) + ' km</span><span class="sep">·</span><span class="muted">raw 0x' + C.hex8(v.mileage.raw) + '</span>';
+
+    renderBootTable(v);
+    renderDataTable();
+    renderHex();
+  }
+
+  function loadArrayBuffer(name, buffer) {
+    var bytes = new Uint8Array(buffer);
+    if (bytes.length !== 512) {
+      toast('EEPROM must be exactly 512 bytes; got ' + bytes.length + '.', 'bad');
+      return;
+    }
+    original = bytes.slice();
+    buf = bytes.slice();
+    originalName = name || 'eeprom.bin';
+    render();
+    toast('Loaded ' + originalName + ' (512 bytes).', 'ok');
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { loadArrayBuffer(file.name, reader.result); };
+    reader.onerror = function () { toast('Could not read file.', 'bad'); };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function parseHexInt(s) {
+    s = (s || '').trim();
+    if (!/^[0-9a-fA-F]+$/.test(s)) return null;
+    return parseInt(s, 16);
+  }
+
+  function writeField(fn, forceMessage) {
+    if (!buf) return;
+    if (!fn()) { toast(forceMessage || 'Input is not valid.', 'bad'); render(); return; }
+    if (autoChecks) activeFixChecks();
+    render();
+    toast('Updated.', 'ok');
+  }
+
+  $('fileInput').addEventListener('change', function (e) {
+    loadFile(e.target.files && e.target.files[0]);
+    e.target.value = '';
+  });
+
+  $('dropzone').addEventListener('click', function () { $('fileInput').click(); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    $('dropzone').addEventListener(ev, function (e) { e.preventDefault(); $('dropzone').classList.add('dragover'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    $('dropzone').addEventListener(ev, function (e) { e.preventDefault(); $('dropzone').classList.remove('dragover'); });
+  });
+  $('dropzone').addEventListener('drop', function (e) {
+    e.preventDefault();
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+
+  $('saveBtn').addEventListener('click', function () {
+    if (!buf) return;
+    var blob = new Blob([buf], { type: 'application/octet-stream' });
+    var a = document.createElement('a');
+    var base = originalName.replace(/\.[^.]+$/, '') || 'eeprom';
+    a.href = URL.createObjectURL(blob);
+    a.download = base + '_modified.bin';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    toast('Downloaded ' + a.download, 'ok');
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    if (!original) return;
+    buf = original.slice();
+    render();
+    toast('Restored the loaded EEPROM image.', 'ok');
+  });
+
+  $('vinInput').addEventListener('change', function () {
+    if (!buf) return;
+    var val = this.value;
+    if (val.length !== 17) { toast('VIN must be exactly 17 characters.', 'bad'); render(); $('vinInput').value = C.getVin(buf); return; }
+    writeField(function () { return C.setVin(buf, val); }, 'VIN must be 17 characters.');
+    $('vinInput').value = C.getVin(buf);
+  });
+
+  $('keyInput').addEventListener('change', function () {
+    if (!buf) return;
+    var val = this.value;
+    if (val.length !== 14) { toast('Key/coding must be exactly 14 characters.', 'bad'); render(); $('keyInput').value = C.getKey(buf); return; }
+    writeField(function () { return C.setKey(buf, val); }, 'Key/coding must be 14 characters.');
+    $('keyInput').value = C.getKey(buf);
+  });
+
+  $('codingInput').addEventListener('change', function () {
+    if (!buf) return;
+    var n = parseHexInt(this.value);
+    if (n === null || n > 0xFFFF) { toast('Coding word must be 1–4 hex digits.', 'bad'); render(); $('codingInput').value = C.hex4(C.getCodingWord(buf)); return; }
+    writeField(function () { return C.setCodingWord(buf, n); });
+    $('codingInput').value = C.hex4(C.getCodingWord(buf));
+  });
+
+  $('f152Input').addEventListener('change', function () {
+    if (!buf) return;
+    var n = parseHexInt(this.value);
+    if (n === null || n > 0xFFFFFF) { toast('Field 0x152 must be 1–6 hex digits.', 'bad'); render(); $('f152Input').value = C.hex6(C.getField152(buf)); return; }
+    writeField(function () { return C.setField152(buf, n); });
+    $('f152Input').value = C.hex6(C.getField152(buf));
+  });
+
+  $('stateInput').addEventListener('change', function () {
+    if (!buf) return;
+    var n = parseHexInt(this.value);
+    if (n === null || n > 0xFF) { toast('State must be a 1–2 hex digit byte.', 'bad'); render(); $('stateInput').value = C.hex2(buf[0x1B0]); return; }
+    C.setImmoState(buf, n);
+    render();
+    $('stateInput').value = C.hex2(buf[0x1B0]);
+    toast('Immobiliser state set to 0x' + C.hex2(n) + '.', 'ok');
+  });
+
+  $('immoOffBtn').addEventListener('click', function () {
+    if (!buf) return;
+    C.setImmoState(buf, 0x60);
+    if ($('blankKeys').checked) C.blankKeyFields(buf);
+    if (autoChecks) C.fixAllChecks(buf);
+    render();
+    toast('Immobiliser off: state bytes set to 0x60' + ($('blankKeys').checked ? ' and key/coding blanked to 0xFF.' : '.'), 'ok');
+  });
+
+  $('immoOnBtn').addEventListener('click', function () {
+    if (!buf) return;
+    C.setImmoState(buf, 0x73);
+    render();
+    toast('Immobiliser state set to 0x73 (on/accepted).', 'ok');
+  });
+
+  $('codeApplyBtn').addEventListener('click', function () {
+    if (!buf) return;
+    var n = parseHexInt($('codeInput').value);
+    if (n === null || n > 0xFFFF) { toast('Immobiliser code must be 1–4 hex digits.', 'bad'); render(); $('codeInput').value = C.hex4(C.getImmoCode(buf)); return; }
+    C.setImmoCode(buf, n);
+    render();
+    toast('Immobiliser code 0x' + C.hex4(n) + ' written to 0x1AA and the three copies.', 'ok');
+  });
+
+  $('mileageInput').addEventListener('change', function () {
+    if (!buf) return;
+    var km = Number(this.value);
+    if (!isFinite(km) || km < 0) { toast('Mileage must be a non-negative number.', 'bad'); render(); $('mileageInput').value = C.mileageInfo(buf).km.toFixed(2); return; }
+    C.setMileage(buf, km);
+    render();
+    $('mileageInput').value = C.mileageInfo(buf).km.toFixed(2);
+    toast('Mileage set to ' + C.mileageInfo(buf).km.toFixed(2) + ' km.', 'ok');
+  });
+
+  $('layoutSel').addEventListener('change', function () {
+    layoutManual = this.value;
+    render();
+  });
+
+  $('me75VinInput').addEventListener('change', function () {
+    if (!buf) return;
+    var val = this.value.toUpperCase();
+    if (!/^[A-Z0-9]{17}$/.test(val)) {
+      toast('VIN must be exactly 17 letters/digits.', 'bad');
+      render();
+      $('me75VinInput').value = M.getVin(buf);
+      return;
+    }
+    writeField(function () { return M.setVin(buf, val); }, 'VIN must be exactly 17 characters.');
+    $('me75VinInput').value = M.getVin(buf);
+  });
+
+  $('me75ImmoIdInput').addEventListener('change', function () {
+    if (!buf) return;
+    var val = this.value.toUpperCase();
+    if (!/^[A-Z0-9]{14}$/.test(val)) {
+      toast('Immo ID must be exactly 14 letters/digits.', 'bad');
+      render();
+      $('me75ImmoIdInput').value = M.getImmoId(buf);
+      return;
+    }
+    writeField(function () { return M.setImmoId(buf, val); }, 'Immo ID must be exactly 14 characters.');
+    $('me75ImmoIdInput').value = M.getImmoId(buf);
+  });
+
+  $('me75ImmoOffBtn').addEventListener('click', function () {
+    if (!buf) return;
+    M.setImmo(buf, false);
+    if (autoChecks) M.fixChecksums(buf);
+    render();
+    toast('ME7.5 immobiliser flags 0x12 / 0x22 set to OFF (0x02).', 'ok');
+  });
+
+  $('me75ImmoOnBtn').addEventListener('click', function () {
+    if (!buf) return;
+    M.setImmo(buf, true);
+    if (autoChecks) M.fixChecksums(buf);
+    render();
+    toast('ME7.5 immobiliser flags 0x12 / 0x22 set to ON (0x01).', 'ok');
+  });
+
+  $('me75ClearDtcBtn').addEventListener('click', function () {
+    if (!buf) return;
+    M.clearDtc(buf);
+    if (autoChecks) M.fixChecksums(buf);
+    render();
+    toast('P0601 / flash-failure DTC bytes cleared.', 'ok');
+  });
+
+  $('me75RecalcBtn').addEventListener('click', function () {
+    if (!buf) return;
+    M.fixChecksums(buf);
+    render();
+    toast('ME7.5 95040 checksums and backup rows recalculated.', 'ok');
+  });
+
+  $('autoChecks').addEventListener('change', function () {
+    autoChecks = this.checked;
+    if (autoChecks && buf) { activeFixChecks(); render(); toast('Check bytes recalculated.', 'ok'); }
+  });
+
+  $('recalcBtn').addEventListener('click', function () {
+    if (!buf) return;
+    activeFixChecks();
+    render();
+    toast('Check bytes recalculated.', 'ok');
+  });
+
+  $('syncBtn').addEventListener('click', function () {
+    if (!buf) return;
+    C.syncKnownCopies(buf);
+    C.fixAllChecks(buf);
+    render();
+    toast('Identity/state copies synchronized and check bytes recalculated.', 'ok');
+  });
+
+  $('sigBtn').addEventListener('click', function () {
+    if (!buf) return;
+    buf[0x4F] = 0xD1;
+    render();
+    toast('Signature byte set to 0xD1.', 'ok');
+  });
+
+  $('rawWriteBtn').addEventListener('click', function () {
+    if (!buf) return;
+    var off = parseHexInt($('rawOff').value);
+    var val = parseHexInt($('rawVal').value);
+    if (off === null || off < 0 || off > 511 || val === null || val > 0xFF) {
+      toast('Use offset 000–1FF and value 00–FF.', 'bad');
+      return;
+    }
+    buf[off] = val;
+    if (autoChecks) activeFixChecks();
+    render();
+    toast('Byte 0x' + C.hex2(off) + ' set to 0x' + C.hex2(val) + (autoChecks ? '; checks recalculated.' : '.'), 'ok');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

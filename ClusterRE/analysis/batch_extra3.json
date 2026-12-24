@@ -1,0 +1,4 @@
+[
+ {"case":"503_scales_auto","source":"analysis/test503_golf.bin","combos":[[32824,10]]},
+ {"case":"503_needles_auto","source":"analysis/test503_golf.bin","combos":[[32826,10]]}
+]

@@ -1,0 +1,13 @@
+reference_name_raw,reference_name,address_file,columns,rows,bank_id,reasons,status
+Driver wish [codeblock 1],Driver wish,444662,8,12,cb2_manual,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+"Driver wish [codeblock 2, manual]",Driver wish,313590,8,12,cb3_4x4,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+Injector duration 01 [codeblock 1],Injector duration 01,476582,19,15,cb2_manual,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+"Injector duration 01 [codeblock 2, manual]",Injector duration 01,345510,19,15,cb3_4x4,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+Injector duration 02 [codeblock 1],Injector duration 02,477228,19,15,cb2_manual,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+"Injector duration 02 [codeblock 2, manual]",Injector duration 02,346156,19,15,cb3_4x4,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+Injector duration 03 [codeblock 1],Injector duration 03,477874,19,15,cb2_manual,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+"Injector duration 03 [codeblock 2, manual]",Injector duration 03,346802,19,15,cb3_4x4,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+Injector duration 04 [codeblock 1],Injector duration 04,478520,19,15,cb2_manual,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+"Injector duration 04 [codeblock 2, manual]",Injector duration 04,347448,19,15,cb3_4x4,x_axis_not_monotonic,excluded: x_axis_not_monotonic
+   EGR control small-quantity off characteristic line (arwREG0KL) [codeblock 1],EGR control small-quantity off characteristic line (arwREG0KL),483534,1,10,cb2_manual,data_erased_or_constant,excluded: data_erased_or_constant
+"   EGR control small-quantity off characteristic line (arwREG0KL) [codeblock 2, manual]",EGR control small-quantity off characteristic line (arwREG0KL),352462,1,10,cb3_4x4,data_erased_or_constant,excluded: data_erased_or_constant

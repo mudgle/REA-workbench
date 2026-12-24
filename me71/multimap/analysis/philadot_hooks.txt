@@ -1,0 +1,99 @@
+; ===== range 554b8-554e0 =====
+0554B8  FF 7F                   bset 0xfdfe,0xf
+0554BA  0D 03                   jmpr cc_UC,0x0554c2
+0554C2  BC 14                   ashr r4,0x1
+0554C4  F6 F4 6C A3             mov 0xa36c,r4
+0554C8  CC 00                   nop
+0554CA  CC 00                   nop
+0554CC  F2 F5 4E BF             mov r5,0xbf4e
+0554D0  88 50                   mov [-r0],r5
+0554D2  88 40                   mov [-r0],r4
+0554D4  E6 F4 A6 02             mov r4,#0x2a6
+0554D8  E6 F5 07 02             mov r5,#0x207
+0554DC  88 50                   mov [-r0],r5
+0554DE  88 40                   mov [-r0],r4
+0554E0  D7 40 07 02             extp 0x207, #0x1
+; ===== range 59080-590a8 =====
+059080  88 80                   mov [-r0],r8
+059082  88 70                   mov [-r0],r7
+059084  88 60                   mov [-r0],r6
+059086  28 02                   sub r0,#0x2
+059088  F2 F4 18 A9             mov r4,0xa918
+05908C  88 40                   mov [-r0],r4
+05908E  C2 F5 78 F8             movbz r5,0xf878
+059092  88 50                   mov [-r0],r5
+059094  F2 F4 66 BF             mov r4,0xbf66
+059098  F2 F5 6C BF             mov r5,0xbf6c
+05909C  88 50                   mov [-r0],r5
+05909E  88 40                   mov [-r0],r4
+0590A0  E6 F4 82 03             mov r4,#0x382
+0590A4  E6 F5 07 02             mov r5,#0x207
+0590A8  88 50                   mov [-r0],r5
+; ===== range 5fa60-5fa84 =====
+05FA60  4A 7C 43 94             bmov 0xfd86,0x4,0xfdf8,0x9
+05FA64  4A 78 42 A7             bmov 0xfd84,0x7,0xfdf0,0xa
+05FA68  3A 7C 43 E6             bmovn 0xfd86,0x6,0xfdf8,0xe
+05FA6C  4A 79 43 63             bmov 0xfd86,0x3,0xfdf2,0x6
+05FA70  DA 88 90 E4             calls 0x88e490
+05FA74  4A 79 43 70             bmov 0xfd86,0x0,0xfdf2,0x7
+05FA78  4A 79 43 21             bmov 0xfd86,0x1,0xfdf2,0x2
+05FA7C  4A 78 42 79             bmov 0xfd84,0x9,0xfdf0,0x7
+05FA80  4A 78 42 8A             bmov 0xfd84,0xa,0xfdf0,0x8
+05FA84  4A 78 42 DC             bmov 0xfd84,0xc,0xfdf0,0xd
+; ===== range 701e8-70210 =====
+0701E8  1B 42                   mulu r4,r2
+0701EA  F6 06 82 A7             mov 0xa782,0xfe0c
+0701EE  F2 F5 0C FE             mov r5,0xfe0c
+0701F2  0D 12                   jmpr cc_UC,0x070218
+; ===== range 7a858-7a87c =====
+07A858  3D 05                   jmpr cc_NE,0x07a864
+07A85A  E7 F6 AA 00             movb RL3,#0xaa
+07A85E  F7 F6 3B AA             movb 0xaa3b,RL3
+07A862  DB 00                   rets
+07A864  DB 00                   rets
+; ===== range 8bda8-8bdf0 =====
+08BDA8  D7 40 06 02             extp 0x206, #0x1
+08BDAC  F3 F8 D4 24             movb RL4,0x24d4
+08BDB0  EA 20 94 BE             jmpa cc_EQ,0x08be94
+08BDB4  4E 67                   bclr 0xfdce,0x4
+08BDB6  EC 88                   push 0xff10
+08BDB8  D1 20                   atomic #0x3
+08BDBA  76 88 00 F0             or 0xff10,#0xf000
+08BDBE  66 88 FF 4F             and 0xff10,#0x4fff
+08BDC2  F2 FC EA AE             mov r12,0xaeea
+08BDC6  F2 FD EC AE             mov r13,0xaeec
+08BDCA  F6 8E EA AE             mov 0xaeea,0xff1c
+08BDCE  F6 8E EC AE             mov 0xaeec,0xff1c
+08BDD2  FC 88                   pop 0xff10
+08BDD4  8A 52 5E F0             jb 0xfda4,0xf,0x08be94
+08BDD8  CC 00                   nop
+08BDDA  CC 00                   nop
+08BDDC  F2 F4 4E BF             mov r4,0xbf4e
+08BDE0  7C 44                   shr r4,0x4
+08BDE2  E0 05                   mov r5,0x0
+08BDE4  70 55                   or r5,r5
+08BDE6  2D 03                   jmpr cc_EQ,0x08bdee
+08BDE8  1B 5C                   mulu r5,r12
+08BDEA  F2 F5 0E FE             mov r5,0xfe0e
+08BDEE  70 DD                   or r13,r13
+08BDF0  2D 03                   jmpr cc_EQ,0x08bdf8
+; ===== range 8bef8-8bf28 =====
+08BEF8  1B D4                   mulu r13,r4
+08BEFA  02 F5 0E FE             add r5,0xfe0e
+08BEFE  1B 4C                   mulu r4,r12
+08BF00  02 F5 0C FE             add r5,0xfe0c
+08BF04  F2 F4 0E FE             mov r4,0xfe0e
+08BF08  E6 FA FA 01             mov r10,#0x1fa
+08BF0C  E0 0B                   mov r11,0x0
+08BF0E  DA 00 7A 7F             calls 0x007f7a
+08BF12  CC 00                   nop
+08BF14  CC 00                   nop
+08BF16  F2 F4 4E BF             mov r4,0xbf4e
+08BF1A  7C 42                   shr r2,0x4
+08BF1C  E0 03                   mov r3,0x0
+08BF1E  70 55                   or r5,r5
+08BF20  2D 03                   jmpr cc_EQ,0x08bf28
+08BF22  1B 52                   mulu r5,r2
+08BF24  F2 F5 0E FE             mov r5,0xfe0e
+08BF28  70 33                   or r3,r3
+; ===== range 8afa8-8b004 =====

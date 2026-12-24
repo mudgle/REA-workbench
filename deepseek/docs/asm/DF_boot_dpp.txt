@@ -1,0 +1,89 @@
+; ===== range 88d60-88e10 =====
+088D60  EC 00                   push 0xfe00
+088D62  E0 1C                   mov r12,0x1
+088D64  E0 1D                   mov r13,0x1
+088D66  E0 08                   mov r8,0x0
+088D68  E0 99                   mov r9,0x9
+088D6A  F0 68                   mov r6,r8
+088D6C  F0 79                   mov r7,r9
+088D6E  E1 12                   movb RL1,0x1
+088D70  F7 F2 52 FB             movb 0xfb52,RL1
+088D74  05 F2 4E FB             addb 0xfb4e,RL1
+088D78  F0 26                   mov r2,r6
+088D7A  F0 17                   mov r1,r7
+088D7C  5C 21                   shl r1,0x2
+088D7E  4A F2 F1 F1             bmov r1,0x1,r2,0xf
+088D82  4A F2 F1 E0             bmov r1,0x0,r2,0xe
+088D86  F6 F1 00 FE             mov 0xfe00,r1
+088D8A  48 20                   cmp r2,#0x0
+088D8C  2D 0B                   jmpr cc_EQ,0x088da4
+088D8E  48 22                   cmp r2,#0x2
+088D90  2D 20                   jmpr cc_EQ,0x088dd2
+088D92  E6 F3 FF FF             mov r3,#0xffff
+088D96  50 3D                   xor r3,r13
+088D98  5C 1D                   shl r13,0x1
+088D9A  66 F2 FF 3F             and r2,#0x3fff
+088D9E  48 3A                   cmp r3,[r2]
+088DA0  3D 31                   jmpr cc_NE,0x088e04
+088DA2  0D 21                   jmpr cc_UC,0x088de6
+088DA4  46 00 24 00             cmp 0xfe00,#0x24
+088DA8  2D 04                   jmpr cc_EQ,0x088db2
+088DAA  46 00 28 00             cmp 0xfe00,#0x28
+088DAE  2D 04                   jmpr cc_EQ,0x088db8
+088DB0  0D 29                   jmpr cc_UC,0x088e04
+088DB2  E6 F3 55 55             mov r3,#0x5555
+088DB6  0D 10                   jmpr cc_UC,0x088dd8
+088DB8  E6 F3 FF FF             mov r3,#0xffff
+088DBC  50 3D                   xor r3,r13
+088DBE  66 F2 FF 3F             and r2,#0x3fff
+088DC2  48 3A                   cmp r3,[r2]
+088DC4  3D 1F                   jmpr cc_NE,0x088e04
+088DC6  E6 00 3C 00             mov 0xfe00,#0x3c
+088DCA  E0 02                   mov r2,0x0
+088DCC  E6 F3 F9 67             mov r3,#0x67f9
+088DD0  0D 03                   jmpr cc_UC,0x088dd8
+088DD2  E6 F3 AA AA             mov r3,#0xaaaa
+088DD6  0D 00                   jmpr cc_UC,0x088dd8
+088DD8  66 F2 FF 3F             and r2,#0x3fff
+088DDC  48 3A                   cmp r3,[r2]
+088DDE  3D 12                   jmpr cc_NE,0x088e04
+088DE0  46 00 3C 00             cmp 0xfe00,#0x3c
+088DE4  2D 29                   jmpr cc_EQ,0x088e38
+088DE6  E0 16                   mov r6,0x1
+088DE8  E0 07                   mov r7,0x0
+088DEA  F0 1C                   mov r1,r12
+088DEC  2D 06                   jmpr cc_EQ,0x088dfa
+088DEE  5C 17                   shl r7,0x1
+088DF0  4A F6 F7 F0             bmov r7,0x0,r6,0xf
+088DF4  5C 16                   shl r6,0x1
+088DF6  28 11                   sub r1,#0x1
+088DF8  3D FA                   jmpr cc_NE,0x088dee
+088DFA  00 68                   add r6,r8
+088DFC  10 79                   addc r7,r9
+088DFE  22 FC 1E FF             sub r12,0xff1e
+088E02  0D BA                   jmpr cc_UC,0x088d78
+088E04  F2 F7 00 FE             mov r7,0xfe00
+088E08  4A F7 F6 0E             bmov r6,0xe,r7,0x0
+088E0C  4A F7 F6 1F             bmov r6,0xf,r7,0x1
+088E10  7C 27                   shr r7,0x2
+; ===== range 910e0-91120 =====
+0910E0  E6 00 3C 00             mov 0xfe00,#0x3c
+0910E4  E6 01 3D 00             mov 0xfe02,#0x3d
+0910E8  E6 F1 34 18             mov r1,#0x1834
+0910EC  63 F3 08 F1             andb RH1,0xf108
+0910F0  2D 09                   jmpr cc_EQ,0x091104
+0910F2  E0 02                   mov r2,0x0
+0910F4  E0 16                   mov r6,0x1
+0910F6  DA 00 1E 2A             calls 0x002a1e
+0910FA  BE 88                   bclr 0xff10,0xb
+0910FC  E6 07 33 00             mov 0xfe0e,#0x33
+091100  FA 00 D6 02             jmps 0x0002d6
+091104  DA 00 A8 29             calls 0x0029a8
+091108  09 61                   addb RL3,#0x1
+09110A  E6 F1 F9 67             mov r1,#0x67f9
+09110E  52 F1 00 00             xor r1,0x0
+091112  2D 02                   jmpr cc_EQ,0x091118
+091114  FA 00 E6 25             jmps 0x0025e6
+091118  F2 F1 72 DF             mov r1,0xdf72
+09111C  4A F1 F0 B4             bmov r0,0x4,r1,0xb
+091120  75 F0 6F F6             orb 0xf66f,RL0

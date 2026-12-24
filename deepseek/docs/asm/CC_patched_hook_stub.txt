@@ -1,0 +1,52 @@
+; ===== range a8290-a82c0 =====
+0A8290  D4 F4 0A 00             mov r15,[r4+#0xa]
+0A8294  DA 0A 3A 7D             calls 0x0a7d3a
+0A8298  DA 09 00 2D             calls 0x092d00
+0A829C  F7 F8 6C D2             movb 0xd26c,RL4
+0A82A0  F0 49                   mov r4,r9
+0A82A2  BC 84                   ashr r4,0x8
+0A82A4  F7 F8 6D D2             movb 0xd26d,RL4
+0A82A8  F2 F1 34 C3             mov r1,0xc334
+0A82AC  02 F1 36 C3             add r1,0xc336
+0A82B0  42 F1 62 F9             cmp r1,0xf962
+0A82B4  DD 02                   jmpr cc_SGE,0x0a82ba
+0A82B6  F0 91                   mov r9,r1
+0A82B8  0D 02                   jmpr cc_UC,0x0a82be
+0A82BA  F2 F9 62 F9             mov r9,0xf962
+0A82BE  E6 F4 08 DA             mov r4,#0xda08
+; ===== range 92d00-92d60 =====
+092D00  E6 F1 FF FF             mov r1,#0xffff
+092D04  42 F1 24 C8             cmp r1,0xc824
+092D08  3D 05                   jmpr cc_NE,0x092d14
+092D0A  E0 01                   mov r1,0x0
+092D0C  F6 F1 24 C8             mov 0xc824,r1
+092D10  F6 F1 26 C8             mov 0xc826,r1
+092D14  E0 01                   mov r1,0x0
+092D16  42 F1 24 C8             cmp r1,0xc824
+092D1A  2D 1C                   jmpr cc_EQ,0x092d54
+092D1C  EC F0                   push r0
+092D1E  EC F2                   push r2
+092D20  EC F3                   push r3
+092D22  EC F5                   push r5
+092D24  EC F6                   push r6
+092D26  E6 F3 00 80             mov r3,#0x8000
+092D2A  E6 07 08 00             mov 0xfe0e,#0x8
+092D2E  F2 F1 24 C8             mov r1,0xc824
+092D32  F0 51                   mov r5,r1
+092D34  E6 F2 20 00             mov r2,#0x20
+092D38  DA 09 FC 0C             calls 0x090cfc
+092D3C  06 F2 00 C8             add r2,#0xc800
+092D40  B9 A2                   movb [r2],RL5
+092D42  E0 01                   mov r1,0x0
+092D44  F6 F1 24 C8             mov 0xc824,r1
+092D48  FC F6                   pop r6
+092D4A  FC F5                   pop r5
+092D4C  FC F3                   pop r3
+092D4E  FC F2                   pop r2
+092D50  FC F0                   pop r0
+092D52  00 7F                   add r7,r15
+092D54  E7 F2 01 00             movb RL1,#0x1
+092D58  8A F1 7D 00             jb r1,0x0,0x092e56
+092D5C  00 00                   add r0,r0
+092D5E  00 00                   add r0,r0
+092D60  00 00                   add r0,r0

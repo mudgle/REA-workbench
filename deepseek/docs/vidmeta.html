@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><body><video id="v" src="vid.mp4" preload="auto" muted></video>
+<script>
+var v=document.getElementById('v');
+v.addEventListener('loadedmetadata',function(){ document.body.textContent='D='+v.duration.toFixed(2)+' '+v.videoWidth+'x'+v.videoHeight; });
+</script></body>

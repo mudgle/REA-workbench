@@ -1,0 +1,8 @@
+top CALLS/JMPS segments: [('0x0', 3140), ('0x80', 903), ('0x87', 468), ('0x20', 412), ('0x30', 375), ('0x83', 342), ('0x82', 221), ('0x86', 217)]
+full DPP0..3 prologue blocks: 2
+   DPP0-3 = ['0x204', '0x205', '0xe0', '0x3']  x2
+page 0x0204: writes DPP0=37 DPP1=0 mov r13,#imm=0
+page 0x0205: writes DPP0=0 DPP1=5 mov r13,#imm=0
+page 0x0206: writes DPP0=0 DPP1=0 mov r13,#imm=397
+page 0x0207: writes DPP0=0 DPP1=0 mov r13,#imm=82
+DC 4D (extp r13) count: 216

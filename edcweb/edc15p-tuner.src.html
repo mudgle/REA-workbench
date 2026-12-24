@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDC15P Web Tuner</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#2a3340; --ink:#dfe6f0;
+    --dim:#8b98a9; --acc:#4da3ff; --accd:#2e6fb8; --ok:#3fb950; --warn:#e3b341; --bad:#f85149;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:13px/1.45 "Segoe UI",system-ui,sans-serif}
+  button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);
+    border-radius:6px;padding:5px 10px;cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:var(--accd);border-color:var(--acc)}
+  button:disabled{opacity:.4;cursor:default}
+  input,select{font:inherit;color:var(--ink);background:#0b0e13;border:1px solid var(--line);
+    border-radius:5px;padding:4px 6px}
+  a{color:var(--acc)}
+  header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--panel);
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header .brand{font-weight:700;letter-spacing:.3px}
+  header .brand b{color:var(--acc)}
+  .ident{color:var(--dim);font-size:12px}
+  .ident b{color:var(--ink)}
+  .spacer{flex:1}
+  nav{display:flex;gap:2px;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+  nav button{border:none;border-radius:0;background:none;padding:8px 14px;color:var(--dim)}
+  nav button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+  main{height:calc(100% - 92px);overflow:hidden}
+  .view{display:none;height:100%}
+  .view.on{display:block;overflow:auto}   /* card views (stage1/multimap/dtc/checksum) scroll */
+  #v-maps{overflow:hidden}                 /* maps: flex row, children scroll internally */
+  #v-maps.on{display:flex}
+  #v-hex{overflow:hidden}                  /* hex: internal dump pane scrolls */
+  /* maps view */
+  #mapList{width:340px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel)}
+  #mapList .ctl{padding:8px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  #mapList .tree{overflow:auto;flex:1}
+  .folder{padding:6px 10px;color:var(--dim);font-weight:600;cursor:pointer;position:sticky;top:0;background:var(--panel);user-select:none}
+  .folder .caret{display:inline-block;width:12px;color:var(--acc);font-size:10px}
+  .folder:hover{color:var(--ink)}
+  .mapitem{padding:4px 10px 4px 22px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mapitem:hover{background:var(--panel2)}
+  .mapitem.on{background:var(--accd)}
+  .mapitem .dim{color:var(--dim);font-size:11px}
+  #editor{flex:1;overflow:auto;padding:12px}
+  .mtitle{font-size:15px;font-weight:600;margin:0 0 2px}
+  .msub{color:var(--dim);margin-bottom:10px}
+  .ops{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  table.grid{border-collapse:collapse;font-variant-numeric:tabular-nums}
+  table.grid td,table.grid th{border:1px solid var(--line);padding:3px 7px;text-align:right;min-width:46px}
+  table.grid th{background:var(--panel2);color:var(--dim);font-weight:600;position:sticky}
+  table.grid td.cell{cursor:text}
+  table.grid td.sel{outline:2px solid var(--acc);outline-offset:-2px}
+  .corner{background:var(--panel)!important}
+  .empty{color:var(--dim);padding:40px;text-align:center}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px;max-width:760px}
+  .card h3{margin:0 0 8px}
+  .row{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap}
+  .row label{min-width:160px;color:var(--dim)}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid var(--line)}
+  .tag.ok{color:var(--ok);border-color:var(--ok)}
+  .tag.warn{color:var(--warn);border-color:var(--warn)}
+  .tag.bad{color:var(--bad);border-color:var(--bad)}
+  .note{color:var(--dim);font-size:12px;margin-top:8px}
+  .danger{color:var(--warn)}
+  pre.log{background:#0b0e13;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:220px;overflow:auto;white-space:pre-wrap}
+  .pill{font-size:11px;color:var(--dim)}
+  .chip{padding:3px 9px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--panel2)}
+  .chip.on{border-color:var(--acc);color:var(--acc)}
+  #drop{position:fixed;inset:0;background:rgba(10,14,20,.85);display:none;align-items:center;justify-content:center;
+    font-size:20px;color:var(--acc);border:3px dashed var(--acc);z-index:50}
+  #drop.on{display:flex}
+  .hexwrap{height:100%;display:flex;flex-direction:column;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  .hexbar{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .hexdump{flex:1;min-height:0;overflow:auto;margin:0;padding:10px 12px;white-space:pre}
+  .hexwrap .off{color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>EDC15P</b> Web Tuner <span class="pill">client-side · no upload · no VIN lock</span></div>
+  <div class="ident" id="ident">No file loaded.</div>
+  <div id="flashBadge" style="margin-left:10px"></div>
+  <div class="spacer"></div>
+  <button id="btnOpen" class="primary">Open .bin…</button>
+  <button id="btnDetect" title="Auto-detect maps on ANY EDC15P file by structure (reverse-engineered from vagsuite's locator catalog). No mappack needed." disabled>Auto-detect maps</button>
+  <button id="btnImport" title="Load map definitions for any EDC15P file (WinOLS JSON mappack, e.g. exported from your tuning tool)">Import maps…</button>
+  <button id="btnSave" disabled>Save .bin</button>
+  <input type="file" id="file" accept=".bin,.ori,.frf" hidden>
+  <input type="file" id="impfile" accept=".json" hidden>
+</header>
+<nav id="nav">
+  <button data-v="maps" class="on">Maps</button>
+  <button data-v="stage1">Stage 1</button>
+  <button data-v="multimap">Multimap</button>
+  <button data-v="dtc">DTC</button>
+  <button data-v="checksum">Checksum</button>
+  <button data-v="hex">Hex</button>
+</nav>
+<main>
+  <section class="view on" id="v-maps" style="flex-direction:row">
+    <div id="mapList">
+      <div class="ctl">
+        <select id="cbSel" title="Codeblock / variant"></select>
+        <input id="search" placeholder="search maps…" style="flex:1">
+        <span id="candToggle" class="chip" title="Show structural candidates the locator found but could not name. Unverified — inspect before editing." style="display:none">show candidates</span>
+        <span id="foldAll" class="chip" title="Collapse every category">collapse all</span>
+        <span id="expandAll" class="chip" title="Expand every category">expand all</span>
+      </div>
+      <div class="tree" id="tree"></div>
+    </div>
+    <div id="editor"><div class="empty">Open an ECU file, then pick a map on the left.</div></div>
+  </section>
+  <section class="view" id="v-stage1"></section>
+  <section class="view" id="v-multimap"></section>
+  <section class="view" id="v-dtc"></section>
+  <section class="view" id="v-checksum"></section>
+  <section class="view" id="v-hex"><div class="hexwrap" id="hex"></div></section>
+</main>
+<div id="drop">Drop an EDC15P .bin here</div>
+<script src="vehicles.js"></script>
+<script src="defs.js"></script>
+<script src="locator.js"></script>
+<script src="refsig.js"></script>
+<script src="catalog.js"></script>
+<script src="checksum.js"></script>
+<script src="dtc_patches.js"></script>
+<script src="dtc_generic.js"></script>
+<script src="dtc_master.js"></script>
+<script>
+const DEFS = window.EDC_DEFS || [];
+const VEHICLES = window.EDC_VEH || [];   // bulk-reversed from vagsuite: bosch->make/model/engine/part (120 parts)
+const REFSIG = window.EDC_REFSIG || {};  // axis-signature -> named def (unambiguous), reversed from vagsuite's catalog
+const CATALOG = window.EDC_CATALOG || []; // vagsuite's embedded "Detected maps" catalog (306 VAG map defs)
+const LOC = window.EDC_LOCATOR;
+const DTCP = window.EDC_DTC || {};   // baked per-software DTC disable patches (captured from vagsuite, byte-exact)
+const DTCGEN = window.EDC_DTC_GEN;   // generic value-located DTC disabler (works on uncaptured files)
+const DTCMASTER = window.EDC_DTC_MASTER || {}; // software-independent code->on-file-value table
+const FLASH = 0x80000;
+let buf=null, orig=null, fileName="tune.bin", curDef=null, sel=new Set();
+let activeDefs = [];           // defs for the loaded file's part (DEFS are tagged by .p), or imported
+let defsMatch = true, imported = false, detected = false, showCandidates = false;
+let ckLayout = null;   // this file's checksum block layout, derived from its own valid checksums at load
+let collapsedFolders = new Set();   // category folders the user has collapsed in the map list
+let dtcPending = null;               // per-code pending disable state in the DTC tab
+let dtcShowDisc = false;             // generic tab: include experimental "discovered" codes
+let dtcGenCache = null;              // cached generic discover() result for the loaded file
+let dtcFilter = "";                  // DTC tab filter text (for large code lists)
+
+const $=s=>document.querySelector(s), ce=(t,p={})=>Object.assign(document.createElement(t),p);
+function u16(o,s){const v=buf[o]|(buf[o+1]<<8);return s&&v>0x7fff?v-0x10000:v;}
+function setU16(o,v){v=Math.round(v)&0xffff;buf[o]=v&0xff;buf[o+1]=(v>>8)&0xff;}
+function real(def,raw){return raw*def.fac+def.off;}
+function rawFromReal(def,val){return Math.round((val-def.off)/def.fac);}
+
+/* ---------- identity ---------- */
+function ascii(a,b){let s="";for(let i=a;i<b;i++){const c=buf[i];s+=(c>=32&&c<127)?String.fromCharCode(c):" ";}return s;}
+function identity(){
+  const whole=ascii(0,buf.length);
+  const soft=(whole.match(/10\d{8}/)||[])[0]||"";
+  const part=(whole.match(/0[0-9]{2}906[0-9]{3}[A-Z]{1,2}/)||[])[0]||"";
+  const bosch=(whole.match(/0281[0-9]{6}/)||[])[0]||"";
+  const edc=(whole.match(/EDC15[A-Z]?\+?[0-9.]*/)||[])[0]||"EDC15";
+  const v=VEHICLES.find(x=>x.bosch===bosch)||VEHICLES.find(x=>x.part===part)||{};
+  return {soft,part,bosch,edc,make:v.make,model:v.model,eng:v.eng};
+}
+
+/* ---------- load / save ---------- */
+function load(ab,name){
+  buf=new Uint8Array(ab); orig=buf.slice();
+  dtcPending=null; dtcFilter=""; dtcShowDisc=false; dtcGenCache=null;   // reset DTC toggles/filter/generic cache
+  ckLayout = window.EDC_CKSUM ? EDC_CKSUM.deriveBlocks(orig) : null;   // read checksum layout from the pristine file
+  if(buf.length!==FLASH){alert("Expected a 512 KB (0x80000) EDC15P image; got "+buf.length+" bytes.");}
+  fileName=name||"tune.bin";
+  const id=identity(); lastId=id; detected=false;
+  if(!imported) activeDefs = DEFS.filter(d=>d.p===id.part);   // pick the baked defs for this part
+  defsMatch = activeDefs.length>0;
+  $("#btnSave").disabled=false; $("#btnDetect").disabled=false;
+  // No baked catalog for this part? Auto-detect maps by structure (locator engine).
+  if(!imported && !defsMatch && LOC){ runLocator(true); return; }
+  renderIdent(id);
+  buildCbSel(); buildTree(); renderHex(); renderStage1(); renderMultimap(); renderChecksum(); renderDtc();
+  $("#editor").innerHTML='<div class="empty">Pick a map on the left.</div>'; curDef=null;
+}
+let lastId=null;
+function renderIdent(id){
+  id=id||lastId||{};
+  const nMaps = new Set(activeDefs.map(d=>d.n)).size;
+  const named = activeDefs.filter(d=>d._src==="exact"||d._src==="auto").length;
+  const cand  = activeDefs.filter(d=>d._src==="structural").length;
+  let mapsTag;
+  if(detected) mapsTag=`<span class="tag ok">maps: auto-detected (${named} named${cand?` + ${cand} candidates`:""})</span> <span class="tag warn">verify before flashing</span>`;
+  else if(defsMatch) mapsTag=`<span class="tag ok">maps: ${imported?"imported":"baked"} (${nMaps})</span>`;
+  else mapsTag=`<span class="tag warn">maps: none baked for ${id.part||id.soft||"?"} — Auto-detect or Import</span>`;
+  const veh=[id.make,id.model,id.eng].filter(Boolean).join(" ");
+  $("#ident").innerHTML=`<b>${id.part||"?"}</b>${veh?" · "+veh:""} · ${id.edc} · sw <b>${id.soft||"?"}</b> · Bosch ${id.bosch||"?"} · ${(buf.length/1024)|0} KB &nbsp;${mapsTag}`;
+  updateFlashBadge();
+}
+/* ---------- flash readiness (checksum safety) — REPORT ONLY, never auto-changes the file ----------
+   Any edit (multimap/persist/gauge, maps, DTC) changes bytes inside the checksummed program
+   region. If you flash with the block checksums wrong AND the boot-verify still active, the
+   EDC15P traps at boot = brick. This badge just tells you the state and which SEPARATE step to
+   run (Re-seal, or Delete checksum). It changes nothing itself. */
+function flashReadiness(){
+  if(!buf) return null;
+  const CK=window.EDC_CKSUM;
+  const findV=val=>{for(let o=0;o<buf.length-5;o++){if(buf[o]===0x47&&buf[o+1]===0xF8&&buf[o+2]===0xD1&&buf[o+3]===0x00&&buf[o+4]===val)return o+4;}return -1;};
+  const vDel=findV(0x0D), vAct=findV(0x2D);
+  const layoutKnown=!!(ckLayout&&ckLayout.complete&&ckLayout.blocks);
+  let bad=[]; if(layoutKnown&&CK) bad=CK.verify(buf,ckLayout.blocks);
+  const cksumValid=layoutKnown&&bad.length===0;
+  if(vDel>=0) return {ready:true,label:"FLASH-READY",detail:"boot checksum verify disabled (bypassed) at 0x"+(vDel+FLASH).toString(16).toUpperCase()};
+  if(cksumValid) return {ready:true,label:"FLASH-READY",detail:"block checksums valid"+(vAct>=0?" · verify active":"")};
+  const fix = layoutKnown ? "Re-seal checksums on the Checksum tab" : "Delete checksum on the Checksum tab (re-seal not available for this base)";
+  const why = layoutKnown ? (bad.length+" checksum block(s) invalid") : "checksums not derivable/confirmable for this base";
+  return {ready:false,label:"NOT FLASH-READY",detail:why+"; boot verify "+(vAct>=0?"ACTIVE":"not located")+" → "+fix};
+}
+function updateFlashBadge(){
+  const el=$("#flashBadge"); if(!el) return;
+  const fr=flashReadiness();
+  el.innerHTML = fr ? `<span class="tag ${fr.ready?"ok":"bad"}" title="${fr.detail.replace(/"/g,"&quot;")}">${fr.label}</span>` : "";
+}
+/* ---------- locator engine (auto-detect maps on ANY EDC15P file) ---------- */
+// Reverse-engineered from vagsuite's embedded "Detected maps" catalog. Scans the
+// flash for self-describing EDC15 map blocks ([ptr][count][monotonic axis]...+data),
+// names them from baked reference signatures (exact) or the vagsuite catalog by
+// data length (catalog), and surfaces the rest as structural candidates.
+function runLocator(auto){
+  if(!buf||!LOC){return;}
+  const regions=[[0x8000, buf.length-16]];
+  const maps=LOC.locate(buf, regions, REFSIG, CATALOG, {});
+  const visible=maps.filter(m=>!m.hidden);
+  activeDefs = detectedToDefs(visible);
+  detected=true; defsMatch=true; imported=false;
+  renderIdent(lastId);
+  buildCbSel(); buildTree(); renderStage1();
+  if(!auto){ /* keep current tab */ }
+  else { renderHex(); renderMultimap(); renderChecksum(); renderDtc();
+    $("#editor").innerHTML='<div class="empty">Auto-detected maps. Pick one on the left. Unnamed candidates are hidden — toggle “show candidates”.</div>'; curDef=null; }
+}
+// Convert locator maps to the app's def shape, grouping bank copies into codeblocks.
+function detectedToDefs(maps){
+  const groups={};
+  for(const m of maps){
+    const key = (m.source==="structural")
+      ? ("s:"+m.a+":"+m.nx+"x"+m.ny)                 // unique -> its own group (cb1)
+      : ((m.sym||m.name)+"|"+m.nx+"x"+m.ny);
+    (groups[key]=groups[key]||[]).push(m);
+  }
+  const out=[];
+  for(const k in groups){
+    const g=groups[k].sort((a,b)=>a.a-b.a);
+    g.forEach((m,idx)=>{
+      out.push({
+        n: m.name,
+        f: m.source==="exact" ? "Detected maps"
+         : m.source==="auto"  ? "Detected (catalog match)"
+         : "Unnamed candidates",
+        cb: idx+1, c: m.nx, r: m.ny, sg: !!m.sg,
+        fac: (m.fac!=null?m.fac:1), off: (m.off!=null?m.off:0), u: m.u||"",
+        a: m.a,
+        xa: m.xa>0?m.xa:null, xf:(m.xf!=null?m.xf:1), xo:(m.xo!=null?m.xo:0), xu:m.xu||"", xsg:(m.xkind==="s"),
+        ya: m.ya>0?m.ya:null, yf:(m.yf!=null?m.yf:1), yo:(m.yo!=null?m.yo:0), yu:m.yu||"", ysg:(m.ykind==="s"),
+        _src: m.source, _conf: m.conf
+      });
+    });
+  }
+  return out;
+}
+$("#btnDetect").onclick=()=>{ if(!buf){alert("Open a file first.");return;}
+  const hadBaked = (!detected && defsMatch && !imported);
+  runLocator(false);
+  if(hadBaked) alert("Auto-detected maps by structure (replacing the baked catalog view). Reload the file to return to the baked catalog.");
+};
+$("#btnOpen").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.arrayBuffer().then(ab=>load(ab,f.name));};
+$("#btnSave").onclick=()=>{
+  const fr=flashReadiness();
+  if(fr && !fr.ready){
+    if(!confirm("⚠ NOT FLASH-READY\n\n"+fr.detail+"\n\nFlashing this as-is can BRICK the ECU (checksum). Fix it on the Checksum tab first.\n\nSave the .bin anyway?")) return;
+  }
+  const blob=new Blob([buf],{type:"application/octet-stream"});
+  const a=ce("a",{href:URL.createObjectURL(blob),download:fileName.replace(/\.(bin|ori|frf)$/i,"")+"_mod.bin"});
+  document.body.appendChild(a);a.click();a.remove();
+};
+// ---- import map definitions (WinOLS JSON mappack) for ANY EDC15P software ----
+function parseMappack(text){
+  const mp=JSON.parse(text), out=[];
+  const A=s=>{s=(s||"").trim();return s?parseInt(s.replace("$","0x"),16):null;};
+  const F=(x,d)=>{const v=parseFloat(x);return isNaN(v)?d:v;};
+  for(const m of (mp.maps||mp)){
+    const cbm=/\[codeblock (\d+)\]/.exec(m.Name||""); const cb=cbm?+cbm[1]:1;
+    out.push({n:(m.Name||"").replace(/\s*\[codeblock \d+\]/,""), f:m.FolderName||"Maps", cb,
+      c:+(m.Columns||1), r:+(m.Rows||1), sg:m.bSigned==="1",
+      fac:F(m["Fieldvalues.Factor"],1), off:F(m["Fieldvalues.Offset"],0), u:m["Fieldvalues.Unit"]||"",
+      a:A(m["Fieldvalues.StartAddr.Cpu"]),
+      xa:A(m["AxisX.DataAddr.Cpu"]), xf:F(m["AxisX.Factor"],1), xo:F(m["AxisX.Offset"],0), xu:m["AxisX.Unit"]||"", xsg:m["AxisX.bSigned"]==="1",
+      ya:A(m["AxisY.DataAddr.Cpu"]), yf:F(m["AxisY.Factor"],1), yo:F(m["AxisY.Offset"],0), yu:m["AxisY.Unit"]||"", ysg:m["AxisY.bSigned"]==="1"});
+  }
+  return out.filter(d=>d.a!=null);
+}
+$("#btnImport").onclick=()=>$("#impfile").click();
+$("#impfile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const defs=parseMappack(r.result);
+    if(!defs.length){alert("No maps found in that file.");return;}
+    activeDefs=defs; defsMatch=true; imported=true; detected=false;
+    alert("Imported "+defs.length+" map definitions (used for every file until reload).");
+    if(buf){buildCbSel();buildTree();renderStage1();renderIdent(lastId||identity());}
+  }catch(err){alert("Couldn't parse mappack: "+err.message);}};
+  r.readAsText(f,"windows-1252");            // WinOLS JSON is cp1252 (° etc.)
+};
+// drag & drop
+addEventListener("dragover",e=>{e.preventDefault();$("#drop").classList.add("on");});
+addEventListener("dragleave",e=>{if(e.relatedTarget===null)$("#drop").classList.remove("on");});
+addEventListener("drop",e=>{e.preventDefault();$("#drop").classList.remove("on");
+  const f=e.dataTransfer.files[0];if(f)f.arrayBuffer().then(ab=>load(ab,f.name));});
+
+/* ---------- tabs ---------- */
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  const v=b.dataset.v;
+  $("#v-"+v).classList.add("on");
+  // re-render the view being shown so it reflects current state (e.g. codeblock picked on the Maps tab)
+  if(buf){ if(v==="stage1")renderStage1(); else if(v==="hex")renderHex();
+    else if(v==="multimap")renderMultimap(); else if(v==="checksum")renderChecksum(); else if(v==="dtc")renderDtc(); }
+  updateFlashBadge();
+});
+
+/* ---------- map browser ---------- */
+function cbList(){return [...new Set(activeDefs.map(d=>d.cb))].filter(x=>x).sort();}
+function buildCbSel(){
+  const s=$("#cbSel");s.innerHTML="";
+  cbList().forEach(cb=>s.appendChild(ce("option",{value:cb,textContent:"Codeblock "+cb})));
+  s.onchange=()=>{buildTree();renderStage1();};
+}
+$("#search").oninput=buildTree;
+$("#candToggle").onclick=()=>{showCandidates=!showCandidates;$("#candToggle").classList.toggle("on",showCandidates);buildTree();};
+function buildTree(){
+  const cb=+$("#cbSel").value, q=$("#search").value.toLowerCase();
+  const tree=$("#tree");tree.innerHTML="";
+  const nCand=activeDefs.filter(d=>d._src==="structural").length;
+  const ct=$("#candToggle");
+  if(ct){ ct.style.display = nCand? "inline-block":"none"; ct.textContent=(showCandidates?"hide":"show")+" candidates ("+nCand+")"; }
+  const byFolder={};
+  activeDefs.filter(d=>d.cb===cb && d.a!=null && (!q||d.n.toLowerCase().includes(q))
+                     && (showCandidates || d._src!=="structural"))
+      .forEach(d=>{(byFolder[d.f]=byFolder[d.f]||[]).push(d);});
+  const searching = !!q;   // while searching, show matches regardless of collapse
+  Object.keys(byFolder).sort().forEach(f=>{
+    const collapsed = !searching && collapsedFolders.has(f);
+    const fol=ce("div",{className:"folder"});
+    fol.innerHTML=`<span class="caret">${collapsed?"▸":"▾"}</span> ${f} <span class="dim">(${byFolder[f].length})</span>`;
+    fol.onclick=()=>{ if(collapsedFolders.has(f))collapsedFolders.delete(f); else collapsedFolders.add(f); buildTree(); };
+    tree.appendChild(fol);
+    if(collapsed) return;
+    byFolder[f].forEach(d=>{
+      const el=ce("div",{className:"mapitem"});
+      el.innerHTML=`${d.n} <span class="dim">${d.c}×${d.r}</span>`;
+      el.onclick=()=>openMap(d,el);
+      el._def=d; tree.appendChild(el);
+    });
+  });
+}
+$("#foldAll") && ($("#foldAll").onclick=()=>{
+  const cb=+$("#cbSel").value;
+  activeDefs.filter(d=>d.cb===cb && (showCandidates||d._src!=="structural")).forEach(d=>collapsedFolders.add(d.f));
+  buildTree();
+});
+$("#expandAll") && ($("#expandAll").onclick=()=>{ collapsedFolders.clear(); buildTree(); });
+function openMap(def,el){
+  curDef=def; sel.clear();
+  document.querySelectorAll(".mapitem").forEach(x=>x.classList.toggle("on",x===el));
+  renderEditor();
+}
+function readAxis(addr,n,fac,off,sg){const out=[];if(addr==null)return null;
+  for(let i=0;i<n;i++)out.push(real({fac,off},u16(addr+i*2,sg)));return out;}
+function renderEditor(){
+  const d=curDef, ed=$("#editor"); if(!d){return;}
+  const xax=readAxis(d.xa,d.c,d.xf,d.xo,d.xsg), yax=readAxis(d.ya,d.r,d.yf,d.yo,d.ysg);
+  // values + range for heatmap
+  const N=d.c*d.r, vals=[];for(let i=0;i<N;i++)vals.push(real(d,u16(d.a+i*2,d.sg)));
+  const mn=Math.min(...vals),mx=Math.max(...vals);
+  const col=v=>{if(mx===mn)return "transparent";const t=(v-mn)/(mx-mn);
+    const r=Math.round(40+t*150),g=Math.round(70+(1-Math.abs(t-.5)*2)*60),b=Math.round(190-t*150);
+    return `rgba(${r},${g},${b},.35)`;};
+  ed.innerHTML="";
+  ed.appendChild(ce("div",{className:"mtitle",textContent:d.n}));
+  const srcBadge = d._src==="exact" ? ' · <span class="tag ok">auto: exact match</span>'
+    : d._src==="auto" ? ' · <span class="tag warn">auto: catalog match — verify</span>'
+    : d._src==="structural" ? ' · <span class="tag bad">structural candidate — unverified</span>' : "";
+  ed.appendChild(ce("div",{className:"msub",innerHTML:
+    `${d.f} · ${d.c}×${d.r} · ${d.u||""} · factor ${d.fac} · @0x${d.a.toString(16).toUpperCase()} · ${d.sg?"signed":"unsigned"}${srcBadge}`}));
+  // ops bar
+  const ops=ce("div",{className:"ops"});
+  ops.innerHTML=`<button id="selAll">Select all</button>
+   <input id="opVal" type="number" step="any" style="width:90px" placeholder="value">
+   <button id="opSet">Set</button><button id="opScale">× %</button><button id="opAdd">+ add</button>
+   <button id="opInterp">Interpolate</button><span class="spacer"></span>
+   <button id="opRevert">Revert map</button>`;
+  ed.appendChild(ops);
+  // table
+  const tbl=ce("table",{className:"grid"}); const tb=ce("tbody");
+  const hr=ce("tr"); hr.appendChild(ce("th",{className:"corner",textContent:(d.yu||"")+" \\ "+(d.xu||"")}));
+  for(let c=0;c<d.c;c++)hr.appendChild(ce("th",{textContent:xax?fmt(xax[c]):c}));
+  tb.appendChild(hr);
+  for(let r=0;r<d.r;r++){
+    const tr=ce("tr"); tr.appendChild(ce("th",{textContent:yax?fmt(yax[r]):r}));
+    for(let c=0;c<d.c;c++){
+      const i=r*d.c+c, td=ce("td",{className:"cell",textContent:fmt(vals[i])});
+      td.style.background=col(vals[i]); td.dataset.i=i; td.contentEditable=true;
+      td.onfocus=()=>{sel.add(i);td.classList.add("sel");};
+      td.onblur=()=>{commitCell(td);};
+      td.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();td.blur();}};
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+  tbl.appendChild(tb); ed.appendChild(tbl);
+  $("#selAll").onclick=()=>{sel=new Set(vals.map((_,i)=>i));document.querySelectorAll("#editor td.cell").forEach(t=>t.classList.add("sel"));};
+  $("#opSet").onclick=()=>applyOp(v=>+$("#opVal").value);
+  $("#opScale").onclick=()=>applyOp(v=>v*(+$("#opVal").value/100));
+  $("#opAdd").onclick=()=>applyOp(v=>v+ +$("#opVal").value);
+  $("#opInterp").onclick=interp;
+  $("#opRevert").onclick=()=>{for(let i=0;i<N;i++){buf[d.a+i*2]=orig[d.a+i*2];buf[d.a+i*2+1]=orig[d.a+i*2+1];}renderEditor();};
+}
+function fmt(v){return (Math.round(v*100)/100).toString();}
+function commitCell(td){const i=+td.dataset.i,v=parseFloat(td.textContent);
+  if(!isNaN(v)){setU16(curDef.a+i*2,rawFromReal(curDef,v));}renderEditor();}
+function applyOp(fn){const d=curDef;sel.forEach(i=>{const cur=real(d,u16(d.a+i*2,d.sg));setU16(d.a+i*2,rawFromReal(d,fn(cur)));});renderEditor();}
+function interp(){const d=curDef,ids=[...sel].sort((a,b)=>a-b);if(ids.length<2)return;
+  const a=ids[0],b=ids[ids.length-1],va=real(d,u16(d.a+a*2,d.sg)),vb=real(d,u16(d.a+b*2,d.sg));
+  ids.forEach(i=>{const t=(i-a)/(b-a);setU16(d.a+i*2,rawFromReal(d,va+(vb-va)*t));});renderEditor();}
+
+/* ---------- hex ---------- */
+function renderHex(){const h=$("#hex");if(!buf){h.textContent="";return;}
+  // full 512 KB dump in a scrollable pane + a jump-to-offset box
+  h.innerHTML="";
+  const bar=ce("div",{className:"hexbar"});
+  bar.innerHTML=`Go to offset (hex): <input id="hexoff" value="50000" style="width:90px"> <button id="hexgo">Go</button>`
+    +` <span class="pill">full dump &nbsp;0x0&ndash;0x${(buf.length-1).toString(16).toUpperCase()} &nbsp;(${Math.round(buf.length/1024)} KB)</span>`;
+  h.appendChild(bar);
+  const pre=ce("pre",{className:"hexdump"});h.appendChild(pre);
+  const rows=new Array(Math.ceil(buf.length/16));
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  for(let o=0,i=0;o<buf.length;o+=16,i++){
+    let hx="",as="";
+    for(let k=0;k<16;k++){const c=buf[o+k];
+      hx+=(c===undefined?"  ":c.toString(16).padStart(2,"0"))+" ";
+      as+=(c>=32&&c<127)?String.fromCharCode(c):".";}
+    // escape the ASCII column: raw bytes like "<s" would otherwise parse as HTML tags (strikethrough etc.)
+    rows[i]=`<span class="off">0x${o.toString(16).padStart(5,"0").toUpperCase()}</span>  ${hx} ${esc(as)}`;
+  }
+  pre.innerHTML=rows.join("\n");
+  const go=()=>{const off=Math.max(0,Math.min(buf.length-1,parseInt(($("#hexoff").value||"0").replace(/^0x/i,""),16)||0));
+    const lh=pre.scrollHeight/rows.length; pre.scrollTop=Math.max(0,Math.floor(off/16)*lh-4);};
+  $("#hexgo").onclick=go;
+  $("#hexoff") && ($("#hexoff").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go();}});
+}
+
+/* ================= STAGE 1 ================= */
+// conservative, rule-based; edits named maps per codeblock, bounded. Preview-first.
+const S1=[
+ {match:/drivers? wish|FFBgr|FBgr|IQ limiter|injection quantity limit/i, pct:12, cap:"mg/stroke", note:"driver-wish / IQ limiter (requested fuel) +12%"},
+ {match:/boost (pressure )?target|LDRXN|boost target/i, add:150, unit:"mbar", note:"boost target +150 mbar (bounded)"},
+ {match:/smoke|limiter.*air|air.*limit|LDLIMIT/i, pct:10, note:"smoke/air limiter +10% (let the extra fuel through)"},
+];
+function renderStage1(){const v=$("#v-stage1");
+  if(!buf){v.innerHTML='<div class="card"><h3>Stage 1</h3><div class="note">Open a file first.</div></div>';return;}
+  const cb=+($("#cbSel").value||cbList()[0]);
+  const targets=[];
+  S1.forEach(rule=>{activeDefs.filter(d=>d.cb===cb&&d.a!=null&&rule.match.test(d.n)).forEach(d=>targets.push({d,rule}));});
+  v.innerHTML=`<div class="card"><h3>Auto Stage 1 — conservative base</h3>
+    <div class="note danger">Not a dyno tune. A safe starting point; always bench/log before trusting it. Applies to <b>Codeblock ${cb}</b> (change in Maps tab).</div>
+    <div class="row"><label>Driver-wish / IQ</label><input id="s1iq" type="number" value="12" style="width:70px"> % </div>
+    <div class="row"><label>Boost target</label><input id="s1boost" type="number" value="150" style="width:70px"> mbar</div>
+    <div class="row"><label>Smoke / air limiter</label><input id="s1smoke" type="number" value="10" style="width:70px"> %</div>
+    <div class="row"><button id="s1apply" class="primary">Apply to codeblock ${cb}</button>
+      <button id="s1revert">Revert these maps</button></div>
+    <div class="note">Maps it will touch (${targets.length}):</div>
+    <pre class="log">${targets.map(t=>"• "+t.d.n+"  ["+t.rule.note+"]").join("\n")||"(none of the Stage-1 maps were found by name in this file)"}</pre>
+   </div>`;
+  $("#s1apply").onclick=()=>{
+    const iq=+$("#s1iq").value,bo=+$("#s1boost").value,sm=+$("#s1smoke").value;
+    let n=0;
+    targets.forEach(({d,rule})=>{const N=d.c*d.r;for(let i=0;i<N;i++){
+      let cur=real(d,u16(d.a+i*2,d.sg));
+      if(/drivers?|FFBgr|FBgr|IQ|quantity limit/i.test(d.n))cur*=(1+iq/100);
+      else if(/boost/i.test(d.n))cur+=bo;
+      else cur*=(1+sm/100);
+      setU16(d.a+i*2,rawFromReal(d,cur));n++;}});
+    alert("Stage 1 applied: "+n+" cells across "+targets.length+" maps (codeblock "+cb+").\nRe-seal or disable checksums before flashing.");
+  };
+  $("#s1revert").onclick=()=>{targets.forEach(({d})=>{const N=d.c*d.r;for(let i=0;i<N;i++){buf[d.a+i*2]=orig[d.a+i*2];buf[d.a+i*2+1]=orig[d.a+i*2+1];}});alert("Reverted Stage-1 maps.");};
+}
+
+/* ================= MULTIMAP (VIN-FREE) ================= */
+// Clean VIN-free switch routine (152 B). This is the exact routine vagsuite installs,
+// but with the VIN subroutine, the entry jump over it, the CALLR that invoked it, and the
+// JB F1.3 VIN gate all REMOVED (not NOP'd) and the three crossing jump offsets recomputed.
+// Disassembly-verified. Behaviour: on key-on load saved map from RAM 0xE5CE; clutch+SET
+// edge-latch steps DPP0/DPP1 through the banks (34/35 -> 38/39 -> 3C/3D); tacho shows the
+// map; save map to 0xE5CE; replay the 2 displaced hook instructions; RETS.
+const STUB_HEX=("F3F2CEE5F3F41DC39AF22600F3F423C39AF202002FF10D219AF11F202EF1E7F42800F7F4CFE5"+
+  "460034002D09460038002D0CD130E6003400E60135000D0CD130E6003800E60139000D06D130E600"+
+  "3C00E6013D000D000D012EF1F3F4CFE52D172941F7F4CFE59AF10330E6F4007D0D0F460038002D06"+
+  "46003C002D06E6F4401F0D06E6F4A00F0D03E6F4E02E0D00F7F2CEE50804F094DB00");
+const STUB_LEN=STUB_HEX.length/2;          // 152
+// tacho immediate offsets inside the clean stub: DPP34 @0x7E, DPP38 @0x84, DPP3C @0x8A
+const TACHO={34:0x7E,38:0x84,0x3C:0x8A,"3C":0x8A};
+// Switch-input presets. The routine's first 0x26 (38) bytes select the input source; the rest
+// of the stub (bank-step dispatch, tacho, save, displaced-hook tail) is byte-identical across
+// inputs. Both presets verified byte-for-byte from real multimaps: clutch_set = captured default
+// (= STUB_HEX head); brake_accel extracted from brakeaccelerator.bin (accel analog vs 0x2710 + brake bit).
+const MM_PREAMBLE_LEN=38;
+const MM_INPUT_PRESETS={
+  clutch_set:{label:"Clutch + cruise SET (default)",hex:"F3F2CEE5F3F41DC39AF22600F3F423C39AF202002FF10D219AF11F202EF1E7F42800F7F4CFE5"},
+  brake_accel:{label:"Brake + accelerator",hex:"9AF22A00F2F2F2C346F210278D022FF10D249AF122202EF1BBBFE7F42800F7F4CFE58AF11A30"}
+};
+let mmInputSel="clutch_set";
+function stubBytes(inputKey){
+  const a=new Uint8Array(STUB_LEN);
+  for(let i=0;i<STUB_LEN;i++)a[i]=parseInt(STUB_HEX.substr(i*2,2),16);
+  const pre=MM_INPUT_PRESETS[inputKey]||MM_INPUT_PRESETS.clutch_set;
+  for(let i=0;i<MM_PREAMBLE_LEN;i++)a[i]=parseInt(pre.hex.substr(i*2,2),16);
+  return a;
+}
+// ---- PERSISTENT routine (save active map across key-off, EEPROM slot 0x20) ----
+// Byte-exact extraction of a REAL, bench-tested multimap from a working car ECU
+// (sw 1037366500 / 038906019KC). 676 B. Behaviour: on key-on applies the saved map
+// (PMAP, RAM mirror 0xC820, restored from EEPROM at boot); clutch+SET steps maps;
+// clutch+CANCEL toggles tacho display RPM/BOOST/IAT; on exit writes the active map to
+// EEPROM slot 0x20 via the ECU's own EE_WRITE (CALLS 0x9036A) so it SURVIVES key-off;
+// replays the 2 displaced hook instructions (08 04 F0 94) then RETS. Fully relocatable
+// (no absolute self-references); only external dependency is EE_WRITE @ 0x9036A.
+const PERSIST_HEX="E6F1FFFF42F124C83D05E001F6F124C8F6F126C8E00142F124C82D1CECF0ECF2ECF3ECF5ECF6E6F30080E6070800F2F124C8F051E6F22000DA096A0306F200C8B9A2E001F6F124C8FCF6FCF5FCF3FCF2FCF0007FF3F226C88AF17D00F3F240C957F2DA0047F28D003D75F3F241C957F2DA0047F28C003D6EF3F242C957F2DA0047F28D003D67F3F243C957F2DA0047F280003D60F3F244C957F2DA0047F280003D59F3F245C957F2DA0047F280003D52F3F246C957F2DA0047F2E9003D4BF3F247C957F2DA0047F298003D44F3F248C957F2DA0047F280003D3DF3F249C957F2DA0047F2EE003D36F3F24AC957F2DA0047F29F003D2FF3F24BC957F2DA0047F2E9003D28F3F24CC957F2DA0047F2EA003D21F3F24DC957F2DA0047F2ED003D1AF3F24EC957F2DA0047F2EE003D13F3F24FC957F2DA0047F2E9003D0CF3F250C957F2DA0047F2E3003D05E112F7F226C80D1C0D5D0D2AF3F26EC39AF15800F3F274C39AF10400E112F7F220CB0D50F3F220CB2D4DE102F7F220CBF3F221CB3D24E7F2FF00F7F221CB0D42F3F220C849212D0549222D0B49232D100DDDE6003400E6013500E60236000DD60D79E6003800E6013900E6023A000DCEE6003C00E6013D00E6023E000DC7460034002D0D460038002D14E112F7F224C8E6003400E6013500E60236000D13E122F7F224C8E6003800E6013900E6023A000D09E132F7F224C8E6003C00E6013D00E6023E00F3F221CB2D122921F7F221CB460034003D03E6F4A00F0D3C460038003D03E6F4401F0D36E6F4E02E0D33F3F26EC39AF12900F3F277C39AF10400E112F7F222CB0D21F3F222CB2D1EE102F7F222CBF3F223CB0921F7F223CB49232D100D13F2F436C05C240D15C2F111CBE6F94B000B19F2F40EFE26F4C0125C240D0AE102F7F223CB0D06F3F223CB49212DE949222DEB0804F094DB00";
+const PERSIST_LEN=PERSIST_HEX.length/2; // 676
+// Safety gate: only install the persistent routine when the ECU's EE_WRITE really lives
+// at 0x9036A on THIS base (the routine's one baked-in external address). Stock code calls
+// it many times; count exact CALLS EE_WRITE (DA 09 6A 03) in the code region. On other
+// bases (e.g. 1037360xxx, EE_WRITE elsewhere) this is ~0, so persistence stays disabled.
+function eeWriteSites(){let n=0;for(let o=0x8000;o<0x40000;o++){if(buf[o]===0xDA&&buf[o+1]===0x09&&buf[o+2]===0x6A&&buf[o+3]===0x03)n++;}return n;}
+function persistAvailable(){return findHook()>=0 && eeWriteSites()>=3 && findFree(PERSIST_LEN)>=0;}
+// ---- SIMPLE / LIGHT routine (366xxx-native, VIN-free, no EEPROM, no gauge) ----
+// Byte-exact 152 B clutch+SET switch routine with the tacho map indicator, extracted from a
+// real 1037366500 multimap. Self-contained (no external calls, no absolute self-refs =
+// relocatable); uses the 366xxx-native scratch (LSET 0xCB20 / WIN 0xCB21) and DPP banks
+// 34/38/3C. No persistence (map reverts to boot bank at key-off) and no boost/IAT toggle.
+// Routine itself is VIN-free (no VIN gate, no 0xC940 ref); the source file's VIN lock lives
+// elsewhere and is NOT reproduced here. Tacho window shows 4000/8000/12000 = map 1/2/3.
+const MM_LIGHT_HEX="F3F26EC39AF13000F3F274C39AF10400E112F7F220CB0D28F3F220CB2D25E102F7F220CBF3F221CB3D05E7F2FF00F7F221CB0D1A460034002D0A460038002D0EE6003400E6013500E60236000D0DE6003800E6013900E6023A000D06E6003C00E6013D00E6023E00F3F221CB2D122921F7F221CB460034003D03E6F4A00F0D09460038003D03E6F4401F0D03E6F4E02E0D000804F094DB00";
+const MM_LIGHT_LEN=MM_LIGHT_HEX.length/2; // 152
+function lightAvailable(){return findHook()>=0 && eeWriteSites()>=3 && findFree(MM_LIGHT_LEN)>=0;}
+let mmTypeSel=null; // "standard" | "simple" | "persistent"; default chosen per file in render
+// hook signature: 08 04 F0 94 F7 F8 ?? ?? F0 49 BC 84  (cluster bytes wildcarded)
+function findHook(){const sig=[0x08,0x04,0xF0,0x94,0xF7,0xF8,-1,-1,0xF0,0x49,0xBC,0x84];
+  for(let o=0x8000;o<0x78000;o++){let ok=true;for(let k=0;k<sig.length;k++){if(sig[k]>=0&&buf[o+k]!==sig[k]){ok=false;break;}}if(ok)return o;}return -1;}
+function findFree(size){let run=0,start=-1;for(let o=0x8000;o<0x80000;o++){if(buf[o]===0xC3){if(run===0)start=o;run++;if(run>=size)return start;}else run=0;}return -1;}
+// The three physical dataset banks the multimap selects via DPP 34/38/3C (file offsets,
+// 0xC000 each). Confirmed on DF (360018/360447) and 366xxx: all three are dense parallel
+// variant banks; on V2 (019CC/CJ) they are mostly-0xC3 gap and NOT a bank set.
+function bankInfo(){
+  const B=(window.EDC_CKSUM&&EDC_CKSUM.BANKS)||[{cb:2,dpp:0x34,off:0x50000},{cb:3,dpp:0x38,off:0x60000},{cb:1,dpp:0x3C,off:0x70000}];
+  const LEN=(window.EDC_CKSUM&&EDC_CKSUM.BANKLEN)||0xC000;
+  const VAR={0x34:"manual",0x38:"4x4",0x3C:"automatic"}; // skill inference — confirm per car
+  const info=B.map(b=>{let c3=0,ff=0;for(let i=0;i<LEN;i++){const x=buf[b.off+i];if(x===0xC3)c3++;else if(x===0xFF)ff++;}
+    const pc3=100*c3/LEN,pff=100*ff/LEN;const empty=(pc3+pff)>=90;const dense=pc3<50&&pff<50;
+    return {cb:b.cb,dpp:b.dpp,off:b.off,len:LEN,pc3,pff,empty,dense,variant:VAR[b.dpp]||"?"};});
+  const other=info.filter(x=>!x.empty&&!x.dense).length; // sparse/gap => not a DPP bank file (V2)
+  const structured = info.filter(x=>x.dense).length>=1 && other===0;
+  return {info,structured,LEN};
+}
+function bankSim(a,b,len){let s=0;for(let i=0;i<len;i++)if(buf[a+i]===buf[b+i])s++;return 100*s/len;}
+const VAR_NAMES={0x34:"manual",0x38:"4x4",0x3C:"automatic"}; // skill inference — confirm per car
+// Clone the codeblock inferred as gearbox variant `dpp` over the other two slots, so all
+// three maps the multimap switches are the SAME variant. Returns {ok,msg,src,tgts}.
+function unifyVariant(dpp){
+  const bi=bankInfo();
+  if(!bi.structured){
+    const dense=bi.info.filter(x=>x.dense), gap=bi.info.filter(x=>!x.dense&&!x.empty);
+    let why="This file isn't three parallel DPP 34/38/3C datasets, so there's nothing to clone across — copy skipped, your calibration is left untouched.";
+    if(dense.length<=1 && gap.length>=1)
+      why="Single-dataset file (V2 / 1037354-style): only cb"+(dense[0]?dense[0].cb:"?")+" holds a full dataset; the other DPP banks are mostly empty/gap, not alternate gearbox variants. Those regions overlap real, checksummed calibration here, so cloning would corrupt the file — correctly skipped. Edit maps directly / Stage 1 instead.";
+    return {ok:false,msg:why};
+  }
+  const srcB=bi.info.find(b=>b.dpp===dpp);
+  if(!srcB || !srcB.dense) return {ok:false,msg:"The codeblock inferred as "+(VAR_NAMES[dpp]||"?")+" (DPP 0x"+dpp.toString(16).toUpperCase()+") is empty on this file — pick a variant whose bank is populated, or confirm the mapping. Copy skipped."};
+  const tgts=bi.info.filter(b=>b.off!==srcB.off);
+  for(const t of tgts)for(let i=0;i<bi.LEN;i++)buf[t.off+i]=buf[srcB.off+i];
+  return {ok:true,src:srcB,tgts,msg:"Codeblock copy: cloned cb"+srcB.cb+" (DPP 0x"+dpp.toString(16).toUpperCase()+", inferred "+srcB.variant+") over "+tgts.map(t=>"cb"+t.cb).join(", ")+" — all three maps are now this variant."};
+}
+function hasMM(){return findHook()>=0 && buf[findHook()]===0x08 && false;} // detect via hook bytes changed below
+function hookPatched(h){return buf[h]===0xDA;} // CALLS placed
+function renderMultimap(){const v=$("#v-multimap");
+  if(!buf){v.innerHTML='<div class="card"><h3>Multimap</h3><div class="note">Open a file first.</div></div>';return;}
+  const hook=findHook();
+  const present = hook>=0 ? false : (findMMByCalls()>=0);
+  const callsAt=findMMByCalls();
+  if(!mmTypeSel || (mmTypeSel==="simple"&&!lightAvailable()) || (mmTypeSel==="persistent"&&!persistAvailable())) mmTypeSel=lightAvailable()?"simple":"standard";
+  const curType=mmTypeSel;
+  const banks=[{cb:2,dpp:"34/35"},{cb:3,dpp:"38/39"},{cb:1,dpp:"3C/3D"}];
+  const bk=bankInfo();
+  const vOrder=[[0x34,"manual","cb2"],[0x3C,"automatic","cb1"],[0x38,"4x4","cb3"]];
+  let vDefaulted=false;
+  const vOpts=vOrder.map(([dpp,nm,cb])=>{const b=bk.info.find(x=>x.dpp===dpp);const pop=!!(b&&b.dense);
+    const selAttr=(pop&&!vDefaulted)?(vDefaulted=true,"selected"):"";
+    return `<option value="0x${dpp.toString(16).toUpperCase()}" ${pop?"":"disabled"} ${selAttr}>${nm} (${cb} / DPP 0x${dpp.toString(16).toUpperCase()})${pop?"":" — empty"}</option>`;}).join("");
+  v.innerHTML=`<div class="card" style="max-width:820px"><h3>Multimap — three tunes, switched from the seat <span class="tag ok">VIN-free</span></h3>
+   <div class="row"><label>ECU</label> EDC15P (C167, DPP banking)</div>
+   <div class="row"><label>Codeblock banks</label> ${banks.map(b=>"cb"+b.cb+" (DPP "+b.dpp+")").join(" → ")}</div>
+   <div class="row"><label>Hook site (tacho routine)</label> ${
+       hook>=0 ? ("<b>0x"+(hook+FLASH).toString(16).toUpperCase()+"</b> (CPU) — detected by instruction shape")
+     : callsAt>=0 ? ("<b>0x"+(callsAt+FLASH).toString(16).toUpperCase()+"</b> (CPU) — <span class=\"tag ok\">multimap installed</span> (CALLS in place; Remove to re-apply)")
+     : '<span class="tag bad">not found</span>'}</div>
+   <div class="row"><label>Free space for stub</label> ${(()=>{const f=findFree(STUB_LEN);return f>=0?("0x"+(f+FLASH).toString(16).toUpperCase()+" ("+STUB_LEN+" B of 0xC3 fill)"):"<span class='tag bad'>none</span>";})()}</div>
+   <div class="row"><label>Routine</label>
+     <select id="mmType">
+       <option value="standard" ${curType==="standard"?"selected":""}>Standard — switch + tacho indicator (RAM, any base)</option>
+       ${lightAvailable()?`<option value="simple" ${curType==="simple"?"selected":""}>Simple clean — switch + tacho indicator (366xxx-native, no EEPROM)</option>`:""}
+       ${persistAvailable()?`<option value="persistent" ${curType==="persistent"?"selected":""}>Persistent — remembers map across key-off (366xxx)</option>`:""}
+     </select></div>
+   <div class="row" id="mmGaugeRow" style="${curType==="persistent"?"":"display:none"}"><label>Gauge toggle</label>
+     <label style="font-weight:400;cursor:pointer"><input type="checkbox" id="mmGauge" checked> clutch+cruise-CANCEL cycles tacho RPM / BOOST / IAT</label>
+     <div class="note" style="margin-top:4px">Only in the Persistent routine. Unchecked = one-byte retarget (routine off 0x212, <code>2D 12</code>→<code>2D 45</code>) makes the gauge-override block unreachable, so the tacho always shows RPM and cruise-CANCEL behaves normally. Everything else stays byte-identical to the tested routine.</div></div>
+   <div class="note" id="mmTypeNote" style="margin-top:4px">${
+       curType==="persistent" ? ("Byte-exact, bench-tested 676 B routine (EE_WRITE 0x9036A confirmed, "+eeWriteSites()+" stock call sites). Active map saved to EEPROM slot 0x20 on key-off, restored on key-on. Switch-input / tacho fields below don't apply.")
+     : curType==="simple" ? "Byte-exact 152 B 366xxx-native routine, VIN-free. Clutch+SET steps maps, tacho briefly shows which map (4000/8000/12000). No EEPROM write — map reverts to the boot bank at key-off. Switch-input / tacho fields below don't apply."
+     : ("152 B stub, works on any base with the hook. Clutch+SET (or chosen input) steps maps; saves the active map to RAM (0x E5CE) so it holds while running but resets at key-off."+(lightAvailable()?" On this 366xxx file the Simple clean option is the base-native equivalent.":""))
+   }</div>
+   <hr style="border-color:var(--line)">
+   <div class="row"><label>Switch inputs</label>
+     <select id="mmInput">${Object.entries(MM_INPUT_PRESETS).map(([k,v])=>`<option value="${k}" ${k===mmInputSel?"selected":""}>${v.label}</option>`).join("")}</select>
+     <span class="pill">applied on install</span></div>
+   <div class="row"><label>Tacho rpm per bank</label>
+     DPP34 <input id="t34" value="8000" style="width:62px"> · DPP38 <input id="t38" value="4000" style="width:62px"> · DPP3C <input id="t3c" value="12000" style="width:62px"></div>
+   ${bk.structured?`<div class="row" id="mmUnifyRow"><label>Gearbox variant</label>
+     <label style="font-weight:400;cursor:pointer"><input type="checkbox" id="mmUnify"> copy one codeblock to all 3 maps</label>
+     <select id="mmVariant">${vOpts}</select>
+     <button id="mmCopyNow">Copy now</button></div>
+   <div class="note" style="margin-top:0">Clones the chosen variant's whole codeblock over the other two so all three maps are the <b>same</b> variant — required so an <b>automatic / 4x4</b> car can't land on a mismatched map (which faults). Ticked, the copy runs when you Apply; <b>Copy now</b> runs it immediately (e.g. when the multimap is already installed). Variant↔bank is inferred (0x34 manual · 0x38 4x4 · 0x3C automatic); confirm it matches the car — the Codeblocks table below shows which banks are populated. Re-seal checksums after.</div>`:""}
+   <div class="row">
+     <button id="mmApply" class="primary" ${hook<0?"disabled":""}>Apply multimap</button>
+     <button id="mmRemove" ${callsAt<0?"disabled":""}>Remove multimap</button>
+     <span class="tag warn">bench-test before road use</span></div>
+   <hr style="border-color:var(--line)">
+   <div id="cbPanel"></div>
+   <pre class="log" id="mmLog">${present?"A multimap appears to be installed (hook → CALLS at 0x"+(callsAt+FLASH).toString(16).toUpperCase()+").":"No multimap installed."}</pre>
+  </div>`;
+  const log=m=>{$("#mmLog").textContent+="\n"+m;};
+  $("#mmInput") && ($("#mmInput").onchange=e=>{mmInputSel=e.target.value;});
+  if($("#mmType")){
+    const syncType=()=>{const t=$("#mmType").value;
+      ["#mmInput","#t34","#t38","#t3c"].forEach(s=>{if($(s))$(s).disabled=(t!=="standard");});
+      if($("#mmGaugeRow"))$("#mmGaugeRow").style.display=(t==="persistent")?"":"none";
+    };
+    $("#mmType").onchange=()=>{mmTypeSel=$("#mmType").value;syncType();};
+    syncType();
+  }
+  // standalone codeblock copy (works even when the multimap is already installed)
+  $("#mmCopyNow") && ($("#mmCopyNow").onclick=()=>{
+    const r=unifyVariant(parseInt($("#mmVariant").value,16));
+    if(!r.ok){alert(r.msg);return;}
+    log(r.msg); log("Re-seal checksums (Checksum tab) before flashing, then bench-test.");
+    alert(r.msg+"\nRe-seal checksums before flashing.");
+    renderBanks(); if(curDef)renderEditor(); updateFlashBadge();
+  });
+  $("#mmApply") && ($("#mmApply").onclick=()=>{
+    const h=findHook(); if(h<0){alert("Hook site not found.");return;}
+    // optional: clone the selected gearbox variant's codeblock over all 3 slots first
+    if($("#mmUnify") && $("#mmUnify").checked){
+      const r=unifyVariant(parseInt($("#mmVariant").value,16));
+      if(!r.ok){alert(r.msg+"\nMultimap not applied.");return;}
+      log(r.msg);
+    }
+    const type=$("#mmType")?$("#mmType").value:"standard";
+    // --- PERSISTENT: byte-exact tested 676 B save-on-exit routine ---
+    if(type==="persistent"){
+      if(!persistAvailable()){alert("Persistent routine not available for this file (EE_WRITE 0x9036A not confirmed, or no 676 B free 0xC3 region).");return;}
+      const pfree=findFree(PERSIST_LEN); if(pfree<0){alert("No free region ("+PERSIST_LEN+" B of 0xC3 fill) found.");return;}
+      const cpuP=pfree+FLASH;
+      for(let i=0;i<PERSIST_LEN;i++)buf[pfree+i]=parseInt(PERSIST_HEX.substr(i*2,2),16);
+      // Gauge toggle OFF = one-byte retarget of the display-block entry (routine off 0x212,
+      // JMPR Z 2D 12 -> 2D 45) so it jumps to the RETS/replay instead of 0x238. Block goes
+      // unreachable (DISP stays 0 = RPM), everything else byte-identical. Verified against the
+      // tested routine's disassembly (single predecessor of 0x238).
+      let gaugeNote="clutch+cruise-CANCEL toggles tacho RPM/BOOST/IAT";
+      if($("#mmGauge") && !$("#mmGauge").checked){
+        if(buf[pfree+0x212]===0x2D && buf[pfree+0x213]===0x12){ buf[pfree+0x213]=0x45; gaugeNote="gauge toggle OFF (tacho stays RPM; cruise-CANCEL normal)"; }
+        else { alert("Gauge-off patch anchor mismatch — installed with gauge toggle ON for safety."); }
+      }
+      const segP=(cpuP>>16)&0xff, offP=cpuP&0xffff;
+      buf[h]=0xDA;buf[h+1]=segP;buf[h+2]=offP&0xff;buf[h+3]=(offP>>8)&0xff;
+      log("Installed PERSISTENT multimap (byte-exact, bench-tested 1037366xxx): routine @ 0x"+cpuP.toString(16).toUpperCase()+" ("+PERSIST_LEN+" B), hook CALLS at 0x"+(h+FLASH).toString(16).toUpperCase()+".");
+      log("Active map saved to EEPROM slot 0x20 (EE_WRITE 0x9036A) on key-off, restored on key-on. Clutch+SET steps maps; "+gaugeNote+". Tacho window 4000/8000/12000.");
+      log("Now set each codeblock's power level in Maps, then DISABLE or re-seal checksums, then BENCH TEST (confirm it boots on the LAST-USED map across a key cycle).");
+      renderMultimap();return;
+    }
+    // --- SIMPLE clean: byte-exact 152 B 366xxx-native routine (VIN-free, no EEPROM, no gauge) ---
+    if(type==="simple"){
+      if(!lightAvailable()){alert("Simple clean routine not available (needs a 366xxx base + 152 B free 0xC3 region).");return;}
+      const lfree=findFree(MM_LIGHT_LEN); if(lfree<0){alert("No free region ("+MM_LIGHT_LEN+" B of 0xC3 fill) found.");return;}
+      const cpuL=lfree+FLASH;
+      for(let i=0;i<MM_LIGHT_LEN;i++)buf[lfree+i]=parseInt(MM_LIGHT_HEX.substr(i*2,2),16);
+      const segL=(cpuL>>16)&0xff, offL=cpuL&0xffff;
+      buf[h]=0xDA;buf[h+1]=segL;buf[h+2]=offL&0xff;buf[h+3]=(offL>>8)&0xff;
+      log("Installed SIMPLE clean multimap (byte-exact 152 B, 366xxx-native, VIN-free): routine @ 0x"+cpuL.toString(16).toUpperCase()+", hook CALLS at 0x"+(h+FLASH).toString(16).toUpperCase()+".");
+      log("Clutch+SET steps maps; tacho briefly shows the map (4000/8000/12000). No key-off memory. Now set power in Maps, re-seal or delete checksum, then BENCH TEST.");
+      renderMultimap();return;
+    }
+    // --- STANDARD stub (any base, RAM save) ---
+    const free=findFree(STUB_LEN); if(free<0){alert("No free region ("+STUB_LEN+" B of 0xC3 fill) found.");return;}
+    const stub=stubBytes(mmInputSel);
+    const setW=(off,val)=>{stub[off]=val&0xff;stub[off+1]=(val>>8)&0xff;};
+    setW(TACHO[34],+$("#t34").value); setW(TACHO[38],+$("#t38").value); setW(TACHO["3C"],+$("#t3c").value);
+    // write stub
+    const cpuStub=free+FLASH;
+    for(let i=0;i<STUB_LEN;i++)buf[free+i]=stub[i];
+    // write CALLS seg:off at hook  (DA seg lo hi)
+    const seg=(cpuStub>>16)&0xff, off=cpuStub&0xffff;
+    buf[h]=0xDA;buf[h+1]=seg;buf[h+2]=off&0xff;buf[h+3]=(off>>8)&0xff;
+    log("Installed: stub @ 0x"+cpuStub.toString(16).toUpperCase()+", hook CALLS at 0x"+(h+FLASH).toString(16).toUpperCase()+". Switch input: "+((MM_INPUT_PRESETS[mmInputSel]||{}).label||mmInputSel)+".");
+    log("Now set each codeblock's power level in Maps, then DISABLE or re-seal checksums, then BENCH TEST.");
+    renderMultimap();
+  });
+  $("#mmRemove") && ($("#mmRemove").onclick=()=>{
+    const c=findMMByCalls(); if(c<0)return;
+    // restore displaced bytes 08 04 F0 94 at hook, clear stub region
+    buf[c]=0x08;buf[c+1]=0x04;buf[c+2]=0xF0;buf[c+3]=0x94;
+    alert("Hook restored. (Stub bytes left as 0xC3-equivalent / harmless; re-seal checksums.)");
+    renderMultimap();
+  });
+  renderBanks();
+  updateFlashBadge();
+}
+// ---- codeblock / gearbox-variant panel (read-only analysis) ----
+// Shows the three DPP 34/38/3C dataset banks (populated/empty, %C3, inferred variant,
+// pairwise similarity). The actual whole-bank clone is driven from the Apply area above
+// (the "copy one codeblock to all 3 maps" checkbox + variant selector, via unifyVariant()).
+function renderBanks(){
+  const host=$("#cbPanel"); if(!host)return;
+  const {info,structured,LEN}=bankInfo();
+  const log=m=>{if($("#mmLog"))$("#mmLog").textContent+="\n"+m;};
+  const addr=b=>"0x"+(b.off+FLASH).toString(16).toUpperCase();
+  const rows=info.map(b=>`<tr><td style="padding:2px 12px 2px 0">cb${b.cb} · DPP 0x${b.dpp.toString(16).toUpperCase()} · ${addr(b)}</td>`
+    +`<td style="padding:2px 12px 2px 0">${b.empty?'<span class="tag">empty</span>':(b.dense?'<span class="tag ok">populated</span>':'<span class="tag warn">sparse / gap</span>')}</td>`
+    +`<td style="padding:2px 12px 2px 0">${b.pc3.toFixed(0)}% C3</td>`
+    +`<td style="padding:2px 0">${b.dense?("inferred "+b.variant):"—"}</td></tr>`).join("");
+  const table=`<table style="border-collapse:collapse;font-size:12px;margin:6px 0">${rows}</table>`;
+  const dense=info.filter(b=>b.dense);
+  let simNote="";
+  if(dense.length>=2){const pairs=[];for(let i=0;i<dense.length;i++)for(let j=i+1;j<dense.length;j++)pairs.push(`cb${dense[i].cb}/cb${dense[j].cb} ${bankSim(dense[i].off,dense[j].off,LEN).toFixed(1)}%`);
+    simNote=`<div class="note">Identical between banks: ${pairs.join(" · ")}. &lt;100% = the banks are different gearbox variants.</div>`;}
+  if(!structured){
+    host.innerHTML=`<div class="row"><label>Codeblocks</label> <span class="tag warn">not a DPP 34/38/3C bank set</span></div>${table}
+      <div class="note">These three regions don't form the parallel dataset banks the multimap switches (looks like a single-calibration / V2 image). Whole-codeblock cloning applies to DF / 366xxx multi-bank files only.</div>`;
+    return;
+  }
+  const empties=info.filter(b=>b.empty).length;
+  host.innerHTML=`<div class="row"><label>Codeblocks (gearbox variants)</label> ${dense.length} populated${empties?`, ${empties} empty`:""}</div>${table}${simNote}
+   <div class="note">The three parallel dataset banks the multimap switches. To make them one variant, tick <b>copy one codeblock to all 3 maps</b> above and pick the car's gearbox (or use <b>Copy now</b>).</div>`;
+}
+function findMMByCalls(){ // find a CALLS whose displaced slot matches the tacho hook neighbourhood
+  const sig=[0xF7,0xF8,-1,-1,0xF0,0x49,0xBC,0x84]; // bytes right after the hook slot (cluster addr wildcarded)
+  for(let o=0x8000;o<0x78000;o++){let ok=true;for(let k=0;k<sig.length;k++){if(sig[k]>=0&&buf[o+4+k]!==sig[k]){ok=false;break;}}
+    if(ok&&buf[o]===0xDA)return o;}return -1;}
+
+/* ================= CHECKSUM ================= */
+function renderChecksum(){const v=$("#v-checksum");
+  if(!buf){v.innerHTML='<div class="card"><h3>Checksum</h3><div class="note">Open a file first.</div></div>';return;}
+  const CK=window.EDC_CKSUM;
+  // ckLayout is derived once at load() from the ORIGINAL (pre-edit) file, so the
+  // block set matches THIS file's software (DF-family = 8 blocks; V2 = 4 blocks
+  // with a skipped gap). complete=false means the file wasn't sealed on read, so
+  // we can't trust a derived layout and re-seal is withheld (fail-safe).
+  const layout = ckLayout;
+  const blocks = (layout && layout.complete) ? layout.blocks : [];
+  const known = !!(CK && layout && layout.complete);
+  const bad = known ? CK.verify(buf, blocks) : [];
+  const sealed = known && bad.length===0;
+  const variant = blocks.some(b=>b.skips && b.skips.length) ? "Edc15pV41V2" : "Edc15pV41";
+  // A file that arrived with a stale/broken block: its layout is adopted from the family its
+  // OWN surviving valid checksums identify, so re-seal can repair the broken block(s).
+  const canon = known && layout.source==="canonical";
+  const brokenEnds = (layout && layout.broken) || [];
+  // checksum verify branch: CMPB Rb8,#0xD1 ; JMPR cc_EQ  => 47 F8 D1 00 2D
+  // 0xD1 is the "checksum OK" magic (set only on a good checksum), so this 5-byte
+  // signature uniquely identifies THE verify branch — no false hits across the image.
+  const findVerify=val=>{const r=[];for(let o=0;o<buf.length-5;o++){if(buf[o]===0x47&&buf[o+1]===0xF8&&buf[o+2]===0xD1&&buf[o+3]===0x00&&buf[o+4]===val)r.push(o+4);}return r;};
+  const branches=findVerify(0x2D);   // active verify branch(es)
+  const disabled=branches.length===0 && findVerify(0x0D).length>0;
+  const statusTag = !CK ? '<span class="tag">engine not loaded</span>'
+    : !known ? '<span class="tag warn">layout not determined — file not sealed on read</span>'
+    : sealed ? `<span class="tag ok">all ${blocks.length} blocks valid</span>`
+    : `<span class="tag bad">${bad.length} of ${blocks.length} block(s) invalid</span>`;
+  v.innerHTML=`<div class="card" style="max-width:820px"><h3>Checksums ${known?`<span class="tag ok">${variant}</span>`:""}</h3>
+   <div class="row"><label>Stored checksum status</label> ${statusTag}</div>
+   <div class="row"><button id="csReseal" class="primary" ${(known && !sealed)?"":"disabled"}>Re-seal checksums</button>
+     <button id="csVerify">Re-check</button>
+     <span class="tag warn">do this after editing maps, before an OBD flash</span></div>
+   ${canon?`<div class="note danger">Arrived with a stale / broken checksum. Layout adopted from the <b>${variant}</b> family (identified by this file's surviving valid blocks); <b>Re-seal</b> will repair the broken block(s): ${brokenEnds.map(e=>"0x"+e.toString(16).toUpperCase()).join(", ")}. Verify the result before an OBD flash.</div>`:""}
+   <pre class="log" id="csLog">${known?csBlockReport(blocks,bad):"This file's checksums weren't valid on read and the family can't be identified from the few blocks that still validate, so the exact block layout can't be adopted safely (re-seal would risk a wrong layout). Re-seal is withheld — seal it in a tool that already handles this software, or use Delete checksum for bench writing."}</pre>
+   <hr style="border-color:var(--line)">
+   <div class="row"><label>Delete checksum (bypass verify)</label>
+     ${branches.length?('<span class="tag">active</span> verify at '+branches.map(b=>"0x"+(b+FLASH).toString(16).toUpperCase()).join(", ")):(disabled?'<span class="tag warn">deleted (verify bypassed)</span>':'<span class="tag">verify not located</span>')}</div>
+   <div class="row"><button id="csDelete" ${branches.length?"":"disabled"}>Delete checksum</button>
+     <button id="csEnable" ${disabled?"":"disabled"}>Restore verify</button>
+     <span class="pill">forces the ECU's check to always pass (2D→0D)</span></div>
+   <div class="note"><b>Re-seal</b> recomputes this file's nested Edc15pV41 checksums — the exact block layout is read from the file's own valid checksums at open (DF-family uses 8 blocks; the V2 software uses 4, skipping an all-0xC3 gap), or, if it arrived with a stale block, adopted from the family those surviving valid blocks identify — and writes them in place, for a normal OBD flash that verifies. <b>Delete checksum</b> instead patches the ECU's own verify branch (<code>CMPB&nbsp;Rb8,#0xD1 ; JMPR&nbsp;cc_EQ</code> → unconditional) so it ignores the checksum entirely — handy for bench / boot-mode writing. Use one or the other. Always bench-test before road use.</div>
+  </div>`;
+  $("#csReseal")&&($("#csReseal").onclick=()=>{const n=CK.reseal(buf,blocks);alert("Re-sealed: "+n+" checksum block(s) rewritten"+(canon?" (including the block(s) that were broken on arrival)":"")+". All "+blocks.length+" blocks now valid.");renderChecksum();});
+  $("#csVerify")&&($("#csVerify").onclick=()=>renderChecksum());
+  $("#csDelete")&&($("#csDelete").onclick=()=>{branches.forEach(b=>buf[b]=0x0D);alert("Checksum deleted: ECU verify branch at "+branches.map(b=>"0x"+(b+FLASH).toString(16).toUpperCase()).join(", ")+" forced to always-pass. Bench-test before flashing.");renderChecksum();});
+  $("#csEnable")&&($("#csEnable").onclick=()=>{findVerify(0x0D).forEach(b=>buf[b]=0x2D);alert("Checksum verify restored.");renderChecksum();});
+  updateFlashBadge();
+}
+function csBlockReport(blocks,bad){const badEnds=new Set(bad.map(b=>b.end));
+  return blocks.map(b=>{const ok=!badEnds.has(b.end);const sk=b.skips&&b.skips.length?" skip "+b.skips.map(s=>"0x"+s[0].toString(16)+"-0x"+s[1].toString(16)).join(","):"";
+    return `[0x10000 .. 0x${b.end.toString(16).toUpperCase()})${sk}  store@0x${(b.end-4).toString(16).toUpperCase()}  ${ok?"OK":"NEEDS RESEAL"}`;}).join("\n");}
+
+/* ---------- DTC disable ---------- */
+// Baked, byte-exact replay of vagsuite's fault-code disable edits, keyed by the
+// file's software number. Each code lists one or more records; a record is
+// [fileOffset, [origBytes], [disabledBytes]]. Disabling writes disabledBytes to
+// every record (the fault structure is duplicated once per codeblock copy), then
+// we re-seal the checksums. Validated against vagsuite output (0-byte diff).
+function dtcRecState(rec){ // 'dis' | 'en' | 'other'  — compares current buf to the record's byte patterns
+  const off=rec[0],o=rec[1],d=rec[2]; let md=true,mo=true;
+  for(let i=0;i<d.length;i++){ if(buf[off+i]!==d[i])md=false; if(buf[off+i]!==o[i])mo=false; }
+  return md?'dis':(mo?'en':'other');
+}
+function dtcIsDisabled(c){ return c.recs.length>0 && c.recs.every(r=>dtcRecState(r)==='dis'); }
+// Build the DTC model for the loaded file: baked per-software patches when we
+// have them (byte-exact), otherwise the GENERIC value-located disabler, which
+// works on any EDC15P file via the software-independent master value table.
+// Returns {generic, part, car, codes:[[code,c]]} where each c = {int,desc,recs,
+// conf,hasDup,copies}; recs = [[fileOffset,[origBytes],[disBytes]], ...].
+function dtcModel(){
+  const sw = DTCP[(lastId&&lastId.soft)||""];
+  if(sw){
+    const codes=Object.entries(sw.codes).map(([k,c])=>[k,Object.assign({conf:"baked"},c)]);
+    return {generic:false, part:sw.part, car:sw.car, codes};
+  }
+  if(!DTCGEN || !buf) return null;
+  if(!dtcGenCache) dtcGenCache = DTCGEN.discover(orig, DTCMASTER);
+  const codes=[];
+  for(const e of dtcGenCache){
+    if(e.confidence==="discovered" && !dtcShowDisc) continue;
+    codes.push([e.code,{
+      int:e.value, desc:e.desc||"", conf:e.confidence, hasDup:e.hasDup, copies:e.copies,
+      recs:e.sites.map(s=>[s.base, s.orig, s.dis])
+    }]);
+  }
+  return {generic:true, part:(lastId&&lastId.part)||"?", car:(lastId&&lastId.car)||"", codes};
+}
+const DTC_CONF_BADGE={high:'<span class="tag ok">exact</span>',review:'<span class="tag warn">review</span>',discovered:'<span class="tag">found</span>',baked:""};
+// DaVinci "EGR off" set, captured byte-for-byte from DaVinci_EGR_DPF_DTC: it disables these
+// fault records (all codeblock copies) with the standard DTC "off" window — no map/checksum edits.
+// P1402 = EGR Valve Circuit, short to B+ (true EGR). P1162 = Fuel temp sender G81 (DaVinci bundles it).
+const EGR_CODES=['P1402','P1162'];
+const EGR_LABEL={P1402:'EGR Valve Circuit — Short to B+',P1162:'Fuel temp sender G81 (DaVinci EGR-off set)'};
+function renderDtc(){
+  const v=$("#v-dtc"); if(!v) return;
+  if(!buf){ v.innerHTML='<div class="card"><h3>DTC disable</h3><div class="note">Open a file first.</div></div>'; return; }
+  const model=dtcModel();
+  const nDisc = dtcGenCache ? dtcGenCache.filter(e=>e.confidence==="discovered").length : 0;
+  if(!model || !model.codes.length){
+    const have=Object.values(DTCP).map(s=>`${s.part}${s.car?" — "+s.car:""}`).join("<br>")||"none";
+    v.innerHTML=`<div class="card" style="max-width:820px"><h3>DTC disable</h3>
+      <div class="row"><span class="tag warn">no DTC records located</span></div>
+      <div class="note">No DTC fault records were found in <b>${(lastId&&lastId.part)||"?"}</b> (sw ${(lastId&&lastId.soft)||"?"}) via the baked captures or the generic scanner.</div>
+      <div class="note">Baked (byte-exact) coverage:<br>${have}</div>
+      ${(DTCGEN&&nDisc)?`<div class="note">The generic scanner saw ${nDisc} experimental candidate(s). <button id="dtcDiscBtn">Show experimental candidates</button></div>`:""}</div>`;
+    const b=$("#dtcDiscBtn"); if(b) b.onclick=()=>{dtcShowDisc=true;renderDtc();};
+    return;
+  }
+  const codes=model.codes, generic=model.generic;
+  if(dtcPending===null){ dtcPending={}; for(const [k,c] of codes) dtcPending[k]=dtcIsDisabled(c); }
+  // keep pending in sync if the code set changed (e.g. discovered toggled on)
+  for(const [k,c] of codes) if(!(k in dtcPending)) dtcPending[k]=dtcIsDisabled(c);
+  const nOff=codes.filter(([k])=>dtcPending[k]).length;
+  const dirty=codes.some(([k,c])=>dtcPending[k]!==dtcIsDisabled(c));
+  const egrPresent=codes.filter(([k])=>EGR_CODES.includes(k)).map(([k])=>k);
+  const confCol=generic?'<th>Match</th>':'';
+  const rows=codes.map(([k,c])=>{
+    const off=!!dtcPending[k];
+    return `<tr data-f="${(k+' '+c.int+' '+(c.desc||'')).toLowerCase()}"><td style="text-align:left"><b>${k}</b></td><td>${c.int}</td>`
+      +`<td style="text-align:left;min-width:200px">${c.desc||'<span class="dim">—</span>'}</td>`
+      +(generic?`<td style="text-align:center">${DTC_CONF_BADGE[c.conf]||""}${c.copies>1?` <span class="pill">${c.copies}×</span>`:""}</td>`:"")
+      +`<td style="text-align:center"><span class="chip dtctog ${off?'on':''}" data-k="${k}">${off?'disabled':'active'}</span></td></tr>`;
+  }).join("");
+  const head = generic
+    ? `DTC disable <span class="tag">generic</span>${model.part?` <span class="tag ok">${model.part}</span>`:""}`
+    : `DTC disable <span class="tag ok">${model.part}</span>${model.car?` <span class="tag">${model.car}</span>`:""}`;
+  const intro = generic
+    ? `<div class="note">Generic mode — this software isn't in the byte-exact captures, so records are located by value + OBD code and disabled with vagsuite's record rule (<b>exact</b> = matches the validated template; <b>review</b> = ambiguous, verify before trusting; <b>found</b> = scanned from the file, experimental). <b>Validate the result against a vagsuite export with dtc_harness.js before flashing.</b></div>`
+    : `<div class="note">Toggle a fault code, then <b>Apply</b>. Disabling rewrites the fault record in every codeblock copy to vagsuite's exact "off" bytes and re-seals the checksum — validated byte-for-byte against vagsuite.</div>`;
+  v.innerHTML=`<div class="card" style="max-width:860px"><h3>${head}</h3>
+    ${intro}
+    <div class="row"><button id="dtcOff">Disable all</button><button id="dtcOn">Enable all</button>${egrPresent.length?`<button id="dtcEgr" title="Disable DaVinci's EGR-off set: ${egrPresent.join(', ')}">EGR off</button>`:""}
+      ${generic?`<label class="note" style="margin:0 0 0 6px"><input type="checkbox" id="dtcDisc" ${dtcShowDisc?"checked":""}> experimental (${nDisc})</label>`:""}
+      <span class="spacer"></span>
+      <button id="dtcApply" class="primary" ${dirty?"":"disabled"}>Apply (${nOff} off)</button></div>
+    ${codes.length>12?`<div class="row"><input id="dtcFilter" placeholder="filter by code / description…" style="flex:1" value="${dtcFilter.replace(/"/g,'&quot;')}"> <span class="pill" id="dtcCount"></span></div>`:""}
+    <table class="grid" style="width:100%;margin-top:8px"><tr><th style="text-align:left">DTC</th><th>INT</th><th style="text-align:left">Description</th>${confCol}<th>State</th></tr>${rows}</table>
+    <pre class="log" id="dtcLog"></pre>
+    <div class="note danger">Always bench-test before flashing. Disabling a DTC only stops the ECU logging/reacting to that fault — it does not fix the underlying condition.${generic?" In generic mode, confirm the edit against vagsuite for this software first.":""}</div>
+  </div>`;
+  const applyFilter=()=>{const q=(dtcFilter||"").toLowerCase();let shown=0;v.querySelectorAll("table.grid tr[data-f]").forEach(tr=>{const mt=!q||tr.dataset.f.includes(q);tr.style.display=mt?"":"none";if(mt)shown++;});const cc=$("#dtcCount");if(cc)cc.textContent=shown+" / "+codes.length+" codes";};
+  const fi=$("#dtcFilter"); if(fi){ fi.oninput=()=>{dtcFilter=fi.value;applyFilter();}; }
+  applyFilter();
+  v.querySelectorAll(".dtctog").forEach(el=>el.onclick=()=>{ dtcPending[el.dataset.k]=!dtcPending[el.dataset.k]; renderDtc(); });
+  $("#dtcDisc")&&($("#dtcDisc").onchange=e=>{dtcShowDisc=e.target.checked;renderDtc();});
+  $("#dtcOff")&&($("#dtcOff").onclick=()=>{for(const [k] of codes)dtcPending[k]=true;renderDtc();});
+  $("#dtcOn") &&($("#dtcOn").onclick =()=>{for(const [k] of codes)dtcPending[k]=false;renderDtc();});
+  $("#dtcEgr")&&($("#dtcEgr").onclick=()=>{
+    const present=codes.filter(([k])=>EGR_CODES.includes(k)).map(([k])=>k);
+    for(const k of present) dtcPending[k]=true;
+    const miss=EGR_CODES.filter(k=>!present.includes(k));
+    renderDtc();
+    const log=$("#dtcLog");
+    if(log) log.textContent=`EGR off preset (DaVinci set) — selected ${present.map(k=>k+' ('+(EGR_LABEL[k]||'')+')').join('; ')||'(none present)'}.${miss.length?` Not in this file: ${miss.join(', ')}.`:''} Review, then Apply to write + re-seal checksum.`;
+  });
+  $("#dtcApply")&&($("#dtcApply").onclick=()=>{
+    let n=0;
+    for(const [k,c] of codes){ const want=!!dtcPending[k];
+      for(const r of c.recs){ const bytes=want?r[2]:r[1]; for(let i=0;i<bytes.length;i++) buf[r[0]+i]=bytes[i]; }
+      if(want)n++;
+    }
+    let ck;
+    if(window.EDC_CKSUM && ckLayout && ckLayout.complete){ const w=EDC_CKSUM.reseal(buf,ckLayout.blocks); ck=`re-sealed ${w} checksum block(s)`; }
+    else { ck="checksums NOT re-sealed (layout not derivable from this file — use Delete checksum, or re-seal in a tool that handles this software)"; }
+    const msg=`Applied: ${n} DTC(s) disabled, ${codes.length-n} active. ${ck}.`+(generic?" Generic mode — verify against vagsuite.":"");
+    renderDtc();
+    $("#dtcLog").textContent=msg;
+    alert(`DTC changes applied — ${n} disabled. ${ck}.${generic?" Generic mode: validate against vagsuite before flashing.":" Bench-test before flashing."}`);
+  });
+}
+</script>
+</body>
+</html>

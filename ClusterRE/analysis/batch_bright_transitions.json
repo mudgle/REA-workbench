@@ -1,0 +1,4 @@
+[
+ {"case":"auto_to_50","source":"analysis/work/map_32822_10/!New_test.bin","combos":[[32822,5]]},
+ {"case":"50_to_auto","source":"analysis/work/bright_clock_50/!New_test.bin","combos":[[32822,10]]}
+]

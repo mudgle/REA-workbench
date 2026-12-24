@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<body style="margin:0;background:#0b0f15">
+<iframe id="f" src="index.html" style="width:1340px;height:900px;border:0"></iframe>
+<script>
+document.getElementById("f").onload = async function () {
+  var d = this.contentDocument;
+  var bytes = await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
+  var dt = new DataTransfer();
+  dt.items.add(new File([bytes], "test_019DF_1037360018.bin", { type: "application/octet-stream" }));
+  var input = d.getElementById("file");
+  input.files = dt.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  await new Promise(function (r) { setTimeout(r, 1500); });
+  d.querySelector('.tab[data-v="maps"]').click();
+  await new Promise(function (r) { setTimeout(r, 500); });
+  var rows = d.querySelectorAll("#mapList .maprow[data-i]");
+  // pick a named 2D map: Driver wish
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].textContent.indexOf("Driver wish") >= 0) { rows[i].click(); break; }
+  }
+  if (!rows.length) return;
+  if (!d.querySelector("#mapEditor table")) rows[0].click();
+};
+</script>
+</body>

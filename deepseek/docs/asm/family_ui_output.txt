@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body><pre id="o">family: FamilyEDC16Checksumsnot supported for this family — seal ext
+badge: checksums: external
+defs tab: true
+RESULT: PASS</pre>
+<iframe id="f" src="index.html" style="width:1200px;height:800px"></iframe>
+<script>
+const o=[];function log(s){o.push(s);document.getElementById("o").textContent=o.join("\n");}
+document.getElementById("f").onload=async function(){
+  try{
+    const d=this.contentDocument;
+    const big=new Uint8Array(0x100000);
+    big.set(new TextEncoder().encode("EDC16 test image 03G906016"),0x100);
+    const dt=new DataTransfer();
+    dt.items.add(new File([big],"other.bin",{type:"application/octet-stream"}));
+    const inp=d.getElementById("file");
+    inp.files=dt.files;
+    inp.dispatchEvent(new Event("change",{bubbles:true}));
+    await new Promise(r=>setTimeout(r,1200));
+    const kv=d.getElementById("kv").textContent;
+    const badge=d.getElementById("ckBadge").textContent;
+    log("family: "+kv.replace(/\s+/g," ").slice(0,60));
+    log("badge: "+badge);
+    log("defs tab: "+!!d.querySelector('.tab[data-v="defs"]'));
+    log("RESULT: "+(kv.indexOf("EDC16")>=0 && badge.indexOf("external")>=0 ? "PASS" : "FAIL"));
+  }catch(e){log("ERR "+e.stack);}
+};
+</script>
+</body></html>

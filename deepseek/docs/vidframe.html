@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<video id="v" src="vid.mp4" preload="auto" muted playsinline style="display:none"></video>
+<canvas id="c"></canvas>
+<script>
+var v=document.getElementById('v'), c=document.getElementById('c');
+var t=parseFloat(new URLSearchParams(location.search).get('t')||'0');
+v.addEventListener('loadedmetadata', function(){ document.title='META '+v.duration+' '+v.videoWidth+'x'+v.videoHeight; v.currentTime=Math.min(t, v.duration-0.05); });
+v.addEventListener('seeked', function(){ c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); document.title='READY'; });
+</script></body>

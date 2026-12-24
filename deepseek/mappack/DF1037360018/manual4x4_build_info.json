@@ -1,0 +1,252 @@
+{
+  "source": "C:/Users/redacted/Downloads/038906019DF_1037360018_tuned (2).bin",
+  "source_sha256": "e8b0a6d6afdcf9267abe86b0538f0255fe99f1aad644662305a1e0e4cb747458",
+  "size": 524288,
+  "base_codeblock": {
+    "file": "0x5c000",
+    "length": "64 KB",
+    "vw": "manual 4x4",
+    "sources": [
+      "codeblock 3",
+      "manual 4x4"
+    ]
+  },
+  "shared_limiter_targets": {
+    "driver": 68,
+    "smoke": 68,
+    "torque": 63.2,
+    "iqMap": 68
+  },
+  "note": "All three codeblocks are cloned from the manual 4x4 codeblock before stage edits. The shared first-16KB fuel limiters use the Stage 3 values because those maps are not switched by the 48KB multimap; Stage 2 and Smoky therefore inherit the Stage 3 shared limiters.",
+  "files": {
+    "main": {
+      "file": "C:\\REA\\deepseek\\mappack\\DF1037360018\\038906019DF_1037360018_multimap_manual4x4_stage2-stage3-smoky_egroff.bin",
+      "sha256": "55890951c6537aefde56790433425395179be00f86d1506b5bcba5da2954530e",
+      "install": {
+        "stubOff": 286976,
+        "hookOff": 83486,
+        "target": 811264,
+        "checksumChanged": 7,
+        "profile": "clutch"
+      },
+      "installed": true,
+      "encoded": true,
+      "gauge": true,
+      "encodedClutch": 50030,
+      "encodedSet": 50039,
+      "encodedCancel": 50041,
+      "verify": {
+        "mode": "dev013",
+        "blocks": 10,
+        "bad": []
+      },
+      "sharedStage3": {
+        "items": [
+          "Driver wish",
+          "Torque limiter",
+          "IQ by MAP limiter"
+        ],
+        "smokeScale": {
+          "oldPeak": 55.47,
+          "target": 68,
+          "factor": 1.2258878673156661
+        }
+      },
+      "applied": [
+        {
+          "bank": "3C",
+          "base": "0x70000",
+          "label": "Stage 2",
+          "stage": "stage2",
+          "bankLabel": "codeblock 1 address (4x4 data, boot)",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05"
+          ],
+          "boostTarget": 2300,
+          "boostLimit": 2350,
+          "boostMap": "0x76cbe",
+          "boostLimitMap": "0x772b4",
+          "boostOldPeak": 1950,
+          "boostTargetFactor": 1.1794871794871795,
+          "boostLimitOldPeak": 2450,
+          "boostLimitFactor": 0.9591836734693877
+        },
+        {
+          "bank": "34",
+          "base": "0x50000",
+          "label": "Stage 3",
+          "stage": "stage3",
+          "bankLabel": "codeblock 2 address (4x4 data)",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostTarget": 2350,
+          "boostLimit": 2350,
+          "boostMap": "0x56cbe",
+          "boostLimitMap": "0x572b4",
+          "boostOldPeak": 2450,
+          "boostTargetFactor": 0.9591836734693877,
+          "boostLimitOldPeak": 2450,
+          "boostLimitFactor": 0.9591836734693877
+        },
+        {
+          "bank": "38",
+          "base": "0x60000",
+          "label": "Smoky",
+          "stage": "smoky",
+          "bankLabel": "codeblock 3 4x4 address",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostTarget": 2000,
+          "boostLimit": 2050,
+          "boostMap": "0x66cbe",
+          "boostLimitMap": "0x672b4",
+          "boostOldPeak": 2000,
+          "boostTargetFactor": 1,
+          "boostLimitOldPeak": 2450,
+          "boostLimitFactor": 0.8367346938775511
+        }
+      ],
+      "egrMaps": [
+        "0x55624",
+        "0x65624",
+        "0x75624"
+      ],
+      "egrCells": 624
+    },
+    "bench": {
+      "file": "C:\\REA\\deepseek\\mappack\\DF1037360018\\038906019DF_1037360018_multimap_manual4x4_stage2-stage3-smoky_egroff_bench_nopersist.bin",
+      "sha256": "c8af96a6ec798458a7993090ce0b7b642da324dea879e700ed731357a7cd27ca",
+      "install": {
+        "stubOff": 286976,
+        "hookOff": 83486,
+        "target": 811264,
+        "checksumChanged": 7,
+        "profile": "clutch"
+      },
+      "installed": true,
+      "encoded": true,
+      "gauge": true,
+      "encodedClutch": 50030,
+      "encodedSet": 50039,
+      "encodedCancel": 50041,
+      "verify": {
+        "mode": "dev013",
+        "blocks": 10,
+        "bad": []
+      },
+      "sharedStage3": {
+        "items": [
+          "Driver wish",
+          "Torque limiter",
+          "IQ by MAP limiter"
+        ],
+        "smokeScale": {
+          "oldPeak": 55.47,
+          "target": 68,
+          "factor": 1.2258878673156661
+        }
+      },
+      "applied": [
+        {
+          "bank": "3C",
+          "base": "0x70000",
+          "label": "Stage 2",
+          "stage": "stage2",
+          "bankLabel": "codeblock 1 address (4x4 data, boot)",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05"
+          ],
+          "boostTarget": 2300,
+          "boostLimit": 2350,
+          "boostMap": "0x76cbe",
+          "boostLimitMap": "0x772b4",
+          "boostOldPeak": 1950,
+          "boostTargetFactor": 1.1794871794871795,
+          "boostLimitOldPeak": 2450,
+          "boostLimitFactor": 0.9591836734693877
+        },
+        {
+          "bank": "34",
+          "base": "0x50000",
+          "label": "Stage 3",
+          "stage": "stage3",
+          "bankLabel": "codeblock 2 address (4x4 data)",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostTarget": 2350,
+          "boostLimit": 2350,
+          "boostMap": "0x56cbe",
+          "boostLimitMap": "0x572b4",
+          "boostOldPeak": 2450,
+          "boostTargetFactor": 0.9591836734693877,
+          "boostLimitOldPeak": 2450,
+          "boostLimitFactor": 0.9591836734693877
+        },
+        {
+          "bank": "38",
+          "base": "0x60000",
+          "label": "Smoky",
+          "stage": "smoky",
+          "bankLabel": "codeblock 3 4x4 address",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostTarget": 2000,
+          "boostLimit": 2050,
+          "boostMap": "0x66cbe",
+          "boostLimitMap": "0x672b4",
+          "boostOldPeak": 2000,
+          "boostTargetFactor": 1,
+          "boostLimitOldPeak": 2450,
+          "boostLimitFactor": 0.8367346938775511
+        }
+      ],
+      "egrMaps": [
+        "0x55624",
+        "0x65624",
+        "0x75624"
+      ],
+      "egrCells": 624
+    }
+  },
+  "mapping": "Selection from boot: Stage 2 -> Stage 3 -> Smoky",
+  "selection": {
+    "stage2": {
+      "bank": "3C",
+      "base": "0x70000",
+      "label": "boot"
+    },
+    "stage3": {
+      "bank": "34",
+      "base": "0x50000"
+    },
+    "smoky": {
+      "bank": "38",
+      "base": "0x60000"
+    }
+  },
+  "boostTargets": {
+    "stage2": 2300,
+    "stage3": 2350,
+    "smoky": 2000
+  },
+  "boostLimits": {
+    "stage2": 2350,
+    "stage3": 2350,
+    "smoky": 2050
+  },
+  "egrDtcNote": "P0401/P0402 are not in this SW captured DTC table; EGR 01 maps are zeroed."
+}

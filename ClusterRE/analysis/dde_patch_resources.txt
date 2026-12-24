@@ -1,0 +1,102 @@
+DashDumpEdit v3.1.1 patch-resource catalog
+==========================================
+Valid hex patch resources: 63
+Unique patch signatures:  26
+Resources byte-identical to the Graeme/Bodie 00AE sweep patch: STR50, STR54, STR62, STR90, STR92
+Resources byte-identical to the hayperek 00AE Led FullSweep patch: STR52, STR57
+Resources with the hayperek VW501MH 00A4 Led FullSweep block: STR11, STR26
+Resources with the hayperek VW501MH 10A4 Led FullSweep block: STR30
+Resources with the hayperek VW501MH 92A3 Led FullSweep block: STR29
+
+Groups (ROM ID, header, code/data/total, always, trailer, patches):
+  ROM 00A4  header 9B 9A 1A 00 00 A4  code=26 data=26 total=58  always=True  trailer=127 (6 patches)  resources=STR36,STR83  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00A4  header 4E 16 56 01 00 A4  code=342 data=22 total=370  always=False  trailer=127 (5 patches)  resources=STR23,STR7  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00A4  header FB 16 56 01 00 A4  code=342 data=22 total=370  always=False  trailer=127 (5 patches)  resources=STR11,STR26  graeme=False hayperek=False  vw501=00A4  known=hayperek VW501MH Led FullSweep (00A4)
+  ROM 00A4  header F0 1A 80 01 00 A4  code=384 data=26 total=416  always=False  trailer=127 (6 patches)  resources=STR1,STR17,STR73,STR79  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00A7  header 9D 8E 0C 00 00 A7  code=12 data=14 total=32  always=True  trailer=15 (3 patches)  resources=STR39,STR86  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00A7  header F3 1A A0 00 00 A7  code=160 data=26 total=192  always=False  trailer=127 (6 patches)  resources=STR20,STR4,STR76,STR82  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00A7  header CA 1A CA 02 00 A7  code=714 data=26 total=746  always=False  trailer=127 (6 patches)  resources=STR27  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00AB  header D8 9A 84 00 00 AB  code=132 data=26 total=164  always=True  trailer=127 (6 patches)  resources=STR67  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00AB  header 9F 0E C4 00 00 AB  code=196 data=14 total=216  always=False  trailer=15 (3 patches)  resources=STR53,STR56,STR68  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00AD  header D2 0E 9E 00 00 AD  code=158 data=14 total=178  always=False  trailer=15 (3 patches)  resources=STR15,STR34  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00AE  header 46 8A 24 00 00 AE  code=36 data=10 total=52  always=True  trailer=7 (2 patches)  resources=STR61,STR65,STR91  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00AE  header 8D 96 44 00 00 AE  code=68 data=22 total=96  always=True  trailer=63 (5 patches)  resources=STR63,STR66,STR93  graeme=False hayperek=False  vw501=-  known=-
+  ROM 00AE  header F4 16 60 01 00 AE  code=352 data=22 total=380  always=False  trailer=63 (5 patches)  resources=STR52,STR57  graeme=False hayperek=True  vw501=-  known=hayperek VWK503MH Led FullSweep
+  ROM 00AE  header 56 1A A4 01 00 AE  code=420 data=26 total=452  always=False  trailer=127 (6 patches)  resources=STR50,STR54,STR62,STR90,STR92  graeme=True hayperek=False  vw501=-  known=Graeme86/Bodie sweep503mh
+  ROM 00AE  header 3E 0E 14 02 00 AE  code=532 data=14 total=552  always=False  trailer=15 (3 patches)  resources=STR51,STR55  graeme=False hayperek=False  vw501=-  known=-
+  ROM 10A4  header AF 9A 1A 00 10 A4  code=26 data=26 total=58  always=True  trailer=127 (6 patches)  resources=STR37,STR43,STR84  graeme=False hayperek=False  vw501=-  known=-
+  ROM 10A4  header A9 16 66 01 10 A4  code=358 data=22 total=386  always=False  trailer=127 (5 patches)  resources=STR30  graeme=False hayperek=False  vw501=10A4  known=hayperek VW501MH Led FullSweep (10A4)
+  ROM 10A4  header FE 16 66 01 10 A4  code=358 data=22 total=386  always=False  trailer=127 (5 patches)  resources=STR25,STR42,STR77,STR89  graeme=False hayperek=False  vw501=-  known=-
+  ROM 10A4  header 16 1A 7E 01 10 A4  code=382 data=26 total=414  always=False  trailer=127 (6 patches)  resources=STR16,STR18,STR2,STR74,STR78,STR80  graeme=False hayperek=False  vw501=-  known=-
+  ROM 88A6  header 24 8E 0C 00 88 A6  code=12 data=14 total=32  always=True  trailer=15 (3 patches)  resources=STR45  graeme=False hayperek=False  vw501=-  known=-
+  ROM 88A6  header 51 1A CA 02 88 A6  code=714 data=26 total=746  always=False  trailer=127 (6 patches)  resources=STR28  graeme=False hayperek=False  vw501=-  known=-
+  ROM 90A3  header 95 1A 7E 01 90 A3  code=382 data=26 total=414  always=False  trailer=127 (6 patches)  resources=STR22  graeme=False hayperek=False  vw501=-  known=-
+  ROM 92A3  header 30 9A 1A 00 92 A3  code=26 data=26 total=58  always=True  trailer=127 (6 patches)  resources=STR38,STR85  graeme=False hayperek=False  vw501=-  known=-
+  ROM 92A3  header 2A 16 66 01 92 A3  code=358 data=22 total=386  always=False  trailer=127 (5 patches)  resources=STR29  graeme=False hayperek=False  vw501=92A3  known=hayperek VW501MH Led FullSweep (92A3)
+  ROM 92A3  header 7F 16 66 01 92 A3  code=358 data=22 total=386  always=False  trailer=127 (5 patches)  resources=STR24  graeme=False hayperek=False  vw501=-  known=-
+  ROM 92A3  header 97 1A 7E 01 92 A3  code=382 data=26 total=414  always=False  trailer=127 (6 patches)  resources=STR19,STR3,STR75,STR81  graeme=False hayperek=False  vw501=-  known=-
+
+Per-resource details:
+  STR1    decoded=416  total=416  ROM=00A4 header=F0 1A 80 01 00 A4 code=384 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR11   decoded=370  total=370  ROM=00A4 header=FB 16 56 01 00 A4 code=342 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=00A4 known=hayperek VW501MH Led FullSweep (00A4)
+  STR15   decoded=370  total=178  ROM=00AD header=D2 0E 9E 00 00 AD code=158 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR16   decoded=414  total=414  ROM=10A4 header=16 1A 7E 01 10 A4 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR17   decoded=416  total=416  ROM=00A4 header=F0 1A 80 01 00 A4 code=384 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR18   decoded=414  total=414  ROM=10A4 header=16 1A 7E 01 10 A4 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR19   decoded=414  total=414  ROM=92A3 header=97 1A 7E 01 92 A3 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR2    decoded=414  total=414  ROM=10A4 header=16 1A 7E 01 10 A4 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR20   decoded=748  total=192  ROM=00A7 header=F3 1A A0 00 00 A7 code=160 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR22   decoded=414  total=414  ROM=90A3 header=95 1A 7E 01 90 A3 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR23   decoded=416  total=370  ROM=00A4 header=4E 16 56 01 00 A4 code=342 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR24   decoded=414  total=386  ROM=92A3 header=7F 16 66 01 92 A3 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR25   decoded=414  total=386  ROM=10A4 header=FE 16 66 01 10 A4 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR26   decoded=416  total=370  ROM=00A4 header=FB 16 56 01 00 A4 code=342 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=00A4 known=hayperek VW501MH Led FullSweep (00A4)
+  STR27   decoded=748  total=746  ROM=00A7 header=CA 1A CA 02 00 A7 code=714 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR28   decoded=748  total=746  ROM=88A6 header=51 1A CA 02 88 A6 code=714 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR29   decoded=414  total=386  ROM=92A3 header=2A 16 66 01 92 A3 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=92A3 known=hayperek VW501MH Led FullSweep (92A3)
+  STR3    decoded=414  total=414  ROM=92A3 header=97 1A 7E 01 92 A3 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR30   decoded=414  total=386  ROM=10A4 header=A9 16 66 01 10 A4 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=10A4 known=hayperek VW501MH Led FullSweep (10A4)
+  STR34   decoded=178  total=178  ROM=00AD header=D2 0E 9E 00 00 AD code=158 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR36   decoded=416  total=58   ROM=00A4 header=9B 9A 1A 00 00 A4 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR37   decoded=414  total=58   ROM=10A4 header=AF 9A 1A 00 10 A4 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR38   decoded=414  total=58   ROM=92A3 header=30 9A 1A 00 92 A3 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR39   decoded=748  total=32   ROM=00A7 header=9D 8E 0C 00 00 A7 code=12 data=14 always=True trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR4    decoded=192  total=192  ROM=00A7 header=F3 1A A0 00 00 A7 code=160 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR42   decoded=387  total=386  ROM=10A4 header=FE 16 66 01 10 A4 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR43   decoded=387  total=58   ROM=10A4 header=AF 9A 1A 00 10 A4 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR45   decoded=748  total=32   ROM=88A6 header=24 8E 0C 00 88 A6 code=12 data=14 always=True trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR50   decoded=452  total=452  ROM=00AE header=56 1A A4 01 00 AE code=420 data=26 always=False trailer=00 7F patches=6 graeme=True hayperek=False vw501=- known=Graeme86/Bodie sweep503mh
+  STR51   decoded=552  total=552  ROM=00AE header=3E 0E 14 02 00 AE code=532 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR52   decoded=380  total=380  ROM=00AE header=F4 16 60 01 00 AE code=352 data=22 always=False trailer=00 3F patches=5 graeme=False hayperek=True vw501=- known=hayperek VWK503MH Led FullSweep
+  STR53   decoded=216  total=216  ROM=00AB header=9F 0E C4 00 00 AB code=196 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR54   decoded=552  total=452  ROM=00AE header=56 1A A4 01 00 AE code=420 data=26 always=False trailer=00 7F patches=6 graeme=True hayperek=False vw501=- known=Graeme86/Bodie sweep503mh
+  STR55   decoded=552  total=552  ROM=00AE header=3E 0E 14 02 00 AE code=532 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR56   decoded=216  total=216  ROM=00AB header=9F 0E C4 00 00 AB code=196 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR57   decoded=552  total=380  ROM=00AE header=F4 16 60 01 00 AE code=352 data=22 always=False trailer=00 3F patches=5 graeme=False hayperek=True vw501=- known=hayperek VWK503MH Led FullSweep
+  STR61   decoded=452  total=52   ROM=00AE header=46 8A 24 00 00 AE code=36 data=10 always=True trailer=00 07 patches=2 graeme=False hayperek=False vw501=- known=-
+  STR62   decoded=452  total=452  ROM=00AE header=56 1A A4 01 00 AE code=420 data=26 always=False trailer=00 7F patches=6 graeme=True hayperek=False vw501=- known=Graeme86/Bodie sweep503mh
+  STR63   decoded=452  total=96   ROM=00AE header=8D 96 44 00 00 AE code=68 data=22 always=True trailer=00 3F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR65   decoded=552  total=52   ROM=00AE header=46 8A 24 00 00 AE code=36 data=10 always=True trailer=00 07 patches=2 graeme=False hayperek=False vw501=- known=-
+  STR66   decoded=552  total=96   ROM=00AE header=8D 96 44 00 00 AE code=68 data=22 always=True trailer=00 3F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR67   decoded=216  total=164  ROM=00AB header=D8 9A 84 00 00 AB code=132 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR68   decoded=216  total=216  ROM=00AB header=9F 0E C4 00 00 AB code=196 data=14 always=False trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR7    decoded=370  total=370  ROM=00A4 header=4E 16 56 01 00 A4 code=342 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR73   decoded=416  total=416  ROM=00A4 header=F0 1A 80 01 00 A4 code=384 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR74   decoded=414  total=414  ROM=10A4 header=16 1A 7E 01 10 A4 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR75   decoded=414  total=414  ROM=92A3 header=97 1A 7E 01 92 A3 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR76   decoded=192  total=192  ROM=00A7 header=F3 1A A0 00 00 A7 code=160 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR77   decoded=387  total=386  ROM=10A4 header=FE 16 66 01 10 A4 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR78   decoded=414  total=414  ROM=10A4 header=16 1A 7E 01 10 A4 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR79   decoded=416  total=416  ROM=00A4 header=F0 1A 80 01 00 A4 code=384 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR80   decoded=414  total=414  ROM=10A4 header=16 1A 7E 01 10 A4 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR81   decoded=414  total=414  ROM=92A3 header=97 1A 7E 01 92 A3 code=382 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR82   decoded=192  total=192  ROM=00A7 header=F3 1A A0 00 00 A7 code=160 data=26 always=False trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR83   decoded=416  total=58   ROM=00A4 header=9B 9A 1A 00 00 A4 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR84   decoded=414  total=58   ROM=10A4 header=AF 9A 1A 00 10 A4 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR85   decoded=414  total=58   ROM=92A3 header=30 9A 1A 00 92 A3 code=26 data=26 always=True trailer=00 7F patches=6 graeme=False hayperek=False vw501=- known=-
+  STR86   decoded=192  total=32   ROM=00A7 header=9D 8E 0C 00 00 A7 code=12 data=14 always=True trailer=00 0F patches=3 graeme=False hayperek=False vw501=- known=-
+  STR89   decoded=387  total=386  ROM=10A4 header=FE 16 66 01 10 A4 code=358 data=22 always=False trailer=00 7F patches=5 graeme=False hayperek=False vw501=- known=-
+  STR90   decoded=452  total=452  ROM=00AE header=56 1A A4 01 00 AE code=420 data=26 always=False trailer=00 7F patches=6 graeme=True hayperek=False vw501=- known=Graeme86/Bodie sweep503mh
+  STR91   decoded=452  total=52   ROM=00AE header=46 8A 24 00 00 AE code=36 data=10 always=True trailer=00 07 patches=2 graeme=False hayperek=False vw501=- known=-
+  STR92   decoded=452  total=452  ROM=00AE header=56 1A A4 01 00 AE code=420 data=26 always=False trailer=00 7F patches=6 graeme=True hayperek=False vw501=- known=Graeme86/Bodie sweep503mh
+  STR93   decoded=452  total=96   ROM=00AE header=8D 96 44 00 00 AE code=68 data=22 always=True trailer=00 3F patches=5 graeme=False hayperek=False vw501=- known=-

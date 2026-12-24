@@ -1,0 +1,71 @@
+    push r2
+
+    movb rl2, 0c739h
+    cmpb rl2, #1
+    jmpr cc_UGT, normal
+
+    mov r2, 0c736h
+    cmp r2, #12c0h
+    jmpr cc_UGT, normal
+    cmp r2, #0640h
+    jmpr cc_ULE, normal
+
+    movb rl2, 0c743h
+    cmpb rl2, #30
+    jmpr cc_UGT, normal
+
+    movb rl2, 0c82eh
+    cmpb rl2, #5ah
+    jmpr cc_Z, inited
+
+    mov r5, #07d0h
+    mov 0c82ch, r5
+    movb rl2, #1
+    movb 0c82bh, rl2
+    movb rl2, #7
+    movb 0c82ah, rl2
+    movb rl2, #5ah
+    movb 0c82eh, rl2
+    jmpr cc_UC, use_current
+
+inited:
+    movb rl2, 0c82ah
+    subb rl2, #1
+    movb 0c82ah, rl2
+    jmpr cc_NZ, use_current
+    movb rl2, #7
+    movb 0c82ah, rl2
+
+    mov r5, 0c82ch
+    movb rl2, 0c82bh
+    cmpb rl2, #1
+    jmpr cc_NE, down
+    add r5, #0064h
+    cmp r5, #2134h
+    jmpr cc_ULE, store
+    mov r5, #2134h
+    movb rl2, #0
+    movb 0c82bh, rl2
+    jmpr cc_UC, store
+down:
+    sub r5, #0064h
+    cmp r5, #07d0h
+    jmpr cc_UGE, store
+    mov r5, #07d0h
+    movb rl2, #1
+    movb 0c82bh, rl2
+store:
+    mov 0c82ch, r5
+    jmpr cc_UC, use_current
+
+use_current:
+    mov r5, 0c82ch
+    mov [r4], r5
+    pop r2
+    rets
+
+normal:
+    mov r2, 0ccbeh
+    mov [r4], r2
+    pop r2
+    rets

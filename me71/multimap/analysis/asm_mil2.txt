@@ -1,0 +1,40 @@
+ERROR                                       movb RL3,[0xBF42] -> Syntax Error: Expected [ ]. Got b RL3,[0xBF42]
+Syntax Error: Expected [#]. Got [0xBF42]
+Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1]. Got RL3,[0xBF42]
+Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1]. Got [0xBF42]
+Syntax Error: Expected [RH0, RH1, RH2, RH3, RH4, RH5, RH6, RH7, RL0, RL1, ...]. Got [0xBF42]
+Syntax Error: Expected [[, [-]. Got RL3,[0xBF42]
+Syntax Error: Expected []. Got ,[0xBF42]
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got movb RL3,[0xBF42]
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got 0xBF42]
+ERROR                                       movb [0xBF42],RL3 -> Syntax Error: Expected [ ]. Got b [0xBF42],RL3
+Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1, RH0, RH1, RH2, RH3, ...]. Got [0xBF42],RL3
+Syntax Error: Expected [[-]. Got [0xBF42],RL3
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got movb [0xBF42],RL3
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got 0xBF42],RL3
+e7f6a500                                  4  movb RL3,#0xA5
+47f6a500                                  4  cmpb RL3,#0xA5
+ERROR                                       mov r3,[0xBF44] -> Syntax Error: Expected [#]. Got [0xBF44]
+Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1]. Got [0xBF44]
+Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1]. Got r3,[0xBF44]
+Syntax Error: Expected [[, [-]. Got r3,[0xBF44]
+Syntax Error: Expected []. Got ,[0xBF44]
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got mov r3,[0xBF44]
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got 0xBF44]
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got [0xBF44]
+ERROR                                       mov [0xBF44],r3 -> Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1, r0, r1, r10, r11, ...]. Got [0xBF44],r3
+Syntax Error: Expected [[-]. Got [0xBF44],r3
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got mov [0xBF44],r3
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got 0xBF44],r3
+0831                                      2  add r3,#1
+2831                                      2  sub r3,#1
+46f32000                                  4  cmp r3,#0x20
+8a3f76f0                                  4  jb 0xfd7e.15,0x8aa100
+9a3f74f0                                  4  jnb 0xfd7e.15,0x8aa100
+8a3f76f0                                  4  jb 0xfd7e.15,0x8aa108
+df0e                                      2  bset 0xfd1c.13
+de0e                                      2  bclr 0xfd1c.13
+3d6f                                      2  jmpr cc_NE,0x8aa100
+2d6e                                      2  jmpr cc_EQ,0x8aa100
+0d6d                                      2  jmpr cc_UC,0x8aa100
+; total bytes 38

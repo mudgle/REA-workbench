@@ -1,0 +1,67 @@
+; ===== range 94610-94640 =====
+094610  08 00                   add r0,#0x0
+094612  E6 FE 00 04             mov r14,#0x400
+094616  D4 F4 0A 00             mov r15,[r4+#0xa]
+09461A  DA 09 02 40             calls 0x094002
+09461E  DA 0C 00 61             calls 0x0c6100
+094622  F7 F8 36 C7             movb 0xc736,RL4
+094626  F0 49                   mov r4,r9
+094628  BC 84                   ashr r4,0x8
+09462A  F7 F8 37 C7             movb 0xc737,RL4
+09462E  F2 F1 B2 C3             mov r1,0xc3b2
+094632  02 F1 B8 C3             add r1,0xc3b8
+094636  42 F1 62 F9             cmp r1,0xf962
+09463A  DD 02                   jmpr cc_SGE,0x094640
+09463C  F0 91                   mov r9,r1
+09463E  0D 02                   jmpr cc_UC,0x094644
+094640  F2 F9 62 F9             mov r9,0xf962
+; ===== range c6100-c6200 =====
+0C6100  E6 F1 FF FF             mov r1,#0xffff
+0C6104  42 F1 24 C8             cmp r1,0xc824
+0C6108  3D 05                   jmpr cc_NE,0x0c6114
+0C610A  E0 01                   mov r1,0x0
+0C610C  F6 F1 24 C8             mov 0xc824,r1
+0C6110  F6 F1 26 C8             mov 0xc826,r1
+0C6114  E0 01                   mov r1,0x0
+0C6116  42 F1 24 C8             cmp r1,0xc824
+0C611A  2D 1C                   jmpr cc_EQ,0x0c6154
+0C611C  EC F0                   push r0
+0C611E  EC F2                   push r2
+0C6120  EC F3                   push r3
+0C6122  EC F5                   push r5
+0C6124  EC F6                   push r6
+0C6126  E6 F3 00 80             mov r3,#0x8000
+0C612A  E6 07 08 00             mov 0xfe0e,#0x8
+0C612E  F2 F1 24 C8             mov r1,0xc824
+0C6132  F0 51                   mov r5,r1
+0C6134  E6 F2 20 00             mov r2,#0x20
+0C6138  DA 01 BE 02             calls 0x0102be
+0C613C  06 F2 00 C8             add r2,#0xc800
+0C6140  B9 A2                   movb [r2],RL5
+0C6142  E0 01                   mov r1,0x0
+0C6144  F6 F1 24 C8             mov 0xc824,r1
+0C6148  FC F6                   pop r6
+0C614A  FC F5                   pop r5
+0C614C  FC F3                   pop r3
+0C614E  FC F2                   pop r2
+0C6150  FC F0                   pop r0
+0C6152  00 7F                   add r7,r15
+0C6154  E7 F2 01 00             movb RL1,#0x1
+0C6158  8A F1 7D 00             jb r1,0x0,0x0c6256
+0C615C  00 00                   add r0,r0
+0C615E  00 00                   add r0,r0
+0C6160  00 00                   add r0,r0
+0C6162  00 00                   add r0,r0
+0C6164  00 00                   add r0,r0
+0C6166  00 00                   add r0,r0
+0C6168  00 00                   add r0,r0
+0C616A  00 00                   add r0,r0
+0C616C  00 00                   add r0,r0
+0C616E  00 00                   add r0,r0
+0C6170  00 00                   add r0,r0
+0C6172  00 00                   add r0,r0
+0C6174  00 00                   add r0,r0
+0C6176  00 00                   add r0,r0
+0C6178  00 00                   add r0,r0
+0C617A  00 00                   add r0,r0
+0C617C  00 00                   add r0,r0

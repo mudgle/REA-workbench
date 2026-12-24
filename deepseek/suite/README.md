@@ -1,0 +1,82 @@
+# EDC15P Web — self-hosted tuning suite
+
+Open **`index.html`** with its four companion JS files in the same folder (or
+serve the folder from any static host). The image never leaves the browser.
+
+Built from static analysis of the bundled map catalog, engine data, and reference map definitions.
+
+## Tabs
+
+| tab | what it does |
+|---|---|
+| **File** | drag & drop a 512 KB EDC15P image; identifies part / software / engine (vehicle catalog) and the multimap hook |
+| **Maps** | 500–900 maps located per image from their axis blocks; named from the bundled map catalog (exact matches) or catalogue alignment; 2D table editor with real axes, units and scaling; **axis values are editable and can be linearised**; edits re-seal the checksums |
+| **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums |
+| **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
+| **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
+| **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
+| **Compare** | load a second image, see the byte-diff count and the per-map changed cells / max delta |
+| **Checksums** | per-block stored vs computed values, re-seal on demand, and **delete/restore the boot checksum verify** (0x2D ↔ 0x0D at the `cmpb RL4,#0xD1` site); layout is recovered from the checksum trailer tag even when the stored sums are broken (the trailer-derived method) |
+| **Defs** | open a `.edcdef` definition pack (the definition pack format: Simos18 SC8F90 family, 17 definitions / ~119k objects; BMW EDC15M packs, 2 definitions with TSV objects) and edit its maps by address/scaling. **Checksums are not implemented for these families** — the badge stays `checksums: external` and you seal with the family's own tool |
+
+## Data bundled
+
+* `refsig` — 180 axis-signature map definitions (exact cross-file naming)
+* `vag_catalog` — 306 map catalog entries
+* `dtc_patches` — byte-exact DTC disable records for 1037354372 / 1037354461 / 1037360018
+* `dtc_db` — 678 VAG fault-code descriptions
+* `vehicles` — 122 part-number → make/model/engine rows
+* `engines` — 71 engine rows (displacement, bore/stroke, turbo, stock hp/Nm …)
+
+Bundled with the tool from the map catalog and reference data.
+
+## Stage 1 rules
+
+Targets come from the bundled per-engine table
+(`stock IQ`, `fuel target`, `fuel cap`, `boost target`, `boost ceiling`). The
+transform is deliberately conservative and always shown before it is written:
+
+* **fuel limiters** (`Driver wish`, `Torque limiter`, `Smoke limiter`,
+  `IQ by MAP limiter`, `ARD drivers wish limiter line`) — scaled towards the fuel
+  target, capped at 1.45× and clamped at the injector cap; maps already above the
+  target are left untouched;
+* **boost limit** (`Boost limit map`, `Limit of overboost protection`) — raised to
+  the turbo ceiling (max 1.20×); the boost target map is raised only if it sits
+  below the target;
+* **N75 duty** +5 %, **injector duration** +5 % (both can be unchecked);
+* checksums re-sealed as one step.
+
+It is **not** the full transform chain (no torque/air model, no SOI
+re-phase, no lambda window), so treat it as a starting base map and verify with
+logs or a dyno.
+
+Every mutating action (multimap, codeblocks, DTC, Stage 1, map edits, tools, reset) is
+pushed onto an undo stack — **Undo / Redo** in the header (Ctrl+Z / Ctrl+Y), 25 steps.
+
+## Other families
+
+A non-512 KB image is still identified (family from the part number / text markers)
+and can be edited through a matching `.edcdef` in the **Defs** tab. Everything
+EDC15P-specific (multimap, Stage 1, DTC, tools, checksum sealing) stays disabled
+for those files and the app says so: checksums are yours to handle.
+
+## Build / test
+
+```bat
+python suite\build.py          :: inline sources -> index.html
+node tests\suite_test.js       :: map detection, DTC patch, map edit, multimap parity
+```
+
+Headless UI test (needs a local server because it fetches sample images):
+
+```bat
+python -m http.server 8781 --bind 127.0.0.1 --directory deepseek
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_ui_test.html
+```
+
+## Not ported
+
+Stage 1 / antilag / launch / rev limit / immo / EGR-filter solutions, K-line live
+data, the ECU emulator and the online licence/AI layer. They need per-family map
+logic, hardware access or a server, and none of them can be validated from a
+flash image alone.

@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<pre id="out" style="font:13px monospace;white-space:pre-wrap">running</pre>
+<script src="mm_core.js"></script>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function eq(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+window.onerror = function (m) { document.title = "ERR " + m; log("JS ERROR: " + m); };
+
+async function get(p) { var r = await fetch(p); if (!r.ok) throw new Error(p + " " + r.status); return new Uint8Array(await r.arrayBuffer()); }
+
+(async function () {
+  try {
+    var stock = await get("../originals/test_019DF_1037360018.bin");
+    var a = MM.analyze(stock, MM.derive(stock));
+    log("analyze: part=" + a.part + " sw=" + a.sw + " hook=" + a.hook.off.toString(16) + " ee=" + a.ee.toString(16) + " free=" + a.free.offset.toString(16));
+    log("checksums complete=" + a.checksum.complete + " bad=" + a.checksum.bad.length);
+
+    var lay = MM.derive(stock);
+    var g = stock.slice(0); MM.install(g, lay, { gauge: true });
+    log("install gauge == python: " + eq(g, await get("../out/DF_3map.bin")));
+    log("verify after install: " + MM.verify(g, lay).length + " bad");
+
+    var n = stock.slice(0); MM.install(n, lay, { gauge: false });
+    log("install no-gauge == python: " + eq(n, await get("../out/DF_3map_nogauge.bin")));
+
+    var u = stock.slice(0); MM.clone(u, 0x3C, [0x34, 0x38], true); MM.install(u, lay, {});
+    log("clone stock + install == python: " + eq(u, await get("../out/DF_3map_unified.bin")));
+
+    var locked = await get("../originals/fixed multimap-3-files SAVES ON EXIT clutch CRUSE SET CHANGE MAP CLUTCH AND CRUSE CANCEL TOGGLE RPM BOOST IAT.BIN");
+    MM.stripVin(locked, MM.derive(locked));
+    log("strip VIN == python: " + eq(locked, await get("../out/KC_multimap_vinfree.bin")));
+
+    log("RESULT: " + (lines.every(function (l) { return l.indexOf("false") < 0 && l.indexOf("ERROR") < 0; }) ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { document.title = "ERR " + e.message; log("ERROR " + e.stack); }
+})();
+</script>

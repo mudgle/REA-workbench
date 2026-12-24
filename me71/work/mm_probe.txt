@@ -1,0 +1,16 @@
+stub_len=676
+desk_orig      size= 524288 md5=e5117f0884 stub_at=-1
+mod            size= 524288 md5=356e37705b stub_at=-1
+mod_v2         size= 524288 md5=27f46a6975 stub_at=-1
+mod_v3         size= 524288 md5=b14838741c stub_at=-1
+work_mm        size= 524288 md5=865819ccc4 stub_at=-1
+work_mm_mod    size= 524288 md5=fda3d3748e stub_at=-1
+mm_removed     size= 524288 md5=865819ccc4 stub_at=-1
+kc_donor       size= 524288 md5=730699840c stub_at=106496
+vs desk_orig  mod            diff_bytes=11270
+vs desk_orig  mod_v2         diff_bytes=14180
+vs desk_orig  mod_v3         diff_bytes=14361
+vs desk_orig  work_mm        diff_bytes=14213
+vs desk_orig  work_mm_mod    diff_bytes=14475
+vs desk_orig  mm_removed     diff_bytes=14213
+vs desk_orig  kc_donor       diff_bytes=430652

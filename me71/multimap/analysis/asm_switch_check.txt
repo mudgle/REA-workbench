@@ -1,0 +1,21 @@
+f2f8f2fd                                  4  mov r8,0xFDF2
+e6f8f2fd                                  4  mov r8,#0xFDF2
+f2f27efd                                  4  mov r2,0xFD7E
+e6f27efd                                  4  mov r2,#0xFD7E
+ERROR                                       jnb 0xfd7e,0xf,0x8aa100 -> Syntax Error: Expected [.]. Got ,0xf,0x8aa100
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got jnb 0xfd7e,0xf,0x8aa100
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got 0xfd7e,0xf,0x8aa100
+ERROR                                       jb 0xfd7e,0xf,0x8aa100 -> Syntax Error: Expected [.]. Got ,0xf,0x8aa100
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got jb 0xfd7e,0xf,0x8aa100
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got 0xfd7e,0xf,0x8aa100
+4820                                      2  cmp r2,#0
+cd76                                      2  jmpr cc_SLT,0x8aa100
+7cf2                                      2  shr r2,#15
+ERROR                                       mulu r2,#0x1e -> Syntax Error: Expected [ ]. Got u r2,#0x1e
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got mulu r2,#0x1e
+Syntax Error: Expected [r0, r1, r10, r11, r12, r13, r14, r15, r2, r3, ...]. Got #0x1e
+00d2                                      2  add r13,r2
+e6002202                                  4  mov 0xfe00,#0x222
+e6000402                                  4  mov 0xfe00,#0x204
+db00                                      2  rets
+; total bytes 34

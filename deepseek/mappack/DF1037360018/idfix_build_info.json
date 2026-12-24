@@ -1,0 +1,69 @@
+{
+  "038906019DF_1037360018_multimap_manual4x4_stage2-stage3-smoky_egroff_idfix.bin": {
+    "sha256": "a8d634b989b3753ba42a595622fb6f49c09d59eb5a2a4679df3bea1087d3335e",
+    "verify": {
+      "mode": "dev013",
+      "blocks": 10,
+      "bad": []
+    },
+    "installed": true,
+    "encoded": true,
+    "gauge": true,
+    "codeblock_ids": {
+      "block2": "02",
+      "block3": "03",
+      "block1": "01",
+      "offset": "block+0x5B62 (file 0x51B62 / 0x61B62 / 0x71B62)"
+    },
+    "edc_parser_duration_maps": {
+      "before": {
+        "codeblock1": 0,
+        "codeblock2": 0,
+        "codeblock3": 10
+      },
+      "after": {
+        "codeblock1": 6,
+        "codeblock2": 6,
+        "codeblock3": 6
+      },
+      "note": "map parser Injector duration map counts per codeblock. Before ID fix only codeblock3 duration maps were found; after the fix all three codeblocks are listed."
+    }
+  },
+  "038906019DF_1037360018_multimap_manual4x4_stage2-stage3-smoky_egroff_idfix_bench_nopersist.bin": {
+    "sha256": "4a1c983f0faa6462e158881f443b00e35ad7a937b00b066b36960fd348e3e49e",
+    "verify": {
+      "mode": "dev013",
+      "blocks": 10,
+      "bad": []
+    },
+    "installed": true,
+    "encoded": true,
+    "gauge": true,
+    "codeblock_ids": {
+      "block2": "02",
+      "block3": "03",
+      "block1": "01",
+      "offset": "block+0x5B62 (file 0x51B62 / 0x61B62 / 0x71B62)"
+    },
+    "edc_parser_duration_maps": {
+      "before": {
+        "codeblock1": 0,
+        "codeblock2": 0,
+        "codeblock3": 10
+      },
+      "after": {
+        "codeblock1": 6,
+        "codeblock2": 6,
+        "codeblock3": 6
+      },
+      "note": "map parser Injector duration map counts per codeblock. Before ID fix only codeblock3 duration maps were found; after the fix all three codeblocks are listed."
+    }
+  },
+  "source": "C:/Users/redacted/Downloads/038906019DF_1037360018_tuned (2).bin",
+  "source_sha256": "e8b0a6d6afdcf9267abe86b0538f0255fe99f1aad644662305a1e0e4cb747458",
+  "inputs": {
+    "main": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_manual4x4_stage2-stage3-smoky_egroff.bin",
+    "bench": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_manual4x4_stage2-stage3-smoky_egroff_bench_nopersist.bin"
+  },
+  "note": "Restored the original codeblock ID bytes that the full 64KB clone had overwritten. All map data remains manually-4x4-derived with the same stage tunes. the map browser now detects Injector duration maps for codeblock 1, 2 and 3."
+}

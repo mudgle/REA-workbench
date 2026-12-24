@@ -1,0 +1,18 @@
+; ===== range 9036a-90420 =====
+09036A  DA 09 CE 02             calls 0x0902ce
+09036E  8A F2 15 F0             jb r2,0xf,0x09039c
+090372  C0 54                   movbz r4,RH2
+090374  5C 94                   shl r4,0x9
+090376  76 F4 80 AC             or r4,#0xac80
+09037A  DA 09 10 03             calls 0x090310
+09037E  4D 0E                   jmpr cc_V,0x09039c
+090380  E7 F8 80 00             movb RL4,#0x80
+090384  F1 94                   movb RH4,RL2
+090386  DA 09 10 03             calls 0x090310
+09038A  4D 08                   jmpr cc_V,0x09039c
+09038C  E7 F8 80 00             movb RL4,#0x80
+090390  F1 9A                   movb RH4,RL5
+090392  DA 09 10 03             calls 0x090310
+090396  4D 02                   jmpr cc_V,0x09039c
+090398  DA 09 F2 02             calls 0x0902f2
+09039C  DB 00                   rets

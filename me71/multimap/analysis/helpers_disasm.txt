@@ -1,0 +1,262 @@
+; ===== range 803d9a-803dae =====
+803D9A  F0 3E                   mov r3,r14
+803D9C  DC 4D                   extp r13, #0x1
+803D9E  99 8C                   movb RL4,[r12+]
+803DA0  F0 1C                   mov r1,r12
+803DA2  F0 2C                   mov r2,r12
+803DA4  7C 8F                   shr r15,0x8
+803DA6  00 1F                   add r1,r15
+803DA8  DC 4D                   extp r13, #0x1
+803DAA  49 6D                   cmpb RL3,[r1+]
+803DAC  8D 1B                   jmpr cc_C,0x803de4
+803DAE  C0 84                   movbz r4,RL4
+; ===== range 803e1e-803e32 =====
+803E1E  DC 4D                   extp r13, #0x1
+803E20  98 4C                   mov r4,[r12+]
+803E22  F0 1C                   mov r1,r12
+803E24  F0 2C                   mov r2,r12
+803E26  7C 8F                   shr r15,0x8
+803E28  5C 1F                   shl r15,0x1
+803E2A  00 1F                   add r1,r15
+803E2C  DC 4D                   extp r13, #0x1
+803E2E  48 ED                   cmp r14,[r1+]
+803E30  8D 20                   jmpr cc_C,0x803e72
+803E32  C0 84                   movbz r4,RL4
+; ===== range 803f38-803f4c =====
+803F38  DC 4D                   extp r13, #0x1
+803F3A  98 4C                   mov r4,[r12+]
+803F3C  F0 1C                   mov r1,r12
+803F3E  F0 2C                   mov r2,r12
+803F40  7C 8F                   shr r15,0x8
+803F42  5C 1F                   shl r15,0x1
+803F44  00 1F                   add r1,r15
+803F46  DC 4D                   extp r13, #0x1
+803F48  48 ED                   cmp r14,[r1+]
+803F4A  CD 20                   jmpr cc_SLT,0x803f8c
+803F4C  C0 84                   movbz r4,RL4
+; ===== range 803fce-803fe2 =====
+803FCE  F0 3E                   mov r3,r14
+803FD0  DC 4D                   extp r13, #0x1
+803FD2  99 2C                   movb RL1,[r12+]
+803FD4  F0 2C                   mov r2,r12
+803FD6  C0 21                   movbz r1,RL1
+803FD8  E0 04                   mov r4,0x0
+803FDA  E0 05                   mov r5,0x0
+803FDC  E0 0F                   mov r15,0x0
+803FDE  DC 4D                   extp r13, #0x1
+803FE0  49 6A                   cmpb RL3,[r2]
+803FE2  FD 13                   jmpr cc_ULE,0x80400a
+; ===== range 804042-804056 =====
+804042  F0 AE                   mov r10,r14
+804044  DC 4D                   extp r13, #0x1
+804046  98 EC                   mov r14,[r12+]
+804048  E0 04                   mov r4,0x0
+80404A  E0 05                   mov r5,0x0
+80404C  E0 0F                   mov r15,0x0
+80404E  F0 1E                   mov r1,r14
+804050  66 F1 FF 00             and r1,#0xff
+804054  5C 11                   shl r1,0x1
+804056  F0 2C                   mov r2,r12
+; ===== range 8040bc-8040d0 =====
+8040BC  F0 AE                   mov r10,r14
+8040BE  DC 4D                   extp r13, #0x1
+8040C0  99 6C                   movb RL3,[r12+]
+8040C2  C0 6E                   movbz r14,RL3
+8040C4  E0 04                   mov r4,0x0
+8040C6  E0 05                   mov r5,0x0
+8040C8  E0 0F                   mov r15,0x0
+8040CA  F0 3A                   mov r3,r10
+8040CC  F0 1E                   mov r1,r14
+8040CE  F0 2C                   mov r2,r12
+8040D0  DC 4D                   extp r13, #0x1
+; ===== range 804134-804148 =====
+804134  F0 AE                   mov r10,r14
+804136  DC 4D                   extp r13, #0x1
+804138  98 EC                   mov r14,[r12+]
+80413A  E0 04                   mov r4,0x0
+80413C  E0 05                   mov r5,0x0
+80413E  E0 0F                   mov r15,0x0
+804140  F0 1E                   mov r1,r14
+804142  66 F1 FF 00             and r1,#0xff
+804146  5C 11                   shl r1,0x1
+804148  F0 2C                   mov r2,r12
+; ===== range 8041ae-8041c2 =====
+8041AE  88 90                   mov [-r0],r9
+8041B0  DC 4D                   extp r13, #0x1
+8041B2  99 6C                   movb RL3,[r12+]
+8041B4  C0 6B                   movbz r11,RL3
+8041B6  08 C1                   add r12,#0x1
+8041B8  E0 04                   mov r4,0x0
+8041BA  E0 05                   mov r5,0x0
+8041BC  E0 01                   mov r1,0x0
+8041BE  66 FE FF 00             and r14,#0xff
+8041C2  F0 3E                   mov r3,r14
+; ===== range 80429a-8042ae =====
+80429A  88 90                   mov [-r0],r9
+80429C  DC 4D                   extp r13, #0x1
+80429E  98 BC                   mov r11,[r12+]
+8042A0  66 FB FF 00             and r11,#0xff
+8042A4  5C 1B                   shl r11,0x1
+8042A6  08 C2                   add r12,#0x2
+8042A8  E0 04                   mov r4,0x0
+8042AA  E0 05                   mov r5,0x0
+8042AC  E0 01                   mov r1,0x0
+8042AE  F0 2C                   mov r2,r12
+; ===== range 8043b6-8043ca =====
+8043B6  E0 04                   mov r4,0x0
+8043B8  F0 3E                   mov r3,r14
+8043BA  DC 4D                   extp r13, #0x1
+8043BC  99 2C                   movb RL1,[r12+]
+8043BE  C0 21                   movbz r1,RL1
+8043C0  F0 2C                   mov r2,r12
+8043C2  DC 4D                   extp r13, #0x1
+8043C4  49 6A                   cmpb RL3,[r2]
+8043C6  FD 19                   jmpr cc_ULE,0x8043fa
+8043C8  00 21                   add r2,r1
+8043CA  28 21                   sub r2,#0x1
+; ===== range 804442-804456 =====
+804442  E0 04                   mov r4,0x0
+804444  DC 4D                   extp r13, #0x1
+804446  98 1C                   mov r1,[r12+]
+804448  C0 21                   movbz r1,RL1
+80444A  5C 11                   shl r1,0x1
+80444C  F0 2C                   mov r2,r12
+80444E  DC 4D                   extp r13, #0x1
+804450  48 EA                   cmp r14,[r2]
+804452  FD 1D                   jmpr cc_ULE,0x80448e
+804454  00 21                   add r2,r1
+804456  28 22                   sub r2,#0x2
+; ===== range 8044de-8044f2 =====
+8044DE  F0 3E                   mov r3,r14
+8044E0  C0 72                   movbz r2,RH3
+8044E2  00 C2                   add r12,r2
+8044E4  DC 4D                   extp r13, #0x1
+8044E6  99 8C                   movb RL4,[r12+]
+8044E8  C0 84                   movbz r4,RL4
+8044EA  5C 8E                   shl r14,0x8
+8044EC  7C 1E                   shr r14,0x1
+8044EE  2D 09                   jmpr cc_EQ,0x804502
+8044F0  DC 4D                   extp r13, #0x1
+8044F2  A9 6C                   movb RL3,[r12]
+; ===== range 804504-804518 =====
+804504  F0 3E                   mov r3,r14
+804506  C0 72                   movbz r2,RH3
+804508  00 C2                   add r12,r2
+80450A  DC 4D                   extp r13, #0x1
+80450C  A9 8C                   movb RL4,[r12]
+80450E  DB 00                   rets
+; ===== range 804512-804526 =====
+804512  F0 3E                   mov r3,r14
+804514  C0 72                   movbz r2,RH3
+804516  5C 12                   shl r2,0x1
+804518  00 2C                   add r2,r12
+80451A  DC 4D                   extp r13, #0x1
+80451C  A8 42                   mov r4,[r2]
+80451E  DB 00                   rets
+; ===== range 804522-804536 =====
+804522  F0 3E                   mov r3,r14
+804524  C0 72                   movbz r2,RH3
+804526  5C 12                   shl r2,0x1
+804528  00 2C                   add r2,r12
+80452A  DC 4D                   extp r13, #0x1
+80452C  A8 42                   mov r4,[r2]
+80452E  DB 00                   rets
+; ===== range 804540-804554 =====
+804540  F0 3E                   mov r3,r14
+804542  C0 72                   movbz r2,RH3
+804544  00 C2                   add r12,r2
+804546  DC 4D                   extp r13, #0x1
+804548  99 8C                   movb RL4,[r12+]
+80454A  D0 84                   movbs r4,RL4
+80454C  5C 8E                   shl r14,0x8
+80454E  7C 1E                   shr r14,0x1
+804550  2D 09                   jmpr cc_EQ,0x804564
+804552  DC 4D                   extp r13, #0x1
+804554  A9 6C                   movb RL3,[r12]
+; ===== range 804566-80457a =====
+804566  F0 3E                   mov r3,r14
+804568  C0 72                   movbz r2,RH3
+80456A  5C 12                   shl r2,0x1
+80456C  00 C2                   add r12,r2
+80456E  DC 4D                   extp r13, #0x1
+804570  98 4C                   mov r4,[r12+]
+804572  5C 8E                   shl r14,0x8
+804574  2D 10                   jmpr cc_EQ,0x804596
+804576  DC 4D                   extp r13, #0x1
+804578  A8 3C                   mov r3,[r12]
+80457A  40 43                   cmp r4,r3
+; ===== range 804598-8045ac =====
+804598  F0 3E                   mov r3,r14
+80459A  C0 72                   movbz r2,RH3
+80459C  5C 12                   shl r2,0x1
+80459E  00 C2                   add r12,r2
+8045A0  DC 4D                   extp r13, #0x1
+8045A2  98 4C                   mov r4,[r12+]
+8045A4  5C 8E                   shl r14,0x8
+8045A6  2D 10                   jmpr cc_EQ,0x8045c8
+8045A8  DC 4D                   extp r13, #0x1
+8045AA  A8 3C                   mov r3,[r12]
+8045AC  40 43                   cmp r4,r3
+; ===== range 8045ca-8045de =====
+8045CA  D4 A0 00 00             mov r10,[r0+#0x0]
+8045CE  D4 B0 02 00             mov r11,[r0+#0x2]
+8045D2  DC 4F                   extp r15, #0x1
+8045D4  A9 4E                   movb RL2,[r14]
+8045D6  C0 4E                   movbz r14,RL2
+8045D8  F0 1A                   mov r1,r10
+8045DA  C0 31                   movbz r1,RH1
+8045DC  1B 1E                   mulu r1,r14
+8045DE  F2 F1 0E FE             mov r1,0xfe0e
+; ===== range 80463e-804652 =====
+80463E  D4 A0 00 00             mov r10,[r0+#0x0]
+804642  D4 B0 02 00             mov r11,[r0+#0x2]
+804646  DC 4F                   extp r15, #0x1
+804648  A9 4E                   movb RL2,[r14]
+80464A  C0 4E                   movbz r14,RL2
+80464C  F0 1A                   mov r1,r10
+80464E  C0 31                   movbz r1,RH1
+804650  1B 1E                   mulu r1,r14
+804652  F2 F1 0E FE             mov r1,0xfe0e
+; ===== range 8046b2-8046c6 =====
+8046B2  D4 A0 00 00             mov r10,[r0+#0x0]
+8046B6  D4 B0 02 00             mov r11,[r0+#0x2]
+8046BA  DC 4F                   extp r15, #0x1
+8046BC  A9 2E                   movb RL1,[r14]
+8046BE  C0 2E                   movbz r14,RL1
+8046C0  F0 1A                   mov r1,r10
+8046C2  C0 31                   movbz r1,RH1
+8046C4  1B 1E                   mulu r1,r14
+8046C6  F2 F1 0E FE             mov r1,0xfe0e
+; ===== range 80474e-804762 =====
+80474E  D4 A0 00 00             mov r10,[r0+#0x0]
+804752  D4 B0 02 00             mov r11,[r0+#0x2]
+804756  DC 4F                   extp r15, #0x1
+804758  A9 2E                   movb RL1,[r14]
+80475A  C0 2E                   movbz r14,RL1
+80475C  F0 1A                   mov r1,r10
+80475E  C0 31                   movbz r1,RH1
+804760  1B 1E                   mulu r1,r14
+804762  F2 F1 0E FE             mov r1,0xfe0e
+; ===== range 8047ea-8047fe =====
+8047EA  F0 3E                   mov r3,r14
+8047EC  C0 63                   movbz r3,RL3
+8047EE  DC 4D                   extp r13, #0x1
+8047F0  99 4C                   movb RL2,[r12+]
+8047F2  C0 41                   movbz r1,RL2
+8047F4  F0 2C                   mov r2,r12
+8047F6  DC 4D                   extp r13, #0x1
+8047F8  49 6A                   cmpb RL3,[r2]
+8047FA  FD 0A                   jmpr cc_ULE,0x804810
+8047FC  00 21                   add r2,r1
+8047FE  28 21                   sub r2,#0x1
+; ===== range 804ea8-804ebc =====
+804EA8  88 90                   mov [-r0],r9
+804EAA  DC 4D                   extp r13, #0x1
+804EAC  98 BC                   mov r11,[r12+]
+804EAE  66 FB FF 00             and r11,#0xff
+804EB2  5C 1B                   shl r11,0x1
+804EB4  08 C2                   add r12,#0x2
+804EB6  E0 04                   mov r4,0x0
+804EB8  E0 05                   mov r5,0x0
+804EBA  E0 01                   mov r1,0x0
+804EBC  F0 2C                   mov r2,r12

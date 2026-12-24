@@ -1,0 +1,17 @@
+proven map set of phila_dot 2012 (ME7.1 2.7T, 8D0907551L/M) located in our image
+source: definition/4B0907551G-350241.json (137 located objects)
+
+map         object id    file off  page   read via        size
+--------------------------------------------------------------------------
+KFZW        KFZW         0x0015E5A 0x205  DPP1            16x12
+KFZW2       KFZW2        0x0015F1A 0x205  DPP1            16x12
+KFLAMKRL    KFLAMKRL     0x0018E12 0x206  EXTP r13/r15    6x6
+KFLBTS      KFLBTS_0_A   0x001906C 0x206  EXTP r13/r15    12x16
+KRKTE       KRKTE        0x001C03E 0x207  EXTP r13/r15    1x1
+LAMFA       LAMFA        0x001C05C 0x207  EXTP r13/r15    15x6
+LDRXN       LDRXN        0x001D878 0x207  EXTP r13/r15    1x15
+LDRXNZK     LDRXNZK      0x001D8BA 0x207  EXTP r13/r15    1x17
+
+pages this set lives in: 0x205, 0x206, 0x207
+redirect coverage of those pages: 0x205 -> 5 dpp1 writes, 0x206/0x207 -> 479 + 58 page loads
+=> 8/8 maps of the proven design are redirected by our build

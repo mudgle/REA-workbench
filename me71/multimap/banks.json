@@ -1,0 +1,101 @@
+{
+  "project": "ME7.1 multimap — 3-tune bank assignment",
+  "created": "2026-12-08",
+  "ecu": {
+    "family": "Bosch ME7.1",
+    "part_number": "4B0907551G",
+    "hardware": "0261206380",
+    "software": "1037350241",
+    "vag_sw_number": "0002",
+    "engine": "2.7l V6/5VT",
+    "vehicle": "Audi A6 (C5) 2.7T tiptronic",
+    "id_block": "42/1/ME7.1/5/6010.01//X22k6/Dstb1g/270599/",
+    "flash_size": "0x100000",
+    "cpu": "Infineon C167CR (C16x)"
+  },
+
+  "calibration_bank": {
+    "cpu_start": "0x810000",
+    "cpu_end": "0x81FFFF",
+    "size": "0x10000",
+    "file_start": "0x10000",
+    "file_end": "0x1FFFF",
+    "pages": ["0x204", "0x205", "0x206", "0x207"],
+    "note": "Only this 64 KiB block is switched between banks. Everything else (code, pre-block, main checksum) is shared."
+  },
+
+  "banks": [
+    {
+      "index": 1,
+      "role": "base",
+      "label": "Original (stock)",
+      "car_starts_here": true,
+      "file": "C:/REA/me71/definition/4B0907551G-350241-original.bin",
+      "also_known_as": ["C:/REA/me71/me7.1-autosta luettu.bin",
+                        "C:/REA/me71/Audi_A6_2.7TL_2004_Turbo-Benzin___169.2KWKW_Bosch_0261206380_4B0907551G__350241_97D7.Original"],
+      "md5": "2a4202b8f8bc2b7ae70210460c79f2af",
+      "delta_pages": "0x00",
+      "cpu_base": "0x810000",
+      "validated": "ME7Check: OK; byte-identical to the car's own read",
+      "notes": "Never rewritten. This is the ECU's own calibration, so bank 1 needs no copy — it is already there."
+    },
+    {
+      "index": 2,
+      "role": "tune",
+      "label": "Stage1 (D8BF)",
+      "file": "C:/REA/me71/gen/4B0907551G-350241-stage1.bin",
+      "also_known_as": ["C:/REA/me71/Audi_A6_2.7TL_2004_Turbo-Benzin___169.2KWKW_Bosch_0261206380_4B0907551G__350241_D8BF.Stage1"],
+      "md5": "0c64340f99b3bfdb4ea956a41128ab12",
+      "delta_pages": "0x1E",
+      "cpu_base": "0x888000",
+      "cpu_end": "0x897FFF",
+      "pages": ["0x222", "0x223", "0x224", "0x225"],
+      "diff_vs_bank1": "358 bytes in 68 runs (340 B inside the calibration bank)",
+      "validated": "ME7Check: OK (48/48 blocks, main pair consistent)",
+      "notes": "Boost-side tune: LDRXN/LDRXNZK load target ~+39 %, KFLDRL duty ceiling 95 -> ~100 %, plus limiter/correction trims. Documented area by area in ../report.md §4."
+    },
+    {
+      "index": 3,
+      "role": "tune",
+      "label": "Stage1 read from car (autosta luettu Stage1)",
+      "file": "C:/Users/redacted/Downloads/1796672848_me7.1-autosta_luettu_Stage1.bin",
+      "also_known_as": ["C:/REA/me71/tuner/tuner-stage1.bin"],
+      "md5": "d4fbc104169a1fed0c887e632a365a01",
+      "delta_pages": "0x22",
+      "cpu_base": "0x898000",
+      "cpu_end": "0x8A7FFF",
+      "pages": ["0x226", "0x227", "0x228", "0x229"],
+      "diff_vs_bank1": "2387 bytes in 312 runs (2369 B inside the calibration bank)",
+      "diff_vs_bank2": "2510 bytes",
+      "validated": "ME7Check: 'No errors found. File is OK.' — ECUID 0261206380 / 1037350241 / 4B0907551G / 0002",
+      "notes": "Substantially bigger tune than bank 2 (6.6x the changed bytes). Same software ID block, so it is a valid bank."
+    }
+  ],
+
+  "switch": {
+    "input": "cruise control main switch (S_fgrhs)",
+    "ram_address": "0x00FD7E",
+    "bit": 15,
+    "gesture": "OFF -> ON rising edge, debounced, >= 2 s of OFF before it counts",
+    "cycle": "1 -> 2 -> 3 -> 1",
+    "display": "MIL flash count = bank index",
+    "persistence": "RAM-only in the first build (reverts to bank 1 at key-off); EEPROM later",
+    "transition": "apply only at standstill at first; then overrun/idle gated"
+  },
+
+  "build": {
+    "stub_base": "0x8A9000",
+    "free_flash": "0x8856D0-0x8FFFDF (489 KiB)",
+    "seal": "C:/REA/me71/tools/me7sum/me7sum.exe",
+    "verify": "C:/REA/me71/tools/me7sum/ME7Check.exe",
+    "checksum_note": "me7sum must re-stamp the 48 block records (0x81FC00) and the main pair (0x8FFFE0) after the banks are placed."
+  },
+
+  "rejected_inputs": [
+    {
+      "file": "C:/REA/me71/stock/4B0907551G.bin",
+      "md5": "309f388866649043B48DC2774EF80A42",
+      "reason": "different software: ID block X22kb / Dstb1o / 231199 — same part number, different code layout"
+    }
+  ]
+}

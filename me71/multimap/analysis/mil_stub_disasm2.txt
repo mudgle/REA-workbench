@@ -1,0 +1,67 @@
+; ===== range ac000-ac0cc =====
+0AC000  3A E0 3F C3             bmovn 0xfd7e,0x3,0xffc0,0xc
+0AC004  88 20                   mov [-r0],r2
+0AC006  88 30                   mov [-r0],r3
+0AC008  F3 F6 42 BF             movb RL3,0xbf42
+0AC00C  47 F6 A5 00             cmpb RL3,#0xa5
+0AC010  3D 1F                   jmpr cc_NE,0x0ac050
+0AC012  9A 3F 0D F0             jnb 0xfd7e,0xf,0x0ac030
+0AC016  F3 F6 43 BF             movb RL3,0xbf43
+0AC01A  47 F6 01 00             cmpb RL3,#0x1
+0AC01E  2D 32                   jmpr cc_EQ,0x0ac084
+0AC020  E7 F6 01 00             movb RL3,#0x1
+0AC024  F7 F6 43 BF             movb 0xbf43,RL3
+0AC028  E0 12                   mov r2,0x1
+0AC02A  F6 F2 46 BF             mov 0xbf46,r2
+0AC02E  0D 0C                   jmpr cc_UC,0x0ac048
+0AC030  F3 F6 43 BF             movb RL3,0xbf43
+0AC034  47 F6 00 00             cmpb RL3,#0x0
+0AC038  2D 25                   jmpr cc_EQ,0x0ac084
+0AC03A  E7 F6 00 00             movb RL3,#0x0
+0AC03E  F7 F6 43 BF             movb 0xbf43,RL3
+0AC042  E0 22                   mov r2,0x2
+0AC044  F6 F2 46 BF             mov 0xbf46,r2
+0AC048  E0 02                   mov r2,0x0
+0AC04A  F6 F2 44 BF             mov 0xbf44,r2
+0AC04E  0D 1A                   jmpr cc_UC,0x0ac084
+0AC050  E0 02                   mov r2,0x0
+0AC052  F6 F2 44 BF             mov 0xbf44,r2
+0AC056  F6 F2 48 BF             mov 0xbf48,r2
+0AC05A  F6 F2 46 BF             mov 0xbf46,r2
+0AC05E  9A 3F 08 F0             jnb 0xfd7e,0xf,0x0ac072
+0AC062  E7 F6 01 00             movb RL3,#0x1
+0AC066  F7 F6 43 BF             movb 0xbf43,RL3
+0AC06A  E0 12                   mov r2,0x1
+0AC06C  F6 F2 46 BF             mov 0xbf46,r2
+0AC070  0D 04                   jmpr cc_UC,0x0ac07a
+0AC072  E7 F6 00 00             movb RL3,#0x0
+0AC076  F7 F6 43 BF             movb 0xbf43,RL3
+0AC07A  E7 F6 A5 00             movb RL3,#0xa5
+0AC07E  F7 F6 42 BF             movb 0xbf42,RL3
+0AC082  0D 00                   jmpr cc_UC,0x0ac084
+0AC084  F2 F2 46 BF             mov r2,0xbf46
+0AC088  48 20                   cmp r2,#0x0
+0AC08A  2D 1D                   jmpr cc_EQ,0x0ac0c6
+0AC08C  F2 F3 44 BF             mov r3,0xbf44
+0AC090  08 31                   add r3,#0x1
+0AC092  F6 F3 44 BF             mov 0xbf44,r3
+0AC096  46 F3 20 00             cmp r3,#0x20
+0AC09A  8D 15                   jmpr cc_C,0x0ac0c6
+0AC09C  E0 03                   mov r3,0x0
+0AC09E  F6 F3 44 BF             mov 0xbf44,r3
+0AC0A2  F2 F2 48 BF             mov r2,0xbf48
+0AC0A6  48 20                   cmp r2,#0x0
+0AC0A8  3D 05                   jmpr cc_NE,0x0ac0b4
+0AC0AA  E0 12                   mov r2,0x1
+0AC0AC  F6 F2 48 BF             mov 0xbf48,r2
+0AC0B0  DF 0E                   bset 0xfd1c,0xd
+0AC0B2  0D 09                   jmpr cc_UC,0x0ac0c6
+0AC0B4  E0 02                   mov r2,0x0
+0AC0B6  F6 F2 48 BF             mov 0xbf48,r2
+0AC0BA  DE 0E                   bclr 0xfd1c,0xd
+0AC0BC  F2 F2 46 BF             mov r2,0xbf46
+0AC0C0  28 21                   sub r2,#0x1
+0AC0C2  F6 F2 46 BF             mov 0xbf46,r2
+0AC0C6  98 30                   mov r3,[r0+]
+0AC0C8  98 20                   mov r2,[r0+]
+0AC0CA  DB 00                   rets

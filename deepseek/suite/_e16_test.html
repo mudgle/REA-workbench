@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><pre id="o"></pre>
+<iframe id="f" src="index.html" style="width:1200px;height:800px"></iframe>
+<script>
+const F="Audi_A3_1.9_TDI_2005_Turbo-Diesel___77.2KWKW_Bosch__03G906021AB_391809_3886.Stage1";
+document.getElementById("f").onload=async function(){
+  const d=this.contentDocument; const o=[];
+  try{
+    const bytes=await (await fetch("../dump/"+encodeURIComponent(F))).arrayBuffer();
+    const dt=new DataTransfer(); dt.items.add(new File([bytes], F));
+    const inp=d.getElementById("file"); inp.files=dt.files; inp.dispatchEvent(new Event("change",{bubbles:true}));
+    await new Promise(r=>setTimeout(r,1500));
+    o.push("ecu: "+d.getElementById("ecuLine").textContent);
+    o.push("kv: "+d.getElementById("kv").textContent.replace(/\s+/g," ").slice(0,200));
+    o.push("badge: "+d.getElementById("ckBadge").textContent);
+  }catch(e){o.push("ERR "+e);}
+  document.getElementById("o").textContent=o.join("\n");
+};
+</script>

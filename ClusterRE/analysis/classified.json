@@ -1,0 +1,6447 @@
+[
+ {
+  "folder": "1J0920",
+  "name": "!New_1J0920846C__KOMBI_WEGFAHRSP_VDO_V08_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4302060.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "d08f38fd3d79",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4302060VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4302060VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4302060"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4302060"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4302060"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ2W3361"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0 920 821 A_137500.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "6629981dfcba",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1670192"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1670192"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1670192"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0 920 880 A_135056.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "38b2688a8c03",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2173902"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2173902"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2173902"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920805C__A4-KOMBIINSTR__VDO_V04__IMMO-IDENTNR__VWZ7Z0Y2586117_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e3a918e951c0",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0Y2586117VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0Y2586117VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0Y2586117"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0Y2586117"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0Y2586117"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920805C__A4-KOMBIINSTR__VDO_V04__IMMO-IDENTNR__VWZ7Z0Y2799785_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "f2ee3ad2a5fe",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0Y2799785VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0Y2799785VWZ7"
+   ],
+   [
+    "0xbf",
+    "WXXXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0Y2799785"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0Y2799785"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0Y2799785"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920805FX_A4-KOMBIINSTR__VDO_V04__IMMO-IDENTNR__VWZ7Z0Y2754372_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "fd95aa5a6a86",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0Y2754372VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0Y2754372VWZ7"
+   ],
+   [
+    "0xad",
+    "WZ7Z0Y2754372X8X8"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0Y2754372"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0Y2754372"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0Y2754372"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920806E__KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4296578.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "ec9db3b798f2",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4296578VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4296578VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4296578"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4296578"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4296578"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ2W3310"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920806___KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4296453.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "2a4551620956",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4296453VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4296453VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4296453"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4296453"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4296453"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ2P2675"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920820B__A4-KOMBIINSTR__VDO_V14__IMMO-IDENTNR__VWZ7Z0X1641033_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "e6d5685aa12e",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1641033"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1641033"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1641033"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920821A_50000.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "ce900776abc4",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1670192"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1670192"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1670192"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920821B__A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1735037_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "53d97da8a75f",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1735037"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1735037"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1735037"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920825C__A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0Y3164294_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "cfed2325262e",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0Y3164294VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0Y3164294VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0Y3164294"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0Y3164294"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0Y3164294"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920825___A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0Y2689999_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "f7ee6fc84d7e",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0Y2689999VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0Y2689999VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0Y2689999"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0Y2689999"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0Y2689999"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826AX_KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0077483.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "553c92792475",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ6Z0B0077483VWZ6"
+   ],
+   [
+    "0xb1",
+    "WZ6Z0B0077483VWZ6"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ6Z0B0077483"
+   ],
+   [
+    "0xb0",
+    "VWZ6Z0B0077483"
+   ],
+   [
+    "0xbe",
+    "VWZ6Z0B0077483"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3B0038"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B5929717.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "ea07d483585d",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5929717VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5929717VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5929717"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5929717"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5929717"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W2456"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6534865.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "9b3ee524088c",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6534865VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6534865VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6534865"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6534865"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6534865"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W4202"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826A__KOMBI_WEGFAHRSP_VDO_V13_XXXXXXXXXXXXXXXXX_____VWZ7Z0B6235392.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "c92a22cb52d1",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6235392VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6235392VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6235392"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826A__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7536985.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "9e204095a1d3",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7536985VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7536985VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7536985"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7536985"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7536985"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W6118"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826CX_KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0207800.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "bbfee1c43a38",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ6Z0B0207800VWZ6"
+   ],
+   [
+    "0xb1",
+    "WZ6Z0B0207800VWZ6"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ6Z0B0207800"
+   ],
+   [
+    "0xb0",
+    "VWZ6Z0B0207800"
+   ],
+   [
+    "0xbe",
+    "VWZ6Z0B0207800"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3B0418"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826CX_KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0210081.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "10806d346c40",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ6Z0B0210081VWZ6"
+   ],
+   [
+    "0xb1",
+    "WZ6Z0B0210081VWZ6"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ6Z0B0210081"
+   ],
+   [
+    "0xb0",
+    "VWZ6Z0B0210081"
+   ],
+   [
+    "0xbe",
+    "VWZ6Z0B0210081"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W1211"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826CX_KOMBI_WEGFAHRSP_VDO_V13_XXXXXXXXXXXXXXXXX_____VWZ7Z0B6532593.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "433be46803ba",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6532593VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6532593VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6532593"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6532593"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6532593"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826CX_KOMBI_WEGFAHRSP_VDO_V20_XXXXXXXXXXXXXXXXX_____VWZ7Z0C8687141.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "bdf248aa70e7",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C8687141VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C8687141VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C8687141"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C8687141"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C8687141"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826CX_KOMBI_WEGFAHRSP_VDO_V20_XXXXXXXXXXXXXXXXX_____VWZ7Z0D9150512.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "25e24c121acd",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0D9150512VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0D9150512VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0D9150512"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0D9150512"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0D9150512"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6050478.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "409025c3aff6",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6050478VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6050478VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6050478"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6050478"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6050478"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W2504"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7458606.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "f01e964119ff",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7458606VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7458606VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7458606"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7458606"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7458606"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W6117"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V15_WVWXXXXXXXXXXXXXX_____VWZ6Z0A3858878.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "b4257f2af8d0",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ2B114188WV"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0A385887"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0A3858878"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ2B1141"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ2B1141"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0A3858878"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0A38"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0A3858878"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ2B1141"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0A3858878"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V15_WVWXXXXXXXXXXXXXX_____VWZ6Z0A3815040.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "3e6aa2605014",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ2W472330WV"
+   ],
+   [
+    "0x104",
+    "W472330WVWZZZ1JZ2"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0A381504"
+   ],
+   [
+    "0x554",
+    "W472330WVWZZZ1JZ2"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0A3815040"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ2W4723"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ2W4723"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0A3815040"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0A38"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0A3815040"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ2W4723"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0A3815040"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V15_WVWXXXXXXXXXXXXXX_____VWZ6Z0A3895104.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "a3e107d9ad8c",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ2W545319WV"
+   ],
+   [
+    "0x104",
+    "W545319WVWZZZ1JZ2"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0A389510"
+   ],
+   [
+    "0x554",
+    "W545319WVWZZZ1JZ2"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0A3895104"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ2W5453"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ2W5453"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0A3895104"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0A38"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0A3895104"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ2W5453"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0A3895104"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V18_WVWXXXXXXXXXXXXXX_____VWZ6Z0A4089341.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "81eacb15bbab",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ2B123508WV"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0A408934"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0A4089341"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ2B1235"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ2B1235"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0A4089341"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0A40"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0A4089341"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ2B1235"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0A4089341"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V20_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0058650.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "d2c4646a69ee",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ2B134349WV"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0B005865"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0B0058650"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ2B1343"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ2B1343"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0B0058650"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0B00"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0B0058650"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ2B1343"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0B0058650"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V20_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0046348.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "bf59f6587196",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ2W637577WV"
+   ],
+   [
+    "0x104",
+    "W637577WVWZZZ1JZ2"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0B004634"
+   ],
+   [
+    "0x554",
+    "W637577WVWZZZ1JZ2"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0B0046348"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ2W6375"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ2W6375"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0B0046348"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0B00"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0B0046348"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ2W6375"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0B0046348"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V23_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0201109.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "b4eba2bbd52b",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ1JZ3W115525WV"
+   ],
+   [
+    "0x104",
+    "W115525WVWZZZ1JZ3"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0B020110"
+   ],
+   [
+    "0x554",
+    "W115525WVWZZZ1JZ3"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0B0201109"
+   ],
+   [
+    "0xfb",
+    "VWZZZ1JZ3W1155"
+   ],
+   [
+    "0x10c",
+    "VWZZZ1JZ3W1155"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0B0201109"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0B02"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0B0201109"
+   ],
+   [
+    "0x55c",
+    "VWZZZ1JZ3W1155"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0B0201109"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826C__KOMBI_WEGFAHRS__RB8_V24_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0208017.bin",
+  "score501": 0,
+  "score503": 2,
+  "fam": "VWK503",
+  "sha": "f699b5bca1bb",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ7Z0B623539"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0x400",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ7Z0B62"
+   ],
+   [
+    "0x500",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0x600",
+    "VWZ7Z0B6235392"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826G__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B5009417.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "46f59b5b3a7b",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5009417VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5009417VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5009417"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5009417"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5009417"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ2W6834"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826JX_KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7967250.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e7297e8cc73d",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7967250VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7967250VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7967250"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7967250"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7967250"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ4D0062"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826JX_KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8206897.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "3c1ac88f660e",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C8206897VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C8206897VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C8206897"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C8206897"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C8206897"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ4D0150"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6035156.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "88bb8067ad8a",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6035156VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6035156VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6035156"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6035156"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6035156"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0124"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6296730.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "d8faac873c89",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6296730VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6296730VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6296730"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6296730"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6296730"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0179"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6557359.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "cd3c3988efb2",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6557359VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6557359VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6557359"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6557359"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6557359"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0198"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6557433.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "604ae338dfc4",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6557433VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6557433VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6557433"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6557433"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6557433"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0200"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7065258.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "b759f91303b1",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7065258VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7065258VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7065258"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7065258"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7065258"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D5010"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7767936.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "1057db8f6b32",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7767936VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7767936VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7767936"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7767936"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7767936"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D5069"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7967250.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "fae2fbb6638a",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7967250VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7967250VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7967250"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7967250"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7967250"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ4D0062"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826J__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8206897.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "4ee361e34e1e",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C8206897VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C8206897VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C8206897"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C8206897"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C8206897"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ4D0150"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826X__KOMBI_WEGFAHRSP_VDO_V13_VWZZZ1JZ3W222380_____VWZ7Z0A4665646.bin",
+  "score501": 3,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "06106a211ed2",
+  "vin501": false,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4665646VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4665646VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4665646"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4665646"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4665646"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W2223"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920826___KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6379082.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "a351d8982a78",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6379082VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6379082VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6379082"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6379082"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6379082"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3B0905"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920841A__A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1587410_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "4f14d23dbb9a",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1587410"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1587410"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1587410"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920841A__A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1589062_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "d9d462ca3d87",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1589062"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1589062"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1589062"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920841BX_A4-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0Y2460134_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "13e6a8180ce5",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2460134"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2460134"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2460134"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920841BX_A4-KOMBIINSTR__VDO_V26__IMMO-IDENTNR__VWZ7Z0D1012575__ohne CAN !!_____.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "d189be4d87ba",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0D1012575"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0D1012575"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0D1012575"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842A__A4-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0Y2257617_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "b5986ea2d365",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2257617"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2257617"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2257617"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842BX_A4-KOMBIINSTR__VDO_V18__IMMO-IDENTNR__VWZ7Z0X1807919_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "3fa46b159d7f",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xad",
+    "WZ7Z0X1807919U6VW"
+   ],
+   [
+    "0xbd",
+    "WZ7Z0X1807919U6VW"
+   ]
+  ],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1807919"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1807919"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1807919"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842B__A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1614633_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "cc3c2de0c68b",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1614633"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1614633"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1614633"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842B__A4-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0Y2390389_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "8548318ff359",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2390389"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2390389"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2390389"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842C__A4-KOMBIINSTR__VDO_V22__IMMO-IDENTNR__VWZ7Z0X2096062_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "f40d302550e1",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2096062"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2096062"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2096062"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842C__A4-KOMBIINSTR__VDO_V22__IMMO-IDENTNR__VWZ7Z0X2111447_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "848bcd2961f1",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2111447"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2111447"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2111447"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842C__A4-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0Y2379754_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "daa23661a565",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2379754"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2379754"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2379754"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842EX_A4-KOMBIINSTR__VDO_V26__IMMO-IDENTNR__VWZ7Z0X2176336_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "7b44b6459113",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2176336"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2176336"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2176336"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842EX_A4-KOMBIINSTR__VDO_V26__IMMO-IDENTNR__VWZ7Z0X2176336_____km__.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "fffa573ee73b",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2176336"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2176336"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2176336"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842E__A4-KOMBIINSTR__VDO_V22__IMMO-IDENTNR__VWZ7Z0X2118381_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "e92a853ecc65",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2118381"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2118381"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2118381"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920842X__A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1787976_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "1daa0e22a3c0",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1787976"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1787976"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1787976"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920845AX_A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0A4807817_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "cd8a7beff6ab",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0A4807817VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0A4807817VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0A4807817"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0A4807817"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0A4807817"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920845B__A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0A3332091_______(2).bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e54bfaab876c",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0A3332091VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0A3332091VWZ7"
+   ],
+   [
+    "0xad",
+    "WZ7Z0A33320915A5A"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0A3332091"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0A3332091"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0A3332091"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920845B__A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0A3332091_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e54bfaab876c",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0A3332091VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0A3332091VWZ7"
+   ],
+   [
+    "0xad",
+    "WZ7Z0A33320915A5A"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0A3332091"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0A3332091"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0A3332091"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7489533.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "60d5efa28a7b",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7489533VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7489533VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7489533"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7489533"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7489533"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3U5454"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7489449.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "daa3a31f7371",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7489449VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7489449VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7489449"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7489449"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7489449"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3U5479"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846A__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7758939.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "d47d4c0e34bc",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7758939VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7758939VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7758939"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7758939"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7758939"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3U5528"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846A__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7907493.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "4b8a559649f9",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7907493VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7907493VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7907493"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7907493"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7907493"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ4U0017"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846A__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8451823.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "4a96331c47e4",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C8451823VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C8451823VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C8451823"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C8451823"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C8451823"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ4U0054"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846C__KOMBI_WEGFAHRSP_VDO_V08_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4302060.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "d08f38fd3d79",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4302060VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4302060VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4302060"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4302060"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4302060"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ2W3361"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846C__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B5489240.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "882ccdfa1f68",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5489240VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5489240VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5489240"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5489240"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5489240"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W1096"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846F__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B5818838.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "c860df24a31c",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5818838VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5818838VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5818838"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5818838"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5818838"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0103"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846F__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6054975.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "339b7778bd52",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6054975VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6054975VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6054975"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6054975"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6054975"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0131"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846F__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6087691.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "8d48c97e2516",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6087691VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6087691VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6087691"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6087691"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6087691"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0151"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846F__KOMBI_WEGFAHRSP_VDO_V16_WVWXXXXXXXXXXXXXX_____VWZ7Z0C6795094.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "c740aecac8f6",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C6795094VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C6795094VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C6795094"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C6795094"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C6795094"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D0220"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846F__KOMBI_WEGFAHRSP_VDO_V16_XXXXXXXXXXXXXXXXX_____VWZ7Z0B6235392.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "8878b71678db",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6235392VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6235392VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6235392"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846F__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7566901.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e6aa165c6028",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7566901VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7566901VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7566901"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7566901"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7566901"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D5056"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846GX_KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7516926.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "3c09397b0b2d",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C7516926VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C7516926VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C7516926"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C7516926"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C7516926"
+   ],
+   [
+    "0x111",
+    "VWZZZ1JZ3D5102"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920846G__KOMBI_WEGFAHRSP_VDO_V04_VWZZZ1JZ4D009733_____VWZ7Z0C8141146.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "1d95a01bc3b1",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8141146VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8141146VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x122",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8141146"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8141146"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8141146"
+   ],
+   [
+    "0x111",
+    "VWZZZ1JZ4D0097"
+   ],
+   [
+    "0x123",
+    "VWZZZ1JZ4D0097"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920926J__KOMBI_WEGFAHRSP_VDO_V20_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7766563.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "0df5f8dc52ab",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0C7766563VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0C7766563VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0C7766563"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0C7766563"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0C7766563"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3D5075"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920926J__KOMBI_WEGFAHRSP_VDO_V20_XXXXXXXXXXXXXXXXX_____VWZ7Z0B6235392.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "5bd77d064be0",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6235392VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6235392VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6235392"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6235392"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920927A__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7969991.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "22ec71cb03f8",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C7969991VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C7969991VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C7969991"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C7969991"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C7969991"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920927A__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7868251.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "536e9a2bf1b0",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C7868251VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C7868251VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C7868251"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C7868251"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C7868251"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920941AX_A4-KOMBIINSTR__VDO_V24__IMMO-IDENTNR__VWZ7Z0Y2392493_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "425ee3722b73",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2392493"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2392493"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2392493"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920942AX_A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1786633_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "c7217e93a3b0",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1786633"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1786633"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1786633"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920942A__A4-KOMBIINSTR__VDO_V16__IMMO-IDENTNR__VWZ7Z0X1713386_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "39514ddd5392",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1713386"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1713386"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1713386"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920945AX_A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0C8352432_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "2495fbdcc0f3",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0C8352432VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0C8352432VWZ7"
+   ],
+   [
+    "0xad",
+    "WZ7Z0C83524327A7A"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0C8352432"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0C8352432"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0C8352432"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920945C__A4-KOMBIINSTR__VDO_V09__IMMO-IDENTNR__VWZ7Z0Y2817636_______.bin",
+  "score501": 2,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "837d2a3f99ab",
+  "vin501": true,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0x91",
+    "WZ7Z0Y2817636VWZ7"
+   ],
+   [
+    "0x9f",
+    "WZ7Z0Y2817636VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0x90",
+    "VWZ7Z0Y2817636"
+   ],
+   [
+    "0x9e",
+    "VWZ7Z0Y2817636"
+   ],
+   [
+    "0xac",
+    "VWZ7Z0Y2817636"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920946A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6164696.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "5e02feb2bcd6",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6164696VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6164696VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6164696"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6164696"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6164696"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W3013"
+   ]
+  ]
+ },
+ {
+  "folder": "1J0920",
+  "name": "1J0920946C__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6127535.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "9d1c54dc15a7",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6127535VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6127535VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6127535"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6127535"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6127535"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W2718"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "!New_3B0920849C__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8519877.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "0739b98be053",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8519877VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8519877VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8519877"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8519877"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8519877"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E2142"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920802___B5-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0Y2693878_______(2).bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "509a02abedb5",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2693878"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2693878"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2693878"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920802___B5-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0Y2693878_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "509a02abedb5",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0Y2693878"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0Y2693878"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0Y2693878"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920805A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3418360.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "a8e9ea01c683",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": []
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920806AX_KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0B5560327.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "b74621258e84",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5560327VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5560327VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5560327"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5560327"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5560327"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E1432"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920806AX_KOMBI_WEGFAHRSP_VDO_V01_XXXXXXXXXXXXXXXXX_____VWZ7Z0B5287083.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "68fd852e40c5",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5287083VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5287083VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5287083"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5287083"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5287083"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920806A__KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3858281.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "564787d14f8b",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3858281VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3858281VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3858281"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3858281"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3858281"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E1005"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920806A__KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4032257.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "2917f9f0f42f",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4032257VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4032257VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4032257"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4032257"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4032257"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E1570"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920806A__KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3782314.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "825fc0ba3f26",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3782314VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3782314VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3782314"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3782314"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3782314"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2P0644"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920807A__KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4420547.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "02601ee7367e",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4420547VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4420547VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4420547"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4420547"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4420547"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E2755"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920807___KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4466471.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "9d72b36756d9",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4466471VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4466471VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4466471"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4466471"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4466471"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E3135"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920809C__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7570135.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "f5a0d69f2efa",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C7570135VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C7570135VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C7570135"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C7570135"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C7570135"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E0217"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920809C__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7570135_!!.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "5d09ed496fa3",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C7570135VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C7570135VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C7570135"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C7570135"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C7570135"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E0217"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920809C__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8086054.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "29fbffe6ed91",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8086054VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8086054VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8086054"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8086054"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8086054"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E0822"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920809C__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8211767.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "eedaed90a5f8",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8211767VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8211767VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8211767"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8211767"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8211767"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E1237"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920809D__KOMBI_WEGFAHRSP_VDO_V03_WVWXXXXXXXXXXXXXX_____VWZ7Z0C7520297.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "9774eb8bf852",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C7520297VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C7520297VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C7520297"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C7520297"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C7520297"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E0291"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920822A__B5-KOMBIINSTR__VDO_V18__IMMO-IDENTNR__VWZ7Z0X1790254_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "ae4b64ac714e",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xad",
+    "WZ7Z0X1790254TCVW"
+   ],
+   [
+    "0xbd",
+    "WZ7Z0X1790254TCVW"
+   ]
+  ],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1790254"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1790254"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1790254"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920822A__B5-KOMBIINSTR__VDO_V20__IMMO-IDENTNR__VWZ7Z0X1924913_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "af6b1da6e421",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1924913"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1924913"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1924913"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920822A__B5-KOMBIINSTR__VDO_V25__IMMO-IDENTNR__VWZ7Z0X2167784_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "4c0c0bcf034d",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2167784"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2167784"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2167784"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920825A__KOMBI_WEGFAHRSP_VDO_V10_WVWXXXXXXXXXXXXXX_____VWZ7Z0Y2812448.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "0d23d5a2060f",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0Y2812448VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0Y2812448VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0Y2812448"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0Y2812448"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0Y2812448"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E0756"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920825A__KOMBI_WEGFAHRSP_VDO_V10_WVWXXXXXXXXXXXXXX_____VWZ7Z0Y2991396.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "747078e6326c",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0Y2991396VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0Y2991396VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0Y2991396"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0Y2991396"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0Y2991396"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E1083"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920825X__KOMBI_WEGFAHRSP_VDO_V13_XXXXXXXXXXXXXXXXX_____VWZ7Z0B5071507.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "f04e15a63346",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5071507VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5071507VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5071507"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5071507"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5071507"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920825X__KOMBI_WEGFAHRSP_VDO_V13_XXXXXXXXXXXXXXXXX_____VWZ7Z0B5596757.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "3407b0d5f418",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B5596757VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B5596757VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B5596757"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B5596757"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B5596757"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827AX_KOMBI_WEGFAHRSP_VDO_V08_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6497340.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "b9aedfbdab6d",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6497340VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6497340VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6497340"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6497340"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6497340"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ3E2313"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827A__KOMBI_WEGFAHRSP_VDO_V05_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4303458.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "d861f8114f06",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4303458VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4303458VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4303458"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4303458"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4303458"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E2503"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827A__KOMBI_WEGFAHRSP_VDO_V05_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4353603.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "0e453c2f510f",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4353603VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4353603VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4353603"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4353603"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4353603"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E2611"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827A__KOMBI_WEGFAHRS__RB8_V04_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0063569.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "e3f4b91a708d",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ3BZ2E414385WV"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0B006356"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0B0063569"
+   ],
+   [
+    "0xfb",
+    "VWZZZ3BZ2E4143"
+   ],
+   [
+    "0x10c",
+    "VWZZZ3BZ2E4143"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0B0063569"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0B00"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0B0063569"
+   ],
+   [
+    "0x55c",
+    "VWZZZ3BZ2E4143"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0B0063569"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827A__KOMBI_WEGFAHRS__RB8_V04_WVWXXXXXXXXXXXXXX_____VWZ6Z0B0071973.bin",
+  "score501": 0,
+  "score503": 1,
+  "fam": "?",
+  "sha": "78a33c9cbd8f",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xfa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xfc",
+    "WZZZ3BZ2E415788WV"
+   ],
+   [
+    "0x10b",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fa",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0x4fc",
+    "WZZZVWZ6Z0B007197"
+   ],
+   [
+    "0x55b",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0x0",
+    "VWZ6Z0B0071973"
+   ],
+   [
+    "0xfb",
+    "VWZZZ3BZ2E4157"
+   ],
+   [
+    "0x10c",
+    "VWZZZ3BZ2E4157"
+   ],
+   [
+    "0x400",
+    "VWZ6Z0B0071973"
+   ],
+   [
+    "0x4fb",
+    "VWZZZVWZ6Z0B00"
+   ],
+   [
+    "0x500",
+    "VWZ6Z0B0071973"
+   ],
+   [
+    "0x55c",
+    "VWZZZ3BZ2E4157"
+   ],
+   [
+    "0x600",
+    "VWZ6Z0B0071973"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827X__KOMBI_WEGFAHRSP_VDO_V05_XXXXXXXXXXXXXXXXX_____VWZ7Z0A4359229.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "992896143a17",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4359229VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4359229VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4359229"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4359229"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4359229"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920827___KOMBI_WEGFAHRSP_VDO_V08_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6055851.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "1414db7911f9",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6055851VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6055851VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6055851"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6055851"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6055851"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ3E1628"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8222155(2).bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "56ec1b4ce7f0",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8222155VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8222155VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8222155"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8222155"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8222155"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E1255"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8222155.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "56ec1b4ce7f0",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8222155VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8222155VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8222155"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8222155"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8222155"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E1255"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8477995.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "6aac1399fc6c",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8477995VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8477995VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8477995"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8477995"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8477995"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E1759"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8632775.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "40f1fc570106",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8632775VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8632775VWZ7"
+   ],
+   [
+    "0x110",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8632775"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8632775"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8632775"
+   ],
+   [
+    "0x111",
+    "VWZZZ3BZ4E2204"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_XXXXXXXXXXXXXXXXX_____VWZ7Z0C5452996.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "be081ca6d54b",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C5452996VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C5452996VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C5452996"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C5452996"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C5452996"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_XXXXXXXXXXXXXXXXX_____VWZ7Z0C8765258.bin",
+  "score501": 0,
+  "score503": 5,
+  "fam": "VWK503",
+  "sha": "041aacd264b1",
+  "vin501": false,
+  "vin503": true,
+  "immo501": false,
+  "immo503": true,
+  "a501": 0,
+  "a503": 1,
+  "vins": [
+   [
+    "0xe1",
+    "WZ7Z0C8765258VWZ7"
+   ],
+   [
+    "0xef",
+    "WZ7Z0C8765258VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xe0",
+    "VWZ7Z0C8765258"
+   ],
+   [
+    "0xee",
+    "VWZ7Z0C8765258"
+   ],
+   [
+    "0xfc",
+    "VWZ7Z0C8765258"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920840A__B5-KOMBIINSTR__VDO_V10__IMMO-IDENTNR__VWZ7Z0X1395695_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "fdd5c6d29a8a",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X1395695"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X1395695"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X1395695"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920842A__B5-KOMBIINSTR__VDO_V22__IMMO-IDENTNR__VWZ7Z0X2086388_______.bin",
+  "score501": 0,
+  "score503": 0,
+  "fam": "?",
+  "sha": "d45f83e75c76",
+  "vin501": false,
+  "vin503": false,
+  "immo501": false,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [],
+  "imms": [
+   [
+    "0xac",
+    "VWZ7Z0X2086388"
+   ],
+   [
+    "0xbc",
+    "VWZ7Z0X2086388"
+   ],
+   [
+    "0xcc",
+    "VWZ7Z0X2086388"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845AX_KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3637045.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e9b13e360600",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3637045VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3637045VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3637045"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3637045"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3637045"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E2551"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845AX_KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3492199.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "3e8aec74633a",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3492199VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3492199VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3492199"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3492199"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3492199"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E2620"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0Y3304363.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "049e7b1f4650",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0Y3304363VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0Y3304363VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0Y3304363"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0Y3304363"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0Y3304363"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E1645"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3339415.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "b30960ac1e94",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3339415VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3339415VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3339415"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3339415"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3339415"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E1697"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3419601.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "8f069dfe0fe6",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3419601VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3419601VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3419601"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3419601"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3419601"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E2194"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3496123.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "d7ff1835c5e3",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3496123VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3496123VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3496123"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3496123"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3496123"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E2202"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3589727.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "32b96483e2a8",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3589727VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3589727VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3589727"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3589727"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3589727"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E2490"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845A__KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3492183.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "2d065f7a9ea4",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3492183VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3492183VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3492183"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3492183"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3492183"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E2633"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845X__KOMBI_WEGFAHRSP_VDO_V13_XXXXXXXXXXXXXXXXX_____VWZ7Z0A3490524.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "db66ea2ae7c8",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3490524VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3490524VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3490524"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3490524"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3490524"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845X__KOMBI_WEGFAHRSP_VDO_V15_XXXXXXXXXXXXXXXXX_____VWZ7Z0D9688456.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "e37c2b2731f2",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0D9688456VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0D9688456VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0D9688456"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0D9688456"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0D9688456"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845___KOMBI_WEGFAHRSP_VDO_V10_WVWXXXXXXXXXXXXXX_____VWZ7Z0Y2692057.bin",
+  "score501": 4,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "fc6ba060df76",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 0,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0Y2692057VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0Y2692057VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0Y2692057"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0Y2692057"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0Y2692057"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1E0003"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845___KOMBI_WEGFAHRSP_VDO_V13_VWZZZ3BZ1P265325_____VWZ7Z0A3499789.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "972805965b4e",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3499789VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3499789VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ],
+   [
+    "0xe4",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3499789"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3499789"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3499789"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1P2653"
+   ],
+   [
+    "0xe5",
+    "VWZZZ3BZ1P2653"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920845___KOMBI_WEGFAHRSP_VDO_V13_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3622974.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "f26120baf196",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3622974VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3622974VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3622974"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3622974"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3622974"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ1P2951"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920846A__KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0@4026656.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "ce15a07c61fa",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xb1",
+    "WZ7Z0A4026656VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0@4026656"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4026656"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0@4026656"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2P1260"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920846MM_KOMBI_WEGFAHRSP_VDO_V11_XXXXXXXXXXXXXXXX4_____VWZ7Z0A4161228.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "7ecb316d4c1f",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4161228VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4161228VWZ7"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4161228"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4161228"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4161228"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920846___KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6050478.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "f83a82a8fefd",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6050478VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6050478VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6050478"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6050478"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6050478"
+   ],
+   [
+    "0xd3",
+    "VWZZZ1JZ3W2504"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920846___KOMBI_WEGFAHRSP_VDO_V01_WVWXXXXXXXXXXXXXX_____VWZ7Z0A3752981.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "558726f5286a",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A3752981VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A3752981VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A3752981"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A3752981"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A3752981"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E0819"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920847AX_KOMBI_WEGFAHRSP_VDO_V07_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4282244.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "a21c09d41006",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4282244VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4282244VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4282244"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4282244"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4282244"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E2093"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920847A__KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4415355.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "48010389f0d9",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4415355VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4415355VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4415355"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4415355"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4415355"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E2735"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920847D__KOMBI_WEGFAHRSP_VDO_V08_WVWXXXXXXXXXXXXXX_____VWZ7Z0B6605588.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "5d80aea240ff",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0B6605588VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0B6605588VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0B6605588"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0B6605588"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0B6605588"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ3E3138"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920847E__KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4420547.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "b1f09fb46fbe",
+  "vin501": true,
+  "vin503": false,
+  "immo501": true,
+  "immo503": false,
+  "a501": 1,
+  "a503": 0,
+  "vins": [
+   [
+    "0xa3",
+    "WZ7Z0A4420547VWZ7"
+   ],
+   [
+    "0xb1",
+    "WZ7Z0A4420547VWZ7"
+   ],
+   [
+    "0xd2",
+    "WVWXXXXXXXXXXXXXX"
+   ]
+  ],
+  "imms": [
+   [
+    "0xa2",
+    "VWZ7Z0A4420547"
+   ],
+   [
+    "0xb0",
+    "VWZ7Z0A4420547"
+   ],
+   [
+    "0xbe",
+    "VWZ7Z0A4420547"
+   ],
+   [
+    "0xd3",
+    "VWZZZ3BZ2E2755"
+   ]
+  ]
+ },
+ {
+  "folder": "3b0920",
+  "name": "3B0920847E__KOMBI_WEGFAHRSP_VDO_V06_WVWXXXXXXXXXXXXXX_____VWZ7Z0A4569244.bin",
+  "score501": 5,
+  "score503": 0,
+  "fam": "VWK501",
+  "sha": "baed59c3bc3c",
+  "vin501": true,
+  "vin503": false,
+  "immo501"

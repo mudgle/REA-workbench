@@ -1,0 +1,16 @@
+{
+  "source_reference": "C:\\Users\\redacted\\Downloads\\1037361891_O_09VAC3.bin",
+  "reference_sha256": "e93069882a08b5d4a1286740eb7c1cc9f830b5d06e8a91bf4c98e28496b5b2c4",
+  "output": "bmw_bosch_edc16c31_hardcut_popcorn_5000_v2_flames.bin",
+  "output_sha256": "5989695f868e33590e9e66f5b28232a0d999d1b4ef0e79cd6bb4c1dd7bfeda6c",
+  "output_size": 2097152,
+  "changes_from_reference": [
+    "0xffbf8",
+    "0xffbf9",
+    "0xffbfa",
+    "0xffbfb"
+  ],
+  "stored_checksum_before": "0xF430C2B4",
+  "stored_checksum_after": "0x89565437",
+  "checksum_verified": true
+}

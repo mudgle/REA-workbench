@@ -1,0 +1,8 @@
+[
+ {"case":"w503_849C","source":"3b0920/3B0920849C__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8519877.bin","checks":[[32800,1]]},
+ {"case":"w503_849B","source":"3b0920/3B0920849B__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8340347.bin","checks":[[32800,1]]},
+ {"case":"w503_829A","source":"3b0920/3B0920829A__KOMBI_WEGFAHRSP_VDO_V04_WVWXXXXXXXXXXXXXX_____VWZ7Z0C8222155.bin","checks":[[32800,1]]},
+ {"case":"w503_1J846G","source":"1J0920/1J0920846G__KOMBI_WEGFAHRSP_VDO_V04_VWZZZ1JZ4D009733_____VWZ7Z0C8141146.bin","checks":[[32800,1]]},
+ {"case":"501_odo_top","source":"analysis/test501.bin","checks":[[32803,1]]},
+ {"case":"503p_mfa50","source":"analysis/test503_passat.bin","checks":[[32796,1]],"combos":[[32805,5]]}
+]

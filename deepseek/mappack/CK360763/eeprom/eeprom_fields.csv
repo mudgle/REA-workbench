@@ -1,0 +1,56 @@
+start_hex,end_hex,start_dec,end_dec,size,field,role,ram_copy,copies,validation,code_evidence,confidence,phase,notes
+0x03D,0x03D,61,61,1,boot_retry_counter,Running retry counter written by the boot EEPROM read routine,,,written by FUN_092a26,0x92AF0-0x92AF4,verified,boot,Boot writes the running counter at 0x3D; a boot write target.
+0x03E,0x03F,62,63,2,immo_code_copy_1,Immobiliser-code redundant copy 1 (majority-voted with 0x042/0x052),,,majority vote in FUN_0a5352,0xA5352,verified,security,Used if EEPROM 0x1AA code is zero.
+0x040,0x041,64,65,2,redundant_word_1,Redundant 16-bit boot value 1 (set A; semantics unresolved),,,boot check byte at 0x04E,0x92B66-0x92BCA,verified structure; meaning unresolved,boot,Check formula: (lo+hi+check_offset)^0xDA == check byte.
+0x042,0x043,66,67,2,immo_code_copy_2,Immobiliser-code redundant copy 2,,,majority vote in FUN_0a5352,0xA5352,verified,security,
+0x044,0x045,68,69,2,redundant_word_4,Redundant 16-bit boot value 4 (set B; semantics unresolved),,,boot check byte at 0x05D,0x92D4C-0x92D66,verified structure; meaning unresolved,boot,Set B word; check formula uses check_offset 0x5D.
+0x046,0x047,70,71,2,redundant_word_5,Redundant 16-bit boot value 5 (set B; semantics unresolved),,,boot check byte at 0x05E,0x92D72-0x92D88,verified structure; meaning unresolved,boot,Set B word; check_offset 0x5E.
+0x048,0x049,72,73,2,redundant_word_6,Redundant 16-bit boot value 6 (set B; semantics unresolved),,,boot check byte at 0x05F,0x92D98-0x92DAE,verified structure; meaning unresolved,boot,Set B word; check_offset 0x5F.
+0x04A,0x04B,74,75,2,redundant_word_7,Redundant 16-bit boot value 7 (set B; semantics unresolved),,,boot check byte at 0x064,0x92DBA-0x92DD0,verified structure; meaning unresolved,boot,Set B word; check_offset 0x64.
+0x04C,0x04D,76,77,2,redundant_word_8,Redundant 16-bit boot value 8 (set B; semantics unresolved),,,boot check byte at 0x065,0x92DDC-0x92DF2,verified structure; meaning unresolved,boot,Set B word; check_offset 0x65.
+0x04E,0x04E,78,78,1,redundant_word_1_check,Check byte for redundant word 1,,,boot check (set A),0x92B66-0x92BCA,verified,boot,
+0x04F,0x04F,79,79,1,signature,Boot-gate signature byte (must equal 0xD1),,,compared with 0xD1 at CPU 0x91550 and 0x93540,"0x91550, 0x93540",verified,boot,Sample files with 0xFF here are not boot-valid.
+0x050,0x051,80,81,2,redundant_word_2,Redundant 16-bit boot value 2 (set A; semantics unresolved),,,boot check byte at 0x05C,0x92B92-0x92BA4,verified structure; meaning unresolved,boot,Set A word; check_offset 0x5C.
+0x052,0x053,82,83,2,immo_code_copy_3,Immobiliser-code redundant copy 3,,,majority vote in FUN_0a5352,0xA5352,verified,security,
+0x05C,0x05C,92,92,1,redundant_word_2_check,Check byte for redundant word 2 (set A),,,boot check,0x92B92-0x92BA4,verified,boot,
+0x05D,0x05D,93,93,1,redundant_word_4_check,Check byte for set-B redundant word 4,,,boot check,0x92D4C-0x92D66,verified,boot,
+0x05E,0x05E,94,94,1,redundant_word_5_check,Check byte for set-B redundant word 5,,,boot check,0x92D72-0x92D88,verified,boot,This is the word-0x046 check; the word-0x050 check is 0x05C.
+0x05F,0x05F,95,95,1,redundant_word_6_check,Check byte for set-B redundant word 6,,,boot check,0x92D98-0x92DAE,verified,boot,
+0x060,0x061,96,97,2,redundant_word_3,Redundant 16-bit boot value 3 (set A; semantics unresolved),,,boot check byte at 0x067,0x92B66-0x92B74,verified structure; meaning unresolved,boot,Set A word; check_offset 0x67.
+0x062,0x063,98,99,2,redundant_word_9,Redundant 16-bit boot value 9 (semantics unresolved),,,boot check byte at 0x066,0x92E20-0x92E32,verified structure; meaning unresolved,boot,Check_offset 0x66.
+0x064,0x064,100,100,1,redundant_word_7_check,Check byte for set-B redundant word 7,,,boot check,0x92DBA-0x92DD0,verified,boot,
+0x065,0x065,101,101,1,redundant_word_8_check,Check byte for set-B redundant word 8,,,boot check,0x92DDC-0x92DF2,verified,boot,
+0x066,0x066,102,102,1,redundant_word_9_check,Check byte for redundant word 9,,,boot check,0x92E20-0x92E32,verified,boot,
+0x067,0x067,103,103,1,redundant_word_3_check,Check byte for redundant word 3 (set A),,,boot check,0x92B66-0x92B74,verified,boot,
+0x068,0x068,104,104,1,redundant_byte_068,Redundant 8-bit boot value (semantics unresolved),,,boot check byte at 0x069,0x92E42-0x92E52,verified structure; meaning unresolved,boot,Check formula: (byte+check_offset)^0xDA == check byte; check_offset 0x69.
+0x069,0x069,105,105,1,redundant_byte_068_check,Check byte for byte 0x068,,,boot check,0x92E42-0x92E52,verified,boot,
+0x0C7,0x0C7,199,199,1,redundant_word_10_check,Check byte for word 0x0C8,,,boot check,0x92DFE-0x92E10,verified,boot,Check address precedes the word.
+0x0C8,0x0C9,200,201,2,redundant_word_10,Redundant 16-bit boot value 10 (semantics unresolved),,,boot check byte at 0x0C7,0x92DFE-0x92E10,verified structure; meaning unresolved,boot,Check_offset 0xC7.
+0x12E,0x12F,302,303,2,field_012E,Validated 2-byte field (meaning unresolved),0xC92E,copy at 0x160,XOR check constant 0x55; check at 0x130,0x932AC,structure verified; meaning unresolved,identity,Its copy at 0x160 is the coding word (offset 352).
+0x130,0x130,304,304,1,field_012E_check,Check byte for field 0x12E,,,XOR check constant 0x55,0x932AC,verified check routine; offset inferred,identity,Following byte of the validated field.
+0x131,0x13E,305,318,14,key_coding,Key/coding 14-character string,0xC931,copy at 0x163,XOR check constant 0xBA; base check at 0x13F,0x932BE,verified,identity,This 14-character field is the immobiliser key/coding string.
+0x13F,0x13F,319,319,1,key_coding_check,Check byte for key/coding 0x131,,,XOR check constant 0xBA,0x932BE,verified,identity,
+0x140,0x150,320,336,17,vin,"VIN, 17 characters",0xC940,copy at 0x172,XOR check constant 0xAE; base check at 0x151,0x932D0,verified,identity,No real VIN is in the flash; the VIN is supplied by the EEPROM.
+0x151,0x151,337,337,1,vin_check,Check byte for VIN 0x140,,,XOR check constant 0xAE,0x932D0,verified,identity,
+0x152,0x154,338,340,3,field_0152,Validated 3-byte field (meaning unresolved),0xC952,copy at 0x184,XOR check constant 0xA5; check at 0x155,0x932E4,structure verified; meaning unresolved,identity,
+0x155,0x155,341,341,1,field_0152_check,Check byte for field 0x152,,,XOR check constant 0xA5,0x932E4,verified check routine; offset inferred,identity,
+0x160,0x161,352,353,2,coding_word_copy_012E,Copy of field 0x12E; coding word (offset 352),,,copied field; check at 0x162,indirect copy validation,verified copy; direct stock read not found,identity,No direct 0xC960 reference in the firmware index; copy validation/indirect use only.
+0x162,0x162,354,354,1,coding_word_copy_012E_check,Check byte for copy 0x160,,,XOR check constant 0x55,copy validation,inferred,identity,
+0x163,0x170,355,368,14,key_coding_copy,Copy of the 14-character key/coding field,,,copy check at 0x171,FUN_093648 repair/validation,verified copy,identity,Repaired by FUN_0935e8 if invalid and base is valid.
+0x171,0x171,369,369,1,key_coding_copy_check,Check byte for key/coding copy 0x163,,,XOR check constant 0xBA,,inferred,identity,
+0x172,0x182,370,386,17,vin_copy,Copy of the VIN field,,,copy check at 0x183,FUN_093648 repair/validation,verified copy,identity,Repaired by FUN_0935e8 if invalid and base is valid.
+0x183,0x183,387,387,1,vin_copy_check,Check byte for VIN copy 0x172,,,XOR check constant 0xAE,,inferred,identity,
+0x184,0x186,388,390,3,field_0152_copy,Copy of the 3-byte field 0x152,,,copy check at 0x187,FUN_093648 repair/validation,verified copy,identity,
+0x187,0x187,391,391,1,field_0152_copy_check,Check byte for 3-byte copy 0x184,,,XOR check constant 0xA5,,inferred,identity,
+0x19B,0x19B,411,411,1,block_selector,Selector byte choosing the destination slot for the 46-byte block,,,read as 0xC99B,0x93204,verified,data,
+0x19C,0x1C9,412,457,46,block_019C_46,46-byte block copied to RAM (selector 0x19B),,,selector chooses destination,0x93204-0x9330A,verified block; semantics unresolved,data,Overlaps specific fields 0x1AA-0x1C2/0x1C6; specific fields take priority in the byte map.
+0x1AA,0x1AB,426,427,2,immo_code,16-bit immobiliser code (used by task63 authentication if nonzero),0xCA0E -> 0xC13E,,,"0x9330A, 0xA5428, 0xA5506",verified,security,"If zero, the majority-voted 0x03E/0x042/0x052 triple is used."
+0x1AC,0x1AD,428,429,2,value_01AC,16-bit value copied to engine RAM,0xCA10 -> 0xC1CC,,,0x93326,verified access; meaning unresolved,data,
+0x1AE,0x1AF,430,431,2,value_01AE,16-bit value copied to engine RAM,0xCA12 -> 0xC1DE,,,0x93316,verified access; meaning unresolved,data,
+0x1B0,0x1B0,432,432,1,immobiliser_state,"Immobiliser state byte (0x60 off, 0x73/0x33 active, 0x53 invalid)",0xCA14 -> 0xC394 -> 0xC2FC,copy at 0x1DE,,"0x93274, 0x93302",verified,security,Do not confuse with the timing block at flash 0x72FBC/0x52FBC.
+0x1B1,0x1B1,433,433,1,byte_01B1,Byte copied to RAM 0xC39A,0xCA15 -> 0xC39A,,,0x93336,verified access; meaning unresolved,data,
+0x1BF,0x1C2,447,450,4,mileage,Mileage field: 31-bit little-endian value in 0.01 km units; bit 7 of byte 0x1C2 is a flag,0xCA23..0xCA26 -> 0xC018..0xC01B,,,0x933C4,"verified read; 4-byte field (bytes 447-450, top bit masked)",data,Encoding: km = (b[447] | b[448]<<8 | b[449]<<16 | (b[450]&0x7F)<<24)/100; the setter preserves b[450]&0x80. Field bytes 447-450.
+0x1C6,0x1C6,454,454,1,byte_01C6,Nibble-swapped byte copied to RAM 0xC5B6/0xC52A,0xCA2A,,,0x9323E,verified access; meaning unresolved,data,
+0x1DE,0x1DE,478,478,1,immobiliser_state_copy,Copy of the immobiliser state byte (not directly read by stock code),,,,not directly read; security report,verified presence; use indirect/unresolved,security,Offset 478.
+0x1F8,0x1FE,504,510,7,block_01F8_7,7-byte block copied to RAM 0xCAB6,0xC9F8 -> 0xCAB6,,,0x93560,verified block; semantics unresolved,data,
+0x1FF,0x1FF,511,511,1,boot_zeroed_byte,Boot writes zero here (and 0x1FF is the last EEPROM byte),,,boot write to EEPROM address 0x1FF,0x92AB2-0x92AB6,verified,boot,Also a default-init destination (block 0x1F8-0x1FF).

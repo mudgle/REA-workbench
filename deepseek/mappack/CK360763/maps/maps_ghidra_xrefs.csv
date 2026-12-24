@@ -1,0 +1,8 @@
+map_id,map_name,kind,from,to,reference_type,instruction,from_function_entry,from_function
+CK-0080,"MAP/MAF switch (0 = MAF, 257/0x101 = MAP) [codeblock 2, manual]",data,09588c,0f1b4b,READ,"movb RL4,[r2+#0x1d]",095800,task24_init
+CK-0080,"MAP/MAF switch (0 = MAF, 257/0x101 = MAP) [codeblock 2, manual]",data,0958d0,0f1b4a,READ,"movb RL5,[r4+#0x1c]",095800,task24_init
+CK-0080,"MAP/MAF switch (0 = MAF, 257/0x101 = MAP) [codeblock 2, manual]",data,095b26,0f1b4b,READ,"movb RL4,[r3+#0x1d]",095a2a,task24_main
+CK-0080,"MAP/MAF switch (0 = MAF, 257/0x101 = MAP) [codeblock 2, manual]",data,095b6e,0f1b4a,READ,"movb RL5,[r4+#0x1c]",095a2a,task24_main
+CK-0081,"SVBL Boost limiter [codeblock 2, manual]",data,083fc8,0f1b96,READ,"mov r5,[r4+#0x2]",083d94,task56_main
+CK-0081,"SVBL Boost limiter [codeblock 2, manual]",data,083fd2,0f1b96,READ,"mov r5,[r4+#0x2]",083d94,task56_main
+CK-0082,"Left Foot Brake Switch (1 = ON (default), 0 = OFF) [codeblock 2, manual]",data,09e108,0f1d74,READ,"mov r5,[r4+#0xc]",09cfb6,task47_main

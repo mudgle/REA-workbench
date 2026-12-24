@@ -1,0 +1,3594 @@
+{
+ "universal": {
+  "pins": {
+   "clutch": {
+    "addr": "0xFD02",
+    "bit": 4,
+    "meaning": "clutch pressed = bit set"
+   },
+   "brake": {
+    "addr": "0xFD26",
+    "meaning": "nonzero = brake pressed",
+    "coverage": "187/218"
+   },
+   "pin1a": {
+    "addr": "0xFD1A",
+    "coverage": "218/218"
+   }
+  },
+  "adc_slots": {
+   "base": "0xE004",
+   "stride": "0x20",
+   "count": 6,
+   "slots": [
+    "0xE004",
+    "0xE024",
+    "0xE044",
+    "0xE064",
+    "0xE084",
+    "0xE0A4"
+   ],
+   "note": "raw 16-bit ADC results selected by a channel-index routine at 0x39C40; slots written every scan",
+   "selector_mapping": {
+    "index0": "0xE004",
+    "index2": "0xE024",
+    "index3": "0xE044",
+    "index4": "0xE064",
+    "index5": "0xE084",
+    "index6": "0xE0A4",
+    "extra": "0xE0C4, 0xE0E4"
+   },
+   "pedal_candidate": "0xE044 (KAN=0x30 -> MUX channel 3 -> case 3 selects 0xE044); 0xE004 was the earlier guess and is still possible"
+  },
+  "pwg_params_370445": {
+   "bank1": {
+    "KAN": "0x538AE",
+    "MAX": "0x538B0",
+    "MIN": "0x538B2",
+    "GEB": "0x538B4",
+    "KAN_value": "0x0030"
+   },
+   "bank2": {
+    "KAN": "0x638AE",
+    "MAX": "0x638B0",
+    "MIN": "0x638B2",
+    "GEB": "0x638B4"
+   },
+   "bank3": {
+    "KAN": "0x738AE",
+    "MAX": "0x738B0",
+    "MIN": "0x738B2",
+    "GEB": "0x738B4"
+   }
+  },
+  "can_signals": {
+   "note": "from the CAN frame spreadsheet; addresses are buffer + 2 + byte",
+   "motor1_0x280": {
+    "byte0": "bits (S_KUP bit3, S_KIK bit2, F_PWG bit1, S_LGS bit0)",
+    "byte1": "MD_INN engine torque",
+    "byte2": "N_MOT low",
+    "byte3": "N_MOT high",
+    "byte4": "MD_IN_O_EX torque w/o ext",
+    "byte5": "PWGPBM pedal (0-255)",
+    "byte6": "MD_ME_VERL loss",
+    "byte7": "MD_REL"
+   },
+   "motor2_0x288": {
+    "byte0": "mux table",
+    "byte1": "coolant temp",
+    "byte2": "health bits",
+    "byte3": "vehicle speed",
+    "byte4": "cruise target speed",
+    "byte5": "target idle",
+    "byte6": "actual torque"
+   },
+   "motor3_0x380": {
+    "byte0": "bits (S_PWG bit4 etc)",
+    "byte1": "T_AUS air temperature",
+    "byte2": "PWG_ROH pedal raw",
+    "byte3": "MD_AB_LOW",
+    "byte5": "N_BAKT",
+    "byte6": "N_WUNSCH",
+    "byte7": "DK"
+   },
+   "access": {
+    "pedal": "can280+2+5",
+    "pedal_raw": "can380+2+2",
+    "rpm": "can280+2+2",
+    "vehicle_speed": "can288+2+3",
+    "coolant": "can288+2+1",
+    "iat": "can380+2+1"
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "Audi_80_B4_TDI_1.9_TDI_2004____66.2KWKW_Bosch_0281010941___038906019GQ_____1524_362702_8776.Original",
+   "sw": "1037362702",
+   "part": "038906019GQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2000_Turbodiesel___66.2KWKW_Bosch_0281010121_038906012B__350849_0A84.Original",
+   "sw": "1037350849",
+   "part": "038906012B",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2000_Turbodiesel___80.9KWKW_Bosch_0281010120_038906012A__350848_6F70.Original",
+   "sw": "1037350848",
+   "part": "038906012A",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2000_Turbodiesel___96.4KWKW_Bosch_0281001308_038906019CK_360044_0F08.Original",
+   "sw": "1037360044",
+   "part": "038906019CK",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2001_Turbodiesel__95.6KWKW_Bosch_0281010308_038906019CK_360763_8F8B.Original",
+   "sw": "1037360763",
+   "part": "038906019CK",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2001_Turbodiesel___66.2KWKW_Bosch_0281010122_038906012C__350850_ABAD.Original",
+   "sw": "1037350850",
+   "part": "038906012C",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010670_038906019FH_366202_5194.Original",
+   "sw": "1037366202",
+   "part": "038906019FH",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010308_038906019CK_360763_8F8B.Original",
+   "sw": "1037360763",
+   "part": "038906019CK",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010561_038906019EF_360585_5A65.Original",
+   "sw": "1037360585",
+   "part": "038906019EF",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010981_038906019FT_363228_4E9C.Original",
+   "sw": "1037363228",
+   "part": "038906019FT",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010981_038906019FT_366273_DF85.Original",
+   "sw": "1037366273",
+   "part": "038906019FT",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2002_Turbodiesel___96.4KWKW_Bosch_0281010981_038906019FT_366273_D0A5.Original",
+   "sw": "1037366273",
+   "part": "038906019FT",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2004_Turbo-Diesel___95.6KWKW_Bosch_0281010744_038906019FE_362706_7BEF.Original",
+   "sw": "1037362706",
+   "part": "038906019FE",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI_2004____96KWKW_Bosch_0281010308_038906019CK_362845_82B5.Original",
+   "sw": "1037362845",
+   "part": "038906019CK",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281010469_038906019DE_363698_58B0.Original",
+   "sw": "1037363698",
+   "part": "038906019DE",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A3_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010561_038906019EF_360585_5A65.Original",
+   "sw": "1037360585",
+   "part": "038906019EF",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2000_Turbodiesel___80.9KWKW_Bosch_0281010199_038906012BL_352254_93C5.Original",
+   "sw": "1037352254",
+   "part": "038906012BL",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2000_Turbodiesel___80.9KWKW_Bosch_0281010200_038906012AH_352255_A2CB.Original",
+   "sw": "1037352255",
+   "part": "038906012AH",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2001_Turbodiesel___66.2KWKW_Bosch_0281010202_038906012AJ_352625_D200.Original",
+   "sw": "1037352625",
+   "part": "038906012AJ",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2001_Turbodiesel___84.6KWKW_Bosch_0281010302_038906019CJ_352930_58D2.Original",
+   "sw": "1037352930",
+   "part": "038906019CJ",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2001_Turbodiesel___84.6KWKW_Bosch_0281010302_038906019CJ_352930_5F70.Original",
+   "sw": "1037352930",
+   "part": "038906019CJ",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2001_Turbodiesel___84.6KWKW_Bosch_0281010304_038906019CC_354372_3847.Original",
+   "sw": "1037354372",
+   "part": "038906019CC",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2001_Turbodiesel___95.6KWKW_Bosch_0281010729_038906019FP_362614_0BC8.Original",
+   "sw": "1037362614",
+   "part": "038906019FP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010669_038906019FN_362174_4BDB.Original",
+   "sw": "1037362174",
+   "part": "038906019FN",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2002_Turbodiesel___84.6KWKW_Bosch_0281010304_038906019CC_354609_9B35.Original",
+   "sw": "1037354609",
+   "part": "038906019CC",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010729_038906019FP_363740_0855.Original",
+   "sw": "1037363740",
+   "part": "038906019FP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2002_Turbodiesel___96.4KWKW_Bosch_0281011222_038906019LJ_370445_4690.Original",
+   "sw": "1037370445",
+   "part": "038906019LJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2003_Turbodiesel___95.6KWKW_Bosch_0281011036_038906019JL_363230_D19E.Original",
+   "sw": "1037363230",
+   "part": "038906019JL",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2003_Turbodiesel___95.6KWKW_Bosch_0281011142_038906019JQ_366047_8ECA.Original",
+   "sw": "1037366047",
+   "part": "038906019JQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2003_Turbodiesel___96.4KWKW_Bosch_0281011222_038906019LJ_370445_4690.Original",
+   "sw": "1037370445",
+   "part": "038906019LJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_2004____73.5KWKW_Bosch_0281010813_038906019GG_351908_BC42.Original",
+   "sw": "1037351908",
+   "part": "038906019GG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_PD_2002_Turbo-Diesel___96.4KWKW_Bosch_0281010729_038906019FP_362705_0D01.Original",
+   "sw": "1037362705",
+   "part": "038906019FP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010202_038906012AJ_352257_A5E1.Original",
+   "sw": "1037352257",
+   "part": "038906012AJ",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281010813_038906019GG_351908_BC42.Original",
+   "sw": "1037351908",
+   "part": "038906019GG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010406_038906019CG_362036_B885.Original",
+   "sw": "1037362036",
+   "part": "038906019CG",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI__Turbodiesel___96.4KWKW_Bosch_0281011222_038906019LJ_369953_4B65.Original",
+   "sw": "1037369953",
+   "part": "038906019LJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_1.9_TDI_____KW_Bosch_0281010201_038906012BM_352624_1616.Original",
+   "sw": "1037352624",
+   "part": null,
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A4_A6_1.9_TDI__2004____95.6KWKW_Bosch_0281010405_038906019CF______1414_362175_6FB4.Original",
+   "sw": "1037362175",
+   "part": "038906019CF",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A6_1.9_TDI_2000_Turbodiesel___80.9KWKW_Bosch_0281010203_038906012AB_352258_F63A.Original",
+   "sw": "1037352258",
+   "part": "038906012AB",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A6_1.9_TDI_2001_Turbodiesel___84.6KWKW_Bosch_0281010224_038906019BS_360072_05FA.Original",
+   "sw": "1037360072",
+   "part": null,
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A6_1.9_TDI_PD_2004_Turbodiesel___96.4KWKW_Bosch_0281011213_038906019LM_369570_7285.Original",
+   "sw": "1037369570",
+   "part": "038906019LM",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A6_1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281010204_038906012BN_352595_E9AE.Original",
+   "sw": "1037352595",
+   "part": "038906012BN",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A6_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010405_038906019CF_362175_6FB4.Original",
+   "sw": "1037362175",
+   "part": "038906019CF",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Audi_A6__1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281010200_038906012AH_352636_C740.Original",
+   "sw": "1037352636",
+   "part": "038906012AH",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Alhambra_1.9_TDI_2004_Turbodiesel___96.4KWKW_Bosch_0281011199_038906019BH_369546_3CE2.Original",
+   "sw": "1037369546",
+   "part": "038906019BH",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Cordoba_1.9_TDI__2004____95.6KWKW_Bosch_0281011217_038906019LA_366587_B344.Original",
+   "sw": "1037366587",
+   "part": "038906019LA",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2001_Turbodiesel___74.3KWKW_Bosch_0281010947_038906019HT_363697_E9CB.Original",
+   "sw": "1037363697",
+   "part": "038906019HT",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2001_Turbodiesel___95.6KWKW_Bosch_0281011217_038906019LA_368406_A942.Original",
+   "sw": "1037368406",
+   "part": "038906019LA",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281011825_038906019NF_372304_C715.Original",
+   "sw": "1037372304",
+   "part": "038906019NF",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2003_Turbodiesel___74.3KWKW_Bosch_0281012276_038906019NL_375965_5C26.Original",
+   "sw": "1037375965",
+   "part": "038906019NL",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2004_Turbodiesel___74.3KWKW_Bosch_0281012276_038906019NL_377186_5E8F.Original",
+   "sw": "1037377186",
+   "part": "038906019NL",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2005_Turbodiesel___74.3KWKW_Bosch_0281011824_038906019NE_371258_5A0D.Original",
+   "sw": "1037371258",
+   "part": "038906019NE",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_2005_Turbodiesel___95.6KWKW_Bosch_0281011825_038906019NF_372304_C715.Original",
+   "sw": "1037372304",
+   "part": "038906019NF",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_PD_2001_Turbodiesel___95.6KWKW_Bosch_0281010941_038906019GQ_363213_BEEA.Original",
+   "sw": "1037363213",
+   "part": "038906019GQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI_PD_2002_Turbodiesel___74.3KWKW_Bosch_0281010957_038906019HQ_351915_0CA9.Original",
+   "sw": "1037351915",
+   "part": "038906019HQ",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__2004_Turbodiesel___74.3KWKW_Bosch_0281012276_038906019NL_377186_5E8F.Original",
+   "sw": "1037377186",
+   "part": "038906019NL",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__Turbodiesel___110.3KWKW_Bosch_0281010976_038906019HH_366661_72B4.Original",
+   "sw": "1037366661",
+   "part": "038906019HH",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__Turbodiesel___110.3KWKW_Bosch_0281011852_038906019MS_370651_AC62.Original",
+   "sw": "1037370651",
+   "part": "038906019MS",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__Turbodiesel___73.5KWKW_Bosch_0281010957_038906019HQ_363252_0027.Original",
+   "sw": "1037363252",
+   "part": "038906019HQ",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281011217_038906019LA_368941_C4C3.Original",
+   "sw": "1037368941",
+   "part": "038906019LA",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281011825_038906019NF_369971_C8ED.Original",
+   "sw": "1037369971",
+   "part": "038906019NF",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_1.9_TDI__Turbodiesel___96.4KWKW_Bosch_0281011217_038906019LA_366587_AFD4.Original",
+   "sw": "1037366587",
+   "part": "038906019LA",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Ibiza_Cupra_1.9_TDI_2004_Turbo-Diesel___117.7KWKW_Bosch_0281012668_038906019NT_378813_1E06.Original",
+   "sw": "1037378813",
+   "part": "038906019NT",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI_2000_Turbodiesel___66.2KWKW_Bosch_0281001230_038906012CA_352280_79EF.Original",
+   "sw": "1037352280",
+   "part": "038906012CA",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI_2001_Turbodiesel___80.9KWKW_Bosch_0281010062_038906012AT_350161_882E.Original",
+   "sw": "1037350161",
+   "part": "038906012AT",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI_2002_Turbodiesel___110.3KWKW_Bosch_0281010985_038906019HK_363170_7921.Original",
+   "sw": "1037363170",
+   "part": "038906019HK",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI_2003_Turbo-Diesel___110.3KWKW_Bosch_0281010985_038906019HK_363170_7921.Original",
+   "sw": "1037363170",
+   "part": "038906019HK",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI_2003_Turbodiesel___80.9KWKW_Bosch_0281010683_038906012FK_360530_E717.Original",
+   "sw": "1037360530",
+   "part": "038906012FK",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI_2004_Turbodiesel___110.3KWKW_Bosch_0281011193_038906019KG_368578_3DEF.Original",
+   "sw": "1037368578",
+   "part": "038906019KG",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI__Turbodiesel___110.3KWKW_Bosch_0281010687_038906019FK_362707_7F14.Original",
+   "sw": "1037362707",
+   "part": "038906019FK",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Leon_1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281011997_038906012JJ_371261_2D22.Original",
+   "sw": "1037371261",
+   "part": "038906012JJ",
+   "can": {
+    "can280": 51012,
+    "can288": 51024,
+    "can380": 51036,
+    "can480": 51060
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2001_Turbodiesel___66.2KWKW_Bosch_0281010228_038906012BS_352278_E33C.Original",
+   "sw": "1037352278",
+   "part": "038906012BS",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2001_Turbodiesel___80.9KWKW_Bosch_0281010683_038906012FK_360530_E717.Original",
+   "sw": "1037360530",
+   "part": "038906012FK",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281001061_038906012AA__4CD1.Original",
+   "sw": null,
+   "part": "038906012AA",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010062_038906012AT_350161_882E.Original",
+   "sw": "1037350161",
+   "part": "038906012AT",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010107_038906012AN_354365_F196.Original",
+   "sw": "1037354365",
+   "part": "038906012AN",
+   "can": {
+    "can280": 50734,
+    "can288": 50746,
+    "can380": 50758,
+    "can480": 50782
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010121_038906012B__350849_0A84.Original",
+   "sw": "1037350849",
+   "part": "038906012B",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010203_038906012AB_352258_F63A.Original",
+   "sw": "1037352258",
+   "part": "038906012AB",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010204_038906012BN_352595_E9AE.Original",
+   "sw": "1037352595",
+   "part": "038906012BN",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010683_038906012FK_360530_0179.Original",
+   "sw": "1037360530",
+   "part": "038906012FK",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI_2003_Turbodiesel___80.9KWKW_Bosch_0281011312_038906012HD_367049_134C.Original",
+   "sw": "1037367049",
+   "part": "038906012HD",
+   "can": {
+    "can280": 51012,
+    "can288": 51024,
+    "can380": 51036,
+    "can480": 51060
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Seat_Toledo_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010059_038906012S__359845_B7C4.Original",
+   "sw": "1037359845",
+   "part": "038906012S",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Fabia_1.9_TDI_2003_Turbodiesel___74.3KWKW_Bosch_0281013082_038906019NS_386363_58AB.Original",
+   "sw": "1037386363",
+   "part": "038906019NS",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Fabia_1.9_TDI_2004____74.3KWKW_Bosch_0281010289_038906019AF_____1056_352972______5EF1.Original",
+   "sw": "1037352972",
+   "part": "038906019AF",
+   "can": {
+    "can280": 50910,
+    "can288": 50922,
+    "can380": 50934,
+    "can480": 50958
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Fabia_1.9_TDI_PD_2003_Turbo-Diesel___74.3KWKW_Bosch_0281010289_038906019AF_354466_F15F.Original",
+   "sw": "1037354466",
+   "part": "038906019AF",
+   "can": {
+    "can280": 50910,
+    "can288": 50922,
+    "can380": 50934,
+    "can480": 50958
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Fabia_1.9_TDI__2004____74KWKW_Bosch_0281012276_038906019NL_375965_5C26.Original",
+   "sw": "1037375965",
+   "part": "038906019NL",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281010127_038906012F__350855_5FB3.Original",
+   "sw": "1037350855",
+   "part": "038906012F",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI_2003_Turbo-Diesel___73.5KWKW_Bosch_0281012920_038906019PB_378317_60B1.Original",
+   "sw": "1037378317",
+   "part": "038906019PB",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI_PD_2001_Turbodiesel___95.6KWKW_Bosch_0281011217_038906019LA_368941_7C22.Original",
+   "sw": "1037368941",
+   "part": "038906019LA",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI_PD_2002_Turbo-Diesel___66.2KWKW_Bosch_0281011309_038906012HA_367046_0D51.Original",
+   "sw": "1037367046",
+   "part": "038906012HA",
+   "can": {
+    "can280": 51012,
+    "can288": 51024,
+    "can380": 51036,
+    "can480": 51060
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI_PD_2002_Turbo-Diesel___74.3KWKW_Bosch_0281011077_038906019DL_363696_61C4.Original",
+   "sw": "1037363696",
+   "part": "038906019DL",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI_PD_2002_Turbo-Diesel___80.9KWKW_Bosch_0281010380_038906012CL_354322_E1F2.Original",
+   "sw": "1037354322",
+   "part": "038906012CL",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__2002_Turbodiesel___95.6KWKW_Bosch_0281011216_038906019KJ_368726_F8C4.Original",
+   "sw": "1037368726",
+   "part": "038906019KJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010127_038906012F__350855_5FB3.Original",
+   "sw": "1037350855",
+   "part": "038906012F",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010127_038906012F__360546_60F7.Original",
+   "sw": "1037360546",
+   "part": "038906012F",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010129_038906012H__350857_3D29.Original",
+   "sw": "1037350857",
+   "part": "038906012H",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010129_038906012H__360547_3905.Original",
+   "sw": "1037360547",
+   "part": "038906012H",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281010789_038906019FJ_362146_407F.Original",
+   "sw": "1037362146",
+   "part": "038906019FJ",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281010128_038906012G__360549_7BC8.Original",
+   "sw": "1037360549",
+   "part": "038906012G",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Octavia_1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281010130_038906012BA_352668_0783.Original",
+   "sw": "1037352668",
+   "part": "038906012BA",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "Skoda_Oktavia_1.9_TDI_____KW_Bosch_0281010129_038906012H__360547_3905.Original",
+   "sw": "1037360547",
+   "part": "038906012H",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Beetle_1.9_TDI_2000_Turbodiesel___66.2KWKW_Bosch_0281010133_038906012Q__----_8907.Original",
+   "sw": null,
+   "part": "038906012Q",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Beetle_1.9_TDI_2000_Turbodiesel___66.2KWKW_Bosch_0281010133_038906012Q__352571_B1BB.Original",
+   "sw": "1037352571",
+   "part": "038906012Q",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Beetle_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281010133_038906012Q__----_8907.Original",
+   "sw": null,
+   "part": "038906012Q",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Beetle_1.9_TDI__2004____66.2KWKW_Bosch_0281010133_038906012Q__352571_B1BB.Original",
+   "sw": "1037352571",
+   "part": "038906012Q",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Bora_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281010653_038906012FD_362774_E7D4.Original",
+   "sw": "1037362774",
+   "part": "038906012FD",
+   "can": {
+    "can280": 50958,
+    "can288": 50970,
+    "can380": 50982,
+    "can480": 51006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Bora_1.9_TDI_2003_Turbodiesel___66.2KWKW_Bosch_0281010653_038906012FD_362774_E7D4.Original",
+   "sw": "1037362774",
+   "part": "038906012FD",
+   "can": {
+    "can280": 50958,
+    "can288": 50970,
+    "can380": 50982,
+    "can480": 51006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Bora_1.9_TDI_PD_2000_Turbodiesel___84.6KWKW_Bosch_0281010302_038906019CJ_354461_56C8.Original",
+   "sw": "1037354461",
+   "part": "038906019CJ",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Bora_1.9_TDI_PD_2002_Turbodiesel___66.2KWKW_Bosch_0281011314_038906012HF_367051_BEB4.Original",
+   "sw": "1037367051",
+   "part": "038906012HF",
+   "can": {
+    "can280": 51012,
+    "can288": 51024,
+    "can380": 51036,
+    "can480": 51060
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2000_Turbodiesel___66.2KWKW_Bosch_0281010111_038906012K__352222_662E.Original",
+   "sw": null,
+   "part": "038906012K",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2000_Turbodiesel___66.2KWKW_Bosch_0281010111_038906012K__352549_662E.Original",
+   "sw": null,
+   "part": "038906012K",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___110.3KWKW_Bosch_0281010744_038906019FE_362684_7749.Original",
+   "sw": "1037362684",
+   "part": "038906019FE",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281010111_038906012K__352565_0478.Original",
+   "sw": "1037352565",
+   "part": "038906012K",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281010650_038906012FA_360773_66AA.Original",
+   "sw": "1037360773",
+   "part": "038906012FA",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010813_038906019GG_351908_BC42.Original",
+   "sw": "1037351908",
+   "part": "038906019GG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010974_038906019AT_366203_50F1.Original",
+   "sw": "1037366203",
+   "part": "038906019AT",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281011141_038906019JP_366049_3A5A.Original",
+   "sw": "1037366049",
+   "part": "038906019JP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281011191_038906019KP_366912_F557.Original",
+   "sw": "1037366912",
+   "part": "038906019KP",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Siemens_0281011195_038906019KH_366292_3AFD.Original",
+   "sw": "1037366292",
+   "part": "038906019KH",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___74.3KWKW_Siemens_5WS500___03_038906019DF_360447_0CFF.Original",
+   "sw": "1037360447",
+   "part": "038906019DF",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___77.2KWKW_Bosch_0281011141_038906019JP_366049_1C53.Original",
+   "sw": "1037366049",
+   "part": "038906019JP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___80.9KWKW_Bosch_0281010651_038906012FB_360774_E4B7.Original",
+   "sw": "1037360774",
+   "part": "038906012FB",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010702_038906019FG_362796_5CC1.Original",
+   "sw": "1037362796",
+   "part": "038906019FG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010977_038906019HJ_363142_56E6.Original",
+   "sw": "1037363142",
+   "part": "038906019HJ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010977_038906019HJ_366272_E147.Original",
+   "sw": "1037366272",
+   "part": "038906019HJ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281011216_038906019KJ_368577_F761.Original",
+   "sw": "1037368577",
+   "part": "038906019KJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2002____80.9KWKW_Bosch_0281010126_038906012AP_352577_89E5.Original",
+   "sw": "1037352577",
+   "part": "038906012AP",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2003_Turbodiesel___74.3KWKW_Bosch_0281011065_038906019DD_363709_B369.Original",
+   "sw": "1037363709",
+   "part": "038906019DD",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2003_Turbodiesel___95.6KWKW_Bosch_0281010977_038906019HJ_363142_56E6.Original",
+   "sw": "1037363142",
+   "part": "038906019HJ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2003_Turbodiesel___95.6KWKW_Bosch_0281010977_038906019HJ_366272_E147.Original",
+   "sw": "1037366272",
+   "part": "038906019HJ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_2004_Turbodiesel___96.4KWKW_Bosch_0281010702_038906019FG_362471_5229.Original",
+   "sw": "1037362471",
+   "part": "038906019FG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD_2000_Turbodiesel___74.3KWKW_Bosch_0281011109_038906019MQ_363955_8092.Original",
+   "sw": "1037363955",
+   "part": "038906019MQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD_2001_Turbodiesel___95.6KWKW_Bosch_0281010702_038906019FG_362471_5229.Original",
+   "sw": "1037362471",
+   "part": "038906019FG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD_2002_Turbodiesel___96.4KWKW_Bosch_0281010543_038906019DS_360449_159C.Original",
+   "sw": "1037360449",
+   "part": "038906019DS",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD_2002_Turbodiesel___96.4KWKW_Bosch_0281011216_038906019KJ_368577_F761.Original",
+   "sw": "1037368577",
+   "part": "038906019KJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD_2003_Turbo-Diesel___110.3KWKW_Bosch_0281010744_038906019FE_362706_7BEF.Original",
+   "sw": "1037362706",
+   "part": "038906019FE",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD__Turbo-Diesel___84.6KWKW_Bosch_0281010215_038906019AR_354298_C252.Original",
+   "sw": "1037354298",
+   "part": "038906019AR",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD__Turbo-Diesel___KW_Bosch_0281010976_038906019HH_366661_72B4.Original",
+   "sw": "1037366661",
+   "part": "038906019HH",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD__Turbodiesel___110.3KWKW_Bosch_0281010744_038906019FE_362470_76F5.Original",
+   "sw": "1037362470",
+   "part": "038906019FE",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD__Turbodiesel___84.6KWKW_Bosch_0281010215_038906019AR_354613_C4E4.Original",
+   "sw": "1037354613",
+   "part": "038906019AR",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD__Turbodiesel___95.6KWKW_Bosch_0281010702_038906019FG_362796_5CC1.Original",
+   "sw": "1037362796",
+   "part": "038906019FG",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_PD_____KW_Bosch_0281010974_038906019AT_366203_443D.Original",
+   "sw": "1037366203",
+   "part": "038906019AT",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI__2004____66.2KWKW_Bosch_0281010650_038906012FA_360773_66AA.Original",
+   "sw": "1037360773",
+   "part": "038906012FA",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010111_038906012K___662E.Original",
+   "sw": null,
+   "part": "038906012K",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010124_038906012BD__D87D.Original",
+   "sw": null,
+   "part": "038906012BD",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010385_038906012CP_354327_8C81.Original",
+   "sw": "1037354327",
+   "part": "038906012CP",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281010864_038906012GK_362681_626A.Original",
+   "sw": "1037362681",
+   "part": "038906012GK",
+   "can": {
+    "can280": 50958,
+    "can288": 50970,
+    "can380": 50982,
+    "can480": 51006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281010112_038906012L__352566_54FD.Original",
+   "sw": "1037352566",
+   "part": "038906012L",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf4_1.9_TDI_____80.9KWKW_Bosch_0281010126_038906012AP_352577_89E5.Original",
+   "sw": "1037352577",
+   "part": "038906012AP",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_1.9_TDI_2001_Turbodiesel___80.9KWKW_Bosch_0281010123_038906012BB_350851_8CD6.Original",
+   "sw": "1037350851",
+   "part": "038906012BB",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_1.9_TDI_2002_Turbodiesel___110.3KWKW_Bosch_0281010048_038906019AQ_360004_FB0E.Original",
+   "sw": "1037360004",
+   "part": "038906019AQ",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010974_038906019AT_363166_7091.Original",
+   "sw": "1037363166",
+   "part": "038906019AT",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_1.9_TDI_2003_Turbodiesel___110.3KWKW_Bosch_0281010976_038906019HH_363171_FFC3.Original",
+   "sw": "1037363171",
+   "part": "038906019HH",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_1.9_TDI_2004_Turbo-Diesel___80.9KWKW_Bosch_0281010112_038906012L___2E86.Original",
+   "sw": null,
+   "part": "038906012L",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_1.9_TDI__2002_Turbodiesel___66.2KWKW_Bosch_0281001979_038906012M__352564_AEF7.Original",
+   "sw": "1037352564",
+   "part": "038906012M",
+   "can": {
+    "can280": 50644,
+    "can288": 50656,
+    "can380": 50668,
+    "can480": 50692
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_4_1.9_TDI_2002_Turbodiesel___66.2KWKW_Bosch_0281010650_038906012FA_360773_66AA.Original",
+   "sw": "1037360773",
+   "part": "038906012FA",
+   "can": {
+    "can280": 50838,
+    "can288": 50850,
+    "can380": 50862,
+    "can480": 50886
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_4_1.9_TDI_2003_Turbodiesel___74.3KWKW_Bosch_0281011065_038906019DD_363709_B369.Original",
+   "sw": "1037363709",
+   "part": "038906019DD",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Golf_4_1.9_TDI__Turbodiesel___80.9KWKW_Bosch_0281010112_038906012L__2020_2E86.Original",
+   "sw": null,
+   "part": "038906012L",
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2000_Turbodiesel___74.3KWKW_Bosch_0281010554_038906019EA_360477_A232.Original",
+   "sw": "1037360477",
+   "part": "038906019EA",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2000_Turbodiesel___84.6KWKW_Bosch_0281010048_038906019AQ_354204_A407.Original",
+   "sw": "1037354204",
+   "part": "038906019AQ",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2000_Turbodiesel___84.6KWKW_Bosch_0281010305_038906019BK_354457_7E93.Original",
+   "sw": "1037354457",
+   "part": "038906019BK",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2001_Turbodiesel___74.3KWKW_Bosch_0281010553_038906019EB_360009_696F.Original",
+   "sw": "1037360009",
+   "part": "038906019EB",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2001_Turbodiesel___84.6KWKW_Bosch_0281010305_038906019BK_352976_8C4B.Original",
+   "sw": "1037352976",
+   "part": "038906019BK",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2001_Turbodiesel___96.4KWKW_Bosch_0281010558_038906019EH_360706_1E76.Original",
+   "sw": "1037360706",
+   "part": "038906019EH",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010554_038906019EA_360477_A232.Original",
+   "sw": "1037360477",
+   "part": "038906019EA",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___84.6KWKW_Bosch_0281010303_038906019AJ_354456_9B21.Original",
+   "sw": "1037354456",
+   "part": "038906019AJ",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010705_038906019EN_362701_AA77.Original",
+   "sw": "1037362701",
+   "part": "038906019EN",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010940_038906019GS_366946_FD77.Original",
+   "sw": "1037366946",
+   "part": "038906019GS",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281010941_038906019GQ_363213_BEEA.Original",
+   "sw": "1037363213",
+   "part": "038906019GQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281011201_038906019KE_366297_C3A2.Original",
+   "sw": "1037366297",
+   "part": "038906019KE",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2002_Turbodiesel___96.4KWKW_Bosch_0281010701_038906019EP_362702_9D05.Original",
+   "sw": "1037362702",
+   "part": "038906019EP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2003_Turbodiesel___96.4KWKW_Bosch_0281010700_038906019EQ_362632_17AD.Original",
+   "sw": "1037362632",
+   "part": "038906019EQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_2004_Turbo-Diesel___1104KWKW_Bosch_0281010079_074906018D___6717.Original",
+   "sw": null,
+   "part": null,
+   "can": {
+    "can280": 50636,
+    "can288": 50648,
+    "can380": 50660,
+    "can480": 50672
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_PD_2001_Turbo-Diesel___74.3KWKW_Bosch_0281010668_038906019EM_362052_B9EC.Original",
+   "sw": "1037362052",
+   "part": "038906019EM",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_PD_2001_Turbodiesel___73.5KWKW_Bosch_0281010220_045906019G__360497_6415.Original",
+   "sw": "1037360497",
+   "part": "045906019G",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_PD_2001_Turbodiesel___73.5KWKW_Bosch_0281010944_038906019GL_362894_4D38.Original",
+   "sw": "1037362894",
+   "part": "038906019GL",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_PD_2002_Turbodiesel___77.2KWKW_Bosch_0281010554_038906019EA_360477_A232.Original",
+   "sw": "1037360477",
+   "part": "038906019EA",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_PD_2005_Turbo-Diesel___74.3KWKW_Bosch_0281010667_038906019EK_362051_AD36.Original",
+   "sw": "1037362051",
+   "part": "038906019EK",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__2004_Turbodiesel___95.6KWKW_Bosch_0281010558_____038906019EH______1280_360496_1D0D.Original",
+   "sw": "1037360496",
+   "part": "038906019EH",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__2004_Turbodiesel___95.6KWKW_Bosch_0281010705_038906019EN_____1441_362633_D0A2.Original",
+   "sw": "1037362633",
+   "part": "038906019EN",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__2004____74.3KWKW_Bosch_0281010554_038906019EA_360477_A232.Original",
+   "sw": "1037360477",
+   "part": "038906019EA",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__2004____95.6KWKW_Bosch_0281010545_038906019DT__28SA4_1BF4.Original",
+   "sw": "1037360450",
+   "part": "038906019DT",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbo-Diesel___96.4KWKW_Bosch_0281010941_038906019GQ_366929_AD89.Original",
+   "sw": "1037366929",
+   "part": "038906019GQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281011203_038906019KB_366299_F28B.Original",
+   "sw": "1037366299",
+   "part": "038906019KB",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010404_038906019BN_360707_1F18.Original",
+   "sw": "1037360707",
+   "part": "038906019BN",
+   "can": {
+    "can280": 50994,
+    "can288": 51006,
+    "can380": 51018,
+    "can480": 51042
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010701_038906019EP_362631_CEFF.Original",
+   "sw": "1037362631",
+   "part": "038906019EP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010704_038906019ER_362173_F178.Original",
+   "sw": "1037362173",
+   "part": "038906019ER",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010704_038906019ER_362704_E700.Original",
+   "sw": "1037362704",
+   "part": "038906019ER",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010705_038906019EN_362633_D0A2.Original",
+   "sw": "1037362633",
+   "part": "038906019EN",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281010940_038906019GS_363212_0287.Original",
+   "sw": "1037363212",
+   "part": "038906019GS",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Passat_1.9_TDI_____85KWKW_Bosch_0281010218_038906019CD_352904_A7C2.Original",
+   "sw": "1037352904",
+   "part": "038906019CD",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281010839_038906019FS_362602_3849.Original",
+   "sw": "1037362602",
+   "part": "038906019FS",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI_2002_Turbodiesel___74.3KWKW_Bosch_0281011820_038906019ND_371260_7683.Original",
+   "sw": "1037371260",
+   "part": "038906019ND",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI_2003_Turbodiesel___74.3KWKW_Bosch_0281011819_038906019NC_371274_39CF.Original",
+   "sw": "1037371274",
+   "part": "038906019NC",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI_2004_Turbodiesel___55.2KWKW_Bosch_0281010865_045906019AP_363954_67D3.Original",
+   "sw": "1037363954",
+   "part": "045906019AP",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI__2004____73.5KWKW_Bosch_0281011029_038906019JM_363220_06AF.Original",
+   "sw": "1037363220",
+   "part": "038906019JM",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI__2004____95.6KWKW_Bosch_0281011819____038906019NC_____6138_371274_39CF.Original",
+   "sw": "1037371274",
+   "part": "038906019NC",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281010671_038906019AG_351990_2512.Original",
+   "sw": "1037351990",
+   "part": "038906019AG",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281011076_038906019HR_366017_BE9B.Original",
+   "sw": "1037366017",
+   "part": "038906019HR",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI__Turbodiesel___74.3KWKW_Bosch_0281011200_038906019LC_368183_3A0A.Original",
+   "sw": "1037368183",
+   "part": "038906019LC",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Polo_1.9_TDI__Turbodiesel___95.6KWKW_Bosch_0281011823_038906019NJ_371530_B39B.Original",
+   "sw": "1037371530",
+   "part": "038906019NJ",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2001_Turbodiesel___84.6KWKW_Bosch_0281010751_038906019FC_362030_1121.Original",
+   "sw": "1037362030",
+   "part": "038906019FC",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2002_Turbodiesel___84.6KWKW_Bosch_0281010216_038906019J__354462_A55A.Original",
+   "sw": "1037354462",
+   "part": "038906019J",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2002_Turbodiesel___84.6KWKW_Bosch_0281010216_038906019J__360085_99A9.Original",
+   "sw": "1037360085",
+   "part": "038906019J",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2002_Turbodiesel___84.6KWKW_Bosch_0281010751_038906019FC_363162_348D.Original",
+   "sw": "1037363162",
+   "part": "038906019FC",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2002_Turbodiesel___95.6KWKW_Bosch_0281011199_038906019BH_366689_3452.Original",
+   "sw": "1037366689",
+   "part": "038906019BH",
+   "can": {
+    "can280": 51958,
+    "can288": 51970,
+    "can380": 51982,
+    "can480": 52006
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2004_Turbodiesel___84.6KWKW_Bosch_0281012932_038906019PA_378959_4AB5.Original",
+   "sw": "1037378959",
+   "part": "038906019PA",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_2004_Turbodiesel___95.6KWKW_Bosch_0281011822_038906019NA_371263_8242.Original",
+   "sw": "1037371263",
+   "part": "038906019NA",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_PD_2001_Turbodiesel___110.3KWKW_Bosch_0281010216_038906019J__360085_99A9.Original",
+   "sw": "1037360085",
+   "part": "038906019J",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI_PD_2004_Turbodiesel___95.6KWKW_Bosch_0281011822_038906019NA_371263_8242.Original",
+   "sw": "1037371263",
+   "part": "038906019NA",
+   "can": {
+    "can280": 51960,
+    "can288": 51972,
+    "can380": 51984,
+    "can480": 52008
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": false,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI__2002_Turbodiesel___110.3KWKW_Bosch_0281010751_038906019FC_______362766_1514.Original",
+   "sw": "1037362766",
+   "part": "038906019FC",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI__2004_Turbo-Diesel___84.6KWKW_Bosch_0281011144_038906019LQ_366943_2A76.Original",
+   "sw": "1037366943",
+   "part": "038906019LQ",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI__2004____84.6KWKW_Bosch_0281011144_038906019LQ_366943_2986.Original",
+   "sw": "1037366943",
+   "part": "038906019LQ",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281001865_038906019AB_354276_26C4.Original",
+   "sw": "1037354276",
+   "part": "038906019AB",
+   "can": {
+    "can280": 53864,
+    "can288": 53876,
+    "can380": 53888,
+    "can480": 53912
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI__Turbodiesel___66.2KWKW_Bosch_0281011196_038906019LP_367003_6256.Original",
+   "sw": "1037367003",
+   "part": "038906019LP",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_1.9_TDI___Turbodiesel___KW_Bosch_0281010751_038906019FC_362030_1121.Original",
+   "sw": "1037362030",
+   "part": "038906019FC",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW_Sharan_Quattro_1.9_TDI__Turbodiesel___84.6KWKW_Bosch_0281010751_038906019FC_362766_0B00.Original",
+   "sw": "1037362766",
+   "part": "038906019FC",
+   "can": {
+    "can280": 51030,
+    "can288": 51042,
+    "can380": 51054,
+    "can480": 51078
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  },
+  {
+   "file": "VW__1.9_TDI_02-01-2002___77.2KWKW_Bosch_0281011109_038906019MQ_363955_8092.Original",
+   "sw": "1037363955",
+   "part": "038906019MQ",
+   "can": {
+    "can280": 51990,
+    "can288": 52002,
+    "can380": 52014,
+    "can480": 52038
+   },
+   "pins": {
+    "clutch": true,
+    "brake26": true,
+    "pin1a": true
+   }
+  }
+ ]
+}

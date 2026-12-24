@@ -1,0 +1,1529 @@
+[
+ {
+  "hwnd": "0x2b02fc",
+  "id": 32886,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   842,
+   545,
+   1715,
+   550
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0xf052c",
+  "id": 32879,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   842,
+   986,
+   1715,
+   1028
+  ],
+  "text": "\u00c1\u00eb\u00e0\u00e3\u00ee\u00e4\u00e0\u00f0\u00ed\u00ee\u00f1\u00f2\u00fc \u00e7\u00e0 \u00ef\u00ee\u00e4\u00e4\u00e5\u00f0\u00e6\u00ea\u00f3:",
+  "check": 0
+ },
+ {
+  "hwnd": "0x17045e",
+  "id": 32885,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1327,
+   1001,
+   1397,
+   1021
+  ],
+  "text": "Dimasikby",
+  "check": 0
+ },
+ {
+  "hwnd": "0x510e9e",
+  "id": 32884,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1257,
+   1001,
+   1327,
+   1021
+  ],
+  "text": "elpaso544",
+  "check": 0
+ },
+ {
+  "hwnd": "0x8e0d5c",
+  "id": 32883,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1187,
+   1001,
+   1257,
+   1021
+  ],
+  "text": "Remnevolt",
+  "check": 0
+ },
+ {
+  "hwnd": "0x3c0ef4",
+  "id": 32882,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1117,
+   1001,
+   1187,
+   1021
+  ],
+  "text": "Alex-rus11",
+  "check": 0
+ },
+ {
+  "hwnd": "0x3e0ce4",
+  "id": 32881,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   882,
+   1001,
+   1117,
+   1021
+  ],
+  "text": "\u00c4\u00ed\u00e5\u00ef\u00f0\u00ee\u00ef\u00e5\u00f2\u00f0\u00ee\u00e2\u00f1\u00ea\u00e8\u00e9 Octavia Tour Club",
+  "check": 0
+ },
+ {
+  "hwnd": "0x600eb2",
+  "id": 32880,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1397,
+   1001,
+   1672,
+   1021
+  ],
+  "text": "\u00ce\u00f2\u00ea\u00eb\u00fe\u00f7\u00e8\u00f2\u00fc \u00f0\u00e5\u00ea\u00eb\u00e0\u00ec\u00f3 :)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xbf0e6c",
+  "id": 32865,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   837,
+   866,
+   1710,
+   871
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0xaf0b70",
+  "id": 32853,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   842,
+   899,
+   1715,
+   983
+  ],
+  "text": "\u00c8\u00f1\u00ef\u00ee\u00eb\u00fc\u00e7\u00f3\u00ff \u00ef\u00f0\u00ee\u00e3\u00f0\u00e0\u00ec\u00ec\u00f3 \u00e2\u00fb \u00ef\u00f0\u00e8\u00ed\u00e8\u00ec\u00e0\u00e5\u00f2\u00e5 \u00f3\u00f1\u00eb\u00ee\u00e2\u00e8\u00ff \u00eb\u00e8\u00f6\u00e5\u00ed\u00e7\u00e8\u00ee\u00ed\u00ed\u00ee\u00e3\u00ee \u00f1\u00ee\u00e3\u00eb\u00e0\u00f8\u00e5\u00ed\u00e8\u00ff:",
+  "check": 0
+ },
+ {
+  "hwnd": "0x17024e",
+  "id": 32859,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1517,
+   912,
+   1709,
+   926
+  ],
+  "text": "\u00c2\u00fb\u00e1\u00ee\u00f0 \u00f4\u00e0\u00e9\u00eb\u00e0 \u00ef\u00f0\u00e8 \u00e7\u00e0\u00ef\u00f3\u00f1\u00ea\u00e5",
+  "check": 1
+ },
+ {
+  "hwnd": "0x6f027e",
+  "id": 32858,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   1516,
+   954,
+   1709,
+   974
+  ],
+  "text": "\u00cf\u00f0\u00ee\u00e2\u00e5\u00f0\u00e8\u00f2\u00fc \u00ee\u00e1\u00ed\u00ee\u00e2\u00eb\u00e5\u00ed\u00e8\u00e5",
+  "check": 0
+ },
+ {
+  "hwnd": "0x2d0f4a",
+  "id": 32857,
+  "cls": "obj_COMBOBOX",
+  "en": true,
+  "rect": [
+   1517,
+   929,
+   1708,
+   950
+  ],
+  "text": "",
+  "items": [
+   17,
+   0,
+   [
+    "Russian",
+    "English",
+    "Chinese_Wang Feng",
+    "Czech_Jan Jirka",
+    "Espanol_FranciscoGarcia",
+    "Francais_\u00e9lectrovag",
+    "Fran?ais_Boubou",
+    "German_S.Krauter",
+    "Greek_GourtzRacing",
+    "Hungary_Sziszi",
+    "Italian_Cosmin Sava",
+    "Japanese_accept",
+    "Lithuanian_Edvinas",
+    "Polish_kamil-vag",
+    "Portuguese_Gabriel Cardoso",
+    "Romanian_Sabin-Hrisca",
+    "Slovak_MarTinEcko-Filip-Kudlac"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0xde0ce2",
+  "id": 32856,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   844,
+   954,
+   1509,
+   981
+  ],
+  "text": "3. \u00c0\u00e2\u00f2\u00ee\u00f0 \u00ed\u00e5 \u00ed\u00e5\u00f1\u00e5\u00f2 \u00ed\u00e8\u00ea\u00e0\u00ea\u00ee\u00e9 \u00ee\u00f2\u00e2\u00e5\u00f2\u00f1\u00f2\u00e2\u00e5\u00ed\u00ed\u00ee\u00f1\u00f2\u00e8 \u00e7\u00e0 \u00ef\u00ee\u00e2\u00f0\u00e5\u00e6\u00e4\u00e5\u00ed\u00e8\u00e5 \u00e8\u00eb\u00e8 \u00ef\u00ee\u00f2\u00e5\u00f0\u00fe \u00e8\u00ed\u00f4\u00ee\u00f0\u00ec\u00e0\u00f6\u00e8\u00e8, \u00f1\u00e2\u00ff\u00e7\u00e0\u00ed\u00ed\u00fb\u00f5 c \u00e8\u00f1\u00ef\u00ee\u00eb\u00fc\u00e7\u00ee\u00e2\u00e0\u00ed\u00e8\u00e5\u00ec \u00e4\u00e0\u00ed\u00ed\u00ee\u00e9 \u00ef\u00f0\u00ee\u00e3\u00f0\u00e0\u00ec\u00ec\u00fb."
+ },
+ {
+  "hwnd": "0x310be6",
+  "id": 32855,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   844,
+   934,
+   1514,
+   954
+  ],
+  "text": "2. \u00cf\u00f0\u00ee\u00e3\u00f0\u00e0\u00ec\u00ec\u00e0 \u00ed\u00e5 \u00ec\u00ee\u00e6\u00e5\u00f2 \u00e1\u00fb\u00f2\u00fc \u00ef\u00f0\u00ee\u00e4\u00e0\u00ed\u00e0, \u00eb\u00e8\u00e1\u00ee \u00e8\u00f1\u00ef\u00ee\u00eb\u00fc\u00e7\u00ee\u00e2\u00e0\u00f2\u00fc\u00f1\u00ff \u00e4\u00eb\u00ff \u00e8\u00e7\u00e2\u00eb\u00e5\u00f7\u00e5\u00ed\u00e8\u00ff \u00ec\u00e0\u00f2\u00e5\u00f0\u00e8\u00e0\u00eb\u00fc\u00ed\u00ee\u00e9 \u00e2\u00fb\u00e3\u00ee\u00e4\u00fb."
+ },
+ {
+  "hwnd": "0x5f0a50",
+  "id": 32854,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   844,
+   914,
+   1514,
+   931
+  ],
+  "text": "1. \u00c4\u00e0\u00ed\u00ed\u00e0\u00ff \u00ef\u00f0\u00ee\u00e3\u00f0\u00e0\u00ec\u00ec\u00e0 \u00ff\u00e2\u00eb\u00ff\u00e5\u00f2\u00f1\u00ff \u00e1\u00e5\u00f1\u00ef\u00eb\u00e0\u00f2\u00ed\u00ee\u00e9 (\"Freeware\") \u00e8 \u00f0\u00e0\u00f1\u00ef\u00f0\u00ee\u00f1\u00f2\u00f0\u00e0\u00ed\u00ff\u00e5\u00f2\u00f1\u00ff \u00ef\u00ee \u00ef\u00f0\u00e8\u00ed\u00f6\u00e8\u00ef\u00f3 \"\u00ea\u00e0\u00ea \u00e5\u00f1\u00f2\u00fc\"."
+ },
+ {
+  "hwnd": "0x2b05d4",
+  "id": 32852,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1293,
+   456,
+   1298,
+   871
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0xe10c5a",
+  "id": 32851,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1208,
+   555,
+   1260,
+   569
+  ],
+  "text": "vwk502mh"
+ },
+ {
+  "hwnd": "0x560e8e",
+  "id": 32850,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1079,
+   555,
+   1155,
+   569
+  ],
+  "text": "thx Greg Menounos"
+ },
+ {
+  "hwnd": "0x1090d86",
+  "id": 32849,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1251,
+   555,
+   1293,
+   569
+  ],
+  "text": "vwk503"
+ },
+ {
+  "hwnd": "0x2860db4",
+  "id": 32848,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1208,
+   555,
+   1260,
+   569
+  ],
+  "text": "vwk501LL"
+ },
+ {
+  "hwnd": "0x260e36",
+  "id": 32847,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1079,
+   555,
+   1155,
+   569
+  ],
+  "text": "thx Feche"
+ },
+ {
+  "hwnd": "0x400c4a",
+  "id": 32846,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1208,
+   555,
+   1250,
+   569
+  ],
+  "text": "vwk501"
+ },
+ {
+  "hwnd": "0x1d60b16",
+  "id": 32845,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1079,
+   555,
+   1155,
+   569
+  ],
+  "text": "thx Hayperek"
+ },
+ {
+  "hwnd": "0x4b0e98",
+  "id": 32844,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1208,
+   555,
+   1250,
+   569
+  ],
+  "text": "vwk501"
+ },
+ {
+  "hwnd": "0x210e64",
+  "id": 32843,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1079,
+   555,
+   1155,
+   569
+  ],
+  "text": "thx Hayperek"
+ },
+ {
+  "hwnd": "0x9b0bc6",
+  "id": 32842,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   846,
+   551,
+   1075,
+   572
+  ],
+  "text": "",
+  "items": [
+   7,
+   0,
+   [
+    "\u00d2\u00e5\u00f1\u00f2 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea \u00e2\u00fb\u00ea\u00eb\u00fe\u00f7\u00e5\u00ed (vdo immo3)",
+    "\u00d2\u00e5\u00f1\u00f2 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea (vdo immo3)",
+    "\u00d2\u00e5\u00f1\u00f2 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea c LED (vdo immo3)",
+    "\u00d2\u00e5\u00f1\u00f2 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea vwk503mh ROM ID - 00AB",
+    "\u00d2\u00e5\u00f1\u00f2 \u00c2\u00d1\u00c5\u00d5 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea c LED (vdo immo3)",
+    "\u00d2\u00e5\u00f1\u00f2 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea \u00e8 DGS \u00f1\u00f2\u00f0\u00e5\u00eb\u00ea\u00e8 (vdo immo3)",
+    "\u00d2\u00e5\u00f1\u00f2 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea VWK502MH-09.00"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x3f010e",
+  "id": 32841,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   814,
+   1712,
+   828
+  ],
+  "text": "\u00cc\u00f3\u00eb\u00fc\u00f2\u00e8\u00f0\u00f3\u00eb\u00fc \u00f1 CAN-\u00f8\u00e8\u00ed\u00ee\u00e9 (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xba0ed4",
+  "id": 32840,
+  "cls": "obj_STATIC",
+  "en": false,
+  "rect": [
+   1302,
+   834,
+   1490,
+   851
+  ],
+  "text": "\u00d1\u00f2\u00f0\u00e5\u00eb\u00ea\u00e0 \u00ed\u00e0 90 \u00ef\u00f0\u00e8 \u00f2\u00e5\u00ec\u00ef. \u00ce\u00c6 \u00ee\u00f2:"
+ },
+ {
+  "hwnd": "0x13028e",
+  "id": 32839,
+  "cls": "obj_STATIC",
+  "en": false,
+  "rect": [
+   1585,
+   834,
+   1711,
+   851
+  ],
+  "text": "\u00e3\u00f0\u00e0\u00e4\u00f3\u00f1\u00ee\u00e2 (vdo immo2/3)"
+ },
+ {
+  "hwnd": "0x480b8c",
+  "id": 32838,
+  "cls": "obj_EDIT",
+  "en": false,
+  "rect": [
+   1550,
+   833,
+   1580,
+   850
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0x680b92",
+  "id": 32837,
+  "cls": "obj_STATIC",
+  "en": false,
+  "rect": [
+   1525,
+   834,
+   1548,
+   851
+  ],
+  "text": "\u00e4\u00ee"
+ },
+ {
+  "hwnd": "0xbad08bc",
+  "id": 32836,
+  "cls": "obj_EDIT",
+  "en": false,
+  "rect": [
+   1490,
+   833,
+   1520,
+   850
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0x900a0c",
+  "id": 32835,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1639,
+   609,
+   1715,
+   626
+  ],
+  "text": "thx tonyantonio"
+ },
+ {
+  "hwnd": "0x3d0a90",
+  "id": 32834,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   528,
+   1712,
+   542
+  ],
+  "text": "Immo Off (eeprom me7.5) ",
+  "check": 0
+ },
+ {
+  "hwnd": "0x2730664",
+  "id": 32833,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   796,
+   1292,
+   810
+  ],
+  "text": "\u00ce\u00f2\u00ea\u00eb\u00fe\u00f7\u00e8\u00f2\u00fc \u00ef\u00f0\u00e5\u00e4\u00f3\u00ef\u00f0\u00e5\u00e6\u00e4\u00e5\u00ed\u00e8\u00e5 \u00ee \u00e7\u00e0\u00ec\u00ee\u00f0\u00ee\u00e7\u00ea\u00e0\u00f5 (\u00e4\u00eb\u00ff AFis/ColorMFA vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xd30c52",
+  "id": 32832,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1226,
+   753,
+   1288,
+   767
+  ],
+  "text": "\u00ee\u00ef\u00e8\u00f1\u00e0\u00ed\u00e8\u00e5"
+ },
+ {
+  "hwnd": "0x1904d4",
+  "id": 32831,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   847,
+   753,
+   1224,
+   770
+  ],
+  "text": "\u00d1\u00f2\u00e8\u00eb\u00fc \u00ef\u00f0\u00e5\u00e4\u00f3\u00ef\u00f0\u00e5\u00e6\u00e4\u00e5\u00ed\u00e8\u00ff \u00ee \u00ed\u00e5 \u00ef\u00f0\u00e8\u00f1\u00f2\u00e5\u00e3\u00ed\u00f3\u00f2\u00ee\u00ec \u00f0\u00e5\u00ec\u00ed\u00e5 (immo3 vwk503):"
+ },
+ {
+  "hwnd": "0x480658",
+  "id": 32830,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   847,
+   771,
+   1291,
+   792
+  ],
+  "text": "",
+  "items": [
+   3,
+   0,
+   [
+    "\u00d1\u00f2\u00e0\u00ed\u00e4\u00e0\u00f0\u00f2\u00ed\u00fb\u00e9 \u00f1\u00f2\u00e8\u00eb\u00fc \u00ef\u00f0\u00e5\u00e4\u00f3\u00ef\u00f0\u00e5\u00e6\u00e4\u00e5\u00ed\u00e8\u00ff",
+    "\u00d1\u00f2\u00e8\u00eb\u00fc \u00d1\u00d8\u00c0 (\u00ea\u00ee\u00e4\u00e8\u00f0\u00ee\u00e2\u00ea\u00e0 \u00e4\u00ee\u00eb\u00e6\u00ed\u00e0 \u00e1\u00fb\u00f2\u00fc +10xxx)",
+    "\u00d1\u00f2\u00e8\u00eb\u00fc \u00c5\u00e2\u00f0\u00ee-NCAP (\u00f0\u00e0\u00e1\u00ee\u00f2\u00e0\u00e5\u00f2 \u00e4\u00eb\u00ff \u00f1\u00f2\u00f0\u00e0\u00ed \u00e2 \u00ea\u00ee\u00e4\u00e8\u00f0\u00ee\u00e2\u00ea\u00e5 \u00ef\u00f0\u00e8\u00e1\u00ee\u00f0\u00ea\u00e8 0,1,4)"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x540bfe",
+  "id": 32829,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1226,
+   735,
+   1293,
+   749
+  ],
+  "text": "\u00ee\u00ef\u00e8\u00f1\u00e0\u00ed\u00e8\u00e5"
+ },
+ {
+  "hwnd": "0x7f05aa",
+  "id": 32828,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   735,
+   1222,
+   749
+  ],
+  "text": "\u00d0\u00e0\u00f1\u00f5\u00ee\u00e4 \u00f2\u00ee\u00ef\u00eb\u00e8\u00e2\u00e0 \u00ed\u00e0 \u00f5\u00ee\u00eb\u00ee\u00e4\u00ed\u00f3\u00fe \u00ee\u00f2 15,5\u00eb/100\u00ea\u00ec (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xf403cc",
+  "id": 32827,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   847,
+   717,
+   1219,
+   731
+  ],
+  "text": "\u00df\u00f0\u00ea\u00ee\u00f1\u00f2\u00fc \u00ef\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e8 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea (vdo immo3):"
+ },
+ {
+  "hwnd": "0x3e0452",
+  "id": 32826,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1219,
+   714,
+   1291,
+   735
+  ],
+  "text": "",
+  "items": [
+   11,
+   0,
+   [
+    "100%",
+    "90%",
+    "80%",
+    "70%",
+    "60%",
+    "50%",
+    "40%",
+    "30%",
+    "20%",
+    "10%",
+    "Auto"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x1da0730",
+  "id": 32825,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   847,
+   696,
+   1219,
+   710
+  ],
+  "text": "\u00df\u00f0\u00ea\u00ee\u00f1\u00f2\u00fc \u00ef\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e8 \u00f8\u00ea\u00e0\u00eb (vdo immo3):"
+ },
+ {
+  "hwnd": "0x28003e",
+  "id": 32824,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1219,
+   692,
+   1291,
+   713
+  ],
+  "text": "",
+  "items": [
+   11,
+   0,
+   [
+    "100%",
+    "90%",
+    "80%",
+    "70%",
+    "60%",
+    "50%",
+    "40%",
+    "30%",
+    "20%",
+    "10%",
+    "Auto"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x420f50",
+  "id": 32823,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   847,
+   675,
+   1219,
+   689
+  ],
+  "text": "\u00df\u00f0\u00ea\u00ee\u00f1\u00f2\u00fc \u00ef\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e8 \u00f7\u00e0\u00f1\u00ee\u00e2/\u00ee\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00e0 (vdo immo3):"
+ },
+ {
+  "hwnd": "0x360dd0",
+  "id": 32822,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1219,
+   670,
+   1291,
+   691
+  ],
+  "text": "",
+  "items": [
+   11,
+   0,
+   [
+    "100%",
+    "90%",
+    "80%",
+    "70%",
+    "60%",
+    "50%",
+    "40%",
+    "30%",
+    "20%",
+    "10%",
+    "Auto"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x1580d56",
+  "id": 32821,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1302,
+   733,
+   1550,
+   747
+  ],
+  "text": "\u00d0\u00e5\u00e0\u00eb\u00fc\u00ed\u00fb\u00e9 \u00ee\u00e1\u00fa\u00e5\u00ec \u00f2\u00ee\u00ef\u00eb\u00e8\u00e2\u00ed\u00ee\u00e3\u00ee \u00e1\u00e0\u00ea\u00e0:"
+ },
+ {
+  "hwnd": "0xff0c8c",
+  "id": 32820,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1302,
+   771,
+   1534,
+   785
+  ],
+  "text": "\u00c2\u00e0\u00f8\u00e0 \u00f1\u00ea\u00ee\u00f0\u00ee\u00f1\u00f2\u00fc \u00ef\u00f0\u00e8 100\u00ea\u00ec/\u00f7 \u00ef\u00ee GPS:"
+ },
+ {
+  "hwnd": "0xe80c48",
+  "id": 32819,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   850,
+   1292,
+   864
+  ],
+  "text": "\u00d1\u00e4\u00e5\u00eb\u00e0\u00f2\u00fc \u00ef\u00f0\u00e8\u00e1\u00ee\u00f0\u00ea\u00f3 \u00ef\u00f0\u00ee\u00e3\u00f0\u00e0\u00ec\u00ec\u00ed\u00ee \u00ed\u00ee\u00e2\u00ee\u00e9 (vdo immo3 audi)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xd006a4",
+  "id": 32818,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1301,
+   609,
+   1641,
+   623
+  ],
+  "text": "\u00ce\u00f2\u00ea\u00eb\u00fe\u00f7\u00e8\u00f2\u00fc \"immobil activated\" \u00e8 \u00ef\u00e8\u00f1\u00ea (vdo immo2/3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x16e20766",
+  "id": 32817,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1301,
+   788,
+   1714,
+   809
+  ],
+  "text": "",
+  "items": [
+   5,
+   0,
+   [
+    "\u00d4\u00f3\u00ed\u00ea\u00f6\u00e8\u00e8 \u00ea\u00e0\u00ed-\u00f8\u00e8\u00ed\u00ed\u00fb (vdo immo3): \u00cf\u00ee \u00f3\u00ec\u00ee\u00eb\u00f7\u00e0\u00ed\u00e8\u00fe",
+    "\u00d1\u00ea\u00ee\u00f0\u00ee\u00f1\u00f2\u00fc \u00f1 \u00e4\u00e0\u00f2\u00f7\u00e8\u00ea\u00e0 \u00c0\u00c1\u00d1 (\u00ea\u00f0\u00f3\u00e8\u00e7 \u00ed\u00e5 \u00f0\u00e0\u00e1\u00ee\u00f2\u00e0\u00e5\u00f2)",
+    "\u00d2\u00e5\u00ec\u00ef\u00e5\u00f0\u00e0\u00f2\u00f3\u00f0\u00e0 \u00ce\u00c6 \u00ef\u00ee \u00ea\u00e0\u00ed-\u00f8\u00e8\u00ed\u00e5 (\u00ef\u00f0\u00e8\u00e1\u00ee\u00f0\u00ee\u00ea\u00e8 W8)",
+    "\u00d1\u00ea\u00ee\u00f0\u00ee\u00f1\u00f2\u00fc \u00f1 \u00e4\u00e0\u00f2\u00f7\u00e8\u00ea\u00e0 \u00c0\u00c1\u00d1 \u00e8 \u00f2\u00e5\u00ec\u00ef\u00e5\u00f0\u00e0\u00f2\u00f3\u00f0\u00e0 \u00ce\u00c6 \u00ef\u00ee \u00ea\u00e0\u00ed-\u00f8\u00e8\u00ed\u00e5 (\u00ea\u00f0\u00f3\u00e8\u00e7 \u00ed\u00e5 \u00f0\u00e0\u00e1\u00ee\u00f2\u00e0\u00e5\u00f2)",
+    "\u00d4\u00f3\u00ed\u00ea\u00f6\u00e8\u00e8 \u00ea\u00e0\u00ed-\u00f8\u00e8\u00ed\u00ed\u00fb Sharan (vdo immo3): \u00cf\u00ee \u00f3\u00ec\u00ee\u00eb\u00f7\u00e0\u00ed\u00e8\u00fe"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x280f26",
+  "id": 32816,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1301,
+   627,
+   1711,
+   641
+  ],
+  "text": "\u00c3\u00ee\u00ed\u00e3 \u00ef\u00f0\u00e8 \u00ee\u00f2\u00ea\u00f0\u00fb\u00f2\u00ee\u00e9 \u00e4\u00e2\u00e5\u00f0\u00e8 \u00e8 \u00ea\u00eb\u00fe\u00f7\u00e5 \u00e2 \u00e7\u00e0\u00e6\u00e8\u00e3\u00e0\u00ed\u00e8\u00e8 (vdo immo2/3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x5704ec",
+  "id": 32815,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   474,
+   1712,
+   488
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ea\u00e0\u00eb\u00e8\u00e1\u00f0\u00ee\u00e2\u00ea\u00e8 \u00f2\u00e5\u00ec\u00ef\u00e5\u00f0\u00e0\u00f2\u00f3\u00f0\u00fb \u00ce\u00c6 (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xa60baa",
+  "id": 32814,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   492,
+   1712,
+   506
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ea\u00e0\u00eb\u00e8\u00e1\u00f0\u00ee\u00e2\u00ea\u00e8 \u00f2\u00ee\u00ef\u00eb\u00e8\u00e2\u00ed\u00ee\u00e3\u00ee \u00e1\u00e0\u00ea\u00e0 (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x6e0708",
+  "id": 32813,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1301,
+   693,
+   1568,
+   707
+  ],
+  "text": "\u00d2\u00e8\u00ef \u00e3\u00ee\u00ed\u00e3\u00e0 (vdo immo3):"
+ },
+ {
+  "hwnd": "0x5210d0",
+  "id": 32812,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1576,
+   689,
+   1713,
+   710
+  ],
+  "text": "",
+  "items": [
+   2,
+   0,
+   [
+    "\u00ca\u00ee\u00f0\u00ee\u00f2\u00ea\u00e8\u00e9",
+    "\u00c4\u00eb\u00e8\u00ed\u00ed\u00fb\u00e9"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x5010be",
+  "id": 32811,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1301,
+   671,
+   1568,
+   685
+  ],
+  "text": "\u00d7\u00e0\u00f1\u00f2\u00ee\u00f2\u00e0 \u00e7\u00e2\u00f3\u00ea\u00e0 (vdo immo3):"
+ },
+ {
+  "hwnd": "0x1410ae",
+  "id": 32810,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1576,
+   667,
+   1713,
+   688
+  ],
+  "text": "",
+  "items": [
+   4,
+   0,
+   [
+    "\u00cf\u00ee \u00f3\u00ec\u00ee\u00eb\u00f7\u00e0\u00ed\u00e8\u00fe",
+    "\u00c2\u00e0\u00f0\u00e8\u00e0\u00ed\u00f2 1",
+    "\u00c2\u00e0\u00f0\u00e8\u00e0\u00ed\u00f2 2",
+    "\u00c2\u00e0\u00f0\u00e8\u00e0\u00ed\u00f2 3"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0xbe10a8",
+  "id": 32809,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1301,
+   649,
+   1568,
+   663
+  ],
+  "text": "\u00c3\u00f0\u00ee\u00ec\u00ea\u00ee\u00f1\u00f2\u00fc \u00e7\u00e2\u00f3\u00ea\u00e0 (vdo immo2/3):"
+ },
+ {
+  "hwnd": "0x180ebe",
+  "id": 32808,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1576,
+   645,
+   1713,
+   666
+  ],
+  "text": "",
+  "items": [
+   11,
+   0,
+   [
+    "100%",
+    "90%",
+    "80%",
+    "70%",
+    "60%",
+    "50%",
+    "40%",
+    "30%",
+    "20%",
+    "10%",
+    "\u00c2\u00fb\u00ea\u00eb."
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x1204dc",
+  "id": 32807,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1301,
+   591,
+   1711,
+   605
+  ],
+  "text": "\u00c8\u00ed\u00e4\u00e8\u00ea\u00e0\u00f6\u00e8\u00ff \u00e1\u00e0\u00e3\u00e0\u00e6\u00ed\u00e8\u00ea\u00e0 (vdo immo 3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x2e0450",
+  "id": 32806,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1096,
+   652,
+   1168,
+   669
+  ],
+  "text": "(vdo immo2/3)"
+ },
+ {
+  "hwnd": "0x2e1096",
+  "id": 32805,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1042,
+   649,
+   1093,
+   670
+  ],
+  "text": "",
+  "items": [
+   11,
+   0,
+   [
+    "0%",
+    "10%",
+    "20%",
+    "30%",
+    "40%",
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x3c1024",
+  "id": 32804,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   528,
+   1287,
+   542
+  ],
+  "text": "\u00cd\u00e5 \u00ef\u00f0\u00e8\u00ec\u00e5\u00ed\u00ff\u00f2\u00fc \u00ec\u00ee\u00e4\u00fb \u00ea \u00ed\u00ee\u00e2\u00ee\u00ec\u00f3 \u00e4\u00e0\u00ec\u00ef\u00f3",
+  "check": 0
+ },
+ {
+  "hwnd": "0x1f100c",
+  "id": 32803,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   591,
+   1292,
+   605
+  ],
+  "text": "\u00d2\u00e5\u00ea\u00f3\u00f9\u00e8\u00e9 \u00ef\u00f0\u00ee\u00e1\u00e5\u00e3 \u00f1\u00e2\u00e5\u00f0\u00f5\u00f3 \u00ee\u00e1\u00f9\u00e5\u00e3\u00ee \u00ef\u00f0\u00ee\u00e1\u00e5\u00e3\u00e0 \u00ed\u00e0 \u00ee\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00e5 (vdo immo3 vwk503)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x150fe2",
+  "id": 32802,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   510,
+   1287,
+   524
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ef\u00ee\u00f1\u00eb\u00e5\u00e4\u00ed\u00fe\u00fe \u00f6\u00e8\u00f4\u00f0\u00f3 \u00ea\u00ee\u00e4\u00e8\u00f0\u00ee\u00e2\u00ea\u00e8 \u00e8 k-value (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xd70fde",
+  "id": 32801,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1647,
+   573,
+   1712,
+   587
+  ],
+  "text": "\u00ee\u00ef\u00e8\u00f1\u00e0\u00ed\u00e8\u00e5"
+ },
+ {
+  "hwnd": "0xed0fc6",
+  "id": 32800,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   573,
+   1292,
+   587
+  ],
+  "text": "\"Welcome\" \u00ef\u00f0\u00e8 \u00e2\u00ea\u00eb\u00fe\u00f7\u00e5\u00ed\u00e8\u00e8 \u00e7\u00e0\u00e6\u00e8\u00e3\u00e0\u00ed\u00e8\u00ff \u00ed\u00e0 FullFis \u00fd\u00ea\u00f0\u00e0\u00ed\u00e5 (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x230fbe",
+  "id": 32799,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   814,
+   1292,
+   828
+  ],
+  "text": "\u00ce\u00f2\u00ea\u00eb\u00fe\u00f7\u00e8\u00f2\u00fc \u00e4\u00e0\u00f2\u00f7\u00e8\u00ea \u00f3\u00f0\u00ee\u00e2\u00ed\u00ff \u00e8 \u00f2\u00e5\u00ec\u00ef\u00e5\u00f0\u00e0\u00f2\u00f3\u00f0\u00fb \u00ec\u00e0\u00f1\u00eb\u00e0 G266 (vdo immo2/3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x1a0f56",
+  "id": 32798,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1079,
+   555,
+   1155,
+   569
+  ],
+  "text": "\u00d1\u00ef\u00e0\u00f1\u00e8\u00e1\u00ee Bodie"
+ },
+ {
+  "hwnd": "0x1306fa",
+  "id": 32797,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1170,
+   652,
+   1288,
+   666
+  ],
+  "text": "\u00f1\u00ef\u00e0\u00f1\u00e8\u00e1\u00ee elpaso544"
+ },
+ {
+  "hwnd": "0x540d24",
+  "id": 32796,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   652,
+   1039,
+   666
+  ],
+  "text": "\u00d3\u00e2\u00e5\u00eb\u00e8\u00f7\u00e8\u00f2\u00fc \u00ff\u00f0\u00ea\u00ee\u00f1\u00f2\u00fc \u00fd\u00ea\u00f0\u00e0\u00ed\u00e0 \u00ed\u00e0:",
+  "check": 0
+ },
+ {
+  "hwnd": "0x2700d4",
+  "id": 32795,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1248,
+   555,
+   1290,
+   569
+  ],
+  "text": "vwk503"
+ },
+ {
+  "hwnd": "0x8b0a06",
+  "id": 32794,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1208,
+   555,
+   1250,
+   569
+  ],
+  "text": "vwk501|"
+ },
+ {
+  "hwnd": "0x230eda",
+  "id": 32793,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1154,
+   555,
+   1207,
+   569
+  ],
+  "text": "\u00e8\u00f1\u00f2\u00ee\u00f7\u00ed\u00e8\u00ea:"
+ },
+ {
+  "hwnd": "0x3b0eee",
+  "id": 32792,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   555,
+   1079,
+   569
+  ],
+  "text": "",
+  "check": 0
+ },
+ {
+  "hwnd": "0x5f0b88",
+  "id": 32791,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   844,
+   873,
+   959,
+   898
+  ],
+  "text": "\u00c8\u00f1\u00f5\u00ee\u00e4\u00ed\u00fb\u00e9 \u00e4\u00e0\u00ec\u00ef",
+  "check": 0
+ },
+ {
+  "hwnd": "0x19058a",
+  "id": 32790,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1588,
+   733,
+   1713,
+   747
+  ],
+  "text": "\u00eb (vdo immo3)"
+ },
+ {
+  "hwnd": "0xfc0c46",
+  "id": 32789,
+  "cls": "obj_EDIT",
+  "en": false,
+  "rect": [
+   1557,
+   730,
+   1587,
+   747
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0x14052e",
+  "id": 32788,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   717,
+   1712,
+   731
+  ],
+  "text": "\u00ca\u00ee\u00f0\u00f0\u00e5\u00ea\u00f2\u00e8\u00f0\u00ee\u00e2\u00ea\u00e0 \u00ef\u00ee\u00ea\u00e0\u00e7\u00e0\u00ed\u00e8\u00e9 \u00e1\u00e0\u00ea\u00e0.",
+  "check": 0
+ },
+ {
+  "hwnd": "0x160504",
+  "id": 32787,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   754,
+   1712,
+   768
+  ],
+  "text": "\u00ca\u00e0\u00eb\u00e8\u00e1\u00f0\u00ee\u00e2\u00ea\u00e0 \u00f1\u00ef\u00e8\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00e0 \u00ef\u00ee\u00e4 \u00f0\u00e5\u00e0\u00eb\u00fc\u00ed\u00f3\u00fe \u00f1\u00ea\u00ee\u00f0\u00ee\u00f1\u00f2\u00fc.",
+  "check": 0
+ },
+ {
+  "hwnd": "0x310440",
+  "id": 32786,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1575,
+   771,
+   1713,
+   785
+  ],
+  "text": "\u00ea\u00ec/\u00f7 (vdo immo3)"
+ },
+ {
+  "hwnd": "0x1770a5c",
+  "id": 32785,
+  "cls": "obj_EDIT",
+  "en": false,
+  "rect": [
+   1540,
+   768,
+   1570,
+   785
+  ],
+  "text": ""
+ },
+ {
+  "hwnd": "0x1805ba",
+  "id": 32784,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1473,
+   455,
+   1638,
+   470
+  ],
+  "text": "\u00c4\u00e8\u00e7\u00e5\u00eb\u00fc (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x4504d8",
+  "id": 32783,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   455,
+   1467,
+   470
+  ],
+  "text": "\u00c1\u00e5\u00ed\u00e7\u00e8\u00ed (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0xa930720",
+  "id": 32782,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   456,
+   1287,
+   470
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ee\u00f1\u00ed\u00ee\u00e2\u00ed\u00fb\u00e5 \u00e4\u00e0\u00ed\u00ed\u00fb\u00e5 \u00ef\u00f0\u00e8 \u00f1\u00ec\u00e5\u00ed\u00e5 \u00ef\u00f0\u00e8\u00e1\u00ee\u00f0\u00ea\u00e8/\u00fd\u00e1\u00f3\u00e4",
+  "check": 0
+ },
+ {
+  "hwnd": "0x2706fc",
+  "id": 32781,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1302,
+   510,
+   1712,
+   524
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ea\u00ee\u00e4 \u00ec\u00e0\u00e3\u00ed\u00e8\u00f2\u00ee\u00eb\u00fb (vdo immo2/3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x68079a",
+  "id": 32780,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   609,
+   1292,
+   623
+  ],
+  "text": "\u00cd\u00e0\u00f0\u00f3\u00e6\u00ed\u00e0\u00ff \u00f2\u00e5\u00ec\u00ef\u00e5\u00f0\u00e0\u00f2\u00f3\u00f0\u00e0 \u00f7\u00e5\u00f0\u00e5\u00e7 \u00e0\u00ed\u00e0\u00eb\u00ee\u00e3\u00ee\u00e2\u00fb\u00e9 \u00e2\u00f5\u00ee\u00e4 (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x3a05bc",
+  "id": 32779,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1087,
+   875,
+   1525,
+   897
+  ],
+  "text": "\u00c2\u00f1\u00e5 \u00e2\u00ee\u00ef\u00f0\u00ee\u00f1\u00fb, \u00eb\u00e0\u00e9\u00ea\u00e8, \u00f0\u00e5\u00ef\u00ee\u00f1\u00f2\u00fb \u00e8 \u00e1\u00eb\u00e0\u00e3\u00ee\u00e4\u00e0\u00f0\u00ed\u00ee\u00f1\u00f2\u00e8 \u00f1\u00fe\u00e4\u00e0:"
+ },
+ {
+  "hwnd": "0x320454",
+  "id": 32778,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1627,
+   875,
+   1712,
+   895
+  ],
+  "text": "VampireLo"
+ },
+ {
+  "hwnd": "0xaa0f42",
+  "id": 32777,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   832,
+   1292,
+   846
+  ],
+  "text": "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00e2\u00f1\u00e5\u00e9 \u00ef\u00e0\u00ed\u00e5\u00eb\u00e8 (vdo immo2/vdo immo3 audi \u00e4\u00ee 2001\u00e3.)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x410b84",
+  "id": 32776,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1301,
+   555,
+   1711,
+   569
+  ],
+  "text": "Distance to Empty (vdo/bosch-motometer immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x92102c",
+  "id": 32775,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   1301,
+   573,
+   1641,
+   587
+  ],
+  "text": "\u00cc\u00ee\u00e4 \u00eb\u00e0\u00ec\u00ef\u00fb \u00ea\u00f0\u00f3\u00e8\u00e7\u00e0 (vdo immo3)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x3504fc",
+  "id": 32774,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   847,
+   632,
+   1041,
+   646
+  ],
+  "text": "\u00cc\u00ee\u00e4 \u00ef\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e8 (vdo immo3):"
+ },
+ {
+  "hwnd": "0x2a0164",
+  "id": 32773,
+  "cls": "obj_COMBOBOX",
+  "en": false,
+  "rect": [
+   1042,
+   627,
+   1291,
+   648
+  ],
+  "text": "",
+  "items": [
+   8,
+   0,
+   [
+    "\u00cd\u00e5\u00f2",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00f7\u00e0\u00f1\u00ee\u00e2 \u00e8 \u00ee\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00e0",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00f8\u00ea\u00e0\u00eb",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00f8\u00ea\u00e0\u00eb \u00e8 \u00f7\u00e0\u00f1\u00ee\u00e2 \u00f1 \u00ee\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00ee\u00ec",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea \u00e8 \u00f7\u00e0\u00f1\u00ee\u00e2 \u00f1 \u00ee\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00ee\u00ec",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00f8\u00ea\u00e0\u00eb \u00e8 \u00f1\u00f2\u00f0\u00e5\u00eb\u00ee\u00ea",
+    "\u00cf\u00ee\u00e4\u00f1\u00e2\u00e5\u00f2\u00ea\u00e0 \u00e2\u00f1\u00e5\u00e3\u00ee"
+   ]
+  ]
+ },
+ {
+  "hwnd": "0x3f001a",
+  "id": 32772,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   492,
+   1287,
+   506
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ea\u00e0\u00eb\u00e8\u00e1\u00f0\u00ee\u00e2\u00ea\u00f3 \u00f2\u00e0\u00f5\u00ee\u00ec\u00e5\u00f2\u00f0\u00e0 (vdo immo2/3, audi)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x1dc011e",
+  "id": 32771,
+  "cls": "obj_BUTTON",
+  "en": false,
+  "rect": [
+   847,
+   474,
+   1287,
+   488
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00e5\u00f1\u00f2\u00e8 \u00ea\u00e0\u00eb\u00e8\u00e1\u00f0\u00ee\u00e2\u00ea\u00f3 \u00f1\u00ef\u00e8\u00e4\u00ee\u00ec\u00e5\u00f2\u00f0\u00e0 (vdo immo2/3, audi)",
+  "check": 0
+ },
+ {
+  "hwnd": "0x2e808b0",
+  "id": 32770,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   1527,
+   875,
+   1618,
+   895
+  ],
+  "text": "Black-Light"
+ },
+ {
+  "hwnd": "0x180702",
+  "id": 32769,
+  "cls": "obj_STATIC",
+  "en": true,
+  "rect": [
+   842,
+   434,
+   1717,
+   454
+  ],
+  "text": "\u00cf\u00e5\u00f0\u00e5\u00ed\u00ee\u00f1 \u00e4\u00e0\u00ed\u00ed\u00fb\u00f5 \u00e8\u00e7 \u00e4\u00e0\u00ec\u00ef\u00e0 \u00ef\u00f0\u00e8\u00e1\u00ee\u00f0\u00ee\u00ea vdo immo2/3 \u00e8 bosch-motometer immo3, \u00ef\u00f0\u00e8\u00ec\u00e5\u00ed\u00e5\u00ed\u00e8\u00e5 \u00ec\u00ee\u00e4\u00ee\u00e2"
+ },
+ {
+  "hwnd": "0x160542",
+  "id": 32768,
+  "cls": "obj_BUTTON",
+  "en": true,
+  "rect": [
+   962,
+   873,
+   1077,
+   898
+  ],
+  "text": "\u00cf\u00ee\u00e5\u00f5\u00e0\u00eb\u00e8 :)",
+  "check": 0
+ }
+]

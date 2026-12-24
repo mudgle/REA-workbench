@@ -1,0 +1,150 @@
+{
+  "source": "C:/Users/redacted/Downloads/038906019DF_1037360018_tuned (2).bin",
+  "outputs": {
+    "main": {
+      "file": "C:\\REA\\deepseek\\mappack\\DF1037360018\\038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff.bin",
+      "sha256": "f8d47b56418bc3f4f85c7189ca5254a57487300bf57cb6192ca9141b6c67aaef",
+      "installed": true,
+      "encoded": true,
+      "gauge": true,
+      "encodedClutch": 50030,
+      "encodedSet": 50039,
+      "encodedCancel": 50041,
+      "verify_mode": "dev013",
+      "verify_bad": [],
+      "applied": [
+        {
+          "bank": "3C",
+          "label": "Stage 2",
+          "preset": "stage2",
+          "boostTarget": 2300,
+          "boostMap": "0x76cbe",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05"
+          ],
+          "boostOldPeak": 2450,
+          "boostFactor": 0.9387755102040817
+        },
+        {
+          "bank": "34",
+          "label": "Stage 3",
+          "preset": "stage3",
+          "boostTarget": 2350,
+          "boostMap": "0x56cbe",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostOldPeak": 2450,
+          "boostFactor": 0.9591836734693877
+        },
+        {
+          "bank": "38",
+          "label": "Smoky",
+          "preset": "smoky",
+          "boostTarget": 2000,
+          "boostMap": "0x66cbe",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostOldPeak": 2000,
+          "boostFactor": 1
+        }
+      ],
+      "egrMaps": [
+        "0x55624",
+        "0x65624",
+        "0x75624"
+      ],
+      "egrCells": 624
+    },
+    "bench": {
+      "file": "C:\\REA\\deepseek\\mappack\\DF1037360018\\038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff_bench_nopersist.bin",
+      "sha256": "c3d5bfcf99d2a232a59a56ddbcb89eff866c0e1a7922ead2fb7faffe9018e6a6",
+      "installed": true,
+      "encoded": true,
+      "gauge": true,
+      "encodedClutch": 50030,
+      "encodedSet": 50039,
+      "encodedCancel": 50041,
+      "verify_mode": "dev013",
+      "verify_bad": [],
+      "applied": [
+        {
+          "bank": "3C",
+          "label": "Stage 2",
+          "preset": "stage2",
+          "boostTarget": 2300,
+          "boostMap": "0x76cbe",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05"
+          ],
+          "boostOldPeak": 2450,
+          "boostFactor": 0.9387755102040817
+        },
+        {
+          "bank": "34",
+          "label": "Stage 3",
+          "preset": "stage3",
+          "boostTarget": 2350,
+          "boostMap": "0x56cbe",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostOldPeak": 2450,
+          "boostFactor": 0.9591836734693877
+        },
+        {
+          "bank": "38",
+          "label": "Smoky",
+          "preset": "smoky",
+          "boostTarget": 2000,
+          "boostMap": "0x66cbe",
+          "items": [
+            "Injector duration 00",
+            "Injector duration 05",
+            "Boost target map"
+          ],
+          "boostOldPeak": 2000,
+          "boostFactor": 1
+        }
+      ],
+      "egrMaps": [
+        "0x55624",
+        "0x65624",
+        "0x75624"
+      ],
+      "egrCells": 624
+    }
+  },
+  "inputs": {
+    "main": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_gauge.bin",
+    "bench": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_gauge_bench_nopersist.bin"
+  },
+  "mapping": "Map 3 (0x3C/boot) = Stage 2; Map 1 (0x34) = Stage 3; Map 2 (0x38) = Smoky. Selection order: Stage 2 -> Stage 3 -> Smoky.",
+  "targetPeaks": {
+    "stage2": 2300,
+    "stage3": 2350,
+    "smoky": 2000
+  },
+  "note": "Stage presets applied to switchable 48KB maps only; shared 0x4C000 fuel/torque limiters unchanged; EGR 01 zeroed in all three banks.",
+  "source_sha256": "e8b0a6d6afdcf9267abe86b0538f0255fe99f1aad644662305a1e0e4cb747458",
+  "boostLimits": {
+    "stage2": 2350,
+    "stage3": 2350,
+    "smoky": 2050
+  },
+  "boostTargets": {
+    "stage2": 2300,
+    "stage3": 2350,
+    "smoky": 2000
+  },
+  "egrDtcNote": "P0401/P0402 are not present in the captured DTC table for this SW, so the suite safety check may still show a P0401 warning even though the EGR setpoint maps are zeroed."
+}

@@ -1,0 +1,19 @@
+ERROR                                       mov dpp0, #0x222 -> Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1, r0, r1, r10, r11, ...]. Got dpp0, #0x222
+Syntax Error: Expected [[, [-]. Got dpp0, #0x222
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got mov dpp0, #0x222
+f6f200fe                                  4  mov 0xfe00, r2
+ERROR                                       mov dpp0, #0x204 -> Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1, r0, r1, r10, r11, ...]. Got dpp0, #0x204
+Syntax Error: Expected [[, [-]. Got dpp0, #0x204
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got mov dpp0, #0x204
+f6f200fe                                  4  mov 0xfe00, r2
+ERROR                                       mov dpp1, #0x223 -> Syntax Error: Expected [+0x0, -0x0, 0, 01, 0x0, 1, r0, r1, r10, r11, ...]. Got dpp1, #0x223
+Syntax Error: Expected [[, [-]. Got dpp1, #0x223
+Syntax Error: Expected [add, addb, addc, addcb, and, andb, ashr, atomic, band, bclr, ...]. Got mov dpp1, #0x223
+f6f302fe                                  4  mov 0xfe02, r3
+e6f11e00                                  4  mov r1, #0x1e
+00d1                                      2  add r13, r1
+00f1                                      2  add r15, r1
+db00                                      2  rets
+e6fc0010                                  4  mov r12, #0x1000
+e6fd0602                                  4  mov r13, #0x206
+; total bytes 30

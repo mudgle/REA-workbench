@@ -1,0 +1,48 @@
+{
+  "main": {
+    "file": "038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff_smokelim66.bin",
+    "sha256": "0fb68ce766f4187e3134affb164e20d45cd8a7cca7d8eefa285d33714ba3d123",
+    "verify": {
+      "mode": "dev013",
+      "blocks": 10,
+      "bad": []
+    },
+    "installed": true,
+    "encoded": true,
+    "gauge": true
+  },
+  "bench": {
+    "file": "038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff_smokelim66_bench_nopersist.bin",
+    "sha256": "a250dab1a9f954c5a0cd1e286ae40055fc67c618ac839d28736ee7301993d7a2",
+    "verify": {
+      "mode": "dev013",
+      "blocks": 10,
+      "bad": []
+    },
+    "installed": true,
+    "encoded": true,
+    "gauge": true
+  },
+  "source": "C:/Users/redacted/Downloads/038906019DF_1037360018_tuned (2).bin",
+  "source_sha256": "e8b0a6d6afdcf9267abe86b0538f0255fe99f1aad644662305a1e0e4cb747458",
+  "inputs": {
+    "main": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff.bin",
+    "bench": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff_bench_nopersist.bin"
+  },
+  "correction": "VAGSuite shows 16x16 Smoke limiter maps; earlier 13x16 detector pass left 48 cells unscaled. Each VAGSuite map now fully scaled across 16x16 to 66 mg.",
+  "smokeMaps": [
+    {
+      "address": "0x4D0B2",
+      "label": "codeblock 2, manual",
+      "size": "16x16",
+      "max_mg": 66
+    },
+    {
+      "address": "0x5D0B2",
+      "label": "codeblock 3, 4x4",
+      "size": "16x16",
+      "max_mg": 66
+    }
+  ],
+  "note": "0x6D0B2 region restored to pre-edit data; it belongs to the codeblock-1 temperature-dependent area, not a plain VAGSuite Smoke limiter map. Red cell is a signed negative low-load cell shown unsigned by VAGSuite."
+}

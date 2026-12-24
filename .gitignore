@@ -1,0 +1,94 @@
+# ------------------------------------------------------------
+# REA Workbench public source snapshot
+# Firmware images, EEPROM dumps, tuned files and vendor binaries
+# are never part of this repository.
+# ------------------------------------------------------------
+
+# ECU / EEPROM / calibration images and tuned variants
+*.bin
+*.binx
+*.Original
+*.original
+*.ori
+*.eep
+*.epp
+*.rom
+*.hex
+*.s19
+*.srec
+*.Stage1
+*.Stage2
+*.Stage3
+*.Stage4
+*.stage1
+*.stage2
+*.stage3
+*.stage4
+
+# Raw memory captures and binary blobs
+*.gbf
+*.prp
+*.dat
+*.pak
+*.asar
+*.fidbf
+*.OLB
+*.olb
+*.pdb
+*.tcd
+
+# Executables, libraries, bytecode and archives
+*.exe
+*.dll
+*.so
+*.dylib
+*.pyd
+*.pyc
+*.pyz
+*.class
+*.jar
+*.node
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.xz
+*.iso
+*.img
+
+# Clean release archives are intentionally tracked
+!deepseek/release/edc-suite-latest-full.zip
+!deepseek/release/edc-suite-latest-site.zip
+
+# Build, tooling and cache directories
+.build/
+dist/
+build/
+obj/
+bin/
+obj/
+.node_modules/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.gradle/
+.idea/
+.vs/
+*.log
+*.tmp
+
+# Local secrets and machine-specific files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+*cookies*
+*token*
+.gh/

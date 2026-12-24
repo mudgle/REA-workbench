@@ -1,0 +1,18 @@
+pairs (window 20B): 743
+pairs whose pointer lands in 0x810000-0x81FFFF: 484 of 743
+page histogram of cal pointers: [('0x206', 402), ('0x207', 82)]
+pointers to 0x81D878 (LDRXN): 0 []
+pointers to KFLDRL/KFPED/DWKRMSN: [('0x819473', '0x85f720'), ('0x81d332', '0x869ec4')]
+distinct CALLS targets right after a cal-pointer load: 27
+   CALLS 803FCE  x83
+   CALLS 8044DE  x80
+   CALLS 804042  x46
+   CALLS 804566  x20
+   CALLS 804540  x19
+   CALLS 804504  x16
+   CALLS 8043B6  x12
+   CALLS 804598  x7
+   CALLS 8041AE  x6
+   CALLS 8047EA  x5
+   CALLS 804134  x5
+   CALLS 804512  x3

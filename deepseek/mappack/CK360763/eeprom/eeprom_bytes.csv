@@ -1,0 +1,513 @@
+offset_hex,offset_dec,primary_field,other_fields,default_init,status,phase
+0x000,0,unreferenced/unknown,,,unreferenced/unknown,
+0x001,1,unreferenced/unknown,,,unreferenced/unknown,
+0x002,2,unreferenced/unknown,,,unreferenced/unknown,
+0x003,3,unreferenced/unknown,,,unreferenced/unknown,
+0x004,4,unreferenced/unknown,,,unreferenced/unknown,
+0x005,5,unreferenced/unknown,,,unreferenced/unknown,
+0x006,6,unreferenced/unknown,,,unreferenced/unknown,
+0x007,7,unreferenced/unknown,,,unreferenced/unknown,
+0x008,8,unreferenced/unknown,,,unreferenced/unknown,
+0x009,9,unreferenced/unknown,,,unreferenced/unknown,
+0x00A,10,unreferenced/unknown,,,unreferenced/unknown,
+0x00B,11,unreferenced/unknown,,,unreferenced/unknown,
+0x00C,12,unreferenced/unknown,,,unreferenced/unknown,
+0x00D,13,unreferenced/unknown,,,unreferenced/unknown,
+0x00E,14,unreferenced/unknown,,,unreferenced/unknown,
+0x00F,15,unreferenced/unknown,,,unreferenced/unknown,
+0x010,16,unreferenced/unknown,,,unreferenced/unknown,
+0x011,17,unreferenced/unknown,,,unreferenced/unknown,
+0x012,18,unreferenced/unknown,,,unreferenced/unknown,
+0x013,19,unreferenced/unknown,,,unreferenced/unknown,
+0x014,20,unreferenced/unknown,,,unreferenced/unknown,
+0x015,21,unreferenced/unknown,,,unreferenced/unknown,
+0x016,22,unreferenced/unknown,,,unreferenced/unknown,
+0x017,23,unreferenced/unknown,,,unreferenced/unknown,
+0x018,24,unreferenced/unknown,,,unreferenced/unknown,
+0x019,25,unreferenced/unknown,,,unreferenced/unknown,
+0x01A,26,unreferenced/unknown,,,unreferenced/unknown,
+0x01B,27,unreferenced/unknown,,,unreferenced/unknown,
+0x01C,28,unreferenced/unknown,,,unreferenced/unknown,
+0x01D,29,unreferenced/unknown,,,unreferenced/unknown,
+0x01E,30,unreferenced/unknown,,,unreferenced/unknown,
+0x01F,31,unreferenced/unknown,,,unreferenced/unknown,
+0x020,32,unreferenced/unknown,,,unreferenced/unknown,
+0x021,33,unreferenced/unknown,,,unreferenced/unknown,
+0x022,34,unreferenced/unknown,,,unreferenced/unknown,
+0x023,35,unreferenced/unknown,,,unreferenced/unknown,
+0x024,36,unreferenced/unknown,,,unreferenced/unknown,
+0x025,37,unreferenced/unknown,,,unreferenced/unknown,
+0x026,38,unreferenced/unknown,,,unreferenced/unknown,
+0x027,39,unreferenced/unknown,,,unreferenced/unknown,
+0x028,40,unreferenced/unknown,,,unreferenced/unknown,
+0x029,41,unreferenced/unknown,,,unreferenced/unknown,
+0x02A,42,unreferenced/unknown,,,unreferenced/unknown,
+0x02B,43,unreferenced/unknown,,,unreferenced/unknown,
+0x02C,44,unreferenced/unknown,,,unreferenced/unknown,
+0x02D,45,unreferenced/unknown,,,unreferenced/unknown,
+0x02E,46,unreferenced/unknown,,,unreferenced/unknown,
+0x02F,47,unreferenced/unknown,,,unreferenced/unknown,
+0x030,48,unreferenced/unknown,,,unreferenced/unknown,
+0x031,49,unreferenced/unknown,,,unreferenced/unknown,
+0x032,50,"default-init (descriptor #241, flags 0x202F)",,#241:0x202F:0x02F,default-init-only,
+0x033,51,"default-init (descriptor #242, flags 0x202F)",,#242:0x202F:0x02F,default-init-only,
+0x034,52,unreferenced/unknown,,,unreferenced/unknown,
+0x035,53,unreferenced/unknown,,,unreferenced/unknown,
+0x036,54,unreferenced/unknown,,,unreferenced/unknown,
+0x037,55,unreferenced/unknown,,,unreferenced/unknown,
+0x038,56,unreferenced/unknown,,,unreferenced/unknown,
+0x039,57,unreferenced/unknown,,,unreferenced/unknown,
+0x03A,58,unreferenced/unknown,,,unreferenced/unknown,
+0x03B,59,unreferenced/unknown,,,unreferenced/unknown,
+0x03C,60,"default-init (descriptor #122, flags 0x001A)",,#122:0x001A:0x01A,default-init-only,
+0x03D,61,boot_retry_counter,,#121:0x2000:0x000,known-field+default-init,boot
+0x03E,62,immo_code_copy_1,,,known-field,security
+0x03F,63,immo_code_copy_1,,,known-field,security
+0x040,64,redundant_word_1,,#46:0x0000:0x000,known-field+default-init,boot
+0x041,65,redundant_word_1,,#47:0x0001:0x001,known-field+default-init,boot
+0x042,66,immo_code_copy_2,,,known-field,security
+0x043,67,immo_code_copy_2,,,known-field,security
+0x044,68,redundant_word_4,,#50:0x0002:0x002,known-field+default-init,boot
+0x045,69,redundant_word_4,,#51:0x0003:0x003,known-field+default-init,boot
+0x046,70,redundant_word_5,,#52:0x0004:0x004,known-field+default-init,boot
+0x047,71,redundant_word_5,,#53:0x0005:0x005,known-field+default-init,boot
+0x048,72,redundant_word_6,,#54:0x0006:0x006,known-field+default-init,boot
+0x049,73,redundant_word_6,,#55:0x0007:0x007,known-field+default-init,boot
+0x04A,74,redundant_word_7,,#56:0x0008:0x008,known-field+default-init,boot
+0x04B,75,redundant_word_7,,#57:0x0009:0x009,known-field+default-init,boot
+0x04C,76,redundant_word_8,,#58:0x000A:0x00A,known-field+default-init,boot
+0x04D,77,redundant_word_8,,#59:0x000B:0x00B,known-field+default-init,boot
+0x04E,78,redundant_word_1_check,,#113:0x8000:0x000,known-field+default-init,boot
+0x04F,79,signature,,,known-field,boot
+0x050,80,redundant_word_2,,#48:0x0000:0x000,known-field+default-init,boot
+0x051,81,redundant_word_2,,#49:0x0001:0x001,known-field+default-init,boot
+0x052,82,immo_code_copy_3,,,known-field,security
+0x053,83,immo_code_copy_3,,,known-field,security
+0x054,84,"default-init (descriptor #127, flags 0x2000)",,#127:0x2000:0x000,default-init-only,
+0x055,85,"default-init (descriptor #128, flags 0x2000)",,#128:0x2000:0x000,default-init-only,
+0x056,86,"default-init (descriptor #129, flags 0x2000)",,#129:0x2000:0x000,default-init-only,
+0x057,87,"default-init (descriptor #130, flags 0x2000)",,#130:0x2000:0x000,default-init-only,
+0x058,88,"default-init (descriptor #123, flags 0x2000)",,#123:0x2000:0x000,default-init-only,
+0x059,89,"default-init (descriptor #124, flags 0x2000)",,#124:0x2000:0x000,default-init-only,
+0x05A,90,"default-init (descriptor #125, flags 0x2000)",,#125:0x2000:0x000,default-init-only,
+0x05B,91,"default-init (descriptor #126, flags 0x2000)",,#126:0x2000:0x000,default-init-only,
+0x05C,92,redundant_word_2_check,,#114:0x8000:0x000,known-field+default-init,boot
+0x05D,93,redundant_word_4_check,,#115:0x8002:0x002,known-field+default-init,boot
+0x05E,94,redundant_word_5_check,,#116:0x8004:0x004,known-field+default-init,boot
+0x05F,95,redundant_word_6_check,,#117:0x8006:0x006,known-field+default-init,boot
+0x060,96,redundant_word_3,,#44:0x0000:0x000,known-field+default-init,boot
+0x061,97,redundant_word_3,,#45:0x0001:0x001,known-field+default-init,boot
+0x062,98,redundant_word_9,,#60:0x000C:0x00C,known-field+default-init,boot
+0x063,99,redundant_word_9,,#61:0x000D:0x00D,known-field+default-init,boot
+0x064,100,redundant_word_7_check,,#118:0x8008:0x008,known-field+default-init,boot
+0x065,101,redundant_word_8_check,,#119:0x800A:0x00A,known-field+default-init,boot
+0x066,102,redundant_word_9_check,,#120:0x800C:0x00C,known-field+default-init,boot
+0x067,103,redundant_word_3_check,,#112:0x8000:0x000,known-field+default-init,boot
+0x068,104,redundant_byte_068,,#167:0x001B:0x01B,known-field+default-init,boot
+0x069,105,redundant_byte_068_check,,#168:0xC01B:0x01B,known-field+default-init,boot
+0x06A,106,unreferenced/unknown,,,unreferenced/unknown,
+0x06B,107,unreferenced/unknown,,,unreferenced/unknown,
+0x06C,108,unreferenced/unknown,,,unreferenced/unknown,
+0x06D,109,unreferenced/unknown,,,unreferenced/unknown,
+0x06E,110,unreferenced/unknown,,,unreferenced/unknown,
+0x06F,111,"default-init (descriptor #0, flags 0x2000)",,#0:0x2000:0x000,default-init-only,
+0x070,112,"default-init (descriptor #1, flags 0x2000)",,#1:0x2000:0x000,default-init-only,
+0x071,113,"default-init (descriptor #2, flags 0x2000)",,#2:0x2000:0x000,default-init-only,
+0x072,114,"default-init (descriptor #3, flags 0x2000)",,#3:0x2000:0x000,default-init-only,
+0x073,115,"default-init (descriptor #4, flags 0x2000)",,#4:0x2000:0x000,default-init-only,
+0x074,116,"default-init (descriptor #5, flags 0x2000)",,#5:0x2000:0x000,default-init-only,
+0x075,117,"default-init (descriptor #6, flags 0x2000)",,#6:0x2000:0x000,default-init-only,
+0x076,118,"default-init (descriptor #7, flags 0x2000)",,#7:0x2000:0x000,default-init-only,
+0x077,119,"default-init (descriptor #8, flags 0x2000)",,#8:0x2000:0x000,default-init-only,
+0x078,120,"default-init (descriptor #9, flags 0x2000)",,#9:0x2000:0x000,default-init-only,
+0x079,121,"default-init (descriptor #10, flags 0x2000)",,#10:0x2000:0x000,default-init-only,
+0x07A,122,"default-init (descriptor #11, flags 0x2000)",,#11:0x2000:0x000,default-init-only,
+0x07B,123,"default-init (descriptor #12, flags 0x2000)",,#12:0x2000:0x000,default-init-only,
+0x07C,124,"default-init (descriptor #13, flags 0x2000)",,#13:0x2000:0x000,default-init-only,
+0x07D,125,"default-init (descriptor #14, flags 0x2000)",,#14:0x2000:0x000,default-init-only,
+0x07E,126,"default-init (descriptor #15, flags 0x2000)",,#15:0x2000:0x000,default-init-only,
+0x07F,127,"default-init (descriptor #16, flags 0x2000)",,#16:0x2000:0x000,default-init-only,
+0x080,128,"default-init (descriptor #17, flags 0x2000)",,#17:0x2000:0x000,default-init-only,
+0x081,129,"default-init (descriptor #18, flags 0x2000)",,#18:0x2000:0x000,default-init-only,
+0x082,130,"default-init (descriptor #19, flags 0x2000)",,#19:0x2000:0x000,default-init-only,
+0x083,131,"default-init (descriptor #20, flags 0x2000)",,#20:0x2000:0x000,default-init-only,
+0x084,132,"default-init (descriptor #21, flags 0x2000)",,#21:0x2000:0x000,default-init-only,
+0x085,133,"default-init (descriptor #22, flags 0x2000)",,#22:0x2000:0x000,default-init-only,
+0x086,134,"default-init (descriptor #23, flags 0x2000)",,#23:0x2000:0x000,default-init-only,
+0x087,135,"default-init (descriptor #24, flags 0x2000)",,#24:0x2000:0x000,default-init-only,
+0x088,136,"default-init (descriptor #25, flags 0x2000)",,#25:0x2000:0x000,default-init-only,
+0x089,137,"default-init (descriptor #26, flags 0x2000)",,#26:0x2000:0x000,default-init-only,
+0x08A,138,"default-init (descriptor #27, flags 0x2000)",,#27:0x2000:0x000,default-init-only,
+0x08B,139,"default-init (descriptor #28, flags 0x2000)",,#28:0x2000:0x000,default-init-only,
+0x08C,140,"default-init (descriptor #29, flags 0x2000)",,#29:0x2000:0x000,default-init-only,
+0x08D,141,"default-init (descriptor #30, flags 0x2000)",,#30:0x2000:0x000,default-init-only,
+0x08E,142,"default-init (descriptor #31, flags 0x2000)",,#31:0x2000:0x000,default-init-only,
+0x08F,143,"default-init (descriptor #32, flags 0x2000)",,#32:0x2000:0x000,default-init-only,
+0x090,144,"default-init (descriptor #33, flags 0x2000)",,#33:0x2000:0x000,default-init-only,
+0x091,145,"default-init (descriptor #34, flags 0x2000)",,#34:0x2000:0x000,default-init-only,
+0x092,146,"default-init (descriptor #195, flags 0x2000)",,#195:0x2000:0x000,default-init-only,
+0x093,147,"default-init (descriptor #196, flags 0x2000)",,#196:0x2000:0x000,default-init-only,
+0x094,148,"default-init (descriptor #197, flags 0x2000)",,#197:0x2000:0x000,default-init-only,
+0x095,149,"default-init (descriptor #198, flags 0x2000)",,#198:0x2000:0x000,default-init-only,
+0x096,150,"default-init (descriptor #199, flags 0x2000)",,#199:0x2000:0x000,default-init-only,
+0x097,151,"default-init (descriptor #200, flags 0x2000)",,#200:0x2000:0x000,default-init-only,
+0x098,152,"default-init (descriptor #201, flags 0x2000)",,#201:0x2000:0x000,default-init-only,
+0x099,153,"default-init (descriptor #202, flags 0x2000)",,#202:0x2000:0x000,default-init-only,
+0x09A,154,"default-init (descriptor #203, flags 0x2000)",,#203:0x2000:0x000,default-init-only,
+0x09B,155,"default-init (descriptor #204, flags 0x2000)",,#204:0x2000:0x000,default-init-only,
+0x09C,156,"default-init (descriptor #205, flags 0x2000)",,#205:0x2000:0x000,default-init-only,
+0x09D,157,"default-init (descriptor #206, flags 0x2000)",,#206:0x2000:0x000,default-init-only,
+0x09E,158,"default-init (descriptor #207, flags 0x2000)",,#207:0x2000:0x000,default-init-only,
+0x09F,159,"default-init (descriptor #208, flags 0x2000)",,#208:0x2000:0x000,default-init-only,
+0x0A0,160,"default-init (descriptor #209, flags 0x2000)",,#209:0x2000:0x000,default-init-only,
+0x0A1,161,"default-init (descriptor #210, flags 0x2000)",,#210:0x2000:0x000,default-init-only,
+0x0A2,162,"default-init (descriptor #211, flags 0x2000)",,#211:0x2000:0x000,default-init-only,
+0x0A3,163,"default-init (descriptor #212, flags 0x2000)",,#212:0x2000:0x000,default-init-only,
+0x0A4,164,"default-init (descriptor #213, flags 0x2000)",,#213:0x2000:0x000,default-init-only,
+0x0A5,165,"default-init (descriptor #214, flags 0x2000)",,#214:0x2000:0x000,default-init-only,
+0x0A6,166,"default-init (descriptor #215, flags 0x2000)",,#215:0x2000:0x000,default-init-only,
+0x0A7,167,"default-init (descriptor #216, flags 0x2000)",,#216:0x2000:0x000,default-init-only,
+0x0A8,168,"default-init (descriptor #217, flags 0x2000)",,#217:0x2000:0x000,default-init-only,
+0x0A9,169,"default-init (descriptor #218, flags 0x2000)",,#218:0x2000:0x000,default-init-only,
+0x0AA,170,"default-init (descriptor #219, flags 0x2000)",,#219:0x2000:0x000,default-init-only,
+0x0AB,171,"default-init (descriptor #220, flags 0x2000)",,#220:0x2000:0x000,default-init-only,
+0x0AC,172,"default-init (descriptor #221, flags 0x2000)",,#221:0x2000:0x000,default-init-only,
+0x0AD,173,"default-init (descriptor #222, flags 0x2000)",,#222:0x2000:0x000,default-init-only,
+0x0AE,174,"default-init (descriptor #223, flags 0x2000)",,#223:0x2000:0x000,default-init-only,
+0x0AF,175,"default-init (descriptor #224, flags 0x2000)",,#224:0x2000:0x000,default-init-only,
+0x0B0,176,"default-init (descriptor #225, flags 0x2000)",,#225:0x2000:0x000,default-init-only,
+0x0B1,177,"default-init (descriptor #226, flags 0x2000)",,#226:0x2000:0x000,default-init-only,
+0x0B2,178,"default-init (descriptor #227, flags 0x2000)",,#227:0x2000:0x000,default-init-only,
+0x0B3,179,"default-init (descriptor #228, flags 0x2000)",,#228:0x2000:0x000,default-init-only,
+0x0B4,180,"default-init (descriptor #229, flags 0x2000)",,#229:0x2000:0x000,default-init-only,
+0x0B5,181,"default-init (descriptor #230, flags 0x2000)",,#230:0x2000:0x000,default-init-only,
+0x0B6,182,"default-init (descriptor #231, flags 0x2000)",,#231:0x2000:0x000,default-init-only,
+0x0B7,183,"default-init (descriptor #232, flags 0x2000)",,#232:0x2000:0x000,default-init-only,
+0x0B8,184,"default-init (descriptor #233, flags 0x2000)",,#233:0x2000:0x000,default-init-only,
+0x0B9,185,"default-init (descriptor #234, flags 0x2000)",,#234:0x2000:0x000,default-init-only,
+0x0BA,186,"default-init (descriptor #235, flags 0x2000)",,#235:0x2000:0x000,default-init-only,
+0x0BB,187,"default-init (descriptor #236, flags 0x2000)",,#236:0x2000:0x000,default-init-only,
+0x0BC,188,"default-init (descriptor #237, flags 0x2000)",,#237:0x2000:0x000,default-init-only,
+0x0BD,189,"default-init (descriptor #238, flags 0x2000)",,#238:0x2000:0x000,default-init-only,
+0x0BE,190,"default-init (descriptor #239, flags 0x2000)",,#239:0x2000:0x000,default-init-only,
+0x0BF,191,"default-init (descriptor #240, flags 0x2000)",,#240:0x2000:0x000,default-init-only,
+0x0C0,192,unreferenced/unknown,,,unreferenced/unknown,
+0x0C1,193,unreferenced/unknown,,,unreferenced/unknown,
+0x0C2,194,unreferenced/unknown,,,unreferenced/unknown,
+0x0C3,195,unreferenced/unknown,,,unreferenced/unknown,
+0x0C4,196,unreferenced/unknown,,,unreferenced/unknown,
+0x0C5,197,unreferenced/unknown,,,unreferenced/unknown,
+0x0C6,198,unreferenced/unknown,,,unreferenced/unknown,
+0x0C7,199,redundant_word_10_check,,#192:0x800E:0x00E,known-field+default-init,boot
+0x0C8,200,redundant_word_10,,#190:0x000E:0x00E,known-field+default-init,boot
+0x0C9,201,redundant_word_10,,#191:0x000F:0x00F,known-field+default-init,boot
+0x0CA,202,"default-init (descriptor #36, flags 0x20FF)",,#36:0x20FF:0x0FF,default-init-only,
+0x0CB,203,"default-init (descriptor #37, flags 0x2000)",,#37:0x2000:0x000,default-init-only,
+0x0CC,204,"default-init (descriptor #38, flags 0x2000)",,#38:0x2000:0x000,default-init-only,
+0x0CD,205,"default-init (descriptor #39, flags 0x20FF)",,#39:0x20FF:0x0FF,default-init-only,
+0x0CE,206,unreferenced/unknown,,,unreferenced/unknown,
+0x0CF,207,unreferenced/unknown,,,unreferenced/unknown,
+0x0D0,208,unreferenced/unknown,,,unreferenced/unknown,
+0x0D1,209,unreferenced/unknown,,,unreferenced/unknown,
+0x0D2,210,unreferenced/unknown,,,unreferenced/unknown,
+0x0D3,211,unreferenced/unknown,,,unreferenced/unknown,
+0x0D4,212,unreferenced/unknown,,,unreferenced/unknown,
+0x0D5,213,unreferenced/unknown,,,unreferenced/unknown,
+0x0D6,214,unreferenced/unknown,,,unreferenced/unknown,
+0x0D7,215,unreferenced/unknown,,,unreferenced/unknown,
+0x0D8,216,unreferenced/unknown,,,unreferenced/unknown,
+0x0D9,217,unreferenced/unknown,,,unreferenced/unknown,
+0x0DA,218,"default-init (descriptor #40, flags 0x20FF)",,#40:0x20FF:0x0FF,default-init-only,
+0x0DB,219,unreferenced/unknown,,,unreferenced/unknown,
+0x0DC,220,unreferenced/unknown,,,unreferenced/unknown,
+0x0DD,221,unreferenced/unknown,,,unreferenced/unknown,
+0x0DE,222,unreferenced/unknown,,,unreferenced/unknown,
+0x0DF,223,unreferenced/unknown,,,unreferenced/unknown,
+0x0E0,224,unreferenced/unknown,,,unreferenced/unknown,
+0x0E1,225,unreferenced/unknown,,,unreferenced/unknown,
+0x0E2,226,unreferenced/unknown,,,unreferenced/unknown,
+0x0E3,227,unreferenced/unknown,,,unreferenced/unknown,
+0x0E4,228,unreferenced/unknown,,,unreferenced/unknown,
+0x0E5,229,unreferenced/unknown,,,unreferenced/unknown,
+0x0E6,230,unreferenced/unknown,,,unreferenced/unknown,
+0x0E7,231,"default-init (descriptor #41, flags 0x20FF)",,#41:0x20FF:0x0FF,default-init-only,
+0x0E8,232,unreferenced/unknown,,,unreferenced/unknown,
+0x0E9,233,unreferenced/unknown,,,unreferenced/unknown,
+0x0EA,234,unreferenced/unknown,,,unreferenced/unknown,
+0x0EB,235,unreferenced/unknown,,,unreferenced/unknown,
+0x0EC,236,unreferenced/unknown,,,unreferenced/unknown,
+0x0ED,237,unreferenced/unknown,,,unreferenced/unknown,
+0x0EE,238,unreferenced/unknown,,,unreferenced/unknown,
+0x0EF,239,unreferenced/unknown,,,unreferenced/unknown,
+0x0F0,240,unreferenced/unknown,,,unreferenced/unknown,
+0x0F1,241,unreferenced/unknown,,,unreferenced/unknown,
+0x0F2,242,unreferenced/unknown,,,unreferenced/unknown,
+0x0F3,243,unreferenced/unknown,,,unreferenced/unknown,
+0x0F4,244,"default-init (descriptor #42, flags 0x20FF)",,#42:0x20FF:0x0FF,default-init-only,
+0x0F5,245,unreferenced/unknown,,,unreferenced/unknown,
+0x0F6,246,unreferenced/unknown,,,unreferenced/unknown,
+0x0F7,247,unreferenced/unknown,,,unreferenced/unknown,
+0x0F8,248,unreferenced/unknown,,,unreferenced/unknown,
+0x0F9,249,unreferenced/unknown,,,unreferenced/unknown,
+0x0FA,250,unreferenced/unknown,,,unreferenced/unknown,
+0x0FB,251,unreferenced/unknown,,,unreferenced/unknown,
+0x0FC,252,unreferenced/unknown,,,unreferenced/unknown,
+0x0FD,253,unreferenced/unknown,,,unreferenced/unknown,
+0x0FE,254,unreferenced/unknown,,,unreferenced/unknown,
+0x0FF,255,unreferenced/unknown,,,unreferenced/unknown,
+0x100,256,unreferenced/unknown,,,unreferenced/unknown,
+0x101,257,"default-init (descriptor #43, flags 0x20FF)",,#43:0x20FF:0x0FF,default-init-only,
+0x102,258,unreferenced/unknown,,,unreferenced/unknown,
+0x103,259,unreferenced/unknown,,,unreferenced/unknown,
+0x104,260,unreferenced/unknown,,,unreferenced/unknown,
+0x105,261,unreferenced/unknown,,,unreferenced/unknown,
+0x106,262,unreferenced/unknown,,,unreferenced/unknown,
+0x107,263,unreferenced/unknown,,,unreferenced/unknown,
+0x108,264,unreferenced/unknown,,,unreferenced/unknown,
+0x109,265,unreferenced/unknown,,,unreferenced/unknown,
+0x10A,266,unreferenced/unknown,,,unreferenced/unknown,
+0x10B,267,unreferenced/unknown,,,unreferenced/unknown,
+0x10C,268,unreferenced/unknown,,,unreferenced/unknown,
+0x10D,269,unreferenced/unknown,,,unreferenced/unknown,
+0x10E,270,unreferenced/unknown,,,unreferenced/unknown,
+0x10F,271,unreferenced/unknown,,,unreferenced/unknown,
+0x110,272,unreferenced/unknown,,,unreferenced/unknown,
+0x111,273,unreferenced/unknown,,,unreferenced/unknown,
+0x112,274,unreferenced/unknown,,,unreferenced/unknown,
+0x113,275,unreferenced/unknown,,,unreferenced/unknown,
+0x114,276,unreferenced/unknown,,,unreferenced/unknown,
+0x115,277,unreferenced/unknown,,,unreferenced/unknown,
+0x116,278,unreferenced/unknown,,,unreferenced/unknown,
+0x117,279,unreferenced/unknown,,,unreferenced/unknown,
+0x118,280,unreferenced/unknown,,,unreferenced/unknown,
+0x119,281,unreferenced/unknown,,,unreferenced/unknown,
+0x11A,282,unreferenced/unknown,,,unreferenced/unknown,
+0x11B,283,unreferenced/unknown,,,unreferenced/unknown,
+0x11C,284,unreferenced/unknown,,,unreferenced/unknown,
+0x11D,285,unreferenced/unknown,,,unreferenced/unknown,
+0x11E,286,unreferenced/unknown,,,unreferenced/unknown,
+0x11F,287,unreferenced/unknown,,,unreferenced/unknown,
+0x120,288,unreferenced/unknown,,,unreferenced/unknown,
+0x121,289,unreferenced/unknown,,,unreferenced/unknown,
+0x122,290,unreferenced/unknown,,,unreferenced/unknown,
+0x123,291,unreferenced/unknown,,,unreferenced/unknown,
+0x124,292,unreferenced/unknown,,,unreferenced/unknown,
+0x125,293,unreferenced/unknown,,,unreferenced/unknown,
+0x126,294,unreferenced/unknown,,,unreferenced/unknown,
+0x127,295,unreferenced/unknown,,,unreferenced/unknown,
+0x128,296,unreferenced/unknown,,,unreferenced/unknown,
+0x129,297,unreferenced/unknown,,,unreferenced/unknown,
+0x12A,298,unreferenced/unknown,,,unreferenced/unknown,
+0x12B,299,unreferenced/unknown,,,unreferenced/unknown,
+0x12C,300,unreferenced/unknown,,,unreferenced/unknown,
+0x12D,301,unreferenced/unknown,,,unreferenced/unknown,
+0x12E,302,field_012E,,,known-field,identity
+0x12F,303,field_012E,,,known-field,identity
+0x130,304,field_012E_check,,,known-field,identity
+0x131,305,key_coding,,,known-field,identity
+0x132,306,key_coding,,,known-field,identity
+0x133,307,key_coding,,,known-field,identity
+0x134,308,key_coding,,,known-field,identity
+0x135,309,key_coding,,,known-field,identity
+0x136,310,key_coding,,,known-field,identity
+0x137,311,key_coding,,,known-field,identity
+0x138,312,key_coding,,,known-field,identity
+0x139,313,key_coding,,,known-field,identity
+0x13A,314,key_coding,,,known-field,identity
+0x13B,315,key_coding,,,known-field,identity
+0x13C,316,key_coding,,,known-field,identity
+0x13D,317,key_coding,,,known-field,identity
+0x13E,318,key_coding,,,known-field,identity
+0x13F,319,key_coding_check,,,known-field,identity
+0x140,320,vin,,,known-field,identity
+0x141,321,vin,,,known-field,identity
+0x142,322,vin,,,known-field,identity
+0x143,323,vin,,,known-field,identity
+0x144,324,vin,,,known-field,identity
+0x145,325,vin,,,known-field,identity
+0x146,326,vin,,,known-field,identity
+0x147,327,vin,,,known-field,identity
+0x148,328,vin,,,known-field,identity
+0x149,329,vin,,,known-field,identity
+0x14A,330,vin,,,known-field,identity
+0x14B,331,vin,,,known-field,identity
+0x14C,332,vin,,,known-field,identity
+0x14D,333,vin,,,known-field,identity
+0x14E,334,vin,,,known-field,identity
+0x14F,335,vin,,,known-field,identity
+0x150,336,vin,,,known-field,identity
+0x151,337,vin_check,,,known-field,identity
+0x152,338,field_0152,,,known-field,identity
+0x153,339,field_0152,,,known-field,identity
+0x154,340,field_0152,,,known-field,identity
+0x155,341,field_0152_check,,,known-field,identity
+0x156,342,unreferenced/unknown,,,unreferenced/unknown,
+0x157,343,unreferenced/unknown,,,unreferenced/unknown,
+0x158,344,unreferenced/unknown,,,unreferenced/unknown,
+0x159,345,unreferenced/unknown,,,unreferenced/unknown,
+0x15A,346,unreferenced/unknown,,,unreferenced/unknown,
+0x15B,347,unreferenced/unknown,,,unreferenced/unknown,
+0x15C,348,unreferenced/unknown,,,unreferenced/unknown,
+0x15D,349,unreferenced/unknown,,,unreferenced/unknown,
+0x15E,350,unreferenced/unknown,,,unreferenced/unknown,
+0x15F,351,unreferenced/unknown,,,unreferenced/unknown,
+0x160,352,coding_word_copy_012E,,,known-field,identity
+0x161,353,coding_word_copy_012E,,,known-field,identity
+0x162,354,coding_word_copy_012E_check,,,known-field,identity
+0x163,355,key_coding_copy,,,known-field,identity
+0x164,356,key_coding_copy,,,known-field,identity
+0x165,357,key_coding_copy,,,known-field,identity
+0x166,358,key_coding_copy,,,known-field,identity
+0x167,359,key_coding_copy,,,known-field,identity
+0x168,360,key_coding_copy,,,known-field,identity
+0x169,361,key_coding_copy,,,known-field,identity
+0x16A,362,key_coding_copy,,,known-field,identity
+0x16B,363,key_coding_copy,,,known-field,identity
+0x16C,364,key_coding_copy,,,known-field,identity
+0x16D,365,key_coding_copy,,,known-field,identity
+0x16E,366,key_coding_copy,,,known-field,identity
+0x16F,367,key_coding_copy,,,known-field,identity
+0x170,368,key_coding_copy,,,known-field,identity
+0x171,369,key_coding_copy_check,,,known-field,identity
+0x172,370,vin_copy,,,known-field,identity
+0x173,371,vin_copy,,,known-field,identity
+0x174,372,vin_copy,,,known-field,identity
+0x175,373,vin_copy,,,known-field,identity
+0x176,374,vin_copy,,,known-field,identity
+0x177,375,vin_copy,,,known-field,identity
+0x178,376,vin_copy,,,known-field,identity
+0x179,377,vin_copy,,,known-field,identity
+0x17A,378,vin_copy,,,known-field,identity
+0x17B,379,vin_copy,,,known-field,identity
+0x17C,380,vin_copy,,,known-field,identity
+0x17D,381,vin_copy,,,known-field,identity
+0x17E,382,vin_copy,,,known-field,identity
+0x17F,383,vin_copy,,,known-field,identity
+0x180,384,vin_copy,,,known-field,identity
+0x181,385,vin_copy,,,known-field,identity
+0x182,386,vin_copy,,,known-field,identity
+0x183,387,vin_copy_check,,,known-field,identity
+0x184,388,field_0152_copy,,,known-field,identity
+0x185,389,field_0152_copy,,,known-field,identity
+0x186,390,field_0152_copy,,,known-field,identity
+0x187,391,field_0152_copy_check,,,known-field,identity
+0x188,392,unreferenced/unknown,,,unreferenced/unknown,
+0x189,393,unreferenced/unknown,,,unreferenced/unknown,
+0x18A,394,unreferenced/unknown,,,unreferenced/unknown,
+0x18B,395,unreferenced/unknown,,,unreferenced/unknown,
+0x18C,396,unreferenced/unknown,,,unreferenced/unknown,
+0x18D,397,unreferenced/unknown,,,unreferenced/unknown,
+0x18E,398,unreferenced/unknown,,,unreferenced/unknown,
+0x18F,399,unreferenced/unknown,,,unreferenced/unknown,
+0x190,400,"default-init (descriptor #189, flags 0x2000)",,#189:0x2000:0x000,default-init-only,
+0x191,401,"default-init (descriptor #35, flags 0x2000)",,#35:0x2000:0x000,default-init-only,
+0x192,402,"default-init (descriptor #102, flags 0x2000)",,#102:0x2000:0x000,default-init-only,
+0x193,403,"default-init (descriptor #103, flags 0x2000)",,#103:0x2000:0x000,default-init-only,
+0x194,404,"default-init (descriptor #104, flags 0x2000)",,#104:0x2000:0x000,default-init-only,
+0x195,405,"default-init (descriptor #105, flags 0x2000)",,#105:0x2000:0x000,default-init-only,
+0x196,406,"default-init (descriptor #106, flags 0x2000)",,#106:0x2000:0x000,default-init-only,
+0x197,407,"default-init (descriptor #107, flags 0x2000)",,#107:0x2000:0x000,default-init-only,
+0x198,408,"default-init (descriptor #108, flags 0x2000)",,#108:0x2000:0x000,default-init-only,
+0x199,409,"default-init (descriptor #109, flags 0x2000)",,#109:0x2000:0x000,default-init-only,
+0x19A,410,"default-init (descriptor #110, flags 0x2000)",,#110:0x2000:0x000,default-init-only,
+0x19B,411,block_selector,,#111:0x2000:0x000,known-field+default-init,data
+0x19C,412,block_019C_46,,#62:0x2000:0x000,known-field+default-init,data
+0x19D,413,block_019C_46,,#63:0x2000:0x000,known-field+default-init,data
+0x19E,414,block_019C_46,,#64:0x2000:0x000,known-field+default-init,data
+0x19F,415,block_019C_46,,#65:0x2000:0x000,known-field+default-init,data
+0x1A0,416,block_019C_46,,#66:0x2000:0x000,known-field+default-init,data
+0x1A1,417,block_019C_46,,#67:0x2000:0x000,known-field+default-init,data
+0x1A2,418,block_019C_46,,#74:0x20FF:0x0FF,known-field+default-init,data
+0x1A3,419,block_019C_46,,#75:0x207F:0x07F,known-field+default-init,data
+0x1A4,420,block_019C_46,,#78:0x2000:0x000,known-field+default-init,data
+0x1A5,421,block_019C_46,,#79:0x2000:0x000,known-field+default-init,data
+0x1A6,422,block_019C_46,,#80:0x2000:0x000,known-field+default-init,data
+0x1A7,423,block_019C_46,,#81:0x2000:0x000,known-field+default-init,data
+0x1A8,424,block_019C_46,,#88:0x2000:0x000,known-field+default-init,data
+0x1A9,425,block_019C_46,,#89:0x2000:0x000,known-field+default-init,data
+0x1AA,426,immo_code,block_019C_46,,known-field,security
+0x1AB,427,immo_code,block_019C_46,,known-field,security
+0x1AC,428,value_01AC,block_019C_46,#92:0x0010:0x010,known-field+default-init,data
+0x1AD,429,value_01AC,block_019C_46,#93:0x0011:0x011,known-field+default-init,data
+0x1AE,430,value_01AE,block_019C_46,#96:0x0012:0x012,known-field+default-init,data
+0x1AF,431,value_01AE,block_019C_46,#97:0x0013:0x013,known-field+default-init,data
+0x1B0,432,immobiliser_state,block_019C_46,#100:0x0019:0x019,known-field+default-init,security
+0x1B1,433,byte_01B1,block_019C_46,#131:0x2000:0x000,known-field+default-init,data
+0x1B2,434,block_019C_46,,#145:0x2000:0x000,known-field+default-init,data
+0x1B3,435,block_019C_46,,#146:0x2000:0x000,known-field+default-init,data
+0x1B4,436,block_019C_46,,#133:0x2000:0x000,known-field+default-init,data
+0x1B5,437,block_019C_46,,#134:0x2000:0x000,known-field+default-init,data
+0x1B6,438,block_019C_46,,#137:0x2000:0x000,known-field+default-init,data
+0x1B7,439,block_019C_46,,#139:0x2000:0x000,known-field+default-init,data
+0x1B8,440,block_019C_46,,#141:0x2000:0x000,known-field+default-init,data
+0x1B9,441,block_019C_46,,#142:0x2000:0x000,known-field+default-init,data
+0x1BA,442,block_019C_46,,#149:0x2000:0x000,known-field+default-init,data
+0x1BB,443,block_019C_46,,#150:0x2000:0x000,known-field+default-init,data
+0x1BC,444,block_019C_46,,#153:0x2000:0x000,known-field+default-init,data
+0x1BD,445,block_019C_46,,#154:0x2000:0x000,known-field+default-init,data
+0x1BE,446,block_019C_46,,#157:0x2000:0x000,known-field+default-init,data
+0x1BF,447,mileage,block_019C_46,#159:0x2000:0x000,known-field+default-init,data
+0x1C0,448,mileage,block_019C_46,#161:0x2000:0x000,known-field+default-init,data
+0x1C1,449,mileage,block_019C_46,#163:0x2000:0x000,known-field+default-init,data
+0x1C2,450,mileage,block_019C_46,#165:0x2000:0x000,known-field+default-init,data
+0x1C3,451,block_019C_46,,,known-field,data
+0x1C4,452,block_019C_46,,,known-field,data
+0x1C5,453,block_019C_46,,,known-field,data
+0x1C6,454,byte_01C6,block_019C_46,#193:0x2000:0x000,known-field+default-init,data
+0x1C7,455,block_019C_46,,,known-field,data
+0x1C8,456,block_019C_46,,,known-field,data
+0x1C9,457,block_019C_46,,,known-field,data
+0x1CA,458,"default-init (descriptor #68, flags 0x2000)",,#68:0x2000:0x000,default-init-only,
+0x1CB,459,"default-init (descriptor #69, flags 0x2000)",,#69:0x2000:0x000,default-init-only,
+0x1CC,460,"default-init (descriptor #70, flags 0x2000)",,#70:0x2000:0x000,default-init-only,
+0x1CD,461,"default-init (descriptor #71, flags 0x2000)",,#71:0x2000:0x000,default-init-only,
+0x1CE,462,"default-init (descriptor #72, flags 0x2000)",,#72:0x2000:0x000,default-init-only,
+0x1CF,463,"default-init (descriptor #73, flags 0x2000)",,#73:0x2000:0x000,default-init-only,
+0x1D0,464,"default-init (descriptor #76, flags 0x20FF)",,#76:0x20FF:0x0FF,default-init-only,
+0x1D1,465,"default-init (descriptor #77, flags 0x207F)",,#77:0x207F:0x07F,default-init-only,
+0x1D2,466,"default-init (descriptor #82, flags 0x2000)",,#82:0x2000:0x000,default-init-only,
+0x1D3,467,"default-init (descriptor #83, flags 0x2000)",,#83:0x2000:0x000,default-init-only,
+0x1D4,468,"default-init (descriptor #84, flags 0x2000)",,#84:0x2000:0x000,default-init-only,
+0x1D5,469,"default-init (descriptor #85, flags 0x2000)",,#85:0x2000:0x000,default-init-only,
+0x1D6,470,"default-init (descriptor #90, flags 0x2000)",,#90:0x2000:0x000,default-init-only,
+0x1D7,471,"default-init (descriptor #91, flags 0x2000)",,#91:0x2000:0x000,default-init-only,
+0x1D8,472,unreferenced/unknown,,,unreferenced/unknown,
+0x1D9,473,unreferenced/unknown,,,unreferenced/unknown,
+0x1DA,474,"default-init (descriptor #94, flags 0x0010)",,#94:0x0010:0x010,default-init-only,
+0x1DB,475,"default-init (descriptor #95, flags 0x0011)",,#95:0x0011:0x011,default-init-only,
+0x1DC,476,"default-init (descriptor #98, flags 0x0012)",,#98:0x0012:0x012,default-init-only,
+0x1DD,477,"default-init (descriptor #99, flags 0x0013)",,#99:0x0013:0x013,default-init-only,
+0x1DE,478,immobiliser_state_copy,,#101:0x0019:0x019,known-field+default-init,security
+0x1DF,479,"default-init (descriptor #132, flags 0x2000)",,#132:0x2000:0x000,default-init-only,
+0x1E0,480,"default-init (descriptor #147, flags 0x2000)",,#147:0x2000:0x000,default-init-only,
+0x1E1,481,"default-init (descriptor #148, flags 0x2000)",,#148:0x2000:0x000,default-init-only,
+0x1E2,482,"default-init (descriptor #135, flags 0x2000)",,#135:0x2000:0x000,default-init-only,
+0x1E3,483,"default-init (descriptor #136, flags 0x2000)",,#136:0x2000:0x000,default-init-only,
+0x1E4,484,"default-init (descriptor #138, flags 0x2000)",,#138:0x2000:0x000,default-init-only,
+0x1E5,485,"default-init (descriptor #140, flags 0x2000)",,#140:0x2000:0x000,default-init-only,
+0x1E6,486,"default-init (descriptor #143, flags 0x2000)",,#143:0x2000:0x000,default-init-only,
+0x1E7,487,"default-init (descriptor #144, flags 0x2000)",,#144:0x2000:0x000,default-init-only,
+0x1E8,488,"default-init (descriptor #151, flags 0x2000)",,#151:0x2000:0x000,default-init-only,
+0x1E9,489,"default-init (descriptor #152, flags 0x2000)",,#152:0x2000:0x000,default-init-only,
+0x1EA,490,"default-init (descriptor #155, flags 0x2000)",,#155:0x2000:0x000,default-init-only,
+0x1EB,491,"default-init (descriptor #156, flags 0x2000)",,#156:0x2000:0x000,default-init-only,
+0x1EC,492,"default-init (descriptor #158, flags 0x2000)",,#158:0x2000:0x000,default-init-only,
+0x1ED,493,"default-init (descriptor #160, flags 0x2000)",,#160:0x2000:0x000,default-init-only,
+0x1EE,494,"default-init (descriptor #162, flags 0x2000)",,#162:0x2000:0x000,default-init-only,
+0x1EF,495,"default-init (descriptor #164, flags 0x2000)",,#164:0x2000:0x000,default-init-only,
+0x1F0,496,"default-init (descriptor #166, flags 0x2000)",,#166:0x2000:0x000,default-init-only,
+0x1F1,497,unreferenced/unknown,,,unreferenced/unknown,
+0x1F2,498,unreferenced/unknown,,,unreferenced/unknown,
+0x1F3,499,unreferenced/unknown,,,unreferenced/unknown,
+0x1F4,500,"default-init (descriptor #194, flags 0x2000)",,#194:0x2000:0x000,default-init-only,
+0x1F5,501,unreferenced/unknown,,,unreferenced/unknown,
+0x1F6,502,unreferenced/unknown,,,unreferenced/unknown,
+0x1F7,503,unreferenced/unknown,,,unreferenced/unknown,
+0x1F8,504,block_01F8_7,,#175:0x2000:0x000,known-field+default-init,data
+0x1F9,505,block_01F8_7,,#176:0x2000:0x000,known-field+default-init,data
+0x1FA,506,block_01F8_7,,#177:0x2000:0x000,known-field+default-init,data
+0x1FB,507,block_01F8_7,,#178:0x2000:0x000,known-field+default-init,data
+0x1FC,508,block_01F8_7,,#179:0x2000:0x000,known-field+default-init,data
+0x1FD,509,block_01F8_7,,#180:0x2000:0x000,known-field+default-init,data
+0x1FE,510,block_01F8_7,,#181:0x2055:0x055,known-field+default-init,data
+0x1FF,511,boot_zeroed_byte,,#182:0x2000:0x000,known-field+default-init,boot

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>DONE</title>
+</head><body><pre id="out">file card visible: true
+ecu line: 038906019DF  ·  1037360018
+checksum badge: checksums OK
+mm card visible: true
+install button present: true
+gauge option selected: true
+installed text: true
+modified badge: modified · 680 bytes hidden=false
+download enabled: true
+log tail: [03:38:16] loaded test_019DF.bin (512 KB)[03:38:16] checksum layout: derived / 8 blocks[03:38:16] multimap installed: stub 0x0C6100 (CPU), CALLS 0x0C6100 at 0x09461E, gauge on[03:38:16] checksums resealed (1 block(s) changed)
+codeblock table rows: 3
+RESULT: PASS</pre>
+<iframe id="f" src="index.html" style="width:1200px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function has(el, txt) { return el && el.textContent.indexOf(txt) >= 0; }
+
+document.getElementById("f").onload = async function () {
+  try {
+    var w = document.getElementById("f").contentWindow, d = document.getElementById("f").contentDocument;
+    var bytes = await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
+    var file = new File([bytes], "test_019DF.bin", { type: "application/octet-stream" });
+    var dt = new DataTransfer(); dt.items.add(file);
+    var input = d.getElementById("file");
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (var i = 0; i < 40 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
+    log("file card visible: " + !d.getElementById("fileCard").classList.contains("hidden"));
+    log("ecu line: " + d.getElementById("ecuLine").textContent);
+    log("checksum badge: " + d.getElementById("ckBadge").textContent);
+    log("mm card visible: " + !d.getElementById("mmCard").classList.contains("hidden"));
+    log("install button present: " + !!d.getElementById("btnInstall"));
+    log("gauge option selected: " + d.getElementById("optGauge").classList.contains("sel"));
+
+    d.getElementById("btnInstall").click();
+    await wait(600);
+    log("installed text: " + has(d.getElementById("mmBody"), "Installed"));
+    log("modified badge: " + d.getElementById("modBadge").textContent + " hidden=" + d.getElementById("modBadge").classList.contains("hidden"));
+    log("download enabled: " + !d.getElementById("btnDownload").disabled);
+    log("log tail: " + d.getElementById("log").textContent.split("\n").slice(-1)[0]);
+    log("codeblock table rows: " + d.querySelectorAll("#cbBody tbody tr").length);
+    log("RESULT: " + (has(d.getElementById("mmBody"), "Installed") ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>
+</body></html>
