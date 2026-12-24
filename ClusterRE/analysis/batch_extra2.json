@@ -1,5 +1,0 @@
-[
- {"case":"503_clock_auto","source":"analysis/test503_golf.bin","combos":[[32822,10]]},
- {"case":"503p_belt_us","source":"analysis/test503_passat.bin","combos":[[32830,1]]},
- {"case":"503p_belt_euro","source":"analysis/test503_passat.bin","combos":[[32830,2]]}
-]

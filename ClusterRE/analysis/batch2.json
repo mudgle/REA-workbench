@@ -1,9 +1,0 @@
-[
- {"case":"dash_illum_1","source":"analysis/test501.bin","combos":[[32773,1]]},
- {"case":"dash_illum_2","source":"analysis/test501.bin","combos":[[32773,2]]},
- {"case":"dash_illum_3","source":"analysis/test501.bin","combos":[[32773,3]]},
- {"case":"dash_illum_4","source":"analysis/test501.bin","combos":[[32773,4]]},
- {"case":"dash_illum_5","source":"analysis/test501.bin","combos":[[32773,5]]},
- {"case":"dash_illum_6","source":"analysis/test501.bin","combos":[[32773,6]]},
- {"case":"dash_illum_7","source":"analysis/test501.bin","combos":[[32773,7]]}
-]
