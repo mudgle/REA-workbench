@@ -17,6 +17,7 @@ not included; see [Scope and exclusions](#scope-and-exclusions).
 | `deepseek/mappack/` | CK 360763 and DF 1037360018 map/field research, scripts, assembly listings and EEPROM field maps. |
 | `deepseek/tools/` | Custom Ghidra helper scripts and related analysis helpers. |
 | `deepseek/release/` | Two clean release archives (`edc-suite-latest-full.zip`, `edc-suite-latest-site.zip`). |
+| `tools/openport-can-sniffer/` | Read-only OpenPort 2.0 / J2534 raw-CAN switch finder. Press a button or pedal and compare stable baseline bits to see candidate CAN ID / byte / bit changes. |
 | `me71/` | Bosch ME7.1 multimap and 95040 EEPROM research notes, spreadsheets and helper scripts. Start with `me71/START-HERE.md`. |
 | `ClusterRE/` | VW/Audi instrument-cluster EEPROM analysis, patch tooling and reports. This overlaps the public `mudgle/VWClusterTool` repository. |
 | `edcweb/`, `edc-suite-0.1.0/` | Earlier EDC15P Web prototypes kept for history. |
