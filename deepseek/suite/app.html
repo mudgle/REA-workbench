@@ -306,6 +306,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   <script src="lookup.js"></script>
   <script src="mapsigs.js"></script>
   <script src="extras.js"></script>
+<script src="vendor_multimap.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2084,7 +2085,8 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     { id: "diagnosis", title: "Diagnosis limits" },
     { id: "quick", title: "Quick tune" },
     { id: "launch", title: "Launch limiter" },
-    { id: "smoke", title: "Smoke limiters" }
+    { id: "smoke", title: "Smoke limiters" },
+    { id: "rollingals", title: "Rolling ALS (experimental)" }
   ];
 
   function codMapLin() {
@@ -2118,6 +2120,11 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     if (id === "smoke") {
       var p = EDC_TUNING.smokeCopyPlan(S.buf, S.maps);
       return p.plans.length ? p.plans.length + " bank(s) to copy" : "not found";
+    }
+    if (id === "rollingals") {
+      var rr = window.EDC_MULTIMAP_REF;
+      if (!rr) return "helper missing";
+      try { var ri = rr.identify(S.buf); return "supported · " + ri.family; } catch (e) { return "not a factory-hook layout"; }
     }
     return "";
   }
@@ -2260,6 +2267,47 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     return h;
   }
 
+  function codRollingInfo(buf) {
+    var rr = window.EDC_MULTIMAP_REF;
+    if (!rr) return { ok: false, why: "The public rolling-ALS helper is not loaded." };
+    try { return { ok: true, id: rr.identify(buf), ref: rr }; }
+    catch (e) { return { ok: false, why: e.message || String(e) }; }
+  }
+  function codRollingHtml() {
+    var info = codRollingInfo(S.buf);
+    if (!info.ok) {
+      var base = null;
+      var origInfo = codRollingInfo(S.orig);
+      if (origInfo.ok) base = origInfo;
+      return "<h2>Codings · Rolling ALS (experimental)</h2>" +
+        "<div class='warnbox'><b>Not available on the current working buffer.</b> " + esc(info.why) +
+        (base ? "<br>The original buffer does match the reference layout. This usually means our own multimap or another code patch has already changed the hook bytes. Apply rolling ALS to a factory-hook image first." : "") +
+        "</div><div class='legend'>This is the public jumers11-ai/Multimap rolling-ALS builder, not VAGTuner's rolling-antilag implementation. It is experimental and unbench-tested.</div>";
+    }
+    var d = info.ref.DEFAULTS || {};
+    var h = "<h2>Codings · Rolling ALS (experimental)</h2>" +
+      "<div class='note'><b>Reference layout:</b> " + esc(info.id.L.name) + " · " + esc(info.id.family) + " · SW " + esc(info.id.sw) + ". " +
+      "This uses the public <b>jumers11-ai/Multimap</b> generator (commit f86fc61, no licence), not VAGTuner's code. It builds the reference's own multimap + rolling ALS and replaces the working image. It is simulator-tested upstream, not bench-tested here.</div>" +
+      "<div class='warnbox'>Use it on a factory-hook original (do not combine it with our Multimap install). Save the original first. Rolling ALS may overheat the turbo/exhaust; keep the time short.</div>" +
+      "<div class='row' style='gap:10px;flex-wrap:wrap;align-items:center'>" +
+      "<label>Map switch by <select id='crSw'>" +
+      "<option value='cruise'>clutch + cruise SET</option><option value='pedal'>clutch + brake pedal</option><option value='ac'>clutch + A/C switch</option>" +
+      "</select></label>" +
+      "<label>Rolling time <input id='crRollSec' size='4' value='" + (d.rollSec == null ? 2 : d.rollSec) + "'> s</label>" +
+      "<label>IQ cap <input id='crRollCapMg' size='4' value='" + (d.rollCapMg == null ? 12 : d.rollCapMg) + "'> mg</label>" +
+      "<label>RPM from <input id='crRollLo' size='5' value='" + (d.rollLo == null ? 1700 : d.rollLo) + "'></label>" +
+      "<label>to <input id='crRollHi' size='5' value='" + (d.rollHi == null ? 3500 : d.rollHi) + "'></label>" +
+      "<label>above <input id='crRollMinKmh' size='4' value='" + (d.rollMinKmh == null ? 20 : d.rollMinKmh) + "'> km/h</label>" +
+      "<label>SOI <input id='crSoiAtdc' size='3' value='" + (d.soiAtdc == null ? 6 : d.soiAtdc) + "'> °ATDC</label>" +
+      "<label>cool <input id='crCoolSec' size='4' value='" + (d.coolSec == null ? 15 : d.coolSec) + "'> s</label>" +
+      "<button id='crPreview' class='ghost small'>Preview build</button>" +
+      "<button id='crApply' class='primary small'>Build + apply</button>" +
+      "<span class='legend' id='crOut'></span></div>" +
+      "<div id='crReport'></div>" +
+      "<div class='legend'>Requires: clutch pressed, throttle ≥ 90 %, no brake, moving above the km/h threshold, RPM in range, then a timed late-fuel/window. It is not a switch-gated VAGTuner rolling-antilag clone, and no-lift shift is not included.</div>";
+    return h;
+  }
+
   function codPageHtml(id) {
     if (id === "injectors") return codInjectorsHtml();
     if (id === "mapsensor") return codMapSensorHtml();
@@ -2268,6 +2316,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     if (id === "quick") return codQuickHtml();
     if (id === "launch") return codLaunchHtml();
     if (id === "smoke") return codSmokeHtml();
+    if (id === "rollingals") return codRollingHtml();
     return "";
   }
 
@@ -2494,6 +2543,46 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         var res = T.smokeCopy(S.buf, S.maps);
         if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
         log("codings smoke limiters: copied into " + res.maps + " bank(s), " + res.cells + " cell(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "rollingals") {
+      if (!out("crApply")) return;
+      function rollCfg() {
+        function n(id) { var x = parseFloat(out(id).value); return isFinite(x) ? x : 0; }
+        return {
+          sw: out("crSw").value, count: 3, moving: false, lamp: false, target: 2800,
+          espGate: true, launch: 0, lock: 0, rolling: 7, standing: 0,
+          rollSec: n("crRollSec"), rollCapMg: n("crRollCapMg"), rollLo: n("crRollLo"),
+          rollHi: n("crRollHi"), rollMinKmh: n("crRollMinKmh"), soiAtdc: n("crSoiAtdc"),
+          coolSec: n("crCoolSec")
+        };
+      }
+      function rollReport(r) {
+        return "<div class='note' style='margin-top:8px'><b>Build OK</b> · " + r.code.length + " code bytes · " + r.diff +
+          " changed bytes · checksum fixes " + (r.csFixed == null ? "none" : r.csFixed) + " · hooks: " +
+          esc((r.hooks || []).map(function (h) { return h[1]; }).join(", ")) + "</div>";
+      }
+      out("crPreview").onclick = function () {
+        try {
+          var r = window.EDC_MULTIMAP_REF.build(S.buf, rollCfg());
+          out("crOut").textContent = "preview only — nothing written";
+          out("crReport").innerHTML = rollReport(r);
+        } catch (e) { out("crOut").textContent = "not built: " + (e.message || e); out("crReport").innerHTML = ""; }
+      };
+      out("crApply").onclick = function () {
+        var r;
+        try { r = window.EDC_MULTIMAP_REF.build(S.buf, rollCfg()); }
+        catch (e) { out("crOut").textContent = "not built: " + (e.message || e); out("crReport").innerHTML = ""; return; }
+        pushUndo("Codings: Rolling ALS");
+        S.buf = r.out.slice(0);
+        S.lay = MM.derive(S.buf); S.info = MM.analyze(S.buf, S.lay);
+        S.maps = locateMaps(); applyDefs();
+        S.sel = null; S.hexAddr = null;
+        S.maps.forEach(function (m) { if (S.tags && S.tags[m.a]) m.tag = S.tags[m.a]; });
+        log("codings rolling ALS: reference build applied (" + r.code.length + " bytes code, " + r.diff + " changed bytes); checksums fixed by builder", "ok");
         updateBadges(); renderCodings();
       };
       return;

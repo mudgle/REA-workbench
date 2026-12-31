@@ -1,7 +1,8 @@
 # EDC15P NLS / rolling antilag — external reference survey
 
-Status: **not ported**. This note records a public reference that could unblock
-the work; it is not a validated implementation for EDC15P Web.
+Status: **Rolling ALS integrated as an experimental Codings page; no-lift shift
+not ported.** This note records the public reference, its reuse boundary and
+the limits of the implementation.
 
 ## Why this exists
 
@@ -98,6 +99,25 @@ original. It does **not** prove the patch on a bench ECU, and it does not add
 no-lift shift. The generated prototype was kept outside the repository as
 `C:\REA\_external\test_gq6929_rolling_als.bin` and is not a supported release
 file.
+
+## Integration in EDC15P Web (experimental)
+
+`suite/vendor_multimap.js` contains the public reference builder with an
+attribution header. `suite/app.html` loads it and adds a Codings page
+**Rolling ALS (experimental)**. The page identifies a supported factory-hook
+image, previews the reference `build()` result, then replaces the working
+buffer with the built multimap + rolling ALS and re-seals via the builder.
+
+Verified in headless Chrome on our GQ `1037366929` original:
+
+- preview: 646 code bytes, 6,173 changed bytes, checksum fixes 3,
+  hooks `TICK, IQ, IQ, SOI`;
+- Apply: modified 6,173 bytes, our checksum view stayed `checksums OK
+  (10 blocks)`;
+- the page warns that it is not a bench-tested patch, uses an unlicensed
+  public reference, and replaces the reference's own multimap.
+
+No-lift shift is **not** part of this builder and remains absent.
 
 ## Other public sources checked
 

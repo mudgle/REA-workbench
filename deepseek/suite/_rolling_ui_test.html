@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>rolling ALS ui test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+document.getElementById("f").onload = async function () {
+  try {
+    var d = this.contentDocument, w = this.contentWindow;
+    var url = encodeURI("../dump/VW_Passat_1.9_TDI__Turbo-Diesel___96.4KWKW_Bosch_0281010941_038906019GQ_366929_AD89.Original");
+    var bytes = await (await fetch(url)).arrayBuffer();
+    var dt = new DataTransfer(); dt.items.add(new File([bytes], "gq6929.Original", { type: "application/octet-stream" }));
+    var input = d.getElementById("file"); input.files = dt.files; input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (var i = 0; i < 80 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
+    await wait(900);
+    d.querySelector('.tab[data-v="codings"]').click(); await wait(300);
+    var rb = d.querySelector("#codBody .codnav button[data-cod='rollingals']");
+    log("rolling nav exists: " + !!rb);
+    if (rb) { rb.click(); await wait(400); }
+    log("rolling page build btn: " + !!d.getElementById("crApply"));
+    if (d.getElementById("crPreview")) {
+      d.getElementById("crPreview").click(); await wait(800);
+      log("preview text: " + d.getElementById("crOut").textContent);
+      log("report: " + d.getElementById("crReport").textContent.slice(0, 220));
+      log("before apply modified: " + d.getElementById("modBadge").textContent);
+      d.getElementById("crApply").click(); await wait(1200);
+      log("after apply log: " + (d.getElementById("log").textContent.indexOf("codings rolling ALS:") >= 0));
+      log("after checksum: " + d.getElementById("ckBadge").textContent);
+      log("after modified: " + d.getElementById("modBadge").textContent);
+      log("after bytes: " + w.__edc.buf.length + " / changed " + w.__edc.buf.filter(function (x, i) { return x !== w.__edc.orig[i]; }).length);
+      var ok = d.getElementById("log").textContent.indexOf("codings rolling ALS:") >= 0 && d.getElementById("ckBadge").textContent.indexOf("OK") >= 0;
+      log("RESULT: " + (ok ? "PASS" : "FAIL"));
+    } else log("RESULT: FAIL");
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>

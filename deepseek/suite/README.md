@@ -12,7 +12,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 | **File** | drag & drop a 512 KB EDC15P image; identifies part / software / engine (vehicle catalog) and the multimap hook |
 | **Maps** | 500–900 maps located per image from their axis blocks; named from the bundled map catalog (exact matches) or catalogue alignment; 2D table editor with real axes, units and scaling; **axis values are editable and can be linearised**; edits re-seal the checksums |
 | **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums. Also includes a **Preset tunes** checklist: deep idle, remove/enable turbo "choo", hot-start fix, injector-duration scaling and multi-bank smoke limiter, with a preview before Apply |
-| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (set boost target/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel/air/torque display ceilings), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, and **Smoke limiters** |
+| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction + fuel-range axis), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (set boost target/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel/air/torque display ceilings), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, **Smoke limiters**, and **Rolling ALS (experimental)** |
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
@@ -92,6 +92,13 @@ The **Codings** tab is the left-hand settings menu, with one page per setting:
 * **Launch limiter** — launch rpm/speed/hold using the factory launch map;
   also exposes the legacy launch-control patch when its pattern is present.
 * **Smoke limiters** — one per bank: copy the Smoke limiter into parallel codeblocks.
+* **Rolling ALS (experimental)** — vendored from the public
+  `jumers11-ai/Multimap` builder (commit `f86fc61`), with a local GQ
+  `1037366929` pplus profile row. It builds a new multimap + timed rolling ALS
+  for a factory-hook image. It is simulator-tested upstream only and not
+  bench-tested. Use it on a copy of the original, not on top of our Multimap
+  install. The reference has **no licence file**, so treat this page as an
+  experimental local helper.
 
 The sidebar shows the current summary for each setting. Previews do not modify
 the live buffer; Apply is undoable and re-seals checksums. Files without exact-SW
@@ -135,18 +142,15 @@ chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_ui_t
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_qt_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_codings_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_misc_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_rolling_ui_test.html
 ```
 
 ## Not ported yet
 
-**Rolling antilag and no-lift shift** are still code-patch features, not map
-edits. They need per-SW pre/post-patch bins or a bench ECU so the launch/NLS
-hooks, RAM inputs, antilag fuel/timing hooks and rev-limit changes can be
-recovered and validated. The per-file data is not in the vendor binary alone,
-so the tool does not pretend to offer them yet. A public partial reference
-(rolling ALS, launch and RPM lock — not no-lift shift) is documented in
-`docs/EDC15P_NLS_ANTILAG_REFERENCE.md`; it has no licence and still needs a
-bench-validated independent port.
+**No-lift shift (NLS)** is not implemented yet. It is a C166 code-patch feature
+and no public implementation was found. The rolled ALS page above is rolling
+ALS, not VAGTuner's switch-gated rolling-antilag parity, and it is not NLS.
+See `docs/EDC15P_NLS_ANTILAG_REFERENCE.md` for the reference survey and tests.
 
 K-line live data, the ECU emulator/dyno and the online licence/AI layer also
 remain out of scope: they need hardware access, a server, or an internal ROM.
