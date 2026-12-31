@@ -1,8 +1,8 @@
 # EDC15P NLS / rolling antilag — external reference survey
 
-Status: **Rolling ALS integrated as an experimental Codings page; no-lift shift
-not ported.** This note records the public reference, its reuse boundary and
-the limits of the implementation.
+Status: **Rolling ALS and a no-lift-shift extension are integrated as
+experimental Codings pages; neither is bench-tested.** This note records the
+public reference, its reuse boundary and the limits of the implementation.
 
 ## Why this exists
 
@@ -95,8 +95,8 @@ With that profile row added only in the untracked external checkout:
 - The reference's `node web/test.js` suite passed all 45 tests (simulator).
 
 This proves the rolling-ALS generator can be exercised on our actual GQ
-original. It does **not** prove the patch on a bench ECU, and it does not add
-no-lift shift. The generated prototype was kept outside the repository as
+original. It does **not** prove the patch on a bench ECU, and that build did
+not include no-lift shift. The generated prototype was kept outside the repository as
 `C:\REA\_external\test_gq6929_rolling_als.bin` and is not a supported release
 file.
 
@@ -117,7 +117,28 @@ Verified in headless Chrome on our GQ `1037366929` original:
 - the page warns that it is not a bench-tested patch, uses an unlicensed
   public reference, and replaces the reference's own multimap.
 
-No-lift shift is **not** part of this builder and remains absent.
+No-lift shift is **not** part of the upstream builder. It is our independent
+extension of its pplus IQ governor (`nls` option in the vendored copy):
+
+- triggers when clutch is pressed, pedal is above the threshold, road speed is
+  inside a window, and initial RPM is inside a window;
+- captures current RPM into the builder's existing `LOCK` word;
+- cuts requested IQ above that captured RPM through the existing `GOV`
+  function, so it can only reduce fuel, never add it;
+- releases when the clutch is released, pedal falls below threshold, speed
+  leaves the window, or RPM is outside the capture window;
+- builds a separate `nls` Codings page with preview and Apply; it swaps out the
+  reference's multimap and does not include rolling ALS at the same time.
+
+The new page was tested in headless Chrome on our GQ original: preview reported
+488 code bytes, 6,013 changed bytes, hooks `TICK, IQ, IQ`; Apply left our
+checksum view at `checksums OK (10 blocks)`. A Node simulation using the
+reference `sim.js` also confirmed capture/limit/release behaviour at
+`nls=7`, pedal 5,000-10,000, speed 5-80 km/h and RPM 1,500-5,000.
+
+This is **not** VAGTuner's NLS and is **not bench-tested**. It should be treated
+as a race-only experimental patch; do not flash it to a road car without a
+bench validation.
 
 ## Other public sources checked
 

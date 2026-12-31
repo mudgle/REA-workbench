@@ -2086,7 +2086,8 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     { id: "quick", title: "Quick tune" },
     { id: "launch", title: "Launch limiter" },
     { id: "smoke", title: "Smoke limiters" },
-    { id: "rollingals", title: "Rolling ALS (experimental)" }
+    { id: "rollingals", title: "Rolling ALS (experimental)" },
+    { id: "nls", title: "No-lift shift (experimental)" }
   ];
 
   function codMapLin() {
@@ -2126,6 +2127,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       if (!rr) return "helper missing";
       try { var ri = rr.identify(S.buf); return "supported · " + ri.family; } catch (e) { return "not a factory-hook layout"; }
     }
+    if (id === "nls") return "experimental · clutch-operated RPM hold";
     return "";
   }
 
@@ -2308,6 +2310,34 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     return h;
   }
 
+  function codNlsHtml() {
+    var info = codRollingInfo(S.buf);
+    if (!info.ok) {
+      var origInfo = codRollingInfo(S.orig);
+      return "<h2>Codings · No-lift shift (experimental)</h2>" +
+        "<div class='warnbox'><b>Not available on the current working buffer.</b> " + esc(info.why) +
+        (origInfo.ok ? "<br>The original buffer does match the reference layout, so the current file already has changed hook bytes (our multimap or another code patch)." : "") +
+        "</div><div class='legend'>Unvalidated extension of the public jumers11-ai/Multimap generator. Do not flash without a bench test.</div>";
+    }
+    var h = "<h2>Codings · No-lift shift (experimental)</h2>" +
+      "<div class='note'><b>Reference layout:</b> " + esc(info.id.L.name) + " · " + esc(info.id.family) + " · SW " + esc(info.id.sw) + ". " +
+      "This is an EDC15P Web extension of the public jumers11-ai/Multimap generator, not a VAGTuner port. It reuses that builder's IQ governor: while the clutch is pressed at high pedal and road speed, it captures the RPM and cuts fuel above that captured RPM to hold it.</div>" +
+      "<div class='warnbox'><b>Not bench-tested. No-lift shift is a race-only feature.</b> A wrong capture can hold RPM, cut power unexpectedly, overheat the turbo/exhaust or damage the drivetrain. Apply only on a copy from a factory-hook original; the builder replaces its own multimap. Do not enable on a road car.</div>" +
+      "<div class='row' style='gap:10px;flex-wrap:wrap;align-items:center'>" +
+      "<label>Map switch by <select id='nlsSw'>" +
+      "<option value='cruise'>clutch + cruise SET</option><option value='pedal'>clutch + brake pedal</option><option value='ac'>clutch + A/C switch</option>" +
+      "</select></label>" +
+      "<label>pedal ≥ <input id='nlsPedal' size='4' value='5000'> (5000 = 50 %)</label>" +
+      "<label>speed <input id='nlsMinKmh' size='4' value='5'>–<input id='nlsMaxKmh' size='4' value='80'> km/h</label>" +
+      "<label>RPM <input id='nlsMinRpm' size='5' value='1500'>–<input id='nlsMaxRpm' size='5' value='5000'></label>" +
+      "<button id='nlsPreview' class='ghost small'>Preview build</button>" +
+      "<button id='nlsApply' class='primary small'>Build + apply</button>" +
+      "<span class='legend' id='nlsOut'></span></div>" +
+      "<div id='nlsReport'></div>" +
+      "<div class='legend'>Active only while the clutch remains pressed, the pedal threshold is met, road speed is inside the window and initial RPM is inside the RPM window. Fuel is only cut, never added. The builder also installs its own multimap.</div>";
+    return h;
+  }
+
   function codPageHtml(id) {
     if (id === "injectors") return codInjectorsHtml();
     if (id === "mapsensor") return codMapSensorHtml();
@@ -2317,6 +2347,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     if (id === "launch") return codLaunchHtml();
     if (id === "smoke") return codSmokeHtml();
     if (id === "rollingals") return codRollingHtml();
+    if (id === "nls") return codNlsHtml();
     return "";
   }
 
@@ -2583,6 +2614,44 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         S.sel = null; S.hexAddr = null;
         S.maps.forEach(function (m) { if (S.tags && S.tags[m.a]) m.tag = S.tags[m.a]; });
         log("codings rolling ALS: reference build applied (" + r.code.length + " bytes code, " + r.diff + " changed bytes); checksums fixed by builder", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "nls") {
+      if (!out("nlsApply")) return;
+      function nlsVal(id) { var x = parseFloat(out(id).value); return isFinite(x) ? x : 0; }
+      function nlsCfg() {
+        var minKmh = nlsVal("nlsMinKmh"), maxKmh = nlsVal("nlsMaxKmh");
+        var minRpm = nlsVal("nlsMinRpm"), maxRpm = nlsVal("nlsMaxRpm"), pedal = nlsVal("nlsPedal");
+        if (!(pedal >= 100 && pedal <= 10000)) throw new Error("pedal threshold must be 100–10000 (100 = 1 %)");
+        if (!(minKmh >= 1 && maxKmh > minKmh && maxKmh <= 250)) throw new Error("speed window must be 1–250 km/h with max above min");
+        if (!(minRpm >= 800 && maxRpm > minRpm && maxRpm <= 6500)) throw new Error("RPM window must be 800–6500 with max above min");
+        return { sw: out("nlsSw").value, count: 3, moving: false, lamp: false, target: 2800, espGate: true,
+          launch: 0, lock: 0, rolling: 0, standing: 0, nls: 7,
+          nlsMinKmh: minKmh, nlsMaxKmh: maxKmh, nlsMinPedal: pedal, nlsMinRpm: minRpm, nlsMaxRpm: maxRpm };
+      }
+      function nlsReport(r) {
+        return "<div class='note' style='margin-top:8px'><b>NLS build OK</b> · " + r.code.length + " code bytes · " + r.diff +
+          " changed bytes · checksum fixes " + (r.csFixed == null ? "none" : r.csFixed) + " · hooks: " +
+          esc((r.hooks || []).map(function (h) { return h[1]; }).join(", ")) + "</div>";
+      }
+      out("nlsPreview").onclick = function () {
+        try { var r = window.EDC_MULTIMAP_REF.build(S.buf, nlsCfg()); out("nlsOut").textContent = "preview only — nothing written"; out("nlsReport").innerHTML = nlsReport(r); }
+        catch (e) { out("nlsOut").textContent = "not built: " + (e.message || e); out("nlsReport").innerHTML = ""; }
+      };
+      out("nlsApply").onclick = function () {
+        var r;
+        try { r = window.EDC_MULTIMAP_REF.build(S.buf, nlsCfg()); }
+        catch (e) { out("nlsOut").textContent = "not built: " + (e.message || e); out("nlsReport").innerHTML = ""; return; }
+        pushUndo("Codings: No-lift shift");
+        S.buf = r.out.slice(0);
+        S.lay = MM.derive(S.buf); S.info = MM.analyze(S.buf, S.lay);
+        S.maps = locateMaps(); applyDefs();
+        S.sel = null; S.hexAddr = null;
+        S.maps.forEach(function (m) { if (S.tags && S.tags[m.a]) m.tag = S.tags[m.a]; });
+        log("codings no-lift shift: experimental build applied (" + r.code.length + " bytes code, " + r.diff + " changed bytes); checksums fixed by builder", "ok");
         updateBadges(); renderCodings();
       };
       return;

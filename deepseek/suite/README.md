@@ -12,7 +12,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 | **File** | drag & drop a 512 KB EDC15P image; identifies part / software / engine (vehicle catalog) and the multimap hook |
 | **Maps** | 500–900 maps located per image from their axis blocks; named from the bundled map catalog (exact matches) or catalogue alignment; 2D table editor with real axes, units and scaling; **axis values are editable and can be linearised**; edits re-seal the checksums |
 | **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums. Also includes a **Preset tunes** checklist: deep idle, remove/enable turbo "choo", hot-start fix, injector-duration scaling and multi-bank smoke limiter, with a preview before Apply |
-| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction + fuel-range axis), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (set boost target/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel/air/torque display ceilings), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, **Smoke limiters**, and **Rolling ALS (experimental)** |
+| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction + fuel-range axis), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (set boost target/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel/air/torque display ceilings), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, **Smoke limiters**, **Rolling ALS (experimental)** and **No-lift shift (experimental)** |
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
@@ -99,6 +99,12 @@ The **Codings** tab is the left-hand settings menu, with one page per setting:
   bench-tested. Use it on a copy of the original, not on top of our Multimap
   install. The reference has **no licence file**, so treat this page as an
   experimental local helper.
+* **No-lift shift (experimental)** — an EDC15P Web extension of that builder:
+  while the clutch is held, pedal is over the threshold, and speed/RPM are in
+  the set windows, it captures the RPM and uses the builder's IQ governor to
+  hold it. It was only simulated in the reference C166 simulator (not bench
+  tested), is race-only, and is not VAGTuner's implementation. It replaces its
+  own multimap, so apply it to a factory-hook original.
 
 The sidebar shows the current summary for each setting. Previews do not modify
 the live buffer; Apply is undoable and re-seals checksums. Files without exact-SW
@@ -143,14 +149,17 @@ chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_qt_u
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_codings_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_misc_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_rolling_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_nls_ui_test.html
 ```
 
-## Not ported yet
+## Experimental race-code limits
 
-**No-lift shift (NLS)** is not implemented yet. It is a C166 code-patch feature
-and no public implementation was found. The rolled ALS page above is rolling
-ALS, not VAGTuner's switch-gated rolling-antilag parity, and it is not NLS.
-See `docs/EDC15P_NLS_ANTILAG_REFERENCE.md` for the reference survey and tests.
+Rolling ALS and no-lift shift are code patches, not map edits. Both pages are
+**experimental and not bench-tested**. Rolling ALS is the public reference's
+WOT-gated implementation, not VAGTuner's switch-gated rolling-antilag parity.
+No-lift shift is our extension of that builder (clutch + pedal + speed/RPM
+window -> captured RPM held via IQ cut), not a VAGTuner port. See
+`docs/EDC15P_NLS_ANTILAG_REFERENCE.md` for the reference survey and tests.
 
 K-line live data, the ECU emulator/dyno and the online licence/AI layer also
 remain out of scope: they need hardware access, a server, or an internal ROM.

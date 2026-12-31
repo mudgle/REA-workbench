@@ -94,7 +94,7 @@ function makeSource(L,o){
   const stock=h=>"DB "+[...hx(h)].join(",")+"\n";
   const pages=i=>{const p=PAGES[i];u++;return `MOVB RL1,#${i}\nMOVB [MAP],RL1\nATOMIC #3\nMOV DPP0,#${p}\nMOV DPP1,#${p+1}\nMOV DPP2,#${p+2}\n`+
     (L.shadow?`MOV R1,#${p}\nMOV [${L.shadow}],R1\n`:"")};
-  const gov=o.launch|o.standing, als=o.rolling|o.standing;
+  const gov=o.launch|o.standing, als=o.rolling|o.standing, nls=o.nls|0;
   let t=`TICK:
 PUSH R1
 PUSH R2
@@ -197,6 +197,30 @@ l_set:
 MOV [LOCK],R1
 l_done:
 `;
+  if(nls)t+=`${feat(nls,"nls_clr")}MOVB RL1,[CLUTCH]
+JMP Z,nls_clr
+MOV R1,[PEDAL]
+CMP R1,#${o.nlsMinPedal}
+JMP ULT,nls_clr
+MOV R1,[KMH]
+CMP R1,#${o.nlsMinKmh*100}
+JMP ULT,nls_clr
+CMP R1,#${o.nlsMaxKmh*100}
+JMP UGT,nls_clr
+MOV R1,[LOCK]
+JMP NZ,nls_done
+MOV R1,[RPM]
+CMP R1,#${o.nlsMinRpm}
+JMP ULT,nls_clr
+CMP R1,#${o.nlsMaxRpm}
+JMP UGT,nls_clr
+JMP UC,nls_set
+nls_clr:
+MOV R1,#0
+nls_set:
+MOV [LOCK],R1
+nls_done:
+`;
   t+=`MOVB RL1,[FB]
 JMP Z,t_out
 SUBB RL1,#1
@@ -232,7 +256,7 @@ POP R2
 POP R1
 ${stock(L.tick[1])}RETS
 `;
-  if(gov||o.lock||als){
+  if(gov||o.lock||als||nls){
     t+=`IQ:\nPUSH R1\nPUSH R2\nPUSH R3\n${magic("i_out")}`;
     if(gov)t+=`${feat(gov,"i_nol")}${esp("i_nol")}MOVB RL1,[CLUTCH]
 JMP Z,i_nol
@@ -252,6 +276,16 @@ SUB R1,[RPM]
 ADD R1,R1
 CALLR GOV
 i_nok:
+`;
+    if(nls)t+=`MOV R1,[LOCK]
+JMP Z,i_nlsok
+CMP R1,#0xFFFF
+JMP Z,i_nlsok
+ADD R1,#${MARGIN}
+SUB R1,[RPM]
+ADD R1,R1
+CALLR GOV
+i_nlsok:
 `;
     if(als){t+=`MOVB RL1,[ALS_ST]\nMOV R2,#${o.rollCap}\nCMPB RL1,#1\nJMP Z,i_cap\nMOV R2,#${o.standCap}\nCMPB RL1,#2\nJMP NZ,i_out\ni_cap:\nCMP ${Q},R2\nJMP SLE,i_out\nMOV ${Q},R2\n`}
     t+=`i_out:\nPOP R3\nPOP R2\nPOP R1\n${stock(L.iqStock)}RETS
@@ -352,7 +386,7 @@ POP R2
 POP R1
 ${stock(L.soi[1])}RETS
 `;
-  return{src:t,sym:S,gov:!!(gov||o.lock||als),als:!!als}}
+  return{src:t,sym:S,gov:!!(gov||o.lock||als||nls),als:!!als}}
 
 /* ===== 4. Sumy kontrolne (wÅ‚asna implementacja) ===== */
 const C0=0x8631,D0=0xEFCD;

@@ -75,7 +75,7 @@ document.getElementById("f").onload = async function () {
 
     log("final checksum: " + d.getElementById("ckBadge").textContent);
     var logs = d.getElementById("log").textContent;
-    var ok = nav.length === 8 && nav.indexOf("quick") >= 0 && nav.indexOf("diagnosis") >= 0 && nav.indexOf("rollingals") >= 0 &&
+    var ok = nav.length === 9 && nav.indexOf("quick") >= 0 && nav.indexOf("diagnosis") >= 0 && nav.indexOf("rollingals") >= 0 && nav.indexOf("nls") >= 0 &&
       d.getElementById("ckBadge").textContent.indexOf("OK") >= 0 &&
       logs.indexOf("codings quick tune:") >= 0 && logs.indexOf("codings injectors:") >= 0 &&
       logs.indexOf("duration-map IQ axis rescaled") >= 0 &&
