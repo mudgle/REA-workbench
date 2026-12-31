@@ -73,3 +73,44 @@ project under an explicit licence/permission.
   `dzmNmit`, `mrmPWG_roh`, HGB/rev limiting.
 - `docs/RAM_VARIABLES_HOWTO.md` — how to recover the per-SW inputs statically.
 - `docs/VAGSUITE_NEW_FEATURES.md` — why the vendor binary alone is insufficient.
+
+## Check against our actual GQ 1037366929 original
+
+The reference's `PROFILES` table lists GQ `1037363213` (pplus), not our
+`1037366929`. Adding the software row
+`["038906019GQ","0281010941","1037366929","pplus"]` locally made
+`identify()` accept the real
+`...038906019GQ_366929_AD89.Original`: the V4.1 hooks at the pplus layout
+match.
+
+With that profile row added only in the untracked external checkout:
+
+- `build(original, {sw:"cruise", count:3, launch:0, lock:0, rolling:7,
+  standing:0})` produced a 646-byte code patch, 6,173 changed bytes and
+  three checksum-fix areas; the reference's own checksum checks then
+  reported every block OK.
+- Hooks were the tick hook, two IQ hooks and the SOI hook from the pplus
+  layout.
+- The reference's `node web/test.js` suite passed all 45 tests (simulator).
+
+This proves the rolling-ALS generator can be exercised on our actual GQ
+original. It does **not** prove the patch on a bench ECU, and it does not add
+no-lift shift. The generated prototype was kept outside the repository as
+`C:\REA\_external\test_gq6929_rolling_als.bin` and is not a supported release
+file.
+
+## Other public sources checked
+
+- [ZedSuite](https://github.com/LeZed97/ZedSuite) (GPL-3.0): has launch
+  control, not a rolling-antilag or NLS implementation found in the tree.
+- [VAGEDCSuitePlus](https://github.com/guillaumepaulhe/VAGEDCSuitePlus)
+  (GPL-3.0) / related EDC15P map editors: no NLS/antilag generator found.
+- [SkaudeTuning RACE15 PD](https://skaudetuning.com/whats-new/rolling-anti-lag-pd018/)
+  advertises launching/rolling start and **no-lift shift cut**, but it is a
+  commercial tool and no source is published.
+- An [ecuedit EDC15P NLS thread](https://www.ecuedit.com/hex-patch-edc15p-nls-script-t29153)
+  links a MEGA folder with before/after files and a script; the thread says
+  the files are not visible to our session, and MEGA navigation was blocked
+  from the browser relay. Its software is `038906019DD`, not our GQ file.
+- An MHH Auto thread on EDC15P antilag+NLS returned HTTP 403 from the fetch
+  relay.
