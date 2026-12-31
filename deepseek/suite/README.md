@@ -75,7 +75,10 @@ nothing to change. No hardware or live link is used.
 The **Codings** tab is the left-hand settings menu, with one page per setting:
 
 * **Injectors** — nozzle-flow presets (Stock, +25, +50, +80, +100, +120, +160 %)
-  scale the Injector duration maps by stock-flow ÷ new-flow.
+  scale the Injector duration maps by stock-flow ÷ new-flow. **Fuel delivery**
+  rescales the requested-IQ axis of those maps (for example 250 % turns a
+  55 mg axis into 137.5 mg); preview shows the new range, and the counter
+  resets after Apply. Light-load fuel trim is not implemented.
 * **MAP sensor** — 3, 4 or 6 bar selection rewrites the MAP linearisation high point.
 * **Turbo** — choose VNT15/VNT17/VNT20/VNT22/GT1749/GT1752/GTB1756/K03/K04 to
   scale the Boost target map, Boost limit maps and overboost protection so their

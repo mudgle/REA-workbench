@@ -40,6 +40,11 @@ document.getElementById("f").onload = async function () {
     log("injector preview: " + d.getElementById("codInjOut").textContent);
     d.getElementById("codInjApply").click(); await wait(500);
     log("injector log: " + (d.getElementById("log").textContent.indexOf("codings injectors:") >= 0));
+    d.getElementById("codInjFuelPct").value = "250";
+    d.getElementById("codInjFuelPreview").click(); await wait(200);
+    log("fuel range preview: " + d.getElementById("codInjFuelOut").textContent);
+    d.getElementById("codInjFuelApply").click(); await wait(500);
+    log("fuel range log: " + (d.getElementById("log").textContent.indexOf("duration-map IQ axis rescaled") >= 0));
 
     d.querySelector("#codBody .codnav button[data-cod='mapsensor']").click(); await wait(200);
     var mg = d.querySelector("input[name='codMapBar'][value='6']");
@@ -73,6 +78,7 @@ document.getElementById("f").onload = async function () {
     var ok = nav.length === 7 && nav.indexOf("quick") >= 0 && nav.indexOf("diagnosis") >= 0 &&
       d.getElementById("ckBadge").textContent.indexOf("OK") >= 0 &&
       logs.indexOf("codings quick tune:") >= 0 && logs.indexOf("codings injectors:") >= 0 &&
+      logs.indexOf("duration-map IQ axis rescaled") >= 0 &&
       logs.indexOf("codings MAP sensor:") >= 0 && logs.indexOf("codings turbo:") >= 0;
     log("RESULT: " + (ok ? "PASS" : "FAIL"));
     document.title = "DONE";

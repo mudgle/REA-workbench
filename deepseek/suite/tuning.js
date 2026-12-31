@@ -157,6 +157,31 @@
     return { maps: ms.length, cells: cells, pct: pct };
   }
 
+  // VAGTuner's "Fuel delivery" slider: rescale the requested-IQ axis of the
+  // Injector duration maps (the mg/st axis, not rpm). This widens or narrows
+  // the quantity range the duration maps cover; limiters still decide power.
+  function scaleInjectorRange(buf, maps, pct) {
+    pct = Number(pct);
+    if (!isFinite(pct)) pct = 100;
+    pct = Math.max(50, Math.min(300, pct));
+    var factor = pct / 100, ms = roleMaps(maps, /^Injector duration/i);
+    var axes = 0, cells = 0;
+    ms.forEach(function (m) {
+      var ax = null;
+      if (/mg/i.test(m.yu || "") && m.ya) ax = { addr: m.ya, n: m.ny, f: m.yf, o: m.yo };
+      else if (/mg/i.test(m.xu || "") && m.xa) ax = { addr: m.xa, n: m.nx, f: m.xf, o: m.xo };
+      if (!ax) return;
+      axes++;
+      for (var i = 0; i < ax.n; i++) {
+        var o = ax.addr + 2 * i, raw = u16(buf, o);
+        var real = realOf(raw, ax.f, ax.o, false);
+        var nr = rawOf(real * factor, ax.f, ax.o, false);
+        if (nr !== raw) { buf[o] = nr & 0xFF; buf[o + 1] = (nr >> 8) & 0xFF; cells++; }
+      }
+    });
+    return { maps: axes, axes: axes, cells: cells, pct: pct };
+  }
+
   
   function smokeCopyPlan(buf, maps) {
     var smoke = maps.filter(function (m) { return m.name === "Smoke limiter"; });
@@ -500,7 +525,7 @@
     scaleAirMass: scaleAirMass, scaleAxis: scaleAxis,
     syncTargets: syncTargets, syncMaps: syncMaps, smokyTargets: smokyTargets,
     n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter, vntZeroLoad: vntZeroLoad,
-    hotStartFix: hotStartFix, scaleDuration: scaleDuration,
+    hotStartFix: hotStartFix, scaleDuration: scaleDuration, scaleInjectorRange: scaleInjectorRange,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
     injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
     setDiagIQ: setDiagIQ, diagInfo: diagInfo, diagSet: diagSet,

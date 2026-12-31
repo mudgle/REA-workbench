@@ -152,7 +152,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 01:38</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 01:40</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -2327,6 +2327,31 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   }
 
   
+  
+  
+  function scaleInjectorRange(buf, maps, pct) {
+    pct = Number(pct);
+    if (!isFinite(pct)) pct = 100;
+    pct = Math.max(50, Math.min(300, pct));
+    var factor = pct / 100, ms = roleMaps(maps, /^Injector duration/i);
+    var axes = 0, cells = 0;
+    ms.forEach(function (m) {
+      var ax = null;
+      if (/mg/i.test(m.yu || "") && m.ya) ax = { addr: m.ya, n: m.ny, f: m.yf, o: m.yo };
+      else if (/mg/i.test(m.xu || "") && m.xa) ax = { addr: m.xa, n: m.nx, f: m.xf, o: m.xo };
+      if (!ax) return;
+      axes++;
+      for (var i = 0; i < ax.n; i++) {
+        var o = ax.addr + 2 * i, raw = u16(buf, o);
+        var real = realOf(raw, ax.f, ax.o, false);
+        var nr = rawOf(real * factor, ax.f, ax.o, false);
+        if (nr !== raw) { buf[o] = nr & 0xFF; buf[o + 1] = (nr >> 8) & 0xFF; cells++; }
+      }
+    });
+    return { maps: axes, axes: axes, cells: cells, pct: pct };
+  }
+
+  
   function smokeCopyPlan(buf, maps) {
     var smoke = maps.filter(function (m) { return m.name === "Smoke limiter"; });
     var src = smoke.filter(function (m) { return m.a >= 0x70000 && m.a < 0x7C000; })[0] ||
@@ -2669,7 +2694,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     scaleAirMass: scaleAirMass, scaleAxis: scaleAxis,
     syncTargets: syncTargets, syncMaps: syncMaps, smokyTargets: smokyTargets,
     n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter, vntZeroLoad: vntZeroLoad,
-    hotStartFix: hotStartFix, scaleDuration: scaleDuration,
+    hotStartFix: hotStartFix, scaleDuration: scaleDuration, scaleInjectorRange: scaleInjectorRange,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
     injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
     setDiagIQ: setDiagIQ, diagInfo: diagInfo, diagSet: diagSet,
@@ -2740,7 +2765,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     mapFilter: "", cbFilter: "all", srcFilter: "named",
     dtcFilter: "", dtcSel: {}, mapDirty: false,
     mapSearchMode: "name", chart: "heat", xdfDefs: null, ghostBank: 0x34, vinJustRemoved: false,
-    coding: "quick", codInjector: "stock", codTurbo: "", codDiagMg: 100, codDiagMaf: 1000, codDiagNm: 120, codLaunchRpm: 4000, codLaunchSpeed: 10, codLaunchIq: 20,
+    coding: "quick", codInjector: "stock", codInjFuelPct: 100, codTurbo: "", codDiagMg: 100, codDiagMaf: 1000, codDiagNm: 120, codLaunchRpm: 4000, codLaunchSpeed: 10, codLaunchIq: 20,
     v3: { yaw: -0.55, pitch: 0.95, zoom: 1 },
     s1: { engine: null, preset: "stage1", n75: false, duration: true, applied: false, custom: { fuel: null, boost: null }, bank: "all" },
     ivBank: "all",
@@ -4535,8 +4560,13 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
 
   function codInjectorsHtml() {
     var flow = EDC_TUNING.injectorFlow(S.codInjector), flows = EDC_TUNING.injectorFlows;
+    var rngMax = 0;
+    S.maps.forEach(function (m) {
+      if (!/^Injector duration/i.test(m.name || "") || !/mg/i.test(m.yu || "") || !m.ya) return;
+      for (var i = 0; i < m.ny; i++) rngMax = Math.max(rngMax, u16(S.buf, m.ya + 2 * i) * (m.yf || 1) + (m.yo || 0));
+    });
     var h = "<h2>Codings · Injectors</h2>" +
-      "<div class='legend'>Pick the nozzles fitted. The injection duration is scaled by stock-flow ÷ new-flow so the same requested fuel is delivered. This is a duration-scaling preset, not VAGTuner's full injector map re-code.</div>" +
+      "<div class='legend'>Pick the nozzles fitted. The injection duration is scaled by stock-flow ÷ new-flow so the same requested fuel is delivered. Fuel delivery rescales the requested-IQ axis of the Injector duration maps — the highest quantity the duration table reaches" + (rngMax ? " is now <b>" + fmtVal(rngMax) + " mg</b>" : "") + ".</div>" +
       "<div class='codcards'>";
     flows.forEach(function (f) {
       var corr = (100 / f.flowPct - 1) * 100;
@@ -4546,7 +4576,10 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     });
     h += "</div><div class='warnbox'>Check idle, smoke and the first drive after fitting nozzles. Larger nozzles require the matching injector data; verify on a dyno or with logs before using the road.</div>" +
       "<div class='row' style='gap:8px;align-items:center'><button id='codInjPreview' class='ghost small'>Preview duration change</button>" +
-      "<button id='codInjApply' class='primary small'>Apply injector duration</button><span class='legend' id='codInjOut'></span></div><div id='codInjReport'></div>";
+      "<button id='codInjApply' class='primary small'>Apply injector duration</button><span class='legend' id='codInjOut'></span></div><div id='codInjReport'></div>" +
+      "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Fuel delivery max <input id='codInjFuelPct' size='4' value='" + S.codInjFuelPct + "'> % of current IQ axis</label>" +
+      "<button id='codInjFuelPreview' class='ghost small'>Preview range</button><button id='codInjFuelApply' class='primary small'>Rescale fuel range</button><span class='legend' id='codInjFuelOut'></span></div>" +
+      "<div class='legend'>This widens the IQ-axis range only; power stays as it is until the fuel limiters are raised. Light-load fuel trim is not implemented.</div>";
     return h;
   }
 
@@ -4740,6 +4773,22 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         var res = T.scaleDuration(S.buf, S.maps, pct);
         if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
         log("codings injectors: " + T.injectorFlow(S.codInjector).label + " nozzles; duration " + (res.pct >= 0 ? "+" : "") + res.pct.toFixed(2) + " % across " + res.maps + " map(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      function fuelPct() { var x = parseFloat(out("codInjFuelPct").value); return isFinite(x) ? x : 100; }
+      out("codInjFuelPreview").onclick = function () {
+        var dry = T.scaleInjectorRange(S.buf.slice(0), S.maps, fuelPct());
+        out("codInjFuelOut").textContent = dry.cells ? (dry.axes + " IQ axis(es), " + dry.cells + " value(s) would be rescaled to " + dry.pct + " %") : "nothing to change (already at " + dry.pct + " %)";
+      };
+      out("codInjFuelApply").onclick = function () {
+        var pct = fuelPct(), dry = T.scaleInjectorRange(S.buf.slice(0), S.maps, pct);
+        out("codInjFuelOut").textContent = dry.cells ? (dry.axes + " IQ axis(es), " + dry.cells + " value(s) rescaled to " + dry.pct + " %") : "nothing to change (already at " + dry.pct + " %)";
+        if (!dry.cells) return;
+        pushUndo("Codings: injector fuel range");
+        var res = T.scaleInjectorRange(S.buf, S.maps, pct);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        S.codInjFuelPct = 100;
+        log("codings injectors: duration-map IQ axis rescaled to " + res.pct + " % (" + res.axes + " axis(es), " + res.cells + " value(s)); checksums re-sealed", "ok");
         updateBadges(); renderCodings();
       };
       return;

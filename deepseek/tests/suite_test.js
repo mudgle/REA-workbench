@@ -223,6 +223,17 @@ console.log("== Codings helpers");
   const db = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
   const dr = T.scaleDuration(db, maps, pct);
   check("injector flow correction scales duration maps", dr.maps > 0 && dr.cells > 0 && Math.abs(dr.pct + 18.03) < 0.1, dr.maps + " maps / " + dr.cells + " cells / " + dr.pct.toFixed(2) + "%");
+  const rb = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  function iqAxisMax(buf) {
+    let max = 0;
+    maps.filter(m => /^Injector duration/i.test(m.name || "") && /mg/i.test(m.yu || "") && m.ya).forEach(m => {
+      for (let i = 0; i < m.ny; i++) max = Math.max(max, (buf[m.ya + 2 * i] | (buf[m.ya + 2 * i + 1] << 8)) * (m.yf || 1) + (m.yo || 0));
+    });
+    return max;
+  }
+  const beforeRange = iqAxisMax(rb);
+  const ir = T.scaleInjectorRange(rb, maps, 250);
+  check("injector fuel range rescales IQ axes", ir.cells > 0 && ir.axes > 0 && Math.abs(iqAxisMax(rb) - beforeRange * 2.5) < 1, beforeRange + " -> " + iqAxisMax(rb) + " mg");
   const tb = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
   const tr = T.turboCap(tb, maps, 2350);
   check("turbo ceiling caps boost maps", tr.cells > 0 && tr.maps > 0, tr.maps + " maps / " + tr.cells + " cells");
