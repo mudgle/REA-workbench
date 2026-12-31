@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>quick tune ui test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function tab(d, v) { d.querySelector('.tab[data-v="' + v + '"]').click(); }
+
+document.getElementById("f").onload = async function () {
+  try {
+    var d = this.contentDocument;
+    var bytes = await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
+    var dt = new DataTransfer();
+    dt.items.add(new File([bytes], "df.bin", { type: "application/octet-stream" }));
+    var input = d.getElementById("file");
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (var i = 0; i < 80 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
+    await wait(800);
+    tab(d, "stage1"); await wait(500);
+    var bx = ["qtDeep", "qtRemoveChoo", "qtEnableChoo", "qtHot", "qtDur", "qtSmoke"];
+    log("quick tune controls: " + bx.map(function (id) { return !!d.getElementById(id); }).join(","));
+    var pick = ["qtDeep", "qtEnableChoo", "qtDur", "qtSmoke"];
+    pick.forEach(function (id) { var c = d.getElementById(id); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); });
+    d.getElementById("qtPreview").click(); await wait(600);
+    var pr = d.querySelectorAll("#qtReport tbody tr").length;
+    log("preview report rows: " + pr);
+    log("preview text: " + d.getElementById("qtOut").textContent);
+    d.getElementById("qtApply").click(); await wait(700);
+    log("log has quick tune: " + (d.getElementById("log").textContent.indexOf("quick tune:") >= 0));
+    log("checksum badge: " + d.getElementById("ckBadge").textContent);
+    log("modified badge: " + d.getElementById("modBadge").textContent);
+    log("undo enabled: " + !d.getElementById("btnUndo").disabled);
+    var ok = bx.every(function (id) { return !!d.getElementById(id); }) && pr === 4 &&
+      d.getElementById("log").textContent.indexOf("quick tune:") >= 0 &&
+      !d.getElementById("btnUndo").disabled;
+    log("RESULT: " + (ok ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>

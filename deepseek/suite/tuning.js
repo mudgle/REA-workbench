@@ -92,9 +92,10 @@
   
   
   
-  function vntFlutter(buf, maps, rpmMin, rpmMax) {
+  function vntZeroLoad(buf, maps, rpmMin, rpmMax, dutyPct) {
     rpmMin = rpmMin == null ? 1150 : rpmMin;
     rpmMax = rpmMax == null ? 3507 : rpmMax;
+    dutyPct = dutyPct == null ? 0 : dutyPct;
     var ms = n75Maps(maps), cells = 0, rows = null;
     ms.forEach(function (m) {
       var xs = axisVals(buf, m.xa, m.nx, m.xf, m.xo);
@@ -106,8 +107,7 @@
       var z = -1, best = Infinity;
       iqs.forEach(function (v, i) { if (Math.abs(v) < best) { best = Math.abs(v); z = i; } });
       if (z < 0) return;
-      var raw = Math.round((0 - (m.off || 0)) / (m.fac || 1));
-      if (raw < 0) raw += 0x10000;
+      var raw = rawOf(dutyPct, m.fac, m.off, m.sg);
       var n = 0;
       rpms.forEach(function (rpm, ri) {
         if (rpm < rpmMin || rpm > rpmMax) return;
@@ -118,7 +118,108 @@
       });
       rows = rows == null ? n : Math.max(rows, n);
     });
-    return { maps: ms.length, cells: cells, rows: rows };
+    return { maps: ms.length, cells: cells, rows: rows, duty: dutyPct };
+  }
+  function vntFlutter(buf, maps, rpmMin, rpmMax) {
+    return vntZeroLoad(buf, maps, rpmMin, rpmMax, 0);
+  }
+
+  
+  
+  function hotStartFix(buf, maps, minMg) {
+    minMg = Number(minMg);
+    if (!isFinite(minMg) || minMg <= 0) minMg = 5;
+    minMg = Math.max(0.1, Math.min(20, minMg));
+    var ms = roleMaps(maps, /^Start IQ/i), cells = 0, touched = 0;
+    ms.forEach(function (m) {
+      var targetRaw = rawOf(minMg, m.fac, m.off, m.sg), n = 0;
+      var len = m.nx * m.ny;
+      for (var i = 0; i < len; i++) {
+        var o = m.a + 2 * i, raw = u16(buf, o);
+        var real = realOf(raw, m.fac, m.off, m.sg);
+        if (real <= 1e-9 && raw !== targetRaw) {
+          buf[o] = targetRaw & 0xFF; buf[o + 1] = (targetRaw >> 8) & 0xFF;
+          cells++; n++;
+        }
+      }
+      if (n) touched++;
+    });
+    return { maps: ms.length, touched: touched, cells: cells, mg: minMg };
+  }
+
+  
+  function scaleDuration(buf, maps, pct) {
+    pct = Number(pct);
+    if (!isFinite(pct)) pct = 5;
+    pct = Math.max(-50, Math.min(50, pct));
+    var ms = roleMaps(maps, /^Injector duration/i), cells = 0;
+    ms.forEach(function (m) { cells += scaleMap(buf, m, 1 + pct / 100); });
+    return { maps: ms.length, cells: cells, pct: pct };
+  }
+
+  
+  function smokeCopyPlan(buf, maps) {
+    var smoke = maps.filter(function (m) { return m.name === "Smoke limiter"; });
+    var src = smoke.filter(function (m) { return m.a >= 0x70000 && m.a < 0x7C000; })[0] ||
+              smoke.slice().sort(function (a, b) { return b.a - a.a; })[0];
+    var plans = [], skipped = [];
+    if (src) {
+      var srcBase = src.a - (src.a & 0xFFFF), rel = src.a - srcBase, len = 2 * src.nx * src.ny;
+      var known = {};
+      smoke.forEach(function (m) { known[m.a] = 1; });
+      [0x40000, 0x50000, 0x60000, 0x70000].forEach(function (base) {
+        if (base === srcBase) return;
+        var dst = base + rel;
+        if (dst + len > base + 0x10000 || dst + len > buf.length) return;
+        if (known[dst]) { plans.push({ src: src.a, dst: dst, len: len }); return; }
+        var empty = true;
+        for (var i = 0; i < len; i++) { var b = buf[dst + i]; if (b !== 0xC3 && b !== 0xFF) { empty = false; break; } }
+        if (empty) plans.push({ src: src.a, dst: dst, len: len, fill: true });
+        else skipped.push(base);
+      });
+    }
+    return { src: src || null, plans: plans, skipped: skipped };
+  }
+  function smokeCopy(buf, maps) {
+    var p = smokeCopyPlan(buf, maps), cells = 0;
+    p.plans.forEach(function (it) {
+      for (var i = 0; i < it.len; i++) {
+        if (buf[it.dst + i] !== buf[it.src + i]) {
+          buf[it.dst + i] = buf[it.src + i]; cells++;
+        }
+      }
+    });
+    return { maps: p.plans.length, cells: cells, skipped: p.skipped.length };
+  }
+
+  // Quick tune presets.  The preview path uses a buffer copy; the apply path
+  // uses the live S.buf.  All edits are calibration-only and are resealed by
+  // the caller before they can be downloaded.
+  function quickTune(buf, maps, opts) {
+    opts = opts || {};
+    var out = [], total = 0;
+    function add(id, label, r, detail) {
+      out.push({ id: id, label: label, maps: r.maps || 0, cells: r.cells || 0, detail: detail || null });
+      total += (r.cells || 0);
+    }
+    if (opts.deepIdle) add("deepIdle", "Deep idle", deepIdle(buf, maps,
+      opts.idleRpm || 1000, opts.idleIq == null ? 15 : opts.idleIq));
+    if (opts.removeChoo) add("removeChoo", "Remove turbo choo", vntZeroLoad(buf, maps,
+      opts.flutterRpmMin == null ? 1150 : opts.flutterRpmMin,
+      opts.flutterRpmMax == null ? 3507 : opts.flutterRpmMax, 100));
+    if (opts.enableChoo) add("enableChoo", "Enable turbo choo (VNT flutter)", vntZeroLoad(buf, maps,
+      opts.flutterRpmMin == null ? 1150 : opts.flutterRpmMin,
+      opts.flutterRpmMax == null ? 3507 : opts.flutterRpmMax, 0));
+    if (opts.hotStart) {
+      var hs = hotStartFix(buf, maps, opts.hotStartMg);
+      add("hotStart", "Hot start fix", hs, hs.mg);
+    }
+    if (opts.injectorDuration) {
+      var sd = scaleDuration(buf, maps, opts.injectorDurationPct);
+      add("injectorDuration", "Injector duration", sd, sd.pct);
+    }
+    if (opts.smokeLimiter) add("smokeLimiter", "Smoke limiter", smokeCopy(buf, maps));
+    return { presets: out, totalCells: total };
   }
 
   
@@ -289,7 +390,9 @@
     airMassMaps: airMassMaps, soiMaps: soiMaps,
     scaleAirMass: scaleAirMass, scaleAxis: scaleAxis,
     syncTargets: syncTargets, syncMaps: syncMaps, smokyTargets: smokyTargets,
-    n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter,
+    n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter, vntZeroLoad: vntZeroLoad,
+    hotStartFix: hotStartFix, scaleDuration: scaleDuration,
+    smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
     svrlHits: svrlHits, setSvrl: setSvrl,
     idleVnt: function (buf, maps, o) {
       o = o || {};

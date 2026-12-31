@@ -183,6 +183,35 @@ console.log("== extra tools (turbo fit, airmass, sync, smoky)");
   check("smoky boost -300", sm.targets.boost === 2000, sm.targets.boost);
 }
 
+console.log("== Quick tune presets");
+{
+  const T = require(path.join(ROOT, "suite", "tuning.js"));
+  const buf = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  const maps = require(path.join(ROOT, "suite", "locator.js")).locate(buf, [[0x8000, buf.length - 16]], global.window.EDC_REFSIG, global.window.EDC_CATALOG, {}).filter(m => !m.hidden);
+  const opts = { deepIdle: true, removeChoo: true, injectorDuration: true, injectorDurationPct: 5, smokeLimiter: true };
+  const before = buf.slice(0);
+  const preview = T.quickTune(buf.slice(0), maps, opts);
+  check("preview reports all selected presets", preview.presets.length === 4, preview.presets.map(p => p.id).join(","));
+  check("preview reports changes", preview.totalCells > 0, preview.totalCells + " cells");
+  check("preview does not modify the live buffer", buf.every((x, i) => x === before[i]));
+  const applied = T.quickTune(buf, maps, opts);
+  check("apply matches the preview count", applied.totalCells === preview.totalCells, applied.totalCells + " / " + preview.totalCells);
+  let bytes = 0; for (let i = 0; i < buf.length; i++) if (buf[i] !== before[i]) bytes++;
+  check("apply wrote bytes", bytes > 0, bytes + " bytes");
+  const n75 = T.n75Maps(maps)[0];
+  const raw75 = buf[n75.a] | (buf[n75.a + 1] << 8);
+  check("quick tune deep idle/remove choo leaves N75 idle corner at 100%", Math.abs(raw75 * n75.fac + n75.off - 100) < 1, raw75 * n75.fac + n75.off);
+  const lay = MM.derive(buf);
+  MM.reseal(buf, lay);
+  check("checksums valid after Quick tune", MM.verify(buf, lay).length === 0);
+  const cc = load(path.join(ROOT, "originals", "test_019CC_1037354372.bin"));
+  const ccmaps = require(path.join(ROOT, "suite", "locator.js")).locate(cc, [[0x8000, cc.length - 16]], global.window.EDC_REFSIG, global.window.EDC_CATALOG, {}).filter(m => !m.hidden);
+  const si = T.quickTune(cc, ccmaps, { hotStart: true, hotStartMg: 5 }).presets[0];
+  check("hot start fix fills zeroed Start IQ cells", si && si.id === "hotStart" && si.cells > 0 && si.maps >= 1, si ? si.cells + " cells / " + si.maps + " maps" : "missing");
+  const sm = T.smokeCopyPlan(load(path.join(ROOT, "originals", "test_019DF_1037360018.bin")), maps);
+  check("smoke limiter Quick tune finds parallel banks", sm.plans.length >= 2, sm.plans.length + " banks");
+}
+
 console.log("== rev limiter (SVRL)");
 {
   const a = load(path.join(ROOT, "originals", "DE_ori.bin"));

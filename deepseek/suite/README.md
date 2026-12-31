@@ -11,7 +11,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 |---|---|
 | **File** | drag & drop a 512 KB EDC15P image; identifies part / software / engine (vehicle catalog) and the multimap hook |
 | **Maps** | 500–900 maps located per image from their axis blocks; named from the bundled map catalog (exact matches) or catalogue alignment; 2D table editor with real axes, units and scaling; **axis values are editable and can be linearised**; edits re-seal the checksums |
-| **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums |
+| **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums. Also includes the **Quick tune** preset checklist: deep idle, remove/enable turbo "choo", hot-start fix, injector-duration scaling and multi-bank smoke limiter, with a preview before Apply |
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
@@ -50,6 +50,25 @@ It is **not** the full transform chain (no torque/air model, no SOI
 re-phase, no lambda window), so treat it as a starting base map and verify with
 logs or a dyno.
 
+## Quick tune
+
+The Tuning tab starts with a **Quick tune** card. Tick any of the presets,
+press **Preview selected** to see the maps and cells that would change, then
+**Apply selected**. Apply is one undo step, and the checksums are re-sealed.
+
+| preset | edit |
+|---|---|
+| Deep idle | N75 100 % in the idle corner (rpm ≤ 1000, IQ ≤ 15 mg) |
+| Remove turbo "choo" (no VNT flutter) | N75 zero-load column → 100 % duty, 1150–3507 rpm |
+| Enable turbo "choo" (VNT flutter) | N75 zero-load column → 0 % duty, 1150–3507 rpm |
+| Hot start fix | fill zeroed `Start IQ` maps with 5 mg by default (adjustable 0.1–20) |
+| Injector duration | scale all `Injector duration` maps by +5 % by default (adjustable -50…+50 %) |
+| Smoke limiter | copy the Smoke limiter into the other parallel codeblocks where a place exists |
+
+These are calibration-preset wrappers around existing map functions. The N75
+controls are mutually exclusive; a file with no matching maps simply reports
+nothing to change. No hardware or live link is used.
+
 Every mutating action (multimap, codeblocks, DTC, Stage 1, map edits, tools, reset) is
 pushed onto an undo stack — **Undo / Redo** in the header (Ctrl+Z / Ctrl+Y), 25 steps.
 
@@ -72,6 +91,7 @@ Headless UI test (needs a local server because it fetches sample images):
 ```bat
 python -m http.server 8781 --bind 127.0.0.1 --directory deepseek
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_qt_ui_test.html
 ```
 
 ## Not ported

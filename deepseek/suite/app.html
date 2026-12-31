@@ -1766,8 +1766,90 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     var hit = stage1Engines().filter(function (r) { return r[0] === code; });
     return hit.length ? hit[0] : null;
   }
+  function quickTuneHtml() {
+    var rows = [
+      ["qtDeep", "<b>Deep idle</b> — N75 100 % in the idle corner (rpm ≤ 1000, IQ ≤ 15 mg, every bank)"],
+      ["qtRemoveChoo", "<b>Remove turbo &quot;choo&quot;</b> (no VNT flutter) — N75 zero-load column → 100 % duty (1150–3507 rpm)"],
+      ["qtEnableChoo", "<b>Enable turbo &quot;choo&quot;</b> (VNT flutter) — N75 zero-load column → 0 % duty (1150–3507 rpm)"],
+      ["qtHot", "<b>Hot start fix</b> — fill zeroed Start IQ (1) cells with the minimum mg below"],
+      ["qtDur", "<b>Injector duration</b> — scale every Injector duration map by the percentage below"],
+      ["qtSmoke", "<b>Smoke limiter</b> — copy the Smoke limiter into the other parallel codeblocks"]
+    ];
+    var h = "<div class='card' style='margin-top:14px'><h2>Quick tune</h2>" +
+      "<div class='legend'>Preset tunes, previewed. Tick what you want, review the cells it changes, then apply. These are calibration presets only; Apply is one undo step and re-seals the checksums.</div><div style='margin-top:8px'>";
+    rows.forEach(function (r) {
+      h += "<label style='display:block;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer'><input type='checkbox' id='" + r[0] + "'> " + r[1] + "</label>";
+    });
+    h += "</div><div class='row' style='margin-top:8px;gap:10px;flex-wrap:wrap;align-items:center'>" +
+      "<label>hot-start min <input id='qtHotMg' size='4' value='5'> mg</label>" +
+      "<label>duration <input id='qtDurPct' size='4' value='5'> %</label>" +
+      "<button id='qtPreview' class='ghost small'>Preview selected</button>" +
+      "<button id='qtApply' class='primary small'>Apply selected</button>" +
+      "<span class='legend' id='qtOut'></span></div><div id='qtReport'></div></div>";
+    return h;
+  }
+
+  function qtOptions() {
+    var chk = function (id) { var e = document.getElementById(id); return !!(e && e.checked); };
+    return {
+      deepIdle: chk("qtDeep"), removeChoo: chk("qtRemoveChoo"), enableChoo: chk("qtEnableChoo"),
+      hotStart: chk("qtHot"), injectorDuration: chk("qtDur"), smokeLimiter: chk("qtSmoke"),
+      hotStartMg: parseFloat(($("#qtHotMg") || {}).value), injectorDurationPct: parseFloat(($("#qtDurPct") || {}).value)
+    };
+  }
+  function qtSelected(o) {
+    return ["deepIdle", "removeChoo", "enableChoo", "hotStart", "injectorDuration", "smokeLimiter"].filter(function (k) { return o[k]; });
+  }
+  function qtReport(res) {
+    if (!res || !res.presets || !res.presets.length) return "";
+    var rows = res.presets.map(function (p) {
+      var extra = "";
+      if (p.id === "hotStart") extra = "fill ≤ " + p.detail + " mg";
+      if (p.id === "injectorDuration") extra = "scale " + (p.detail >= 0 ? "+" : "") + p.detail + " %";
+      return "<tr><td>" + esc(p.label) + (extra ? " <span class='legend'>(" + extra + ")</span>" : "") + "</td><td class='mono'>" + p.maps +
+        "</td><td class='mono'>" + p.cells + "</td></tr>";
+    }).join("");
+    return "<div class='scroll' style='margin-top:8px'><table class='plain'><thead><tr><th>Preset</th><th>Maps found</th><th>Cells to change</th></tr></thead><tbody>" +
+      rows + "</tbody></table></div>";
+  }
+  function bindQuickTune() {
+    if (!window.EDC_TUNING || !window.EDC_TUNING.quickTune) return;
+    var chk = function (id) { return document.getElementById(id); };
+    var remove = chk("qtRemoveChoo"), enable = chk("qtEnableChoo");
+    if (remove && enable) {
+      remove.onchange = function () { if (this.checked) enable.checked = false; };
+      enable.onchange = function () { if (this.checked) remove.checked = false; };
+    }
+    var out = $("#qtOut"), report = $("#qtReport");
+    if (!out || !report) return;
+    function preview() {
+      var o = qtOptions();
+      if (!qtSelected(o).length) { out.textContent = "Tick a preset first."; report.innerHTML = ""; return null; }
+      var res = window.EDC_TUNING.quickTune(S.buf.slice(0), S.maps, o);
+      report.innerHTML = qtReport(res);
+      out.textContent = res.totalCells ? ("preview only: " + res.totalCells + " cell(s) would change — nothing written") : "nothing to change in this file";
+      return res;
+    }
+    if ($("#qtPreview")) $("#qtPreview").onclick = preview;
+    if ($("#qtApply")) $("#qtApply").onclick = function () {
+      var o = qtOptions();
+      if (!qtSelected(o).length) { out.textContent = "Tick a preset first."; report.innerHTML = ""; return; }
+      var dry = window.EDC_TUNING.quickTune(S.buf.slice(0), S.maps, o);
+      report.innerHTML = qtReport(dry);
+      if (!dry.totalCells) { out.textContent = "nothing to change in this file"; return; }
+      pushUndo("Quick tune");
+      var res = window.EDC_TUNING.quickTune(S.buf, S.maps, o);
+      if (res.totalCells && S.lay && S.lay.complete) MM.resealAuto(S.buf);
+      log("quick tune: " + res.presets.filter(function (p) { return p.cells > 0; }).map(function (p) {
+        return p.label + " (" + p.cells + " cells)";
+      }).join(", ") + "; checksums re-sealed", "ok");
+      updateBadges();
+      renderStage1();
+    };
+  }
+
   function tweaksHtml() {
-    return "<div class='card' style='margin-top:14px'><h2>Quick tweaks</h2>" +
+    return quickTuneHtml() + "<div class='card' style='margin-top:14px'><h2>Quick tweaks</h2>" +
       "<div class='legend'>One-click changes on named maps; each is undoable and re-seals the checksums.</div>" +
       "<div class='row' style='margin-top:8px;gap:8px;align-items:center'>" +
       "<label>amount <input id='twAmt' size='4' value='10'> %</label>" +
@@ -1872,6 +1954,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     bindS1();
   }
   function bindS1() {
+    bindQuickTune();
     document.querySelectorAll("[data-tweak]").forEach(function (btn) {
       btn.onclick = function () {
         var kind = btn.dataset.tweak, amt = parseFloat($("#twAmt").value) || 10;
