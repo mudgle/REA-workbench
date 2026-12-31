@@ -52,7 +52,7 @@ logs or a dyno.
 
 ## Quick tune
 
-The Tuning tab starts with a **Quick tune** card. Tick any of the presets,
+The Tuning tab includes a **Quick tune** card below the Stage 1 plan. Tick any of the presets,
 press **Preview selected** to see the maps and cells that would change, then
 **Apply selected**. Apply is one undo step, and the checksums are re-sealed.
 
