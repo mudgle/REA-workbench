@@ -143,7 +143,10 @@ chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_misc
 edits. They need per-SW pre/post-patch bins or a bench ECU so the launch/NLS
 hooks, RAM inputs, antilag fuel/timing hooks and rev-limit changes can be
 recovered and validated. The per-file data is not in the vendor binary alone,
-so the tool does not pretend to offer them yet.
+so the tool does not pretend to offer them yet. A public partial reference
+(rolling ALS, launch and RPM lock — not no-lift shift) is documented in
+`docs/EDC15P_NLS_ANTILAG_REFERENCE.md`; it has no licence and still needs a
+bench-validated independent port.
 
 K-line live data, the ECU emulator/dyno and the online licence/AI layer also
 remain out of scope: they need hardware access, a server, or an internal ROM.
