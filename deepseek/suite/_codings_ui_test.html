@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>codings ui test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function tab(d, v) { d.querySelector('.tab[data-v="' + v + '"]').click(); }
+
+document.getElementById("f").onload = async function () {
+  try {
+    var d = this.contentDocument;
+    var bytes = await (await fetch("../originals/test_019CC_1037354372.bin")).arrayBuffer();
+    var dt = new DataTransfer();
+    dt.items.add(new File([bytes], "cc.bin", { type: "application/octet-stream" }));
+    var input = d.getElementById("file");
+    input.files = dt.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (var i = 0; i < 80 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
+    await wait(800);
+    tab(d, "codings"); await wait(500);
+    var nav = Array.prototype.map.call(d.querySelectorAll("#codBody .codnav button"), function (b) { return b.dataset.cod; });
+    log("codings menu: " + nav.join(","));
+    log("default quick page: " + !!d.getElementById("cqDeep"));
+
+    var qids = ["cqDeep", "cqEnableChoo", "cqHot"];
+    qids.forEach(function (id) { var c = d.getElementById(id); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); });
+    d.getElementById("cqPreview").click(); await wait(300);
+    log("quick report rows: " + d.querySelectorAll("#cqReport tbody tr").length);
+    log("quick preview text: " + d.getElementById("cqOut").textContent);
+    d.getElementById("cqApply").click(); await wait(500);
+    log("quick log: " + (d.getElementById("log").textContent.indexOf("codings quick tune:") >= 0));
+    log("checksum after quick: " + d.getElementById("ckBadge").textContent);
+
+    d.querySelector("#codBody .codnav button[data-cod='injectors']").click(); await wait(200);
+    var ni = d.querySelector("input[name='codInjFlow'][value='plus50']"); ni.checked = true; ni.dispatchEvent(new Event("change", { bubbles: true })); await wait(250);
+    d.getElementById("codInjPreview").click(); await wait(200);
+    log("injector preview: " + d.getElementById("codInjOut").textContent);
+    d.getElementById("codInjApply").click(); await wait(500);
+    log("injector log: " + (d.getElementById("log").textContent.indexOf("codings injectors:") >= 0));
+
+    d.querySelector("#codBody .codnav button[data-cod='mapsensor']").click(); await wait(200);
+    var mg = d.querySelector("input[name='codMapBar'][value='6']");
+    if (mg) { mg.checked = true; d.getElementById("codMapApply").click(); await wait(400); }
+    log("map sensor log: " + (d.getElementById("log").textContent.indexOf("codings MAP sensor:") >= 0));
+
+    d.querySelector("#codBody .codnav button[data-cod='turbo']").click(); await wait(200);
+    var ts = d.getElementById("codTurboSel"); ts.value = "VNT15"; ts.dispatchEvent(new Event("change", { bubbles: true })); await wait(250);
+    d.getElementById("codTurboPreview").click(); await wait(200);
+    log("turbo preview: " + d.getElementById("codTurboOut").textContent);
+    d.getElementById("codTurboApply").click(); await wait(500);
+    log("turbo log: " + (d.getElementById("log").textContent.indexOf("codings turbo:") >= 0));
+
+    d.querySelector("#codBody .codnav button[data-cod='diagnosis']").click(); await wait(200);
+    log("diagnosis page: " + !!d.getElementById("codDiagApply"));
+    if (d.getElementById("codDiagApply")) { d.getElementById("codDiagMg").value = "100"; d.getElementById("codDiagApply").click(); await wait(400); }
+    log("diagnosis log: " + (d.getElementById("log").textContent.indexOf("codings diagnosis limits:") >= 0));
+
+    d.querySelector("#codBody .codnav button[data-cod='launch']").click(); await wait(200);
+    log("launch page controls: " + !!d.getElementById("codLaunchApply") + "/" + !!d.getElementById("codLegacyApply"));
+    if (d.getElementById("codLaunchApply")) { d.getElementById("codLaunchApply").click(); await wait(500); }
+    log("launch log: " + (d.getElementById("log").textContent.indexOf("codings launch limiter:") >= 0));
+
+    d.querySelector("#codBody .codnav button[data-cod='smoke']").click(); await wait(200);
+    log("smoke page control: " + !!d.getElementById("codSmokeApply"));
+    if (d.getElementById("codSmokeApply")) { d.getElementById("codSmokeApply").click(); await wait(500); }
+    log("smoke log: " + (d.getElementById("log").textContent.indexOf("codings smoke limiters:") >= 0 || d.getElementById("codSmokeOut").textContent.indexOf("nothing") >= 0));
+
+    log("final checksum: " + d.getElementById("ckBadge").textContent);
+    var logs = d.getElementById("log").textContent;
+    var ok = nav.length === 7 && nav.indexOf("quick") >= 0 && nav.indexOf("diagnosis") >= 0 &&
+      d.getElementById("ckBadge").textContent.indexOf("OK") >= 0 &&
+      logs.indexOf("codings quick tune:") >= 0 && logs.indexOf("codings injectors:") >= 0 &&
+      logs.indexOf("codings MAP sensor:") >= 0 && logs.indexOf("codings turbo:") >= 0;
+    log("RESULT: " + (ok ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>

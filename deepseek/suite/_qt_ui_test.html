@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>quick tune ui test</title>
+<title>preset tunes ui test</title>
 <pre id="out">running</pre>
 <iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
 <script>
@@ -22,7 +22,7 @@ document.getElementById("f").onload = async function () {
     await wait(800);
     tab(d, "stage1"); await wait(500);
     var bx = ["qtDeep", "qtRemoveChoo", "qtEnableChoo", "qtHot", "qtDur", "qtSmoke"];
-    log("quick tune controls: " + bx.map(function (id) { return !!d.getElementById(id); }).join(","));
+    log("preset tune controls: " + bx.map(function (id) { return !!d.getElementById(id); }).join(","));
     var pick = ["qtDeep", "qtEnableChoo", "qtDur", "qtSmoke"];
     pick.forEach(function (id) { var c = d.getElementById(id); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); });
     d.getElementById("qtPreview").click(); await wait(600);
@@ -30,12 +30,12 @@ document.getElementById("f").onload = async function () {
     log("preview report rows: " + pr);
     log("preview text: " + d.getElementById("qtOut").textContent);
     d.getElementById("qtApply").click(); await wait(700);
-    log("log has quick tune: " + (d.getElementById("log").textContent.indexOf("quick tune:") >= 0));
+    log("log has preset tunes: " + (d.getElementById("log").textContent.indexOf("preset tunes:") >= 0));
     log("checksum badge: " + d.getElementById("ckBadge").textContent);
     log("modified badge: " + d.getElementById("modBadge").textContent);
     log("undo enabled: " + !d.getElementById("btnUndo").disabled);
     var ok = bx.every(function (id) { return !!d.getElementById(id); }) && pr === 4 &&
-      d.getElementById("log").textContent.indexOf("quick tune:") >= 0 &&
+      d.getElementById("log").textContent.indexOf("preset tunes:") >= 0 &&
       !d.getElementById("btnUndo").disabled;
     log("RESULT: " + (ok ? "PASS" : "FAIL"));
     document.title = "DONE";

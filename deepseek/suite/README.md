@@ -11,7 +11,8 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 |---|---|
 | **File** | drag & drop a 512 KB EDC15P image; identifies part / software / engine (vehicle catalog) and the multimap hook |
 | **Maps** | 500–900 maps located per image from their axis blocks; named from the bundled map catalog (exact matches) or catalogue alignment; 2D table editor with real axes, units and scaling; **axis values are editable and can be linearised**; edits re-seal the checksums |
-| **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums. Also includes the **Quick tune** preset checklist: deep idle, remove/enable turbo "choo", hot-start fix, injector-duration scaling and multi-bank smoke limiter, with a preview before Apply |
+| **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums. Also includes a **Preset tunes** checklist: deep idle, remove/enable turbo "choo", hot-start fix, injector-duration scaling and multi-bank smoke limiter, with a preview before Apply |
+| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (cap boost request/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel-display ceiling), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, and **Smoke limiters** |
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
@@ -50,9 +51,9 @@ It is **not** the full transform chain (no torque/air model, no SOI
 re-phase, no lambda window), so treat it as a starting base map and verify with
 logs or a dyno.
 
-## Quick tune
+## Preset tunes (Tuning tab)
 
-The Tuning tab includes a **Quick tune** card below the Stage 1 plan. Tick any of the presets,
+The Tuning tab includes a **Preset tunes** card below the Stage 1 plan. Tick any of the presets,
 press **Preview selected** to see the maps and cells that would change, then
 **Apply selected**. Apply is one undo step, and the checksums are re-sealed.
 
@@ -68,6 +69,28 @@ press **Preview selected** to see the maps and cells that would change, then
 These are calibration-preset wrappers around existing map functions. The N75
 controls are mutually exclusive; a file with no matching maps simply reports
 nothing to change. No hardware or live link is used.
+
+## Codings (settings picker)
+
+The **Codings** tab is the left-hand settings menu, with one page per setting:
+
+* **Injectors** — nozzle-flow presets (Stock, +25, +50, +80, +100, +120, +160 %)
+  scale the Injector duration maps by stock-flow ÷ new-flow.
+* **MAP sensor** — 3, 4 or 6 bar selection rewrites the MAP linearisation high point.
+* **Turbo** — choose VNT15/VNT17/VNT20/VNT22/GT1749/GT1752/GTB1756/K03/K04 to
+  cap Boost target map and boost limiters at that turbo's envelope. It only
+  lowers values above the envelope; it does not raise the boost target.
+* **Diagnosis limits** — set the VCDS fuel-display ceiling on the exact-SW
+  VCDS Diagnostic IQ Limit maps where those definitions exist.
+* **Quick tune** — the small presets: Deep idle, Enable/Remove turbo "choo",
+  and Hot start fix.
+* **Launch limiter** — launch rpm/speed/hold using the factory launch map;
+  also exposes the legacy launch-control patch when its pattern is present.
+* **Smoke limiters** — one per bank: copy the Smoke limiter into parallel codeblocks.
+
+The sidebar shows the current summary for each setting. Previews do not modify
+the live buffer; Apply is undoable and re-seals checksums. Files without exact-SW
+diagnostic maps, launch maps or smoke maps say so instead of guessing.
 
 Every mutating action (multimap, codeblocks, DTC, Stage 1, map edits, tools, reset) is
 pushed onto an undo stack — **Undo / Redo** in the header (Ctrl+Z / Ctrl+Y), 25 steps.
@@ -92,6 +115,7 @@ Headless UI test (needs a local server because it fetches sample images):
 python -m http.server 8781 --bind 127.0.0.1 --directory deepseek
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_qt_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_codings_ui_test.html
 ```
 
 ## Not ported

@@ -212,6 +212,34 @@ console.log("== Quick tune presets");
   check("smoke limiter Quick tune finds parallel banks", sm.plans.length >= 2, sm.plans.length + " banks");
 }
 
+console.log("== Codings helpers");
+{
+  const T = require(path.join(ROOT, "suite", "tuning.js"));
+  const buf = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  const maps = require(path.join(ROOT, "suite", "locator.js")).locate(buf, [[0x8000, buf.length - 16]], global.window.EDC_REFSIG, global.window.EDC_CATALOG, {}).filter(m => !m.hidden);
+  check("nozzle-flow preset list", T.injectorFlows.length === 7 && T.injectorFlow("plus50").flowPct === 122);
+  const dflow = T.injectorFlow("plus50");
+  const pct = (100 / dflow.flowPct - 1) * 100;
+  const db = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  const dr = T.scaleDuration(db, maps, pct);
+  check("injector flow correction scales duration maps", dr.maps > 0 && dr.cells > 0 && Math.abs(dr.pct + 18.03) < 0.1, dr.maps + " maps / " + dr.cells + " cells / " + dr.pct.toFixed(2) + "%");
+  const tb = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  const tr = T.turboCap(tb, maps, 2350);
+  check("turbo ceiling caps boost maps", tr.cells > 0 && tr.maps > 0, tr.maps + " maps / " + tr.cells + " cells");
+  let over = 0;
+  maps.filter(m => /^Boost target map$|^Boost limit map$|^Limit of overboost protection/i.test(m.name || "")).forEach(m => {
+    for (let i = 0; i < m.nx * m.ny; i++) {
+      const raw = tb[m.a + 2 * i] | (tb[m.a + 2 * i + 1] << 8);
+      if (raw * (m.fac || 1) + (m.off || 0) > 2350 + 0.1) over++;
+    }
+  });
+  check("turbo ceiling leaves no matching map above the envelope", over === 0, over + " over");
+  const dbuf = new Uint8Array(2), dm = { name: "VCDS Diagnostic IQ Limit 1", a: 0, nx: 1, ny: 1, fac: 1, off: 0 };
+  const ds = T.setDiagIQ(dbuf, [dm], 100);
+  check("diagnosis IQ limit writes 0.01 mg raw", ds.raw === 10000 && (dbuf[0] | (dbuf[1] << 8)) === 10000, ds.raw);
+  check("diagnosis IQ limit reads back", T.diagIQInfo(dbuf, [dm]).mg === 100);
+}
+
 console.log("== rev limiter (SVRL)");
 {
   const a = load(path.join(ROOT, "originals", "DE_ori.bin"));

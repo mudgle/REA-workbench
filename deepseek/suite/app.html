@@ -122,6 +122,22 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   .eeform{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px;background:#140f10}
   .ee-fields{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12.5px;color:#c9b3b6}
   .ee-fields input[type=text],.ee-fields input:not([type]){background:#1c1517;border:1px solid #3a2b2e;color:#e7d7d9;border-radius:5px;padding:3px 6px;font-family:ui-monospace,Consolas,monospace}
+  .codgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;align-items:start}
+  .codnav{display:flex;flex-direction:column;gap:6px}
+  .codnav button{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 11px;color:var(--dim);cursor:pointer;display:block;width:100%}
+  .codnav button b{display:block;color:var(--fg);font-size:13px}
+  .codnav button small{display:block;color:var(--dim);font-weight:400;font-size:11px;margin-top:2px}
+  .codnav button:hover{border-color:#665056}
+  .codnav button.on{border-color:var(--accent);background:#18231a}
+  .codnav button.on b{color:var(--accent)}
+  .codpage{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .codcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+  .codcard{display:block;border:1px solid var(--line);border-radius:9px;padding:9px 11px;cursor:pointer;background:#171213}
+  .codcard:has(input:checked){border-color:var(--accent);background:#18231a}
+  .codcard input{margin-right:6px}
+  .codcard b{display:block;font-size:13px}
+  .codcard small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+  @media(max-width:720px){.codgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -140,9 +156,10 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   </div>
   <nav class="tabs" id="tabs">
     <button class="tab on" data-v="file">File</button>
-    <button class="tab" data-v="maps">Maps</button>
-    <button class="tab" data-v="stage1">Tuning</button>
-    <button class="tab" data-v="multimap">Multimap</button>
+<button class="tab" data-v="maps">Maps</button>
+<button class="tab" data-v="stage1">Tuning</button>
+<button class="tab" data-v="codings">Codings</button>
+<button class="tab" data-v="multimap">Multimap</button>
     <button class="tab" data-v="dtc">DTC</button>
     <button class="tab" data-v="tools">Tools</button>
     <button class="tab" data-v="compare">Compare</button>
@@ -211,9 +228,11 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     </div>
   </section>
 
-  <section class="view" id="v-stage1"><div id="s1Body"></div></section>
+<section class="view" id="v-stage1"><div id="s1Body"></div></section>
 
-  <section class="view" id="v-multimap">
+<section class="view" id="v-codings"><div id="codBody"></div></section>
+
+<section class="view" id="v-multimap">
     <div id="mmBody"></div>
     <div id="cbBody" style="margin-top:14px"></div>
   </section>
@@ -309,6 +328,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     mapFilter: "", cbFilter: "all", srcFilter: "named",
     dtcFilter: "", dtcSel: {}, mapDirty: false,
     mapSearchMode: "name", chart: "heat", xdfDefs: null, ghostBank: 0x34, vinJustRemoved: false,
+    coding: "quick", codInjector: "stock", codTurbo: "", codDiagMg: 100, codLaunchRpm: 4000, codLaunchSpeed: 10, codLaunchIq: 20,
     v3: { yaw: -0.55, pitch: 0.95, zoom: 1 },
     s1: { engine: null, preset: "stage1", n75: false, duration: true, applied: false, custom: { fuel: null, boost: null }, bank: "all" },
     ivBank: "all",
@@ -347,6 +367,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     if (v === "file") renderFile();
     if (v === "maps") renderMaps();
     if (v === "stage1") renderStage1();
+    if (v === "codings") renderCodings();
     if (v === "dtc") renderDtc();
     if (v === "tools") renderTools();
     if (v === "compare") renderCompare();
@@ -1775,7 +1796,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       ["qtDur", "<b>Injector duration</b> — scale every Injector duration map by the percentage below"],
       ["qtSmoke", "<b>Smoke limiter</b> — copy the Smoke limiter into the other parallel codeblocks"]
     ];
-    var h = "<div class='card' style='margin-top:14px'><h2>Quick tune</h2>" +
+    var h = "<div class='card' style='margin-top:14px'><h2>Preset tunes</h2>" +
       "<div class='legend'>Preset tunes, previewed. Tick what you want, review the cells it changes, then apply. These are calibration presets only; Apply is one undo step and re-seals the checksums.</div><div style='margin-top:8px'>";
     rows.forEach(function (r) {
       h += "<label style='display:block;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer'><input type='checkbox' id='" + r[0] + "'> " + r[1] + "</label>";
@@ -1837,10 +1858,10 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       var dry = window.EDC_TUNING.quickTune(S.buf.slice(0), S.maps, o);
       report.innerHTML = qtReport(dry);
       if (!dry.totalCells) { out.textContent = "nothing to change in this file"; return; }
-      pushUndo("Quick tune");
+      pushUndo("Preset tunes");
       var res = window.EDC_TUNING.quickTune(S.buf, S.maps, o);
       if (res.totalCells && S.lay && S.lay.complete) MM.resealAuto(S.buf);
-      log("quick tune: " + res.presets.filter(function (p) { return p.cells > 0; }).map(function (p) {
+      log("preset tunes: " + res.presets.filter(function (p) { return p.cells > 0; }).map(function (p) {
         return p.label + " (" + p.cells + " cells)";
       }).join(", ") + "; checksums re-sealed", "ok");
       updateBadges();
@@ -2000,6 +2021,375 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       S.s1.applied = true;
       updateBadges(); renderStage1();
     };
+  }
+
+  
+  // Codings: the left-hand settings picker from VAGTuner.  Each page edits
+  // calibration maps only; values are shown before Apply and every action is
+  // one undo step.
+  var COD_PAGES = [
+    { id: "injectors", title: "Injectors" },
+    { id: "mapsensor", title: "MAP sensor" },
+    { id: "turbo", title: "Turbo" },
+    { id: "diagnosis", title: "Diagnosis limits" },
+    { id: "quick", title: "Quick tune" },
+    { id: "launch", title: "Launch limiter" },
+    { id: "smoke", title: "Smoke limiters" }
+  ];
+
+  function codMapLin() {
+    return S.maps.filter(function (m) { return /^MAP linearization$/i.test(m.name || ""); });
+  }
+  function codTurboChoices() {
+    return ["VNT15", "VNT17", "VNT20", "VNT22", "GT1749", "GT1752", "GTB1756", "K03", "K04"];
+  }
+  function codSummary(id) {
+    if (id === "injectors") {
+      var f = EDC_TUNING.injectorFlow(S.codInjector);
+      return f.label + (f.flowPct === 100 ? " · Factory" : " · " + f.flowPct + " % fuel");
+    }
+    if (id === "mapsensor") {
+      var ml = codMapLin();
+      if (!ml.length) return "not found";
+      var m = ml[0], last = m.nx * m.ny - 1;
+      return fmtVal(valAt(m, last) / 1000) + " bar";
+    }
+    if (id === "turbo") {
+      var r = stage1EngineRow() || [], name = S.codTurbo || r[12] || "";
+      var lim = EDC_TUNING.turboLimit(name);
+      return lim ? name + " · " + lim.maxBoost + " mbar" : (name || "not selected");
+    }
+    if (id === "diagnosis") {
+      var d = EDC_TUNING.diagIQInfo(S.buf, S.maps);
+      return d.maps ? "Fuel up to " + fmtVal(d.mg) + " mg" : "no exact-SW maps";
+    }
+    if (id === "quick") return "Idle, turbo sound, hot start";
+    if (id === "launch") return S.codLaunchRpm + " rpm";
+    if (id === "smoke") {
+      var p = EDC_TUNING.smokeCopyPlan(S.buf, S.maps);
+      return p.plans.length ? p.plans.length + " bank(s) to copy" : "not found";
+    }
+    return "";
+  }
+
+  function codQuickHtml() {
+    var h = "<h2>Codings · Quick tune</h2>" +
+      "<div class='legend'>Small ready-made changes: idle, turbo sound and hot start. Tick what you want, preview the cells, then apply. Calibration only; one undo step and checksums re-sealed.</div>" +
+      "<div class='codcards'>" +
+      "<label class='codcard'><input type='checkbox' id='cqDeep'><b>Deep idle</b><small>N75 100 % in the idle corner (rpm ≤ 1000, IQ ≤ 15 mg)</small></label>" +
+      "<label class='codcard'><input type='checkbox' id='cqEnableChoo'><b>Enable turbo &quot;choo&quot;</b><small>VNT flutter · N75 zero-load column → 0 %</small></label>" +
+      "<label class='codcard'><input type='checkbox' id='cqRemoveChoo'><b>Remove turbo &quot;choo&quot;</b><small>No VNT flutter · N75 zero-load column → 100 %</small></label>" +
+      "<label class='codcard'><input type='checkbox' id='cqHot'><b>Hot start fix</b><small>Fill zeroed Start IQ cells with the minimum mg</small></label>" +
+      "</div><div class='row' style='gap:10px;align-items:center'>" +
+      "<label class='legend'>hot-start min <input id='cqHotMg' size='4' value='5'> mg</label>" +
+      "<button id='cqPreview' class='ghost small'>Preview selected</button>" +
+      "<button id='cqApply' class='primary small'>Apply selected</button>" +
+      "<span class='legend' id='cqOut'></span></div><div id='cqReport'></div>";
+    return h;
+  }
+
+  function codInjectorsHtml() {
+    var flow = EDC_TUNING.injectorFlow(S.codInjector), flows = EDC_TUNING.injectorFlows;
+    var h = "<h2>Codings · Injectors</h2>" +
+      "<div class='legend'>Pick the nozzles fitted. The injection duration is scaled by stock-flow ÷ new-flow so the same requested fuel is delivered. This is a duration-scaling preset, not VAGTuner's full injector map re-code.</div>" +
+      "<div class='codcards'>";
+    flows.forEach(function (f) {
+      var corr = (100 / f.flowPct - 1) * 100;
+      h += "<label class='codcard'><input type='radio' name='codInjFlow' value='" + f.id + "'" + (f.id === flow.id ? " checked" : "") + "><b>" +
+        esc(f.label) + "</b><small>" + (f.flowPct === 100 ? "Factory" : f.flowPct + " % fuel") + " · duration " +
+        (corr >= 0 ? "+" : "") + corr.toFixed(1) + " %</small></label>";
+    });
+    h += "</div><div class='warnbox'>Check idle, smoke and the first drive after fitting nozzles. Larger nozzles require the matching injector data; verify on a dyno or with logs before using the road.</div>" +
+      "<div class='row' style='gap:8px;align-items:center'><button id='codInjPreview' class='ghost small'>Preview duration change</button>" +
+      "<button id='codInjApply' class='primary small'>Apply injector duration</button><span class='legend' id='codInjOut'></span></div><div id='codInjReport'></div>";
+    return h;
+  }
+
+  function codMapSensorHtml() {
+    var ml = codMapLin();
+    if (!ml.length) return "<h2>Codings · MAP sensor</h2><div class='warnbox'>No MAP linearisation curve found in this file.</div>";
+    var h = "<h2>Codings · MAP sensor</h2>" +
+      "<div class='legend'>Pick the fitted boost-sensor range. The high point of the MAP linearisation is rewritten; the low point is kept. Only fit this with the matching sensor.</div>" +
+      "<div class='legend'>Curve: " + ml.map(function (m) {
+        return hex(m.a) + " " + fmtVal(valAt(m, 0)) + " → " + fmtVal(valAt(m, m.nx * m.ny - 1)) + " mbar";
+      }).join(" · ") + "</div><div class='codcards'>";
+    [3, 4, 6].forEach(function (bar) {
+      var m = ml[0], cur = Math.round(valAt(m, m.nx * m.ny - 1) / 1000 * 10) / 10;
+      h += "<label class='codcard'><input type='radio' name='codMapBar' value='" + bar + "'" + (Math.abs(cur - bar) < 0.06 ? " checked" : "") +
+        "><b>" + bar + ".0 bar</b><small>MAP linearisation high point " + (bar * 1000) + " mbar</small></label>";
+    });
+    h += "</div><div class='warnbox'>A wrong linearisation reads the wrong boost and drives the turbo to the wrong pressure. Check VCDS group 010 with ignition on and engine off.</div>" +
+      "<div class='row'><button id='codMapApply' class='primary small'>Set MAP sensor range</button><span class='legend' id='codMapOut'></span></div>";
+    return h;
+  }
+
+  function codTurboHtml() {
+    var r = stage1EngineRow() || [], curName = S.codTurbo || r[12] || "";
+    var names = codTurboChoices();
+    if (curName && names.indexOf(curName) < 0) names.unshift(curName);
+    var h = "<h2>Codings · Turbo</h2>" +
+      "<div class='legend'>Pick the turbo fitted to see its envelope and cap the boost target / limiter maps at that ceiling. This page only clamps values above the ceiling; it does not raise boost. Use Tuning for a full boost target.</div>" +
+      "<div class='row' style='gap:10px;align-items:center'><label>turbo <select id='codTurboSel'>" +
+      names.map(function (n) {
+        var lim = EDC_TUNING.turboLimit(n);
+        return "<option value='" + esc(n) + "'" + (n === curName ? " selected" : "") + ">" + esc(n) + (lim ? " — up to " + lim.maxBoost + " mbar" : " — unknown envelope") + "</option>";
+      }).join("") + "</select></label>" +
+      "<button id='codTurboPreview' class='ghost small'>Preview ceiling</button>" +
+      "<button id='codTurboApply' class='primary small'>Cap to turbo ceiling</button><span class='legend' id='codTurboOut'></span></div><div id='codTurboReport'></div>" +
+      "<div class='warnbox'>A larger turbo needs the matching injector, boost and smoke calibration. This helper never raises the target; it only prevents a value already above the selected envelope.</div>";
+    return h;
+  }
+
+  function codDiagnosisHtml() {
+    var info = EDC_TUNING.diagIQInfo(S.buf, S.maps);
+    if (!info.maps) return "<h2>Codings · Diagnosis limits</h2><div class='warnbox'>This file has no exact-SW VCDS diagnostic IQ limit maps in the definitions. Other diagnostic limits are left untouched.</div>";
+    return "<h2>Codings · Diagnosis limits</h2>" +
+      "<div class='legend'>Set the VCDS fuel-display ceiling. This edits the VCDS Diagnostic IQ Limit maps only (0.01 mg/count); it does not change how the engine runs. MAP, MAF and torque display limits stay untouched.</div>" +
+      "<div class='note'>Currently: fuel up to <b>" + fmtVal(info.mg) + " mg</b> · " + info.maps + " IQ limit map(s).</div>" +
+      "<div class='row' style='margin-top:8px;gap:10px;align-items:center'><label>Fuel up to <input id='codDiagMg' size='5' value='" + S.codDiagMg + "'> mg</label>" +
+      "<button id='codDiagPreview' class='ghost small'>Preview</button><button id='codDiagApply' class='primary small'>Set IQ display limit</button>" +
+      "<span class='legend' id='codDiagOut'></span></div><div id='codDiagReport'></div>";
+  }
+
+  function codLaunchHtml() {
+    var lmaps = S.maps.filter(function (m) { return !m.hidden && /launch/i.test(String(m.name || "")); });
+    var legacyHits = 0;
+    if (window.EDC_EXTRAS && window.EDC_EXTRAS.legacyLaunch) {
+      try { legacyHits = window.EDC_EXTRAS.legacyLaunch(S.buf.slice(0)); } catch (e) { legacyHits = 0; }
+    }
+    var h = "<h2>Codings · Launch limiter</h2>";
+    if (lmaps.length) {
+      h += "<div class='legend'>Use the ECU's own launch-control map: above the launch rpm and below the speed limit it caps allowed IQ. Found: " +
+        lmaps.map(function (m) { return esc(m.name) + " @ " + hex(m.a); }).join(" · ") + "</div>" +
+        "<div class='row' style='gap:10px;align-items:center'><label class='legend'>launch rpm <input id='codLaunchRpm' size='5' value='" + S.codLaunchRpm + "'></label>" +
+        "<label class='legend'>speed limit <input id='codLaunchSpeed' size='4' value='" + S.codLaunchSpeed + "'> km/h</label>" +
+        "<label class='legend'>hold <input id='codLaunchIq' size='4' value='" + S.codLaunchIq + "'> mg</label>" +
+        "<button id='codLaunchApply' class='primary small'>Apply launch limiter</button><span class='legend' id='codLaunchOut'></span></div>" +
+        "<div class='warnbox'>Experimental map-level launch hold. It only works if this ECU reads the named map; bench-test before use and use a manual gearbox.</div>";
+    } else {
+      h += "<div class='warnbox'>No launch-control map found in this file.</div>";
+    }
+    if (legacyHits) {
+      h += "<div class='card'><h2>Legacy launch-control patch</h2>" +
+        "<div class='legend'>This calibration carries the factory launch-control table placeholder. The patch writes the 15-word road-speed table the launch code reads (" + legacyHits + " site(s)).</div>" +
+        "<div class='row' style='margin-top:8px'><button id='codLegacyApply' class='primary small'>Activate legacy launch control</button></div></div>";
+    }
+    return h;
+  }
+
+  function codSmokeHtml() {
+    var p = EDC_TUNING.smokeCopyPlan(S.buf, S.maps);
+    if (!p.src) return "<h2>Codings · Smoke limiters</h2><div class='warnbox'>No Smoke limiter map found in this file.</div>";
+    var h = "<h2>Codings · Smoke limiters</h2>" +
+      "<div class='legend'>One per bank: copy the Smoke limiter from " + hex(p.src.a) + " into every parallel codeblock where a place exists.</div>";
+    if (p.plans.length) {
+      h += "<table class='plain'><thead><tr><th>From</th><th>To</th><th>Size</th></tr></thead><tbody>" +
+        p.plans.map(function (it) { return "<tr><td class='mono'>" + hex(it.src) + "</td><td class='mono'>" + hex(it.dst) + "</td><td class='mono'>" + (it.len / 2) + " cells</td></tr>"; }).join("") +
+        "</tbody></table>";
+    } else h += "<div class='warnbox'>The other banks are not parallel copies of the start bank; nothing to copy.</div>";
+    if (p.skipped.length) h += "<div class='legend' style='margin-top:6px'>Left alone (bank holds different layout): " + p.skipped.map(hex).join(", ") + "</div>";
+    h += "<div class='row' style='margin-top:8px'><button id='codSmokeApply' class='primary small'" + (p.plans.length ? "" : " disabled") + ">Copy smoke limiter to banks</button><span class='legend' id='codSmokeOut'></span></div>";
+    return h;
+  }
+
+  function codPageHtml(id) {
+    if (id === "injectors") return codInjectorsHtml();
+    if (id === "mapsensor") return codMapSensorHtml();
+    if (id === "turbo") return codTurboHtml();
+    if (id === "diagnosis") return codDiagnosisHtml();
+    if (id === "quick") return codQuickHtml();
+    if (id === "launch") return codLaunchHtml();
+    if (id === "smoke") return codSmokeHtml();
+    return "";
+  }
+
+  function renderCodings() {
+    var host = $("#codBody"); if (!host) return;
+    if (!S.buf) { host.innerHTML = "<div class='legend'>Open an EDC15P file first.</div>"; return; }
+    if (!S.isEdc15p) { host.innerHTML = "<div class='warnbox'>Codings is implemented for EDC15P files only.</div>"; return; }
+    if (!COD_PAGES.some(function (p) { return p.id === S.coding; })) S.coding = "quick";
+    var h = "<div class='legend'>Codings — pick ready-made settings for this file. Nothing is written until Apply; every Apply is one undo step and re-seals the checksums.</div><div class='codgrid'>" +
+      "<div class='codnav'>";
+    COD_PAGES.forEach(function (p) {
+      h += "<button type='button' data-cod='" + p.id + "'" + (S.coding === p.id ? " class='on'" : "") + "><b>" + esc(p.title) + "</b><small>" + esc(codSummary(p.id)) + "</small></button>";
+    });
+    h += "</div><div class='codpage'>" + codPageHtml(S.coding) + "</div></div>";
+    host.innerHTML = h;
+    $$("#codBody .codnav button").forEach(function (b) {
+      b.onclick = function () { S.coding = b.dataset.cod; renderCodings(); };
+    });
+    bindCodings();
+  }
+
+  function codPreviewReport(res, cls) {
+    if (!res) return "";
+    var rows = "";
+    if (res.presets) rows = res.presets.map(function (p) {
+      return "<tr><td>" + esc(p.label) + "</td><td class='mono'>" + p.maps + "</td><td class='mono'>" + p.cells + "</td></tr>";
+    }).join("");
+    if (!rows) return "";
+    return "<div id='" + (cls || "codReport") + "'><div class='scroll' style='margin-top:8px'><table class='plain'><thead><tr><th>Setting</th><th>Maps found</th><th>Cells to change</th></tr></thead><tbody>" + rows + "</tbody></table></div></div>";
+  }
+
+  function bindCodings() {
+    var T = window.EDC_TUNING, X = window.EDC_EXTRAS;
+    function out(id) { return document.getElementById(id); }
+
+    if (S.coding === "quick") {
+      var rm = out("cqRemoveChoo"), en = out("cqEnableChoo");
+      if (rm && en) {
+        rm.onchange = function () { if (this.checked) en.checked = false; };
+        en.onchange = function () { if (this.checked) rm.checked = false; };
+      }
+      function qopts() {
+        return { deepIdle: out("cqDeep").checked, removeChoo: out("cqRemoveChoo").checked,
+          enableChoo: out("cqEnableChoo").checked, hotStart: out("cqHot").checked,
+          hotStartMg: parseFloat(out("cqHotMg").value) };
+      }
+      function qtext(res) {
+        if (!res.presets.length) return "Tick a preset first.";
+        return res.totalCells ? ("preview only: " + res.totalCells + " cell(s) would change — nothing written") : "nothing to change in this file";
+      }
+      out("cqPreview").onclick = function () {
+        var o = qopts(), res = T.quickTune(S.buf.slice(0), S.maps, o);
+        out("cqOut").textContent = qtext(res); out("cqReport").innerHTML = qtReport(res);
+      };
+      out("cqApply").onclick = function () {
+        var o = qopts(), dry = T.quickTune(S.buf.slice(0), S.maps, o);
+        out("cqOut").textContent = qtext(dry); out("cqReport").innerHTML = qtReport(dry);
+        if (!dry.totalCells) return;
+        pushUndo("Codings: Quick tune");
+        var res = T.quickTune(S.buf, S.maps, o);
+        if (res.totalCells && S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings quick tune: " + res.presets.filter(function (p) { return p.cells > 0; }).map(function (p) { return p.label + " (" + p.cells + " cells)"; }).join(", ") + "; checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "injectors") {
+      $$("#codBody input[name='codInjFlow']").forEach(function (r) {
+        r.onchange = function () { if (this.checked) { S.codInjector = this.value; renderCodings(); } };
+      });
+      function injPct() { var f = T.injectorFlow(S.codInjector); return (100 / f.flowPct - 1) * 100; }
+      out("codInjPreview").onclick = function () {
+        var res = T.scaleDuration(S.buf.slice(0), S.maps, injPct());
+        out("codInjOut").textContent = res.cells ? (res.maps + " duration map(s), " + res.cells + " cell(s); " + (res.pct >= 0 ? "+" : "") + res.pct.toFixed(2) + " %") : "no Injector duration maps found";
+        out("codInjReport").innerHTML = "";
+      };
+      out("codInjApply").onclick = function () {
+        var pct = injPct(), dry = T.scaleDuration(S.buf.slice(0), S.maps, pct);
+        out("codInjOut").textContent = dry.cells ? (dry.maps + " duration map(s), " + dry.cells + " cell(s); " + (dry.pct >= 0 ? "+" : "") + dry.pct.toFixed(2) + " %") : "no Injector duration maps found";
+        if (!dry.cells) return;
+        pushUndo("Codings: injector duration");
+        var res = T.scaleDuration(S.buf, S.maps, pct);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings injectors: " + T.injectorFlow(S.codInjector).label + " nozzles; duration " + (res.pct >= 0 ? "+" : "") + res.pct.toFixed(2) + " % across " + res.maps + " map(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "mapsensor") {
+      out("codMapApply").onclick = function () {
+        var rb = document.querySelector("#codBody input[name='codMapBar']:checked");
+        if (!rb) { out("codMapOut").textContent = "pick 3, 4 or 6 bar"; return; }
+        var bar = parseInt(rb.value, 10), ml = codMapLin();
+        if (!ml.length) return;
+        pushUndo("Codings: MAP sensor " + bar + " bar");
+        ml.forEach(function (m) { setU16(S.buf, m.a + 2 * (m.nx * m.ny - 1), bar * 1000); });
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings MAP sensor: high point set to " + bar + " bar in " + ml.length + " curve(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "turbo") {
+      out("codTurboSel").onchange = function () { S.codTurbo = this.value; renderCodings(); };
+      function selectedLim() {
+        var sel = out("codTurboSel").value, lim = T.turboLimit(sel);
+        if (!lim) out("codTurboOut").textContent = "no envelope known for this turbo";
+        return lim;
+      }
+      out("codTurboPreview").onclick = function () {
+        var lim = selectedLim(); if (!lim) return;
+        var res = T.turboCap(S.buf.slice(0), S.maps, lim.maxBoost);
+        out("codTurboOut").textContent = res.cells ? (res.maps + " map(s), " + res.cells + " cell(s) above " + lim.maxBoost + " mbar would be capped") : "nothing above " + lim.maxBoost + " mbar";
+      };
+      out("codTurboApply").onclick = function () {
+        var lim = selectedLim(); if (!lim) return;
+        var dry = T.turboCap(S.buf.slice(0), S.maps, lim.maxBoost);
+        out("codTurboOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.cells + " cell(s) capped at " + lim.maxBoost + " mbar") : "nothing above " + lim.maxBoost + " mbar";
+        if (!dry.cells) return;
+        pushUndo("Codings: turbo " + out("codTurboSel").value);
+        var res = T.turboCap(S.buf, S.maps, lim.maxBoost);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings turbo: boost target/limiters capped at " + lim.maxBoost + " mbar (" + res.maps + " maps, " + res.cells + " cells); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "diagnosis") {
+      if (!out("codDiagApply")) return;
+      function diagMg() { var x = parseFloat(out("codDiagMg").value); return isFinite(x) ? x : 100; }
+      out("codDiagPreview").onclick = function () {
+        var x = diagMg(), res = T.setDiagIQ(S.buf.slice(0), S.maps, x);
+        out("codDiagOut").textContent = res.maps ? (res.cells + " cell(s) would be set; raw " + res.raw) : "no VCDS Diagnostic IQ Limit maps found";
+      };
+      out("codDiagApply").onclick = function () {
+        var x = diagMg(), dry = T.setDiagIQ(S.buf.slice(0), S.maps, x);
+        if (!dry.maps) { out("codDiagOut").textContent = "no VCDS Diagnostic IQ Limit maps found"; return; }
+        pushUndo("Codings: diagnosis limits");
+        var res = T.setDiagIQ(S.buf, S.maps, x);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        S.codDiagMg = res.mg;
+        log("codings diagnosis limits: VCDS fuel display ceiling set to " + res.mg + " mg (" + res.maps + " maps, " + res.cells + " cells); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "launch") {
+      if (out("codLaunchApply")) out("codLaunchApply").onclick = function () {
+        var rpm = parseFloat(out("codLaunchRpm").value), spd = parseFloat(out("codLaunchSpeed").value), iq = parseFloat(out("codLaunchIq").value);
+        if (!isFinite(rpm)) rpm = 4000; if (!isFinite(spd)) spd = 10; if (!isFinite(iq)) iq = 20;
+        if (rpm < 2000 || rpm > 5000) { out("codLaunchOut").textContent = "launch rpm must be 2000–5000"; return; }
+        if (spd < 1 || spd > 15) { out("codLaunchOut").textContent = "speed limit must be 1–15 km/h"; return; }
+        var dry = X.launchLimit(S.buf.slice(0), S.maps, { rpm: rpm, speed: spd, iq: iq });
+        if (!dry.maps || !dry.cells) { out("codLaunchOut").textContent = "no cell changed (map unusable or already at/below the hold)"; return; }
+        S.codLaunchRpm = rpm; S.codLaunchSpeed = spd; S.codLaunchIq = iq;
+        pushUndo("Codings: launch limiter");
+        var res = X.launchLimit(S.buf, S.maps, { rpm: rpm, speed: spd, iq: iq });
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings launch limiter: " + res.cells + " cell(s) in " + res.maps + " map(s), hold " + iq + " mg above " + rpm + " rpm below " + spd + " km/h; checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      if (out("codLegacyApply")) out("codLegacyApply").onclick = function () {
+        pushUndo("Codings: legacy launch control");
+        var n = X.legacyLaunch(S.buf);
+        if (!n) { log("codings legacy launch: pattern no longer present", "warn"); renderCodings(); return; }
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        S.dirty = true;
+        log("codings legacy launch control activated: " + n + " site(s) patched; checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
+
+    if (S.coding === "smoke") {
+      if (out("codSmokeApply")) out("codSmokeApply").onclick = function () {
+        var dry = T.smokeCopy(S.buf.slice(0), S.maps);
+        if (!dry.cells) { out("codSmokeOut").textContent = "nothing to change (already the same)"; return; }
+        pushUndo("Codings: smoke limiters");
+        var res = T.smokeCopy(S.buf, S.maps);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings smoke limiters: copied into " + res.maps + " bank(s), " + res.cells + " cell(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      return;
+    }
   }
 
   

@@ -192,6 +192,73 @@
     return { maps: p.plans.length, cells: cells, skipped: p.skipped.length };
   }
 
+  // VAGTuner's nozzle-size cards.  The percentage is the fuel a stock duration
+  // would deliver with that nozzle; the duration correction is the inverse.
+  var INJECTOR_FLOWS = [
+    { id: "stock", label: "Stock", flowPct: 100 },
+    { id: "plus25", label: "+25 %", flowPct: 112 },
+    { id: "plus50", label: "+50 %", flowPct: 122 },
+    { id: "plus80", label: "+80 %", flowPct: 134 },
+    { id: "plus100", label: "+100 %", flowPct: 141 },
+    { id: "plus120", label: "+120 %", flowPct: 148 },
+    { id: "plus160", label: "+160 %", flowPct: 161 }
+  ];
+  function injectorFlow(id) {
+    for (var i = 0; i < INJECTOR_FLOWS.length; i++) if (INJECTOR_FLOWS[i].id === id) return INJECTOR_FLOWS[i];
+    return INJECTOR_FLOWS[0];
+  }
+
+  // VCDS diagnostic IQ limit maps use 0.01 mg per raw count on EDC15.
+  function diagIQInfo(buf, maps) {
+    var ms = maps.filter(function (m) { return /^VCDS Diagnostic IQ Limit \d+$/i.test(m.name || ""); });
+    var mg = 0;
+    ms.forEach(function (m) {
+      for (var i = 0; i < m.nx * m.ny; i++) {
+        var v = u16(buf, m.a + 2 * i) * 0.01;
+        if (v > mg) mg = v;
+      }
+    });
+    return { maps: ms.length, mg: Math.round(mg * 100) / 100 };
+  }
+  function setDiagIQ(buf, maps, mg) {
+    mg = Number(mg);
+    if (!isFinite(mg) || mg <= 0) mg = 100;
+    mg = Math.max(10, Math.min(250, mg));
+    var raw = Math.max(0, Math.min(0xFFFF, Math.round(mg / 0.01)));
+    var ms = maps.filter(function (m) { return /^VCDS Diagnostic IQ Limit \d+$/i.test(m.name || ""); });
+    var cells = 0;
+    ms.forEach(function (m) {
+      var n = m.nx * m.ny;
+      for (var i = 0; i < n; i++) {
+        var o = m.a + 2 * i;
+        if (u16(buf, o) !== raw) { buf[o] = raw & 0xFF; buf[o + 1] = (raw >> 8) & 0xFF; cells++; }
+      }
+    });
+    return { maps: ms.length, cells: cells, mg: mg, raw: raw };
+  }
+
+  // Conservative turbo ceiling helper: cap boost requests and protect maps at
+  // the selected turbo's envelope. It never raises a map.
+  function turboCap(buf, maps, maxBoost) {
+    maxBoost = Number(maxBoost);
+    if (!isFinite(maxBoost) || maxBoost < 1000) return { maps: 0, cells: 0, maxBoost: null };
+    var ms = roleMaps(maps, /^Boost target map$|^Boost limit map$|^Limit of overboost protection/i);
+    var mapsChanged = 0, cells = 0;
+    ms.forEach(function (m) {
+      var hit = 0, n = m.nx * m.ny;
+      for (var i = 0; i < n; i++) {
+        var o = m.a + 2 * i, raw = u16(buf, o);
+        var v = realOf(raw, m.fac, m.off, m.sg);
+        if (v > maxBoost + 1e-6) {
+          var nr = rawOf(maxBoost, m.fac, m.off, m.sg);
+          if (nr !== raw) { buf[o] = nr & 0xFF; buf[o + 1] = (nr >> 8) & 0xFF; cells++; hit++; }
+        }
+      }
+      if (hit) mapsChanged++;
+    });
+    return { maps: mapsChanged, cells: cells, maxBoost: maxBoost };
+  }
+
   // Quick tune presets.  The preview path uses a buffer copy; the apply path
   // uses the live S.buf.  All edits are calibration-only and are resealed by
   // the caller before they can be downloaded.
@@ -393,6 +460,8 @@
     n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter, vntZeroLoad: vntZeroLoad,
     hotStartFix: hotStartFix, scaleDuration: scaleDuration,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
+    injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
+    setDiagIQ: setDiagIQ, turboCap: turboCap,
     svrlHits: svrlHits, setSvrl: setSvrl,
     idleVnt: function (buf, maps, o) {
       o = o || {};
