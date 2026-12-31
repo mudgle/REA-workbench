@@ -234,10 +234,26 @@ console.log("== Codings helpers");
     }
   });
   check("turbo ceiling leaves no matching map above the envelope", over === 0, over + " over");
+  const ta = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  const tapp = T.turboApply(ta, maps, 2350);
+  check("turbo picker scales target and limiters to envelope", tapp.cells > 0 && tapp.maps >= 3, tapp.maps + " maps / " + tapp.cells + " cells");
+  let maxAfter = 0;
+  maps.filter(m => /^Boost target map$|^Boost limit map$|^Limit of overboost protection/i.test(m.name || "")).forEach(m => {
+    for (let i = 0; i < m.nx * m.ny; i++) {
+      const raw = ta[m.a + 2 * i] | (ta[m.a + 2 * i + 1] << 8);
+      maxAfter = Math.max(maxAfter, raw * (m.fac || 1) + (m.off || 0));
+    }
+  });
+  check("turbo picker result peaks at the envelope", Math.abs(maxAfter - 2350) < 1, maxAfter);
   const dbuf = new Uint8Array(2), dm = { name: "VCDS Diagnostic IQ Limit 1", a: 0, nx: 1, ny: 1, fac: 1, off: 0 };
   const ds = T.setDiagIQ(dbuf, [dm], 100);
-  check("diagnosis IQ limit writes 0.01 mg raw", ds.raw === 10000 && (dbuf[0] | (dbuf[1] << 8)) === 10000, ds.raw);
+  check("diagnosis IQ limit uses the WinOLS scaling", ds.raw === 25639 && (dbuf[0] | (dbuf[1] << 8)) === 25639, ds.raw);
   check("diagnosis IQ limit reads back", T.diagIQInfo(dbuf, [dm]).mg === 100);
+  const mafb = new Uint8Array(2), maftq = new Uint8Array(4);
+  T.diagSet(mafb, [{ name: "VCDS Diagnostic MAF Limit 1", a: 0, nx: 1, ny: 1 }], "maf", 1000);
+  check("diagnosis MAF limit uses the mappack scaling", T.diagInfo(mafb, [{ name: "VCDS Diagnostic MAF Limit 1", a: 0, nx: 1, ny: 1 }], "maf").value === 1000);
+  T.diagSet(maftq, [{ name: "VCDS Diagnostic Torque Limit", a: 2, nx: 1, ny: 1 }], "torque", 120);
+  check("diagnosis torque limit uses the mappack scaling", T.diagInfo(maftq, [{ name: "VCDS Diagnostic Torque Limit", a: 2, nx: 1, ny: 1 }], "torque").value === 120);
 }
 
 console.log("== rev limiter (SVRL)");

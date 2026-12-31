@@ -208,33 +208,49 @@
     return INJECTOR_FLOWS[0];
   }
 
-  // VCDS diagnostic IQ limit maps use 0.01 mg per raw count on EDC15.
-  function diagIQInfo(buf, maps) {
-    var ms = maps.filter(function (m) { return /^VCDS Diagnostic IQ Limit \d+$/i.test(m.name || ""); });
-    var mg = 0;
+  // VCDS diagnostic limits with the real WinOLS definition scaling recovered
+  // from the bundled CC mappack (not guessed from the raw counts).
+  var DIAG = {
+    iq:     { name: "IQ",      re: /^VCDS Diagnostic IQ Limit \d+$/i,      fac: 0.00390625, off: -0.15234375, sg: true,  min: 10, max: 250, unit: "mg" },
+    maf:    { name: "MAF",     re: /^VCDS Diagnostic MAF Limit \d+$/i,     fac: 0.025,      off: -1.225,      sg: false, min: 100, max: 1600, unit: "mg" },
+    torque: { name: "Torque",  re: /^VCDS Diagnostic Torque Limit$/i,     fac: 0.00390625, off: -0.203125,   sg: true,  min: 10, max: 127, unit: "Nm" }
+  };
+  function diagMaps(maps, key) {
+    var d = DIAG[key]; return d ? maps.filter(function (m) { return d.re.test(m.name || ""); }) : [];
+  }
+  function diagInfo(buf, maps, key) {
+    var d = DIAG[key]; if (!d) return null;
+    var ms = diagMaps(maps, key), val = 0;
     ms.forEach(function (m) {
       for (var i = 0; i < m.nx * m.ny; i++) {
-        var v = u16(buf, m.a + 2 * i) * 0.01;
-        if (v > mg) mg = v;
+        var v = realOf(u16(buf, m.a + 2 * i), d.fac, d.off, d.sg);
+        if (v > val) val = v;
       }
     });
-    return { maps: ms.length, mg: Math.round(mg * 100) / 100 };
+    return { maps: ms.length, value: Math.round(val * 100) / 100, unit: d.unit, min: d.min, max: d.max };
   }
-  function setDiagIQ(buf, maps, mg) {
-    mg = Number(mg);
-    if (!isFinite(mg) || mg <= 0) mg = 100;
-    mg = Math.max(10, Math.min(250, mg));
-    var raw = Math.max(0, Math.min(0xFFFF, Math.round(mg / 0.01)));
-    var ms = maps.filter(function (m) { return /^VCDS Diagnostic IQ Limit \d+$/i.test(m.name || ""); });
-    var cells = 0;
+  function diagSet(buf, maps, key, value) {
+    var d = DIAG[key]; if (!d) return { maps: 0, cells: 0, raw: null };
+    value = Number(value);
+    if (!isFinite(value)) value = d.min;
+    value = Math.max(d.min, Math.min(d.max, value));
+    var raw = rawOf(value, d.fac, d.off, d.sg);
+    var ms = diagMaps(maps, key), cells = 0;
     ms.forEach(function (m) {
-      var n = m.nx * m.ny;
-      for (var i = 0; i < n; i++) {
+      for (var i = 0; i < m.nx * m.ny; i++) {
         var o = m.a + 2 * i;
         if (u16(buf, o) !== raw) { buf[o] = raw & 0xFF; buf[o + 1] = (raw >> 8) & 0xFF; cells++; }
       }
     });
-    return { maps: ms.length, cells: cells, mg: mg, raw: raw };
+    return { maps: ms.length, cells: cells, value: value, raw: raw, unit: d.unit };
+  }
+  function diagIQInfo(buf, maps) {
+    var r = diagInfo(buf, maps, "iq");
+    return { maps: r.maps, mg: r.value };
+  }
+  function setDiagIQ(buf, maps, mg) {
+    var r = diagSet(buf, maps, "iq", mg);
+    return { maps: r.maps, cells: r.cells, mg: r.value, raw: r.raw };
   }
 
   // Conservative turbo ceiling helper: cap boost requests and protect maps at
@@ -257,6 +273,32 @@
       if (hit) mapsChanged++;
     });
     return { maps: mapsChanged, cells: cells, maxBoost: maxBoost };
+  }
+
+  // Set the boost target and both limiter families so their peaks match the
+  // selected turbo envelope. This is the "pick the turbo" side of Codings;
+  // it may raise or lower, so the UI always previews it first.
+  function turboApply(buf, maps, maxBoost) {
+    maxBoost = Number(maxBoost);
+    if (!isFinite(maxBoost) || maxBoost < 1000) return { maps: 0, cells: 0, maxBoost: null };
+    var ms = roleMaps(maps, /^Boost target map$|^Boost limit map$|^Limit of overboost protection/i);
+    var changedMaps = 0, cells = 0, peaks = [];
+    ms.forEach(function (m) {
+      var n = m.nx * m.ny, peak = -Infinity;
+      for (var i = 0; i < n; i++) {
+        var v = realOf(u16(buf, m.a + 2 * i), m.fac, m.off, m.sg);
+        if (v > peak) peak = v;
+      }
+      if (!(peak > 0)) return;
+      var factor = maxBoost / peak;
+      if (Math.abs(factor - 1) < 0.002) return;
+      var c = scaleMap(buf, m, factor);
+      if (c) {
+        changedMaps++; cells += c;
+        peaks.push({ name: m.name, before: Math.round(peak), after: maxBoost });
+      }
+    });
+    return { maps: changedMaps, cells: cells, maxBoost: maxBoost, peaks: peaks };
   }
 
   // Quick tune presets.  The preview path uses a buffer copy; the apply path
@@ -461,7 +503,8 @@
     hotStartFix: hotStartFix, scaleDuration: scaleDuration,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
     injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
-    setDiagIQ: setDiagIQ, turboCap: turboCap,
+    setDiagIQ: setDiagIQ, diagInfo: diagInfo, diagSet: diagSet,
+    turboCap: turboCap, turboApply: turboApply,
     svrlHits: svrlHits, setSvrl: setSvrl,
     idleVnt: function (buf, maps, o) {
       o = o || {};

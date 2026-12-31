@@ -138,16 +138,26 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   .codcard b{display:block;font-size:13px}
   .codcard small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
   @media(max-width:720px){.codgrid{grid-template-columns:1fr}}
+  .palette-mask{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.62);display:flex;justify-content:center;align-items:flex-start;padding-top:11vh}
+  .palette{width:min(700px,92vw);background:var(--panel2);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 80px #000;overflow:hidden}
+  .palette input{width:100%;border:none;border-bottom:1px solid var(--line);background:#140f10;color:var(--fg);padding:14px 16px;font-size:16px;outline:none}
+  .pal-list{max-height:56vh;overflow:auto;padding:6px}
+  .pal-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer}
+  .pal-item.on{background:#2a1a1d}
+  .pal-kind{font-size:10px;color:var(--dim);text-transform:uppercase;width:54px;flex:none;letter-spacing:.05em}
+  .pal-label{flex:1;min-width:0}
+  .pal-hint{color:var(--dim);font-size:11px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 01:28</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 01:38</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
       <span id="ckBadge" class="tag"></span>
+      <button id="btnPalette" class="ghost" title="Search maps and actions (Ctrl+K)">⌕ Search</button>
       <button id="btnUndo" class="ghost" disabled title="Undo">↶ Undo</button>
       <button id="btnRedo" class="ghost" disabled title="Redo">↷ Redo</button>
       <button id="btnReset" class="ghost">Reset</button>
@@ -168,6 +178,13 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <button class="tab" data-v="checksum">Checksums</button>
   </nav>
 </header>
+
+<div id="palette" class="palette-mask hidden" role="dialog" aria-modal="true" aria-label="Search maps and actions">
+  <div class="palette">
+    <input id="palInput" type="search" placeholder="Search maps and actions…" autocomplete="off" spellcheck="false">
+    <div class="pal-list" id="palList"></div>
+  </div>
+</div>
 
 <main>
   <section class="view on" id="v-file">
@@ -2361,32 +2378,48 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   }
 
   
-  function diagIQInfo(buf, maps) {
-    var ms = maps.filter(function (m) { return /^VCDS Diagnostic IQ Limit \d+$/i.test(m.name || ""); });
-    var mg = 0;
+  
+  var DIAG = {
+    iq:     { name: "IQ",      re: /^VCDS Diagnostic IQ Limit \d+$/i,      fac: 0.00390625, off: -0.15234375, sg: true,  min: 10, max: 250, unit: "mg" },
+    maf:    { name: "MAF",     re: /^VCDS Diagnostic MAF Limit \d+$/i,     fac: 0.025,      off: -1.225,      sg: false, min: 100, max: 1600, unit: "mg" },
+    torque: { name: "Torque",  re: /^VCDS Diagnostic Torque Limit$/i,     fac: 0.00390625, off: -0.203125,   sg: true,  min: 10, max: 127, unit: "Nm" }
+  };
+  function diagMaps(maps, key) {
+    var d = DIAG[key]; return d ? maps.filter(function (m) { return d.re.test(m.name || ""); }) : [];
+  }
+  function diagInfo(buf, maps, key) {
+    var d = DIAG[key]; if (!d) return null;
+    var ms = diagMaps(maps, key), val = 0;
     ms.forEach(function (m) {
       for (var i = 0; i < m.nx * m.ny; i++) {
-        var v = u16(buf, m.a + 2 * i) * 0.01;
-        if (v > mg) mg = v;
+        var v = realOf(u16(buf, m.a + 2 * i), d.fac, d.off, d.sg);
+        if (v > val) val = v;
       }
     });
-    return { maps: ms.length, mg: Math.round(mg * 100) / 100 };
+    return { maps: ms.length, value: Math.round(val * 100) / 100, unit: d.unit, min: d.min, max: d.max };
   }
-  function setDiagIQ(buf, maps, mg) {
-    mg = Number(mg);
-    if (!isFinite(mg) || mg <= 0) mg = 100;
-    mg = Math.max(10, Math.min(250, mg));
-    var raw = Math.max(0, Math.min(0xFFFF, Math.round(mg / 0.01)));
-    var ms = maps.filter(function (m) { return /^VCDS Diagnostic IQ Limit \d+$/i.test(m.name || ""); });
-    var cells = 0;
+  function diagSet(buf, maps, key, value) {
+    var d = DIAG[key]; if (!d) return { maps: 0, cells: 0, raw: null };
+    value = Number(value);
+    if (!isFinite(value)) value = d.min;
+    value = Math.max(d.min, Math.min(d.max, value));
+    var raw = rawOf(value, d.fac, d.off, d.sg);
+    var ms = diagMaps(maps, key), cells = 0;
     ms.forEach(function (m) {
-      var n = m.nx * m.ny;
-      for (var i = 0; i < n; i++) {
+      for (var i = 0; i < m.nx * m.ny; i++) {
         var o = m.a + 2 * i;
         if (u16(buf, o) !== raw) { buf[o] = raw & 0xFF; buf[o + 1] = (raw >> 8) & 0xFF; cells++; }
       }
     });
-    return { maps: ms.length, cells: cells, mg: mg, raw: raw };
+    return { maps: ms.length, cells: cells, value: value, raw: raw, unit: d.unit };
+  }
+  function diagIQInfo(buf, maps) {
+    var r = diagInfo(buf, maps, "iq");
+    return { maps: r.maps, mg: r.value };
+  }
+  function setDiagIQ(buf, maps, mg) {
+    var r = diagSet(buf, maps, "iq", mg);
+    return { maps: r.maps, cells: r.cells, mg: r.value, raw: r.raw };
   }
 
   
@@ -2409,6 +2442,32 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       if (hit) mapsChanged++;
     });
     return { maps: mapsChanged, cells: cells, maxBoost: maxBoost };
+  }
+
+  
+  
+  
+  function turboApply(buf, maps, maxBoost) {
+    maxBoost = Number(maxBoost);
+    if (!isFinite(maxBoost) || maxBoost < 1000) return { maps: 0, cells: 0, maxBoost: null };
+    var ms = roleMaps(maps, /^Boost target map$|^Boost limit map$|^Limit of overboost protection/i);
+    var changedMaps = 0, cells = 0, peaks = [];
+    ms.forEach(function (m) {
+      var n = m.nx * m.ny, peak = -Infinity;
+      for (var i = 0; i < n; i++) {
+        var v = realOf(u16(buf, m.a + 2 * i), m.fac, m.off, m.sg);
+        if (v > peak) peak = v;
+      }
+      if (!(peak > 0)) return;
+      var factor = maxBoost / peak;
+      if (Math.abs(factor - 1) < 0.002) return;
+      var c = scaleMap(buf, m, factor);
+      if (c) {
+        changedMaps++; cells += c;
+        peaks.push({ name: m.name, before: Math.round(peak), after: maxBoost });
+      }
+    });
+    return { maps: changedMaps, cells: cells, maxBoost: maxBoost, peaks: peaks };
   }
 
   
@@ -2613,7 +2672,8 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     hotStartFix: hotStartFix, scaleDuration: scaleDuration,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
     injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
-    setDiagIQ: setDiagIQ, turboCap: turboCap,
+    setDiagIQ: setDiagIQ, diagInfo: diagInfo, diagSet: diagSet,
+    turboCap: turboCap, turboApply: turboApply,
     svrlHits: svrlHits, setSvrl: setSvrl,
     idleVnt: function (buf, maps, o) {
       o = o || {};
@@ -2680,7 +2740,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     mapFilter: "", cbFilter: "all", srcFilter: "named",
     dtcFilter: "", dtcSel: {}, mapDirty: false,
     mapSearchMode: "name", chart: "heat", xdfDefs: null, ghostBank: 0x34, vinJustRemoved: false,
-    coding: "quick", codInjector: "stock", codTurbo: "", codDiagMg: 100, codLaunchRpm: 4000, codLaunchSpeed: 10, codLaunchIq: 20,
+    coding: "quick", codInjector: "stock", codTurbo: "", codDiagMg: 100, codDiagMaf: 1000, codDiagNm: 120, codLaunchRpm: 4000, codLaunchSpeed: 10, codLaunchIq: 20,
     v3: { yaw: -0.55, pitch: 0.95, zoom: 1 },
     s1: { engine: null, preset: "stage1", n75: false, duration: true, applied: false, custom: { fuel: null, boost: null }, bank: "all" },
     ivBank: "all",
@@ -2786,15 +2846,47 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     }, 1500);
   }
 
+  function readNotesHtml() {
+    if (!S.readNotes || !S.readNotes.length) return "";
+    return "<div class='warnbox' style='margin-top:8px'><b>File-read check</b><ul style='margin:6px 0 0 18px;padding:0'>" +
+      S.readNotes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
+  }
+  function assessRead(buf, name) {
+    var notes = [];
+    var part = partGuess(buf, name) || "";
+    var fam = familyOfPart(part);
+    var size = buf.length;
+    if (size !== MM.IMAGE_SIZE) {
+      if (fam === "EDC15P") notes.push("EDC15P part " + part + " is only " + (size / 1024).toFixed(0) + " KB; a full EDC15P flash read is 512 KB. This looks partial — do not flash it.");
+      else if (fam === "EDC16" || fam === "EDC17") notes.push(fam + " image is " + (size / 1024).toFixed(0) + " KB. Full EDC16/17 dumps are usually 1–2 MB; a 512 KB or smaller read may be partial.");
+      else notes.push("Not a 512 KB EDC15P image (" + (size / 1024).toFixed(0) + " KB). This may be a partial read or another family; EDC15P editing is disabled — use a matching definition pack for another family.");
+    }
+    var zero = 0, ff = 0, sample = Math.min(size, 0x80000);
+    for (var i = 0; i < sample; i++) { if (buf[i] === 0) zero++; else if (buf[i] === 0xFF) ff++; }
+    if (sample && zero / sample > 0.97) notes.push("The image is almost entirely 00 bytes — the read is empty or incomplete.");
+    if (sample && ff / sample > 0.97) notes.push("The image is almost entirely FF bytes — the read is empty, erased or incomplete.");
+    if (size === MM.IMAGE_SIZE) {
+      try {
+        var lay = MM.derive(buf), info = MM.analyze(buf, lay);
+        if (!lay || !lay.complete) notes.push("No complete checksum layout was recovered. This image cannot be re-sealed automatically; treat it as read-only/bench only.");
+        if (info && !info.sw) notes.push("Software number was not found. Map and checksum support may be incomplete.");
+        if (info && !info.part) notes.push("Part number was not found in the image.");
+      } catch (e) { notes.push("Image validation could not finish: " + e.message); }
+    }
+    return { notes: notes, part: part, fam: fam };
+  }
+
   function readFile(file) {
     var r = new FileReader();
     r.onload = function () {
       var buf = new Uint8Array(r.result);
       if (buf.length < 0x10000 || buf.length > 0x800000) { log("unsupported image size (" + buf.length + " bytes) - expected a 512 KB EDC15P or a 1-2 MB EDC16/17 dump", "err"); return; }
+      var readCheck = assessRead(buf, file.name);
+      S.readNotes = readCheck.notes || [];
       S.name = file.name.replace(/\.bin$/i, "");
       S.orig = buf.slice(0); S.buf = buf.slice(0);
-      S.part = partGuess(buf, file.name) || "";
-      S.family = familyOfPart(S.part);
+      S.part = readCheck.part || "";
+      S.family = readCheck.fam;
       S.isEdc15p = buf.length === MM.IMAGE_SIZE && S.family === "EDC15P";
       if (S.isEdc15p) {
         S.lay = MM.derive(S.buf); S.info = MM.analyze(S.buf, S.lay);
@@ -2811,7 +2903,8 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       S.dtcScan = null; S.dtcScanSel = {}; S.ref = null; S.refName = null;
       updateUndoButtons();
       $("#log").innerHTML = "";
-      log("loaded " + file.name + " (512 KB)", "hi");
+      log("loaded " + file.name + " (" + (buf.length / 1024).toFixed(0) + " KB)", "hi");
+      S.readNotes.forEach(function (n) { log("file-read check: " + n, "warn"); });
       log("checksum layout: " + (S.lay.complete ? (S.lay.family || "derived") + " / " + S.lay.blocks.length + " blocks" : (S.isEdc15p ? "incomplete" : "checksums not supported for this family (seal externally)")));
       if (!S.isEdc15p) { log("non-EDC15P image: use the Defs tab with a matching .edcdef pack; checksums stay yours to handle", "hi"); renderAll(); switchTab("file"); return; }
       log("detecting maps…");
@@ -3291,7 +3384,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         "<dt>Checksums</dt><dd>not implemented for " + esc(fam) + " — seal externally</dd>" +
         "<dt>Maps</dt><dd>" + (fam === "EDC16" || fam === "EDC17" ? "identification only; open a matching .edcdef in Defs to edit" : "load a matching .edcdef in the Defs tab") + "</dd>";
       $("#vehLine").innerHTML = "<div class='note'><b>" + esc(fam) + " image recognised.</b> The EDC15P engines (multimap, Stage 1, DTC, tools, checksum sealing) are disabled for this family. " +
-        "The <b>Defs</b> tab can open a definition pack and edit its maps; checksums remain your responsibility.</div>";
+        "The <b>Defs</b> tab can open a definition pack and edit its maps; checksums remain your responsibility.</div>" + readNotesHtml();
       return;
     }
     var inf = S.info;
@@ -3312,7 +3405,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       ? (autoF.mode === "dev013" ? "DEV013" : (S.lay.family || "derived")) + " · " + autoF.blocks + " blocks"
       : "incomplete") + "</dd>";
     $("#kv").innerHTML = kv;
-    var veh = "";
+    var veh = readNotesHtml();
     if (v) {
       veh = "<div class='note'><b>" + esc([v.make, v.model].filter(Boolean).join(" ")) + "</b>" +
         (v.eng ? " · engine " + esc(v.eng) : "") + (v.ecu ? " · " + esc(v.ecu) : "") +
@@ -4480,27 +4573,37 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     var names = codTurboChoices();
     if (curName && names.indexOf(curName) < 0) names.unshift(curName);
     var h = "<h2>Codings · Turbo</h2>" +
-      "<div class='legend'>Pick the turbo fitted to see its envelope and cap the boost target / limiter maps at that ceiling. This page only clamps values above the ceiling; it does not raise boost. Use Tuning for a full boost target.</div>" +
+      "<div class='legend'>Pick the turbo fitted. Set boost target and limiters scales the Boost target map, Boost limit maps and overboost protection so their peaks match this turbo envelope. Preview is mandatory first: it may raise or lower values.</div>" +
       "<div class='row' style='gap:10px;align-items:center'><label>turbo <select id='codTurboSel'>" +
       names.map(function (n) {
         var lim = EDC_TUNING.turboLimit(n);
         return "<option value='" + esc(n) + "'" + (n === curName ? " selected" : "") + ">" + esc(n) + (lim ? " — up to " + lim.maxBoost + " mbar" : " — unknown envelope") + "</option>";
       }).join("") + "</select></label>" +
-      "<button id='codTurboPreview' class='ghost small'>Preview ceiling</button>" +
-      "<button id='codTurboApply' class='primary small'>Cap to turbo ceiling</button><span class='legend' id='codTurboOut'></span></div><div id='codTurboReport'></div>" +
-      "<div class='warnbox'>A larger turbo needs the matching injector, boost and smoke calibration. This helper never raises the target; it only prevents a value already above the selected envelope.</div>";
+      "<button id='codTurboPreview' class='ghost small'>Preview boost change</button>" +
+      "<button id='codTurboApply' class='primary small'>Set boost target + limiters</button><span class='legend' id='codTurboOut'></span></div><div id='codTurboReport'></div>" +
+      "<div class='warnbox'>A larger turbo needs the matching injector, boost and smoke calibration. Check the preview; bench-test before use. If the MAP sensor's linearisation ends below the selected envelope, code a bigger sensor first.</div>";
     return h;
   }
 
   function codDiagnosisHtml() {
-    var info = EDC_TUNING.diagIQInfo(S.buf, S.maps);
-    if (!info.maps) return "<h2>Codings · Diagnosis limits</h2><div class='warnbox'>This file has no exact-SW VCDS diagnostic IQ limit maps in the definitions. Other diagnostic limits are left untouched.</div>";
-    return "<h2>Codings · Diagnosis limits</h2>" +
-      "<div class='legend'>Set the VCDS fuel-display ceiling. This edits the VCDS Diagnostic IQ Limit maps only (0.01 mg/count); it does not change how the engine runs. MAP, MAF and torque display limits stay untouched.</div>" +
-      "<div class='note'>Currently: fuel up to <b>" + fmtVal(info.mg) + " mg</b> · " + info.maps + " IQ limit map(s).</div>" +
-      "<div class='row' style='margin-top:8px;gap:10px;align-items:center'><label>Fuel up to <input id='codDiagMg' size='5' value='" + S.codDiagMg + "'> mg</label>" +
-      "<button id='codDiagPreview' class='ghost small'>Preview</button><button id='codDiagApply' class='primary small'>Set IQ display limit</button>" +
-      "<span class='legend' id='codDiagOut'></span></div><div id='codDiagReport'></div>";
+    var iq = EDC_TUNING.diagInfo(S.buf, S.maps, "iq");
+    var maf = EDC_TUNING.diagInfo(S.buf, S.maps, "maf");
+    var tq = EDC_TUNING.diagInfo(S.buf, S.maps, "torque");
+    if (!iq.maps && !maf.maps && !tq.maps) return "<h2>Codings · Diagnosis limits</h2><div class='warnbox'>This file has no exact-SW VCDS diagnostic limit maps in the definitions. Nothing can be set here.</div>";
+    var h = "<h2>Codings · Diagnosis limits</h2>" +
+      "<div class='legend'>Set the highest values VCDS can display. These are display ceilings only; they do not change how the engine runs. Scaling comes from the exact-SW mappack (Factor/Offset), not guessed from raw counts.</div>" +
+      "<div class='note'>Currently: " +
+      (iq.maps ? "fuel up to <b>" + fmtVal(iq.value) + " mg</b>" : "no IQ limit maps") +
+      (maf.maps ? " · air mass up to <b>" + fmtVal(maf.value) + " mg</b>" : "") +
+      (tq.maps ? " · torque up to <b>" + fmtVal(tq.value) + " Nm</b>" : "") + ".</div>" +
+      "<div class='row' style='margin-top:8px;gap:12px;align-items:center;flex-wrap:wrap'>" +
+      (iq.maps ? "<label>Fuel up to <input id='codDiagMg' size='5' value='" + S.codDiagMg + "'> mg</label>" : "") +
+      (maf.maps ? "<label>Air mass up to <input id='codDiagMaf' size='6' value='" + S.codDiagMaf + "'> mg</label>" : "") +
+      (tq.maps ? "<label>Torque up to <input id='codDiagNm' size='5' value='" + S.codDiagNm + "'> Nm</label>" : "") +
+      "<button id='codDiagPreview' class='ghost small'>Preview</button><button id='codDiagApply' class='primary small'>Set display limits</button>" +
+      "<span class='legend' id='codDiagOut'></span></div><div id='codDiagReport'></div>" +
+      "<div class='legend' style='margin-top:8px'>MAP display limits are left untouched because their exact signed scaling is not confirmed in the local definition metadata.</div>";
+    return h;
   }
 
   function codLaunchHtml() {
@@ -4664,20 +4767,28 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         if (!lim) out("codTurboOut").textContent = "no envelope known for this turbo";
         return lim;
       }
+      function mapCeil() {
+        var ml = codMapLin(); if (!ml.length) return null;
+        var m = ml[0]; return Math.round(valAt(m, m.nx * m.ny - 1));
+      }
       out("codTurboPreview").onclick = function () {
         var lim = selectedLim(); if (!lim) return;
-        var res = T.turboCap(S.buf.slice(0), S.maps, lim.maxBoost);
-        out("codTurboOut").textContent = res.cells ? (res.maps + " map(s), " + res.cells + " cell(s) above " + lim.maxBoost + " mbar would be capped") : "nothing above " + lim.maxBoost + " mbar";
+        var ceil = mapCeil();
+        var res = T.turboApply(S.buf.slice(0), S.maps, lim.maxBoost);
+        out("codTurboOut").textContent = res.cells ? (res.maps + " map(s), " + res.cells + " cell(s) would be scaled to peak " + lim.maxBoost + " mbar") : "already at " + lim.maxBoost + " mbar";
+        if (ceil != null && lim.maxBoost > ceil) out("codTurboOut").textContent += " — MAP sensor linearisation ends at " + ceil + " mbar; code a bigger sensor first";
       };
       out("codTurboApply").onclick = function () {
         var lim = selectedLim(); if (!lim) return;
-        var dry = T.turboCap(S.buf.slice(0), S.maps, lim.maxBoost);
-        out("codTurboOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.cells + " cell(s) capped at " + lim.maxBoost + " mbar") : "nothing above " + lim.maxBoost + " mbar";
+        var ceil = mapCeil();
+        if (ceil != null && lim.maxBoost > ceil) { out("codTurboOut").textContent = "MAP linearisation ends at " + ceil + " mbar — code a bigger sensor first"; return; }
+        var dry = T.turboApply(S.buf.slice(0), S.maps, lim.maxBoost);
+        out("codTurboOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.cells + " cell(s) set to peak " + lim.maxBoost + " mbar") : "already at " + lim.maxBoost + " mbar";
         if (!dry.cells) return;
         pushUndo("Codings: turbo " + out("codTurboSel").value);
-        var res = T.turboCap(S.buf, S.maps, lim.maxBoost);
+        var res = T.turboApply(S.buf, S.maps, lim.maxBoost);
         if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
-        log("codings turbo: boost target/limiters capped at " + lim.maxBoost + " mbar (" + res.maps + " maps, " + res.cells + " cells); checksums re-sealed", "ok");
+        log("codings turbo: boost target and limiters set to peak " + lim.maxBoost + " mbar (" + res.maps + " maps, " + res.cells + " cells); checksums re-sealed", "ok");
         updateBadges(); renderCodings();
       };
       return;
@@ -4685,19 +4796,35 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
 
     if (S.coding === "diagnosis") {
       if (!out("codDiagApply")) return;
-      function diagMg() { var x = parseFloat(out("codDiagMg").value); return isFinite(x) ? x : 100; }
+      var dg = [];
+      if (out("codDiagMg")) dg.push({ key: "iq", input: "codDiagMg", state: "codDiagMg" });
+      if (out("codDiagMaf")) dg.push({ key: "maf", input: "codDiagMaf", state: "codDiagMaf" });
+      if (out("codDiagNm")) dg.push({ key: "torque", input: "codDiagNm", state: "codDiagNm" });
+      function runDiag(buf) {
+        var rows = [], total = 0;
+        dg.forEach(function (g) {
+          var r = T.diagSet(buf, S.maps, g.key, parseFloat(out(g.input).value));
+          rows.push({ key: g.key, maps: r.maps, cells: r.cells, value: r.value, unit: r.unit, raw: r.raw });
+          total += r.cells;
+        });
+        return { rows: rows, total: total };
+      }
+      function diagText(r) {
+        if (!r.total) return "nothing to change";
+        return r.rows.map(function (x) { return x.key.toUpperCase() + " " + fmtVal(x.value) + " " + x.unit + " (" + x.cells + " cell(s), raw " + x.raw + ")"; }).join(" · ") + "; preview only — nothing written";
+      }
       out("codDiagPreview").onclick = function () {
-        var x = diagMg(), res = T.setDiagIQ(S.buf.slice(0), S.maps, x);
-        out("codDiagOut").textContent = res.maps ? (res.cells + " cell(s) would be set; raw " + res.raw) : "no VCDS Diagnostic IQ Limit maps found";
+        out("codDiagOut").textContent = diagText(runDiag(S.buf.slice(0)));
       };
       out("codDiagApply").onclick = function () {
-        var x = diagMg(), dry = T.setDiagIQ(S.buf.slice(0), S.maps, x);
-        if (!dry.maps) { out("codDiagOut").textContent = "no VCDS Diagnostic IQ Limit maps found"; return; }
+        var dry = runDiag(S.buf.slice(0));
+        out("codDiagOut").textContent = diagText(dry);
+        if (!dry.total) return;
         pushUndo("Codings: diagnosis limits");
-        var res = T.setDiagIQ(S.buf, S.maps, x);
+        var res = runDiag(S.buf);
         if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
-        S.codDiagMg = res.mg;
-        log("codings diagnosis limits: VCDS fuel display ceiling set to " + res.mg + " mg (" + res.maps + " maps, " + res.cells + " cells); checksums re-sealed", "ok");
+        dg.forEach(function (g, i) { if (g.state) S[g.state] = res.rows[i].value; });
+        log("codings diagnosis limits: " + res.rows.filter(function (x) { return x.cells > 0; }).map(function (x) { return x.key.toUpperCase() + " " + x.value + " " + x.unit; }).join(", ") + " (" + res.total + " cell(s)); checksums re-sealed", "ok");
         updateBadges(); renderCodings();
       };
       return;
@@ -6509,6 +6636,132 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
   $("#cbFilter").onchange = function (e) { S.cbFilter = e.target.value; renderMaps(); };
   $("#srcFilter").onchange = function (e) { S.srcFilter = e.target.value; renderMaps(); };
   $("#dtcSearch").oninput = function (e) { S.dtcFilter = e.target.value; renderDtc(); };
+
+  
+  var palItems = [], palSel = 0;
+  function palOpenMap(m) {
+    var idx = S.maps.indexOf(m);
+    if (idx < 0) return;
+    S.mapFilter = ""; if ($("#mapSearch")) $("#mapSearch").value = "";
+    S.sel = idx; S.hexAddr = m.a;
+    switchTab("maps"); renderMaps(); renderEditor();
+  }
+  function palRestoreAutosave() {
+    var sess = null;
+    try { sess = JSON.parse(localStorage.getItem("edc.session") || "null"); } catch (e) {}
+    if (!sess || !sess.buf) { log("autosave restore: no saved session", "warn"); return; }
+    try {
+      S.name = sess.name || "autosave";
+      S.buf = b64dec(sess.buf);
+      S.orig = sess.orig ? b64dec(sess.orig) : S.buf.slice(0);
+      S.part = ""; S.family = "EDC15P";
+      S.isEdc15p = S.buf.length === MM.IMAGE_SIZE;
+      S.lay = MM.derive(S.buf); S.info = MM.analyze(S.buf, S.lay);
+      S.part = S.info && S.info.part || "";
+      S.readNotes = assessRead(S.buf, S.name).notes || [];
+      S.xdfDefs = null;
+      try { var xs = localStorage.getItem("edc.xdf." + S.info.sw); if (xs) S.xdfDefs = JSON.parse(xs); } catch (e) {}
+      S.tags = {};
+      try { var tg = localStorage.getItem("edc.tags." + S.info.sw); if (tg) S.tags = JSON.parse(tg); } catch (e) {}
+      S.sel = null; S.mapDirty = false; S.dtcSel = {}; S.dtcScan = null; S.dtcScanSel = {};
+      S.undoStack = []; S.redoStack = []; S.undoForMap = null; S.ref = null; S.refName = null;
+      S.maps = locateMaps(); applyDefs();
+      S.maps.forEach(function (m) { if (S.tags && S.tags[m.a]) m.tag = S.tags[m.a]; });
+      log("autosave restored: " + S.name + " (" + S.buf.length + " bytes)", "ok");
+      updateUndoButtons(); renderAll(); renderMaps(); switchTab("file");
+    } catch (e) { log("autosave restore failed: " + e.message, "err"); }
+  }
+  function palRestoreSnapshot(key, i) {
+    var list = []; try { list = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    var p = list[i]; if (!p || !p.buf) return;
+    pushUndo("restore snapshot: " + p.name);
+    S.buf = b64dec(p.buf);
+    S.lay = MM.derive(S.buf); S.info = MM.analyze(S.buf, S.lay);
+    S.maps = locateMaps(); applyDefs();
+    log("snapshot restored: " + p.name, "ok");
+    renderAll(); renderMaps(); renderFile();
+  }
+  function palActions() {
+    var a = [];
+    function add(label, kind, run, hint) { a.push({ label: label, kind: kind, run: run, hint: hint || "" }); }
+    [["file", "File"], ["maps", "Maps"], ["stage1", "Tuning"], ["codings", "Codings"], ["multimap", "Multimap"], ["dtc", "DTC"], ["tools", "Tools"], ["compare", "Compare"], ["defs", "Defs"], ["ee", "EEPROM"], ["checksum", "Checksums"]].forEach(function (t) {
+      add("Go to " + t[1], "tab", function () { switchTab(t[0]); });
+    });
+    COD_PAGES.forEach(function (p) {
+      add("Codings · " + p.title, "codings", function () { S.coding = p.id; switchTab("codings"); });
+    });
+    if (S.buf) {
+      if (S.undoStack.length) add("Undo: " + S.undoStack[S.undoStack.length - 1].label, "action", undo, "Ctrl+Z");
+      if (S.redoStack.length) add("Redo: " + S.redoStack[S.redoStack.length - 1].label, "action", redo, "Ctrl+Y");
+      if ($("#btnReset")) add("Reset to original", "action", function () { $("#btnReset").click(); });
+      if ($("#btnDownload") && !$("#btnDownload").disabled) add("Download modified .bin", "action", function () { $("#btnDownload").click(); });
+    }
+    add("Open a .bin file…", "action", function () { $("#file").click(); });
+    var sess = null; try { sess = JSON.parse(localStorage.getItem("edc.session") || "null"); } catch (e) {}
+    if (sess && sess.buf) add("Restore last autosave" + (sess.name ? ": " + sess.name : ""), "action", palRestoreAutosave, String(sess.time || "").slice(0, 16).replace("T", " "));
+    if (S.buf) {
+      var snapKey = "edc.snaps." + ((S.info && S.info.sw) || S.name), snaps = [];
+      try { snaps = JSON.parse(localStorage.getItem(snapKey) || "[]"); } catch (e) {}
+      snaps.forEach(function (p, i) {
+        add("Restore snapshot: " + p.name, "snapshot", function () { palRestoreSnapshot(snapKey, i); }, "File → Snapshots");
+      });
+    }
+    return a;
+  }
+  function palRender(q) {
+    var tokens = String(q || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+    function match(s) { s = String(s || "").toLowerCase(); return tokens.every(function (t) { return s.indexOf(t) >= 0; }); }
+    var list = palActions().filter(function (it) { return match(it.label + " " + it.hint); });
+    if (S.buf && tokens.length) {
+      var maps = [];
+      S.maps.forEach(function (m) {
+        if (m.hidden || !m.name) return;
+        var hay = m.name + " 0x" + m.a.toString(16) + " " + (m.cu || "");
+        if (match(hay)) maps.push(m);
+      });
+      maps.sort(function (x, y) { var a = x.name.toLowerCase().indexOf(tokens[0]), b = y.name.toLowerCase().indexOf(tokens[0]); return (a < 0 ? 9999 : a) - (b < 0 ? 9999 : b); });
+      maps.slice(0, 80).forEach(function (m) { list.push({ label: m.name, kind: "map", hint: hex(m.a), run: function () { palOpenMap(m); } }); });
+    }
+    palItems = list; palSel = 0;
+    var h = list.length ? list.map(function (it, i) {
+      return "<div class='pal-item" + (i === 0 ? " on" : "") + "' data-pi='" + i + "'><span class='pal-kind'>" + esc(it.kind) + "</span><span class='pal-label'>" + esc(it.label) + "</span><span class='pal-hint'>" + esc(it.hint) + "</span></div>";
+    }).join("") : "<div class='legend' style='padding:12px'>Nothing matches.</div>";
+    $("#palList").innerHTML = h;
+    $$("#palList .pal-item").forEach(function (el) {
+      el.onmouseenter = function () { palSel = +el.dataset.pi; palPaint(); };
+      el.onclick = function () { palRun(+el.dataset.pi); };
+    });
+  }
+  function palPaint() {
+    $$("#palList .pal-item").forEach(function (el) { el.classList.toggle("on", +el.dataset.pi === palSel); });
+  }
+  function palRun(i) {
+    var it = palItems[i]; if (!it) return;
+    palClose(); it.run();
+  }
+  function palOpen() {
+    var box = $("#palette"); if (!box) return;
+    box.classList.remove("hidden");
+    $("#palInput").value = ""; palRender("");
+    setTimeout(function () { try { $("#palInput").focus(); } catch (e) {} }, 0);
+  }
+  function palClose() { var box = $("#palette"); if (box) box.classList.add("hidden"); }
+  $("#btnPalette").onclick = palOpen;
+  $("#palette").addEventListener("click", function (e) { if (e.target === this) palClose(); });
+  $("#palInput").addEventListener("input", function (e) { palRender(e.target.value); });
+  $("#palInput").addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); palClose(); }
+    else if (e.key === "ArrowDown" && palItems.length) { e.preventDefault(); palSel = (palSel + 1) % palItems.length; palPaint(); var el = $("#palList .pal-item.on"); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" }); }
+    else if (e.key === "ArrowUp" && palItems.length) { e.preventDefault(); palSel = (palSel - 1 + palItems.length) % palItems.length; palPaint(); var el2 = $("#palList .pal-item.on"); if (el2 && el2.scrollIntoView) el2.scrollIntoView({ block: "nearest" }); }
+    else if (e.key === "Enter") { e.preventDefault(); palRun(palSel); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      var box = $("#palette");
+      if (box && !box.classList.contains("hidden")) palClose(); else palOpen();
+    }
+  });
 })();
 </script>
 </body>

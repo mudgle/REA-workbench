@@ -12,7 +12,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 | **File** | drag & drop a 512 KB EDC15P image; identifies part / software / engine (vehicle catalog) and the multimap hook |
 | **Maps** | 500–900 maps located per image from their axis blocks; named from the bundled map catalog (exact matches) or catalogue alignment; 2D table editor with real axes, units and scaling; **axis values are editable and can be linearised**; edits re-seal the checksums |
 | **Tuning** | conservative base map from the bundled engine preset: opens driver wish / torque limiter / smoke limiter / IQ-by-MAP limiters towards the fuel target, clamps at the injector cap, raises the boost limit to the turbo ceiling, adds 5 % N75 and injector duration. Review table before applying; re-seals checksums. Also includes a **Preset tunes** checklist: deep idle, remove/enable turbo "choo", hot-start fix, injector-duration scaling and multi-bank smoke limiter, with a preview before Apply |
-| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (cap boost request/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel-display ceiling), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, and **Smoke limiters** |
+| **Codings** | settings picker with **Injectors** (nozzle-flow duration correction), **MAP sensor** (3/4/6 bar linearisation), **Turbo** (set boost target/limiters to a turbo envelope), **Diagnosis limits** (VCDS fuel/air/torque display ceilings), **Quick tune** (idle, turbo sound, hot start), **Launch limiter**, and **Smoke limiters** |
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
@@ -78,10 +78,12 @@ The **Codings** tab is the left-hand settings menu, with one page per setting:
   scale the Injector duration maps by stock-flow ÷ new-flow.
 * **MAP sensor** — 3, 4 or 6 bar selection rewrites the MAP linearisation high point.
 * **Turbo** — choose VNT15/VNT17/VNT20/VNT22/GT1749/GT1752/GTB1756/K03/K04 to
-  cap Boost target map and boost limiters at that turbo's envelope. It only
-  lowers values above the envelope; it does not raise the boost target.
-* **Diagnosis limits** — set the VCDS fuel-display ceiling on the exact-SW
-  VCDS Diagnostic IQ Limit maps where those definitions exist.
+  scale the Boost target map, Boost limit maps and overboost protection so their
+  peaks match that turbo's envelope. Preview first: it may raise or lower values,
+  and it blocks when the MAP linearisation ends below the chosen envelope.
+* **Diagnosis limits** — display ceilings for VCDS fuel, air mass and torque
+  using the exact-SW mappack Factor/Offset scales (not guessed raw counts).
+  MAP display limit is left untouched until its signed scaling is confirmed.
 * **Quick tune** — the small presets: Deep idle, Enable/Remove turbo "choo",
   and Hot start fix.
 * **Launch limiter** — launch rpm/speed/hold using the factory launch map;
@@ -91,6 +93,19 @@ The **Codings** tab is the left-hand settings menu, with one page per setting:
 The sidebar shows the current summary for each setting. Previews do not modify
 the live buffer; Apply is undoable and re-seals checksums. Files without exact-SW
 diagnostic maps, launch maps or smoke maps say so instead of guessing.
+
+## Search and recent work
+
+The header **Search** button (or **Ctrl+K** / **Cmd+K**) opens a command palette.
+It filters every named map as well as tabs and actions: switch to Codings pages,
+undo/redo, reset, download, open a file, or restore the last autosave. The latest
+working session is stored in `localStorage`; named snapshots are already in the
+File tab and remain per-software.
+
+The File page also checks each loaded image: wrong/partial sizes, blank images,
+incomplete checksum layouts and missing software/part identities are reported as
+**File-read check** warnings before editing. A partial EDC15P read is not opened
+as an editable 512 KB image.
 
 Every mutating action (multimap, codeblocks, DTC, Stage 1, map edits, tools, reset) is
 pushed onto an undo stack — **Undo / Redo** in the header (Ctrl+Z / Ctrl+Y), 25 steps.
@@ -116,11 +131,16 @@ python -m http.server 8781 --bind 127.0.0.1 --directory deepseek
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_qt_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_codings_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_misc_ui_test.html
 ```
 
-## Not ported
+## Not ported yet
 
-Stage 1 / antilag / launch / rev limit / immo / EGR-filter solutions, K-line live
-data, the ECU emulator and the online licence/AI layer. They need per-family map
-logic, hardware access or a server, and none of them can be validated from a
-flash image alone.
+**Rolling antilag and no-lift shift** are still code-patch features, not map
+edits. They need per-SW pre/post-patch bins or a bench ECU so the launch/NLS
+hooks, RAM inputs, antilag fuel/timing hooks and rev-limit changes can be
+recovered and validated. The per-file data is not in the vendor binary alone,
+so the tool does not pretend to offer them yet.
+
+K-line live data, the ECU emulator/dyno and the online licence/AI layer also
+remain out of scope: they need hardware access, a server, or an internal ROM.

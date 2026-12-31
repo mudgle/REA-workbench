@@ -1,0 +1,51 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>validation and palette ui test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function loadFile(d, bytes, name) {
+  var dt = new DataTransfer(); dt.items.add(new File([bytes], name, { type: "application/octet-stream" }));
+  var input = d.getElementById("file"); input.files = dt.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  await wait(1200);
+}
+document.getElementById("f").onload = async function () {
+  try {
+    var d = this.contentDocument, w = this.contentWindow;
+    var all = new Uint8Array(await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer());
+    await loadFile(d, all, "df.bin");
+    var S = w.__edc;
+    log("valid DF read notes: " + JSON.stringify(S.readNotes));
+    d.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true })); await wait(150);
+    log("palette opened by Ctrl+K: " + !d.getElementById("palette").classList.contains("hidden"));
+    var pi = d.getElementById("palInput");
+    log("palette visible: " + !d.getElementById("palette").classList.contains("hidden"));
+    pi.value = "quick"; pi.dispatchEvent(new Event("input", { bubbles: true })); await wait(200);
+    var quick = Array.prototype.filter.call(d.querySelectorAll("#palList .pal-item"), function (el) { return /Codings · Quick tune/.test(el.textContent); })[0];
+    log("palette finds Codings Quick tune: " + !!quick);
+    if (quick) { quick.click(); await wait(400); }
+    log("opened Codings quick page: " + !!d.getElementById("cqDeep"));
+    d.getElementById("btnPalette").click(); await wait(100);
+    pi = d.getElementById("palInput"); pi.value = "Smoke limiter"; pi.dispatchEvent(new Event("input", { bubbles: true })); await wait(200);
+    var mapHit = Array.prototype.filter.call(d.querySelectorAll("#palList .pal-item"), function (el) { return /map\s*/.test(el.textContent) && /Smoke limiter/.test(el.textContent); })[0];
+    log("palette finds Smoke limiter map: " + !!mapHit);
+    if (mapHit) { mapHit.click(); await wait(500); }
+    log("map opened from palette: " + (w.__edc.tab === "maps" && w.__edc.sel != null && /Smoke limiter/.test(w.__edc.maps[w.__edc.sel].name || "")));
+
+    await loadFile(d, all.slice(0, 256 * 1024), "df_partial_256k.bin");
+    S = w.__edc;
+    log("partial file treated as editable: " + S.isEdc15p);
+    log("partial read notes: " + JSON.stringify(S.readNotes));
+    log("read check UI: " + d.getElementById("vehLine").textContent.slice(-420));
+    var partialShown = (d.getElementById("vehLine").textContent + d.getElementById("kv").textContent).indexOf("partial") >= 0;
+    log("partial warning shown: " + partialShown);
+    var ok = S.readNotes && S.readNotes.some(function (x) { return /partial/i.test(x); }) && S.isEdc15p === false && quick != null && partialShown;
+    log("RESULT: " + (ok ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>
