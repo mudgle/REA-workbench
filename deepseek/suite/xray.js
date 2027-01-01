@@ -1,6 +1,10 @@
 /*
  * EDC15P Web — local File X-ray.
  * Everything here is derived from the opened image in the browser. Nothing is uploaded.
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * The message map reader below follows the format used by the public
+ * VAGEDC15LoggerPatcher project; see third_party/README.md for attribution.
  */
 (function () {
   "use strict";
@@ -83,6 +87,56 @@
     });
   }
 
+  function u16(buf, at) { return buf[at] | (buf[at + 1] << 8); }
+
+  // Somewhere in every tested EDC15P image there is a small lookup table:
+  //   word count
+  //   count × word measurement number
+  //   count × word RAM address
+  // Its first measurement numbers are 0x0004, 0x0005, 0x000B, 0x000C.
+  // Find that signature at an even offset and read both parallel arrays.
+  function messageMap(buf) {
+    var sig = [0x04, 0x00, 0x05, 0x00, 0x0B, 0x00, 0x0C, 0x00];
+    for (var pos = 0; pos + 10 < buf.length; pos += 2) {
+      var ok = true;
+      for (var k = 0; k < sig.length; k++) if (buf[pos + 2 + k] !== sig[k]) { ok = false; break; }
+      if (!ok) continue;
+      var size = u16(buf, pos);
+      if (size === 0 || size >= 512 || pos + 2 + size * 4 > buf.length) continue;
+      var base = pos + 2, rows = [];
+      for (var i = 0; i < size; i++) rows.push([u16(buf, base + i * 2), u16(buf, base + size * 2 + i * 2)]);
+      return { offset: pos, size: size, rows: rows };
+    }
+    return null;
+  }
+
+  // Join the per-image message map to the public Bosch message catalogue.
+  // The allow-list and kinds come from the verified 188-label DF profile:
+  // it is a label vocabulary, not a promise that every SW has every label.
+  function derivedLabels(buf) {
+    var mm = messageMap(buf), out = [];
+    if (!mm) return out;
+    var refs = window.EDC_XRAY_REFS || {}, ref = refs["1037360018"], allowed = {};
+    if (!ref && window.EDC_XRAY_REFS) {
+      for (var rk in refs) if (refs[rk] && refs[rk].labels) { ref = refs[rk]; break; }
+    }
+    if (ref && ref.labels) ref.labels.forEach(function (r) { allowed[r.label] = r; });
+    var cat = window.EDC_XRAY_MSG || {}, seen = {};
+    mm.rows.forEach(function (pair) {
+      var c = cat[String(pair[0])];
+      if (!c || !c.n || seen[c.n] || (Object.keys(allowed).length && !allowed[c.n])) return;
+      var meta = allowed[c.n] || {};
+      seen[c.n] = true;
+      out.push({
+        addr: h16(pair[1]), label: c.n, kind: meta.kind || "",
+        meaning: meta.meaning || c.d || "",
+        msg: pair[0]
+      });
+    });
+    out.sort(function (a, b) { return parseInt(a.addr.slice(2), 16) - parseInt(b.addr.slice(2), 16); });
+    return out;
+  }
+
   // Count contiguous 0xC3 (erased/flash-fill) runs of at least 128 bytes.
   // The minimum and the address-independent scan match the supplied reference
   // on the CC/CJ family; it remains an estimate on other software until a
@@ -117,7 +171,7 @@
         detail: info.hook.patched ? "patched / occupied" : "factory signature; free to use only with a compatible installer",
         found: true
       });
-      if (off + 0xC + 2 <= buf.length) out.push({
+      if (off + 8 + 2 <= buf.length) out.push({
         name: "Rev-counter high-byte store",
         off: off + 8 + FLASH_BASE, fileOff: off + 8,
         detail: "after the low-byte store; 0x8 past the hook", found: true
@@ -145,8 +199,9 @@
     });
     var hooks = hookRows(buf, info, cb);
     var free = freeFlash(buf);
+    var labels = derivedLabels(buf);
     return {
-      can: cb, signals: signals, frameFields: frameFields, ram: ram, hooks: hooks, free: free,
+      can: cb, signals: signals, frameFields: frameFields, ram: ram, hooks: hooks, free: free, labels: labels,
       counts: {
         signals: signals.filter(function (s) { return s.found; }).length,
         hooks: hooks.filter(function (h) { return h.found; }).length,
@@ -154,7 +209,8 @@
         namedMaps: (Array.isArray(maps) ? maps.filter(function (m) { return m && m.name && !m.hidden; }).length : null),
         freeFlash: free.bytes,
         frameFields: frameFields.filter(function (f) { return f.found; }).length,
-        ramAnchors: ram.length
+        ramAnchors: ram.length,
+        labels: labels.length
       }
     };
   }
@@ -165,5 +221,5 @@
     return ("0000000" + h.toString(16)).slice(-8);
   }
 
-  window.EDC_XRAY = { scan: scan, freeFlash: freeFlash, canMap: canMap, fingerprint: fingerprint };
+  window.EDC_XRAY = { scan: scan, freeFlash: freeFlash, canMap: canMap, fingerprint: fingerprint, messageMap: messageMap, derivedLabels: derivedLabels };
 })();

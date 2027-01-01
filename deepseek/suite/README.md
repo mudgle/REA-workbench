@@ -16,7 +16,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
-| **X-ray** | local file X-ray: for 1037360018 the exact reference inventory (11 signals, 7 hook sites, 188 named RAM labels, codeblocks, tools, free flash and free RAM); other software uses the generic local scanner with CAN frame-byte addresses, hook anchors, 22 named CAN frame fields and available Tools-on-this-file status. Live row filter and downloadable text report. Nothing leaves the browser |
+| **X-ray** | local file X-ray: for 1037360018 the exact reference inventory (11 signals, 7 hook sites, 188 named RAM labels, codeblocks, tools, free flash and free RAM); every supported SW also gets a derived Bosch RAM-label inventory read from its own message map (188 DF/DE/GQ, 177 CC/CJ). Other software uses the generic local scanner with CAN frame-byte addresses, hook anchors, 22 named CAN frame fields and available Tools-on-this-file status. Live row filter and downloadable text report. Nothing leaves the browser |
 | **Compare** | load a second image, see the byte-diff count and the per-map changed cells / max delta |
 | **Checksums** | per-block stored vs computed values, re-seal on demand, and **delete/restore the boot checksum verify** (0x2D ↔ 0x0D at the `cmpb RL4,#0xD1` site); layout is recovered from the checksum trailer tag even when the stored sums are broken (the trailer-derived method) |
 | **Defs** | open a `.edcdef` definition pack (the definition pack format: Simos18 SC8F90 family, 17 definitions / ~119k objects; BMW EDC15M packs, 2 definitions with TSV objects) and edit its maps by address/scaling. **Checksums are not implemented for these families** — the badge stays `checksums: external` and you seal with the family's own tool |
@@ -27,6 +27,20 @@ X-ray reference profiles are keyed by exact software number and the fingerprint 
 
 The bundled `1037360018` profile is the supplied exact inventory: 188 named RAM labels, 7 hook sites, signal addresses/scales, codeblocks, tool states, 16 free-flash runs and 16 free-RAM holes.
 
+## GPLv3 data and licence
+
+The X-ray labels use the Bosch measurement-number catalogue from the public
+VAGEDC15Logger project (GPLv3) and a JavaScript port of the message-map reader
+from the VAGEDC15LoggerPatcher project (GPLv3). The unmodified catalogue and
+licence text are in `third_party/vagedc15logger/`; attribution and source
+commits are in `third_party/README.md`, and the suite contains the GPLv3 text
+as `LICENSE`.
+
+The suite's GPLv3 material means that redistribution of a modified combined
+suite must comply with GPLv3: make the complete corresponding source available
+under GPLv3, keep the licences and notices, and add no further restrictions.
+Private use is unaffected. This is a short practical summary, not legal advice.
+
 ## Data bundled
 
 * `refsig` — 180 axis-signature map definitions (exact cross-file naming)
@@ -36,6 +50,7 @@ The bundled `1037360018` profile is the supplied exact inventory: 188 named RAM 
 * `vehicles` — 122 part-number → make/model/engine rows
 * `engines` — 71 engine rows (displacement, bore/stroke, turbo, stock hp/Nm …)
 * `xray_refs` — supplied exact X-ray inventory for 1037360018: 188 named RAM labels, 7 hook sites, signal addresses/scales, codeblocks, tool states and free-space holes
+* `xray_msgcat` — GPLv3 Bosch message-number catalogue and its generated browser lookup
 
 Bundled with the tool from the map catalog and reference data.
 

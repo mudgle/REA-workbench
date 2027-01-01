@@ -31,6 +31,7 @@ document.getElementById("f").onload = async function () {
     log("has free RAM: " + (text.indexOf("Free RAM") >= 0 && text.indexOf("306 bytes") >= 0));
     log("has tools-on-file report: " + (text.indexOf("Already in this file") >= 0 && text.indexOf("Checksum check off") >= 0));
     log("has extra frame fields: " + (text.indexOf("Extra CAN frame fields") >= 0 && text.indexOf("N_WUNSCH") >= 0));
+    log("derived message-map labels on DF: " + w.EDC_XRAY.scan(w.__edc.buf, w.__edc.info, w.__edc.maps).counts.labels);
     var filter = d.getElementById("xrayFilter"), allRows = d.querySelectorAll("#xrayBody tbody tr").length;
     filter.value = "C736"; filter.dispatchEvent(new Event("input", { bubbles: true })); await wait(100);
     var visibleRows = Array.prototype.filter.call(d.querySelectorAll("#xrayBody tbody tr"), function (tr) { return tr.style.display !== "none"; }).length;
@@ -42,7 +43,7 @@ document.getElementById("f").onload = async function () {
     log("download button: " + !!d.getElementById("xrayDownload"));
     var ok = !!tb && w.__edc.tab === "xray" && text.indexOf("11 / 11") >= 0 && text.indexOf("reference inventory") >= 0 &&
       text.indexOf("dzmNmit") >= 0 && text.indexOf("Bosch RAM labels (188)") >= 0 && text.indexOf("0x15CDE") >= 0 &&
-      text.indexOf("306 bytes") >= 0 && x.counts.signals === 11 && x.counts.codeblocks === 3 && x.counts.hooks >= 2;
+      text.indexOf("306 bytes") >= 0 && x.counts.signals === 11 && x.counts.codeblocks === 3 && x.counts.hooks >= 2 && x.counts.labels === 188;
     ok = ok && text.indexOf("Already in this file") >= 0 && visibleRows > 0 && visibleRows < allRows &&
       x.counts.frameFields === 22 && text.indexOf("N_WUNSCH") >= 0;
     w.__edc.buf[0x100] ^= 1; tb.click(); await wait(250);

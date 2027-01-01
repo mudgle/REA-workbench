@@ -158,7 +158,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 12:07</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 12:18</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -2768,6 +2768,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
   <script src="lookup.js"></script>
   <script src="mapsigs.js"></script>
   <script src="extras.js"></script>
+  <script src="xray_msgcat.js"></script>
   <script src="xray.js"></script>
   <script src="xray_refs.js"></script>
 <script src="vendor_multimap.js"></script>
@@ -6556,6 +6557,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
       "<div class='xr-tile'><b>" + kb(c.freeFlash) + "</b><span>free flash in C3 runs</span></div>" +
       "<div class='xr-tile'><b>" + c.frameFields + "</b><span>named CAN frame fields</span></div>" +
+      "<div class='xr-tile'><b>" + c.labels + "</b><span>auto RAM labels</span></div>" +
       "<div class='xr-tile'><b>" + c.ramAnchors + "</b><span>known RAM anchors</span></div>" +
       "</div><div class='row' style='gap:8px;align-items:center;flex-wrap:wrap'><input id='xrayFilter' type='search' placeholder='Filter signal, CAN id or address…' style='min-width:260px'>" +
       "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div></div>" +
@@ -6577,6 +6579,11 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         return "<tr><td class='" + (f.found ? "xr-ok" : "xr-no") + "'>" + esc(f.name) + "</td><td class='legend'>" + esc(f.frame) + " byte " + f.byte + "</td>" +
           "<td class='mono'>" + (f.found ? hex(f.addr) : "not found") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Bosch RAM labels — derived</h2><div class='legend'>Joined from this image's own message-number → RAM table and the public GPLv3 Bosch message catalogue. The label vocabulary comes from the verified 188-label reference profile. Derived automatically for this software; not yet independently verified on this variant.</div>" +
+      (x.labels.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>RAM</th><th>Label</th><th>Kind</th><th>Meaning</th></tr></thead><tbody>" +
+        x.labels.map(function (r) { return "<tr><td class='mono'>" + esc(r.addr) + "</td><td class='mono'>" + esc(r.label) + "</td><td class='legend'>" + esc(r.kind || "—") + "</td><td>" + esc(r.meaning) + "</td></tr>"; }).join("") +
+        "</tbody></table>" : "<div class='warnbox'>No supported message-number → RAM table was found in this image.</div>") + "</div>";
 
     h += "<div class='card'><h2>Hook anchors</h2><div class='legend'>Code sites this local scanner can identify from existing patterns.</div>" +
       (x.hooks.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>Anchor</th><th>CPU address</th><th>File offset</th><th>What it is</th></tr></thead><tbody>" +
@@ -6613,10 +6620,12 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     if ($("#xrayDownload")) $("#xrayDownload").onclick = function () {
       var lines = ["EDC15P Web — File X-ray", "file: " + S.name, "software: " + ((S.info && S.info.sw) || "?"), "", "COUNTS",
         "CAN signals: " + c.signals + "/11", "hook anchors: " + c.hooks, "codeblocks: " + c.codeblocks, "named maps: " + c.namedMaps,
-        "free flash: " + c.freeFlash + " bytes in " + x.free.runCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "", "SIGNALS"];
+        "free flash: " + c.freeFlash + " bytes in " + x.free.runCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "auto RAM labels: " + c.labels, "", "SIGNALS"];
       x.signals.forEach(function (s) { lines.push((s.found ? "found " : "missing ") + s.name + " | " + s.can + " | " + (s.found ? hex(s.addr) : "—") + " | " + s.bytes); });
       lines.push("", "NAMED CAN FRAME FIELDS");
       x.frameFields.forEach(function (f) { lines.push((f.found ? "found " : "missing ") + f.name + " | " + f.frame + " byte " + f.byte + " | " + (f.found ? hex(f.addr) : "—")); });
+      lines.push("", "BOSCH RAM LABELS (DERIVED FROM MESSAGE MAP)");
+      x.labels.forEach(function (r) { lines.push(r.addr + " | " + r.label + " | " + (r.kind || "") + " | " + r.meaning); });
       lines.push("", "TOOLS ON THIS FILE");
       toolRows.forEach(function (t) { lines.push(t.name + " | " + t.state + " | " + (t.ok ? "available" : "not available")); });
       lines.push("", "HOOK ANCHORS");

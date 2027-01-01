@@ -42,9 +42,10 @@ obvious synthetic test VIN in the suite tests, and local Windows user paths were
 redacted.
 
 Some historical research notes mention third-party software used for comparison
-or parity reference. None of that third-party code or its binaries is included.
-The public top-level EDC15P suite source and clean release archives were scanned
-separately for those references before this drop.
+or parity reference. Their proprietary code and binaries are not included.
+The EDC15P Web suite does include the separately licensed GPLv3 Bosch message
+catalogue and a GPLv3-derived message-map reader used by its X-ray tab; see
+`deepseek/suite/third_party/README.md` and `deepseek/suite/LICENSE`.
 
 ## Important cautions
 
@@ -55,4 +56,6 @@ inoperable. Nothing here is affiliated with or endorsed by Volkswagen Group,
 Audi, Bosch or any other manufacturer or supplier.
 
 There is no root licence asserted for the whole repository. Individual
-components may carry their own licence or notice files.
+components may carry their own licence or notice files. The `deepseek/suite`
+component includes GPLv3 material, so redistribution of a modified combined
+suite must comply with GPLv3; see its licence and third-party notice.
