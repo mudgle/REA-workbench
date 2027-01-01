@@ -147,6 +147,12 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   .pal-kind{font-size:10px;color:var(--dim);text-transform:uppercase;width:54px;flex:none;letter-spacing:.05em}
   .pal-label{flex:1;min-width:0}
   .pal-hint{color:var(--dim);font-size:11px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .xr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+  .xr-tile{background:#171213;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .xr-tile b{display:block;font-size:20px;color:#a9dff7;line-height:1.25}
+  .xr-tile span{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+  .xr-ok{color:#7ad889}.xr-no{color:#f08f8f}
+  .xr-chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin:3px 4px 0 0;font-size:11px}
 </style>
 </head>
 <body>
@@ -172,6 +178,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <button class="tab" data-v="multimap">Multimap</button>
     <button class="tab" data-v="dtc">DTC</button>
     <button class="tab" data-v="tools">Tools</button>
+    <button class="tab" data-v="xray">X-ray</button>
     <button class="tab" data-v="compare">Compare</button>
     <button class="tab" data-v="defs">Defs</button>
     <button class="tab" data-v="ee">EEPROM</button>
@@ -265,6 +272,8 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 
   <section class="view" id="v-tools"><div id="toolsBody"></div></section>
 
+  <section class="view" id="v-xray"><div id="xrayBody"></div></section>
+
   <section class="view" id="v-compare"><div id="cmpBody"></div></section>
 
   <section class="view" id="v-defs"><div id="defsBody"></div></section>
@@ -306,6 +315,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   <script src="lookup.js"></script>
   <script src="mapsigs.js"></script>
   <script src="extras.js"></script>
+  <script src="xray.js"></script>
 <script src="vendor_multimap.js"></script>
 <script>
 (function () {
@@ -388,6 +398,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     if (v === "codings") renderCodings();
     if (v === "dtc") renderDtc();
     if (v === "tools") renderTools();
+    if (v === "xray") renderXray();
     if (v === "compare") renderCompare();
     if (v === "defs") renderDefs();
     if (v === "ee") renderEE();
@@ -636,7 +647,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   }
 
   
-  function renderAll() { if (!S.isEdc15p) { renderFile(); updateBadges(); return; } renderFile(); renderMultimap(); renderDtc(); renderChecksums(); updateBadges(); if (S.tab === "maps") renderMaps(); if (S.tab === "dtc") renderDtc(); if (S.tab === "checksum") renderChecksums(); }
+  function renderAll() { if (!S.isEdc15p) { renderFile(); updateBadges(); return; } renderFile(); renderMultimap(); renderDtc(); renderChecksums(); updateBadges(); if (S.tab === "maps") renderMaps(); if (S.tab === "dtc") renderDtc(); if (S.tab === "checksum") renderChecksums(); if (S.tab === "xray") renderXray(); }
 
   
   
@@ -3948,6 +3959,78 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   }
 
   
+  function renderXray() {
+    var el = $("#xrayBody");
+    if (!el) return;
+    if (!S.buf || !S.isEdc15p) {
+      el.innerHTML = "<div class='card'><h2>File X-ray</h2><div class='legend'>Open a 512 KB EDC15P image first. X-ray analyses the file in this browser and never uploads it.</div></div>";
+      return;
+    }
+    if (!window.EDC_XRAY) { el.innerHTML = "<div class='card'><h2>File X-ray</h2><div class='warnbox'>The local X-ray module is not loaded.</div></div>"; return; }
+    var x = window.EDC_XRAY.scan(S.buf, S.info, S.maps), c = x.counts;
+    function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
+    var h = "<div class='card'><h2>File X-ray</h2>" +
+      "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser.</div>" +
+      "<div class='xr-grid'>" +
+      "<div class='xr-tile'><b>" + c.signals + " / 11</b><span>CAN signals traced</span></div>" +
+      "<div class='xr-tile'><b>" + c.hooks + "</b><span>hook anchors detected</span></div>" +
+      "<div class='xr-tile'><b>" + c.codeblocks + "</b><span>codeblocks</span></div>" +
+      "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
+      "<div class='xr-tile'><b>" + kb(c.freeFlash) + "</b><span>free flash in C3 runs</span></div>" +
+      "<div class='xr-tile'><b>" + c.ramAnchors + "</b><span>known RAM anchors</span></div>" +
+      "</div><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div>";
+
+    h += "<div class='card'><h2>CAN signals and their RAM</h2><div class='legend'>Each row maps a signal carried in a CAN frame to the RAM location the ECU code uses.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>RAM address</th><th>Kind</th></tr></thead><tbody>" +
+      x.signals.map(function (s) {
+        return "<tr><td class='" + (s.found ? "xr-ok" : "xr-no") + "'>" + (s.found ? "●" : "○") + " " + esc(s.name) +
+          (s.note ? "<br><span class='legend'>" + esc(s.note) + "</span>" : "") + "</td><td class='legend'>" + esc(s.can) + "</td>" +
+          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + "</td><td class='legend'>" + esc(s.bytes) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Hook anchors</h2><div class='legend'>Code sites this local scanner can identify from existing patterns.</div>" +
+      (x.hooks.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>Anchor</th><th>CPU address</th><th>File offset</th><th>What it is</th></tr></thead><tbody>" +
+        x.hooks.map(function (q) {
+          return "<tr><td>" + esc(q.name) + "</td><td class='mono'>" + (q.off != null ? hex(q.off) : "—") + "</td><td class='mono'>" + (q.fileOff != null ? hex(q.fileOff) : "—") + "</td><td class='legend'>" + esc(q.detail) + "</td></tr>";
+        }).join("") + "</tbody></table>" : "<div class='warnbox'>No known hook anchor detected in this image.</div>") + "</div>";
+
+    h += "<div class='card'><h2>RAM anchors</h2><div class='legend'>Fixed hardware inputs plus CAN buffers located in this software's init code.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Item</th><th>Address</th><th>Note</th></tr></thead><tbody>" +
+      x.ram.map(function (r) { return "<tr><td>" + esc(r.name) + "</td><td class='mono'>" + esc(r.addr) + "</td><td class='legend'>" + esc(r.note) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Codeblocks</h2><div class='legend'>The code-block layout this image exposes to the multimap and checksum code.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Block</th><th>Offset</th><th>Type</th><th>Note</th></tr></thead><tbody>" +
+      (S.info.banks || []).map(function (b) {
+        return "<tr><td>" + esc(b.label || b.name || "—") + "</td><td class='mono'>" + hex(b.off) + "</td><td>" + esc(b.type || "—") + "</td><td class='legend'>" + esc(b.note || "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes across " + x.free.runCount + " runs; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
+      (x.free.runs.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>File offset</th><th>Run</th><th>Size</th></tr></thead><tbody>" +
+        x.free.runs.map(function (r) { return "<tr><td class='mono'>" + hex(r.off) + "</td><td class='mono'>" + hex(r.off) + "–" + hex(r.off + r.len - 1) + "</td><td>" + r.len + " B</td></tr>"; }).join("") +
+        "</tbody></table>" : "<div class='warnbox'>No C3 run at least 32 bytes was found in the 0x10000–0x7BFFF window.</div>") + "</div>";
+
+    h += "<div class='legend'>X-ray reports only the hook and RAM patterns this offline scanner knows. It does not claim that every possible code hook has been located.</div>";
+    el.innerHTML = h;
+    if ($("#xrayDownload")) $("#xrayDownload").onclick = function () {
+      var lines = ["EDC15P Web — File X-ray", "file: " + S.name, "software: " + ((S.info && S.info.sw) || "?"), "", "COUNTS",
+        "CAN signals: " + c.signals + "/11", "hook anchors: " + c.hooks, "codeblocks: " + c.codeblocks, "named maps: " + c.namedMaps,
+        "free flash: " + c.freeFlash + " bytes in " + x.free.runCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "", "SIGNALS"];
+      x.signals.forEach(function (s) { lines.push((s.found ? "found " : "missing ") + s.name + " | " + s.can + " | " + (s.found ? hex(s.addr) : "—") + " | " + s.bytes); });
+      lines.push("", "HOOK ANCHORS");
+      x.hooks.forEach(function (q) { lines.push(q.name + " | CPU " + (q.off != null ? hex(q.off) : "—") + " | file " + (q.fileOff != null ? hex(q.fileOff) : "—") + " | " + q.detail); });
+      lines.push("", "RAM ANCHORS");
+      x.ram.forEach(function (r) { lines.push(r.name + " | " + r.addr + " | " + r.note); });
+      lines.push("", "CODEBLOCKS");
+      (S.info.banks || []).forEach(function (b) { lines.push((b.label || b.name || "—") + " | " + hex(b.off) + " | " + (b.type || "") + " | " + (b.note || "")); });
+      lines.push("", "FREE FLASH RUNS");
+      x.free.runs.forEach(function (r) { lines.push(hex(r.off) + "–" + hex(r.off + r.len - 1) + " | " + r.len + " B"); });
+      var blob = new Blob([lines.join("\r\n")], { type: "text/plain" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = String(S.name || "file").replace(/\.[^.]+$/, "") + "_xray.txt"; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    };
+  }
+
   function renderCompare() {
     if (!S.buf) { $("#cmpBody").innerHTML = "<div class='legend'>Open a file first.</div>"; return; }
     var h = "<div class='row'><b>Reference image</b><button id='cmpLoad' class='blue small'>Load reference .bin</button>";
@@ -4412,6 +4495,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     log(label, "hi");
     updateUndoButtons(); updateBadges(); renderAll(); renderMaps();
     if (S.tab === "tools") renderTools();
+    if (S.tab === "xray") renderXray();
     if (S.tab === "compare") renderCompare();
   }
   function undo() {
@@ -4505,7 +4589,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   function palActions() {
     var a = [];
     function add(label, kind, run, hint) { a.push({ label: label, kind: kind, run: run, hint: hint || "" }); }
-    [["file", "File"], ["maps", "Maps"], ["stage1", "Tuning"], ["codings", "Codings"], ["multimap", "Multimap"], ["dtc", "DTC"], ["tools", "Tools"], ["compare", "Compare"], ["defs", "Defs"], ["ee", "EEPROM"], ["checksum", "Checksums"]].forEach(function (t) {
+    [["file", "File"], ["maps", "Maps"], ["stage1", "Tuning"], ["codings", "Codings"], ["multimap", "Multimap"], ["dtc", "DTC"], ["tools", "Tools"], ["xray", "X-ray"], ["compare", "Compare"], ["defs", "Defs"], ["ee", "EEPROM"], ["checksum", "Checksums"]].forEach(function (t) {
       add("Go to " + t[1], "tab", function () { switchTab(t[0]); });
     });
     COD_PAGES.forEach(function (p) {

@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>X-ray UI test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines = [];
+function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+document.getElementById("f").onload = async function () {
+  try {
+    var d = this.contentDocument, w = this.contentWindow;
+    var bytes = await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
+    var dt = new DataTransfer(); dt.items.add(new File([bytes], "df.bin", { type: "application/octet-stream" }));
+    var input = d.getElementById("file"); input.files = dt.files; input.dispatchEvent(new Event("change", { bubbles: true }));
+    for (var i = 0; i < 80 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
+    await wait(800);
+    var tb = d.querySelector('.tab[data-v="xray"]');
+    log("xray tab exists: " + !!tb);
+    if (tb) { tb.click(); await wait(400); }
+    var text = d.getElementById("xrayBody").textContent;
+    log("xray active: " + (w.__edc.tab === "xray"));
+    log("has signal tile: " + (text.indexOf("CAN signals traced") >= 0));
+    log("has 11/11: " + (text.indexOf("11 / 11") >= 0));
+    log("has engine-speed address: " + (text.indexOf("0x00C736") >= 0));
+    log("has RAM anchors: " + (text.indexOf("ADC channel pointer") >= 0 && text.indexOf("0xFD02.4") >= 0));
+    log("has codeblock: " + (text.indexOf("CB1 automatic") >= 0));
+    log("has free flash: " + /free flash in C3 runs/i.test(text));
+    var x = w.EDC_XRAY.scan(w.__edc.buf, w.__edc.info, w.__edc.maps);
+    log("counts: " + JSON.stringify(x.counts));
+    log("download button: " + !!d.getElementById("xrayDownload"));
+    var ok = !!tb && w.__edc.tab === "xray" && text.indexOf("11 / 11") >= 0 && text.indexOf("0x00C736") >= 0 &&
+      text.indexOf("ADC channel pointer") >= 0 && x.counts.signals === 11 && x.counts.codeblocks === 3 && x.counts.hooks >= 2;
+    log("RESULT: " + (ok ? "PASS" : "FAIL"));
+    document.title = "DONE";
+  } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }
+};
+</script>

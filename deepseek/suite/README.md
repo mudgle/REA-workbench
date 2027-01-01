@@ -1,6 +1,6 @@
 # EDC15P Web — self-hosted tuning suite
 
-Open **`index.html`** with its four companion JS files in the same folder (or
+Open **`index.html`** with its companion JS files in the same folder (or
 serve the folder from any static host). The image never leaves the browser.
 
 Built from static analysis of the bundled map catalog, engine data, and reference map definitions.
@@ -16,6 +16,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
+| **X-ray** | local file X-ray: CAN signals and their RAM addresses, known hook anchors, codeblocks, named-map count and free-flash C3 runs; downloadable text report. Nothing leaves the browser |
 | **Compare** | load a second image, see the byte-diff count and the per-map changed cells / max delta |
 | **Checksums** | per-block stored vs computed values, re-seal on demand, and **delete/restore the boot checksum verify** (0x2D ↔ 0x0D at the `cmpb RL4,#0xD1` site); layout is recovered from the checksum trailer tag even when the stored sums are broken (the trailer-derived method) |
 | **Defs** | open a `.edcdef` definition pack (the definition pack format: Simos18 SC8F90 family, 17 definitions / ~119k objects; BMW EDC15M packs, 2 definitions with TSV objects) and edit its maps by address/scaling. **Checksums are not implemented for these families** — the badge stays `checksums: external` and you seal with the family's own tool |
@@ -151,6 +152,7 @@ chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_codi
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_misc_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_rolling_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_nls_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_xray_ui_test.html
 ```
 
 ## Experimental race-code limits
