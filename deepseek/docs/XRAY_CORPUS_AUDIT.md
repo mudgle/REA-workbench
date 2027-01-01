@@ -121,9 +121,9 @@ Counts over all 601 EDC15 files:
 
 | Detected hook sites | Files |
 |---:|---:|
-| 7 | 458 |
+| 7 | 501 |
 | 6 | 53 |
-| 5 | 47 |
+| 5 | 4 |
 | 3 | 4 |
 | 2 | 17 |
 | 0 | 22 |
@@ -154,15 +154,17 @@ GQ 30,674; old A4 209,282.
 
 Three supplied reports are bundled, each fingerprint-gated to its original:
 DF `1037360018` (188 labels, 7 hook sites), old A4 `1037352254` (135 labels,
-7 hooks, 11 signals, 16 free-RAM holes = 307 bytes, 11 free-flash runs), and
+7 hooks, 11 signals, 16 free-RAM holes = 307 bytes, 11 free-flash runs),
 DE `1037363698` (188 labels, 7 hooks, 11 signals, 16 free-RAM holes = 225
-bytes, 16 free-flash runs = 94,004 bytes). Other files fall back to the
-generic scanner.
+bytes, 16 free-flash runs = 94,004 bytes), and group-217 A4 `1037352930`
+(177 labels, 7 hooks, 16 free-RAM holes = 369 bytes, 180,676 free-flash bytes).
+Other files fall back to the generic scanner.
 
 ## Still open
 
-- Generic free RAM is not available; only the three exact reference profiles have it.
-- Hook signatures still miss 1–5 sites on some older/newer SW families.
+- Generic free RAM is not available; only the four exact reference profiles have it.
+- Hook signatures are now at 7 classes for 501/601 files; 53 have six, 4 have five, and 43 are older/ineligible or map-missing images.
+- Group-217 report added torque ID 0x1282, N75 ID 0x10DA and the SGT-branch SOI clamp; it also corrected an earlier false torque hit from the generic 0x12E8 pattern on that family.
 - Free-flash matches all six available reference totals, but corpus-wide exactness
   on SW families without a report is not yet proven.
 - Only representative originals were checked against the preview; the

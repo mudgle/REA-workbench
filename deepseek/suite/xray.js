@@ -308,15 +308,30 @@
         detail: "second-nearest map lookup before the mrmBM_EMOM read; derived-label xref rule", found: true, source: "signature+xref"
       });
     }
+    // Group-217 report: its torque hook is a different map lookup than the
+    // similar-looking 0x12E8 call. Prefer this exact callsite when present.
+    var t217 = patternHits(buf, [0xF2,0xFC,0x82,0x12,0xF2,0xFD,null,null,0xF2,0xFE,null,null,0xDA,0x00,0xDC,0x0C]);
+    if (t217.length) {
+      out = out.filter(function (h) { return h.name !== "Torque-limiter lookup"; });
+      out.push({
+        name: "Torque-limiter lookup", off: t217[0] + 12 + FLASH_BASE, fileOff: t217[0] + 12,
+        detail: "CALLS after MOV R12,#0x1282; group-217 report signature", found: true, source: "signature"
+      });
+    }
     // Prefer the family-specific helper IDs. In newer families the old
     // 0x1136 pattern can point at a different lookup function; requiring the
     // full callsite context (helper target 0x0CDC) avoids that false hit.
     var n75 = patternHits(buf, [0xF2,0xFC,0x36,0x11]);
     var nAlt = patternHits(buf, [0xF2,0xFC,0xD8,0x10,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
     var nNew = patternHits(buf, [0xF2,0xFC,0x72,0x11,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
+    var n217 = patternHits(buf, [0xF2,0xFC,0xDA,0x10,0xF2,0xFD,0x60,0xF9,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
     if (nNew.length) out.push({
       name: "N75 duty-cycle lookup", off: nNew[0] + 10 + FLASH_BASE, fileOff: nNew[0] + 10,
       detail: "CALLS after MOV R12,#0x1172; newer-family opcode signature", found: true, source: "signature"
+    });
+    else if (n217.length) out.push({
+      name: "N75 duty-cycle lookup", off: n217[0] + 10 + FLASH_BASE, fileOff: n217[0] + 10,
+      detail: "CALLS after MOV R12,#0x10DA; group-217 report signature", found: true, source: "signature"
     });
     else if (nAlt.length) out.push({
       name: "N75 duty-cycle lookup", off: nAlt[0] + 10 + FLASH_BASE, fileOff: nAlt[0] + 10,
@@ -341,6 +356,13 @@
       if (sAlt.length) out.push({
         name: "SOI limiter clamp (timing, tail entry)", off: sAlt[0] + FLASH_BASE, fileOff: sAlt[0],
         detail: "tail-entry clamp CMP R4,<limit>; old-family opcode signature", found: true, source: "signature"
+      });
+    }
+    if (!out.some(function (h) { return h.name.indexOf("SOI limiter") === 0; })) {
+      var s217 = patternHits(buf, [0x42,0xF4,null,null,0xAD,0x04,0xF2,0xF2,null,null,0xF6,0xF2,null,null,0xF2,0xF4,null,null,0xF6,0xF4,null,null]);
+      if (s217.length) out.push({
+        name: "SOI limiter clamp (timing, tail entry)", off: s217[0] + FLASH_BASE, fileOff: s217[0],
+        detail: "tail-entry clamp CMP R4,<limit> with SGT branch; group-217 report signature", found: true, source: "signature"
       });
     }
 
