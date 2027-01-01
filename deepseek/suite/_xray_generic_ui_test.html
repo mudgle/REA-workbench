@@ -23,6 +23,14 @@ document.getElementById("f").onload = async function () {
     log("generic heading: " + (text.indexOf("CAN signals → RAM") >= 0));
     log("no verified reference profile attached: " + (text.indexOf("reference inventory") < 0 && text.indexOf("306 bytes") < 0));
     log("resolved engine-speed RAM: " + (text.indexOf("0x00F948") >= 0 && text.indexOf("dzmNmit") >= 0));
+    var clutch = x.signals.filter(function (s) { return s.name === "Clutch pedal"; })[0];
+    var brake = x.signals.filter(function (s) { return s.name === "Brake pedal"; })[0];
+    var glow = x.signals.filter(function (s) { return s.name === "Glow-plug lamp duty"; })[0];
+    var revdash = x.signals.filter(function (s) { return s.name === "Rev-counter value sent to the dash"; })[0];
+    log("signature-derived signals: clutch=" + clutch.addrSource + ":0x" + clutch.addr.toString(16) +
+      " brake=" + brake.addrSource + ":0x" + brake.addr.toString(16) +
+      " glow=" + glow.addrSource + ":0x" + glow.addr.toString(16) +
+      " revdash=" + revdash.addrSource + ":0x" + revdash.addr.toString(16));
     log("tools-on-file chips: " + (text.indexOf("Tools on this file") >= 0));
     log("hook anchors: " + (text.indexOf("hook anchors detected") >= 0));
     log("generic hook count: " + x.counts.hooks + " | mailboxes=" + x.mailboxes.length + " | file-checks=" + (text.indexOf("File checks") >= 0) + " | dpp=" + (text.indexOf("DPP0-2") >= 0));
@@ -44,6 +52,10 @@ document.getElementById("f").onload = async function () {
     var ok = !!tb && w.__edc.tab === "xray" && w.__edc.info.sw === "1037354372" && text.indexOf("CAN signals → RAM") >= 0 &&
       text.indexOf("reference inventory") < 0 && x.counts.signals === 11 && x.counts.frameFields === 22 &&
       eng && eng.addrSource === "label" && eng.addr === 0xF948 &&
+      clutch && clutch.addrSource === "signature" && clutch.addr === 0xC2A1 &&
+      brake && brake.addrSource === "signature" && brake.addr === 0xC2A5 &&
+      glow && glow.addrSource === "signature" && glow.addr === 0xC354 &&
+      revdash && revdash.addrSource === "signature" && revdash.addr === 0xD26C &&
       x.counts.freeFlash === 180676 && x.counts.labels === 177 && text.indexOf("Bosch RAM labels — derived") >= 0 &&
       text.indexOf("dzmNmit") >= 0 && visibleRows > 0 && visibleRows < allRows && matrixOk &&
       x.counts.hooks >= 4 && x.mailboxes.length >= 6 && text.indexOf("File checks") >= 0 && text.indexOf("DPP0-2") >= 0 &&

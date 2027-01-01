@@ -180,3 +180,7 @@ The generic File checks section compares the loaded image with the nearest
 baseline for its SW and lists changed code windows. Exact `.Original` files
 match; modified/tuned copies report changed windows. This is a change detector,
 not proof that every change is foreign code.
+
+## Signal RAM resolution
+
+Besides the three Bosch-labelled signals (engine speed 581/601, road speed 581/601, accelerator pedal 579/601), the browser X-ray now includes four signature resolvers ported from the supplied edc15_xray work: Clutch pedal 576/601, Brake pedal 558/601, Glow-plug lamp duty 576/601, and Rev-counter value sent to the dash 558/601. They reproduce every matching signal in all four exact reports and the CC/CJ known values. All are marked addrSource=signature; unresolved rows stay on the CAN frame buffer and are not claimed as RAM.

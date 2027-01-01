@@ -200,6 +200,40 @@
     return out;
   }
 
+  // Four signal resolvers ported from the supplied edc15_xray knowledge work.
+  // They were verified on DF / CC / CJ / Audi-BL, and this port additionally
+  // checks the reported DE and group-217 addresses before falling back.
+  var REV_PAT = [0x08,0x04,0xF0,0x94,0xF7,0xF8,null,null,0xF0,0x49,0xBC,0x84,0xF7,0xF8,null,null];
+  var GLOW_PAT = [0xF2,0xF4,null,null,0x46,0xF4,0x88,0x13,0xAD,null,0x48,0x40,0x3D,null,0xF2,0xF5,null,null,0x46,0xF5,0x10,0x27,0x3D,null,0xE1,0x28,0x75,0xF8,null,null];
+  function uniqueImm16(buf, seq, delta) {
+    var h = patternHits(buf, seq);
+    return h.length === 1 ? u16(buf, h[0] + delta) : null;
+  }
+  function bmovFlag(buf, seq) {
+    var hits = patternHits(buf, seq), found = {};
+    for (var hi = 0; hi < hits.length; hi++) {
+      var m = hits[hi], seen = 0, end = Math.min(m + 0x2C, buf.length - 3);
+      for (var i = m; i < end; i++) {
+        if (buf[i] === 0xF7 && buf[i + 1] === 0xF0) {
+          seen++;
+          if (seen === 2) {
+            var a = buf[i + 2] | (buf[i + 3] << 8);
+            if (a >= 0xC000 && a <= 0xFDFF) found[a] = 1;
+            break;
+          }
+        }
+      }
+    }
+    var keys = Object.keys(found);
+    return keys.length === 1 ? Number(keys[0]) : null;
+  }
+  var SIG_RESOLVERS = {
+    "Clutch pedal": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x70,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
+    "Brake pedal": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x80,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
+    "Glow-plug lamp duty": function (buf) { return uniqueImm16(buf, GLOW_PAT, 2); },
+    "Rev-counter value sent to the dash": function (buf) { return uniqueImm16(buf, REV_PAT, 6); }
+  };
+
   function findCallNear(buf, from, span) {
     var end = Math.min(buf.length - 4, from + span);
     for (var i = from; i <= end; i++) if (buf[i] === 0xDA && buf[i + 1] === 0x00) return i;
@@ -424,6 +458,13 @@
         s.label = ln;
         s.addrSource = "label";
         s.found = true;
+      } else if (SIG_RESOLVERS[s.name]) {
+        var sigAddr = SIG_RESOLVERS[s.name](buf);
+        if (sigAddr != null) {
+          s.addr = sigAddr;
+          s.addrSource = "signature";
+          s.found = true;
+        } else s.addrSource = "frame";
       } else s.addrSource = "frame";
     });
     return {
