@@ -121,9 +121,8 @@ Counts over all 601 EDC15 files:
 
 | Detected hook sites | Files |
 |---:|---:|
-| 7 | 501 |
-| 6 | 53 |
-| 5 | 4 |
+| 7 | 554 |
+| 6 | 4 |
 | 3 | 4 |
 | 2 | 17 |
 | 0 | 22 |
@@ -163,8 +162,10 @@ Other files fall back to the generic scanner.
 ## Still open
 
 - Generic free RAM is not available; only the four exact reference profiles have it.
-- Hook signatures are now at 7 classes for 501/601 files; 53 have six, 4 have five, and 43 are older/ineligible or map-missing images.
+- Hook signatures are now at 7 classes for 554/601 files. The remaining four six-hook files are the group-207 Seat Toledo `038906012AN` family, for which the preview reports six hooks (no N75 site). The 43 lower-count files are older/ineligible or map-missing images.
 - Group-217 report added torque ID 0x1282, N75 ID 0x10DA and the SGT-branch SOI clamp; it also corrected an earlier false torque hit from the generic 0x12E8 pattern on that family.
+- Group-220 N75 uses ID 0x10DA through helper 0x0E20 (file offset 0x28DF4), confirmed by Ghidra control-flow disassembly of the two conditional lookup branches.
+- Groups 207/208/240 SOI use the R4 tail-entry clamp with SGT +9 branch (`42 F4 .. .. AD 09 F2 F2 .. .. F6 F2`), at 0x1CDD0 / 0x144FE / 0x18536.
 - Free-flash matches all six available reference totals, but corpus-wide exactness
   on SW families without a report is not yet proven.
 - Only representative originals were checked against the preview; the

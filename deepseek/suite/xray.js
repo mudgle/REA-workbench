@@ -325,6 +325,7 @@
     var nAlt = patternHits(buf, [0xF2,0xFC,0xD8,0x10,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
     var nNew = patternHits(buf, [0xF2,0xFC,0x72,0x11,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
     var n217 = patternHits(buf, [0xF2,0xFC,0xDA,0x10,0xF2,0xFD,0x60,0xF9,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
+    var n220 = patternHits(buf, [0xF2,0xFC,0xDA,0x10,0xF0,0xD8,0xE6,0xFE,0x6A,0xCD,0xDA,0x00,0x20,0x0E]);
     if (nNew.length) out.push({
       name: "N75 duty-cycle lookup", off: nNew[0] + 10 + FLASH_BASE, fileOff: nNew[0] + 10,
       detail: "CALLS after MOV R12,#0x1172; newer-family opcode signature", found: true, source: "signature"
@@ -332,6 +333,10 @@
     else if (n217.length) out.push({
       name: "N75 duty-cycle lookup", off: n217[0] + 10 + FLASH_BASE, fileOff: n217[0] + 10,
       detail: "CALLS after MOV R12,#0x10DA; group-217 report signature", found: true, source: "signature"
+    });
+    else if (n220.length) out.push({
+      name: "N75 duty-cycle lookup", off: n220[0] + 10 + FLASH_BASE, fileOff: n220[0] + 10,
+      detail: "CALLS after MOV R12,#0x10DA via helper 0x0E20; Ghidra flow in group 220", found: true, source: "signature+ghidra"
     });
     else if (nAlt.length) out.push({
       name: "N75 duty-cycle lookup", off: nAlt[0] + 10 + FLASH_BASE, fileOff: nAlt[0] + 10,
@@ -363,6 +368,13 @@
       if (s217.length) out.push({
         name: "SOI limiter clamp (timing, tail entry)", off: s217[0] + FLASH_BASE, fileOff: s217[0],
         detail: "tail-entry clamp CMP R4,<limit> with SGT branch; group-217 report signature", found: true, source: "signature"
+      });
+    }
+    if (!out.some(function (h) { return h.name.indexOf("SOI limiter") === 0; })) {
+      var sTail = patternHits(buf, [0x42,0xF4,null,null,0xAD,0x09,0xF2,0xF2,null,null,0xF6,0xF2]);
+      if (sTail.length) out.push({
+        name: "SOI limiter clamp (timing, tail entry)", off: sTail[0] + FLASH_BASE, fileOff: sTail[0],
+        detail: "tail-entry clamp CMP R4,<limit>, SGT +9 branch; candidate-flow signature", found: true, source: "signature"
       });
     }
 
