@@ -3,6 +3,9 @@
 Scope: local `C:\REA\deepseek\dump` only. BMW material and non-EDC15
 families were excluded before scanning.
 
+Reproduce with `node tools/xray_corpus_audit.js dump docs/XRAY_CORPUS_AUDIT.json`
+(from `deepseek/`); the raw aggregate is in `docs/XRAY_CORPUS_AUDIT.json`.
+
 ## Selection
 
 | Item | Count |
@@ -104,13 +107,43 @@ real RAM addresses for:
 
 The remaining signal rows continue to show their per-SW CAN frame-buffer slot.
 
+## Generic hook signatures
+
+Opcode signatures now detect five additional hook classes without a paid
+report: glow-lamp duty load + bit join, torque-limiter lookup, N75 duty-cycle
+lookup, and SOI limiter. They are combined with the rev-counter pair found by
+the existing hook signature.
+
+Counts over all 601 EDC15 files:
+
+| Detected hook sites | Files |
+|---:|---:|
+| 7 | 49 |
+| 6 | 336 |
+| 5 | 61 |
+| 4 | 112 |
+| 3 | 4 |
+| 2 | 17 |
+| 0 | 22 |
+
+The generic DF scan now finds all 7 reference hook classes, and the older HH
+363171 sample finds 6 vs the preview's 6. Other sampled families are still
+partial (4–6 detected vs 6–7 reported), because some code families use
+different helper IDs or instruction layouts that are not covered yet.
+An extra N75 output-write anchor used by our own Vane sweep tool is shown
+separately and is not counted among the seven reference hook classes.
+
+## Free flash
+
+The generic free-flash view now uses the first 16 long (>=128 C3 bytes) runs
+in address order. This reproduces the DF, CC and CJ preview totals exactly.
+It is closer but not exact on DE (100,598 vs 94,004) and GQ (30,836 vs
+30,674). Prefer the exact reference profile where available.
+
 ## Still open
 
-- Generic hook detection is still limited to the rev-counter pair and, on
-  some SWs, the N75 pattern. The seven DF hook sites are exact only for DF.
-- Free RAM is exact only for the DF reference profile.
-- The generic free-flash heuristic (C3 runs of at least 128 bytes) matches
-  DF/CC/CJ counts but is still high on DE (101,606 vs 94,004) and GQ
-  (40,586 vs 30,674). Prefer the exact reference profile where available.
+- Generic free RAM is not available; only the DF reference profile has it.
+- Hook signatures still miss 1–3 sites on several older/newer SW families.
+- The generic free-flash cap is not exact on DE/GQ.
 - Only representative originals were checked against the preview; the
   corpus-wide audit is local extraction coverage, not 601 paid reports.

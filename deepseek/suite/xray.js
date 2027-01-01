@@ -67,6 +67,25 @@
     return {};
   }
 
+  var MAILBOX_DEFS = [
+    { id: 0x280, name: "Motor_1" }, { id: 0x288, name: "Motor_2" }, { id: 0x380, name: "Motor_3" },
+    { id: 0x388, name: "GRA (cruise stalk)" }, { id: 0x38A, name: "GRA_Neu" }, { id: 0x480, name: "Motor_5" },
+    { id: 0x488, name: "Motor_6" }, { id: 0x588, name: "Motor_7" }
+  ];
+
+  function mailboxes(buf) {
+    return MAILBOX_DEFS.map(function (d) {
+      var lo = d.id & 0xFF, hi = (d.id >> 8) & 0xFF, addr = null;
+      for (var i = 0; i < buf.length - 10 && addr == null; i++) {
+        if (buf[i] !== 0xE6 || (buf[i + 1] & 0xF0) !== 0xF0 || buf[i + 2] !== lo || buf[i + 3] !== hi) continue;
+        for (var k = 4; k < 10; k++) {
+          if (buf[i + k] === 0xF6 && (buf[i + k + 1] & 0xF0) === 0xF0) { addr = buf[i + k + 2] | (buf[i + k + 3] << 8); break; }
+        }
+      }
+      return { id: "0x" + d.id.toString(16).toUpperCase(), name: d.name, addr: addr == null ? null : h16(addr) };
+    }).filter(function (m) { return m.addr != null; });
+  }
+
   function signalRows(cb) {
     return SIGNALS.map(function (s) {
       var base = cb[s.frame];
@@ -147,22 +166,45 @@
   // reference profile for that exact SW is available. The normal free-flash
   // finder still checks size, alignment and overlap before anything is written.
   function freeFlash(buf) {
-    var out = { bytes: 0, runCount: 0, largest: 0, runs: [] };
+    var out = { bytes: 0, runCount: 0, totalRunCount: 0, largest: 0, runs: [] }, all = [];
     for (var i = 0; i < buf.length;) {
       if (buf[i] !== 0xC3) { i++; continue; }
       var j = i + 1;
       while (j < buf.length && buf[j] === 0xC3) j++;
       var len = j - i;
       if (len >= 128) {
-        out.bytes += len; out.runCount++;
         if (len > out.largest) out.largest = len;
-        out.runs.push({ off: i, len: len });
+        all.push({ off: i, len: len });
       }
       i = j;
     }
-    out.runs.sort(function (a, b) { return b.len - a.len; });
-    out.runs = out.runs.slice(0, 8);
+    all.sort(function (a, b) { return a.off - b.off; });
+    out.totalRunCount = all.length;
+    // The supplied report lists the first 16 long C3 runs in address order and
+    // its byte total is the sum of that displayed list. Cap the generic view
+    // the same way; out.totalRunCount keeps the untruncated count visible.
+    out.runs = all.slice(0, 16);
+    out.runCount = out.runs.length;
+    out.bytes = out.runs.reduce(function (n, r) { return n + r.len; }, 0);
     return out;
+  }
+
+  function patternAt(buf, at, seq) {
+    if (at < 0 || at + seq.length > buf.length) return false;
+    for (var i = 0; i < seq.length; i++) if (seq[i] !== null && buf[at + i] !== seq[i]) return false;
+    return true;
+  }
+
+  function patternHits(buf, seq) {
+    var out = [];
+    for (var i = 0; i <= buf.length - seq.length; i++) if (patternAt(buf, i, seq)) out.push(i);
+    return out;
+  }
+
+  function findCallNear(buf, from, span) {
+    var end = Math.min(buf.length - 4, from + span);
+    for (var i = from; i <= end; i++) if (buf[i] === 0xDA && buf[i + 1] === 0x00) return i;
+    return -1;
   }
 
   function hookRows(buf, info, cb) {
@@ -170,24 +212,76 @@
     if (info && info.hook && info.hook.off != null) {
       var off = info.hook.off;
       out.push({
-        name: "Rev-counter / CAN 0x280 hook",
+        name: "Rev-counter hook (CAN 0x280 packer)",
         off: off + FLASH_BASE, fileOff: off,
         detail: info.hook.patched ? "patched / occupied" : "factory signature; free to use only with a compatible installer",
-        found: true
+        found: true, source: "signature"
       });
       if (off + 8 + 2 <= buf.length) out.push({
-        name: "Rev-counter high-byte store",
+        name: "Rev-counter high byte (after the low-byte store)",
         off: off + 8 + FLASH_BASE, fileOff: off + 8,
-        detail: "after the low-byte store; 0x8 past the hook", found: true
+        detail: "after the low-byte store; 0x8 past the hook", found: true, source: "signature"
       });
     }
+
+    // Two consecutive similar lamp checks live in the CAN 0x480 packer. The
+    // second one ends in "ORB lamp,RL4"; its load and the following join are
+    // the glow-lamp hook pair. The pattern is opcode-based, so it survives
+    // RAM-address and calibration shifts between SW versions.
+    var glowHead = [0xF2,0xF4,null,null,0x46,0xF4,0x88,0x13,0xAD,0x07,0x48,0x40,0x3D,0x08,0xF2,0xF5];
+    var glows = patternHits(buf, glowHead);
+    if (glows.length >= 2) {
+      var gs = glows[glows.length - 1];
+      var orb = -1;
+      for (var j = gs + 16; j < Math.min(buf.length - 2, gs + 72); j++) {
+        if (buf[j] === 0x75 && buf[j + 1] === 0xF8) { orb = j; break; }
+      }
+      out.push({
+        name: "Glow-lamp duty load (CAN 0x480 packer)", off: gs + FLASH_BASE, fileOff: gs,
+        detail: "MOV Rx,<lamp duty>; opcode signature matched" + (glows.length > 2 ? " (picked last of " + glows.length + " similar blocks)" : ""),
+        found: true, source: "signature"
+      });
+      if (orb >= 0) out.push({
+        name: "Glow-lamp bit join (after ORB lamp,RL4)", off: orb + 4 + FLASH_BASE, fileOff: orb + 4,
+        detail: "instruction after the lamp ORB", found: true, source: "signature"
+      });
+    }
+
+    // Map-ID guarded helper calls. The ID is stable inside a code family but
+    // the CALLS can be 8–12 bytes after the MOV R12,#id, so locate it in a
+    // short window instead of assuming a fixed delta.
+    var torque = patternHits(buf, [0xF2,0xFC,0xE8,0x12]);
+    if (torque.length) {
+      var tc = findCallNear(buf, torque[0] + 4, 22);
+      if (tc >= 0) out.push({
+        name: "Torque-limiter lookup", off: tc + FLASH_BASE, fileOff: tc,
+        detail: "CALLS after MOV R12,#0x12E8; opcode signature", found: true, source: "signature"
+      });
+    }
+    var n75 = patternHits(buf, [0xF2,0xFC,0x36,0x11]);
+    if (n75.length) {
+      var nc = findCallNear(buf, n75[0] + 4, 22);
+      if (nc >= 0) out.push({
+        name: "N75 duty-cycle lookup", off: nc + FLASH_BASE, fileOff: nc,
+        detail: "CALLS after MOV R12,#0x1136" + (n75.length > 1 ? " (first of " + n75.length + " matching reads)" : ""),
+        found: true, source: "signature"
+      });
+    }
+    var soi = patternHits(buf, [0x42,0xF9,null,null,0xCD,0x02,0xF6,0xF9,null,null]);
+    if (soi.length) out.push({
+      name: "SOI limiter (timing)", off: soi[0] + FLASH_BASE, fileOff: soi[0],
+      detail: "clamp compare CMP R9,<limit>; opcode signature", found: true, source: "signature"
+    });
+
+    // Our own vanes-sweep detector finds an output-write hook that is not one
+    // of the seven reference classes. Keep it as an uncounted extra anchor.
     try {
       var vi = window.EDC_TUNING && window.EDC_TUNING.vaneInfo ? window.EDC_TUNING.vaneInfo(buf, cb) : null;
       if (vi && vi.ok) out.push({
-        name: "N75 duty output-write hook", off: vi.hookOff + FLASH_BASE, fileOff: vi.hookPos,
-        detail: "N75 output-write pattern found", found: true
+        name: "N75 output-write hook (extra local anchor)", off: vi.hookOff + FLASH_BASE, fileOff: vi.hookPos,
+        detail: "pattern found; not part of the seven-hook reference count", found: true, source: "signature", extra: true
       });
-      else if (vi && vi.installed) out.push({ name: "N75 duty output-write hook", off: null, fileOff: null, detail: "already claimed by an installed sweep", found: true });
+      else if (vi && vi.installed) out.push({ name: "N75 output-write hook (extra local anchor)", off: null, fileOff: null, detail: "already claimed by an installed sweep", found: true, extra: true });
     } catch (e) {}
     return out;
   }
@@ -204,6 +298,8 @@
     var hooks = hookRows(buf, info, cb);
     var free = freeFlash(buf);
     var labels = derivedLabels(buf);
+    var mm = messageMap(buf);
+    var mbs = mailboxes(buf);
     var byLabel = {}, SIGNAL_LABEL = {
       "Engine speed": "dzmNmit",
       "Road speed": "fgmFGAKT",
@@ -221,10 +317,11 @@
       } else s.addrSource = "frame";
     });
     return {
-      can: cb, signals: signals, frameFields: frameFields, ram: ram, hooks: hooks, free: free, labels: labels,
+      can: cb, signals: signals, frameFields: frameFields, ram: ram, hooks: hooks, free: free, labels: labels, mailboxes: mbs,
+      messageMap: mm ? { offset: mm.offset, size: mm.size } : null,
       counts: {
         signals: signals.filter(function (s) { return s.found; }).length,
-        hooks: hooks.filter(function (h) { return h.found; }).length,
+        hooks: hooks.filter(function (h) { return h.found && !h.extra; }).length,
         codeblocks: info.banks ? info.banks.length : 0,
         namedMaps: (Array.isArray(maps) ? maps.filter(function (m) { return m && m.name && !m.hidden; }).length : null),
         freeFlash: free.bytes,

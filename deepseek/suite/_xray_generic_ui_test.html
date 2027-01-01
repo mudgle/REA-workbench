@@ -25,6 +25,7 @@ document.getElementById("f").onload = async function () {
     log("resolved engine-speed RAM: " + (text.indexOf("0x00F948") >= 0 && text.indexOf("dzmNmit") >= 0));
     log("tools-on-file chips: " + (text.indexOf("Tools on this file") >= 0));
     log("hook anchors: " + (text.indexOf("hook anchors detected") >= 0));
+    log("generic hook count: " + x.counts.hooks + " | mailboxes=" + x.mailboxes.length + " | file-checks=" + (text.indexOf("File checks") >= 0) + " | dpp=" + (text.indexOf("DPP0-2") >= 0));
     log("derived RAM labels: " + x.counts.labels + " | card=" + (text.indexOf("Bosch RAM labels — derived") >= 0) + " | dzmNmit=" + (text.indexOf("dzmNmit") >= 0));
     log("counts: " + JSON.stringify(x.counts));
     var matrix = [["test_019DF_1037360018.bin",188],["test_019CC_1037354372.bin",177],["test_019CJ_1037354461.bin",177],["DE_ori.bin",188]], matrixOk = true;
@@ -38,12 +39,15 @@ document.getElementById("f").onload = async function () {
     filter.value = "F948"; filter.dispatchEvent(new Event("input", { bubbles: true })); await wait(100);
     var visibleRows = Array.prototype.filter.call(d.querySelectorAll("#xrayBody tbody tr"), function (tr) { return tr.style.display !== "none"; }).length;
     log("filter visible rows: " + visibleRows + " / " + allRows);
+    log("html export button: " + !!d.getElementById("xrayDownloadHtml") + " | bound=" + (d.getElementById("xrayDownloadHtml") && typeof d.getElementById("xrayDownloadHtml").onclick === "function"));
     var eng = x.signals.filter(function (s) { return s.name === "Engine speed"; })[0];
     var ok = !!tb && w.__edc.tab === "xray" && w.__edc.info.sw === "1037354372" && text.indexOf("CAN signals → RAM") >= 0 &&
       text.indexOf("reference inventory") < 0 && x.counts.signals === 11 && x.counts.frameFields === 22 &&
       eng && eng.addrSource === "label" && eng.addr === 0xF948 &&
       x.counts.freeFlash === 180676 && x.counts.labels === 177 && text.indexOf("Bosch RAM labels — derived") >= 0 &&
-      text.indexOf("dzmNmit") >= 0 && visibleRows > 0 && visibleRows < allRows && matrixOk;
+      text.indexOf("dzmNmit") >= 0 && visibleRows > 0 && visibleRows < allRows && matrixOk &&
+      x.counts.hooks >= 4 && x.mailboxes.length >= 6 && text.indexOf("File checks") >= 0 && text.indexOf("DPP0-2") >= 0 &&
+      !!d.getElementById("xrayDownloadHtml") && typeof d.getElementById("xrayDownloadHtml").onclick === "function";
     log("RESULT: " + (ok ? "PASS" : "FAIL"));
     document.title = "DONE";
   } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }

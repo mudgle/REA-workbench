@@ -158,7 +158,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 12:30</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 22:14</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -6428,11 +6428,23 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     var rr = codRollingInfo(S.buf), ro = codRollingInfo(S.orig);
     add("Rolling ALS (experimental)", rr.ok ? "possible" : (ro.ok ? "hooks already changed" : "not supported"), !!rr.ok);
     add("No-lift shift (experimental)", rr.ok ? "possible" : (ro.ok ? "hooks already changed" : "not supported"), !!rr.ok);
-    var n75 = x.hooks.some(function (q) { return /N75/.test(q.name); });
+    var n75 = x.hooks.some(function (q) { return q.extra && q.found; });
     add("Vane sweep", n75 ? "N75 hook found" : "no matching N75 pattern", n75);
     if (window.EDC_DTC && window.EDC_DTC[inf.sw]) add("DTC tables", "exact-SW table found", true);
     else add("DTC tables", "generic scan only", false);
     return rows;
+  }
+
+  function downloadXrayHtml(el) {
+    var clone = el.cloneNode(true);
+    clone.querySelectorAll("button,input,#xrayMatch").forEach(function (n) { n.remove(); });
+    var css = Array.prototype.map.call(document.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
+    var doc = "<!doctype html><html><head><meta charset='utf-8'><title>EDC15P File X-ray - " + esc(S.name || "file") +
+      "</title><style>" + css + "body{max-width:1180px;margin:24px auto;padding:0 18px}</style></head><body>" + clone.innerHTML + "</body></html>";
+    var blob = new Blob([doc], { type: "text/html" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = String(S.name || "file").replace(/\.[^.]+$/, "") + "_xray.html"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
   function renderXrayReference(el, x, c, ref) {
@@ -6451,7 +6463,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
       "<div class='xr-tile'><b>" + c.frameFields + "</b><span>extra CAN frame fields</span></div>" +
       "</div><div class='row' style='gap:8px;align-items:center;flex-wrap:wrap'><input id='xrayFilter' type='search' placeholder='Filter signal, label, address or CAN id…' style='min-width:260px'>" +
-      "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div></div>";
+      "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button> <button id='xrayDownloadHtml' class='ghost small'>Download HTML</button></div></div>";
 
     h += "<div class='card'><h2>CAN signals → RAM</h2><div class='legend'>Exact signal addresses, scales, Bosch labels and read patterns for this software.</div>" +
       "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>On the bus</th><th>RAM</th><th>Scaling</th><th>Bosch label</th><th>How a patch reads it</th></tr></thead><tbody>" +
@@ -6531,6 +6543,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = String(S.name || "file").replace(/\.[^.]+$/, "") + "_xray.txt"; a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     };
+    if ($("#xrayDownloadHtml")) $("#xrayDownloadHtml").onclick = function () { downloadXrayHtml(el); };
   }
 
   function renderXray() {
@@ -6546,6 +6559,17 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     var ref = refCandidate && refCandidate.fingerprint === window.EDC_XRAY.fingerprint(S.buf) ? refCandidate : null;
     if (ref) { renderXrayReference(el, x, c, ref); return; }
     var refMismatch = refCandidate && !ref;
+    var ckAuto = null, ckHits = [];
+    try { ckAuto = MM.verifyAuto(S.buf); } catch (e) {}
+    try { ckHits = MM.ckVerifyHits(S.buf) || []; } catch (e) {}
+    var ckBad = ckAuto && ckAuto.bad != null ? ckAuto.bad.length : null;
+    var ckOn = ckHits.filter(function (q) { return q.state === "active"; }).length;
+    var ckOff = ckHits.filter(function (q) { return q.state === "deleted"; }).length;
+    var gBanks = (S.info.banks || []).slice().sort(function (a, b) { return a.off - b.off; });
+    function dppTriple(n) {
+      if (n == null) return "—";
+      return [n, n + 1, n + 2].map(function (v) { return "0x" + v.toString(16).toUpperCase().padStart(2, "0"); }).join(" ");
+    }
     function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
     var h = "<div class='card'><h2>File X-ray</h2>" +
       "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser." +
@@ -6560,7 +6584,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<div class='xr-tile'><b>" + c.labels + "</b><span>auto RAM labels</span></div>" +
       "<div class='xr-tile'><b>" + c.ramAnchors + "</b><span>known RAM anchors</span></div>" +
       "</div><div class='row' style='gap:8px;align-items:center;flex-wrap:wrap'><input id='xrayFilter' type='search' placeholder='Filter signal, CAN id or address…' style='min-width:260px'>" +
-      "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div></div>" +
+      "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button> <button id='xrayDownloadHtml' class='ghost small'>Download HTML</button></div></div>" +
       "<div class='card'><h2>Tools on this file</h2><div class='xr-chips'>" +
       toolRows.map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
       "</div></div>";
@@ -6580,7 +6604,9 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
           "<td class='mono'>" + (f.found ? hex(f.addr) : "not found") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
-    h += "<div class='card'><h2>Bosch RAM labels — derived</h2><div class='legend'>Joined from this image's own message-number → RAM table and the public GPLv3 Bosch message catalogue. The label vocabulary comes from the verified 188-label reference profile. Derived automatically for this software; not yet independently verified on this variant.</div>" +
+    h += "<div class='card'><h2>Bosch RAM labels — derived</h2><div class='legend'>Joined from this image's own message-number → RAM table" +
+      (x.messageMap ? " at <span class='mono'>" + hex(x.messageMap.offset) + "</span> (" + x.messageMap.size + " rows)" : "") +
+      " and the public GPLv3 Bosch message catalogue. The label vocabulary comes from the verified 188-label reference profile. Derived automatically for this software; not yet independently verified on this variant.</div>" +
       (x.labels.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>RAM</th><th>Label</th><th>Kind</th><th>Meaning</th></tr></thead><tbody>" +
         x.labels.map(function (r) { return "<tr><td class='mono'>" + esc(r.addr) + "</td><td class='mono'>" + esc(r.label) + "</td><td class='legend'>" + esc(r.kind || "—") + "</td><td>" + esc(r.meaning) + "</td></tr>"; }).join("") +
         "</tbody></table>" : "<div class='warnbox'>No supported message-number → RAM table was found in this image.</div>") + "</div>";
@@ -6596,13 +6622,21 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       x.ram.map(function (r) { return "<tr><td>" + esc(r.name) + "</td><td class='mono'>" + esc(r.addr) + "</td><td class='legend'>" + esc(r.note) + "</td></tr>"; }).join("") +
       "</tbody></table></div>";
 
-    h += "<div class='card'><h2>Codeblocks</h2><div class='legend'>The code-block layout this image exposes to the multimap and checksum code.</div>" +
-      "<table class='plain' style='margin-top:8px'><thead><tr><th>Block</th><th>Offset</th><th>Type</th><th>Note</th></tr></thead><tbody>" +
-      (S.info.banks || []).map(function (b) {
-        return "<tr><td>" + esc(b.label || b.name || "—") + "</td><td class='mono'>" + hex(b.off) + "</td><td>" + esc(b.type || "—") + "</td><td class='legend'>" + esc(b.note || "") + "</td></tr>";
-      }).join("") + "</tbody></table></div>";
+    h += "<div class='card'><h2>Codeblocks</h2><div class='legend'>Map windows, selector-bank pointers, IDs and gearbox type recovered from this image.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Bank</th><th>Map window</th><th>DPP0-2</th><th>ID</th><th>Gearbox</th></tr></thead><tbody>" +
+      gBanks.map(function (b, i) {
+        return "<tr><td>" + (i + 1) + "</td><td class='mono'>" + hex(b.off) + "</td><td class='mono'>" + esc(dppTriple(b.dpp)) + "</td><td>" + esc(b.id == null ? "—" : b.id) + "</td><td>" + esc(b.type || "—") + "</td></tr>";
+      }).join("") + "</tbody></table><div class='legend' style='margin-top:6px'>Local codeblock names: " +
+      gBanks.map(function (b) { return esc(b.label || b.name || "?"); }).join(" · ") + "</div></div>";
 
-    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in " + x.free.runCount + " runs of at least 128 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
+    h += "<div class='card'><h2>File checks</h2><div class='legend'><b>Checksums:</b> " +
+      (ckBad == null ? "layout not derivable" : (ckBad === 0 ? "all valid" : ckBad + " stale block(s)")) +
+      (ckAuto ? " · " + esc(ckAuto.mode || "?") + " · " + ckAuto.blocks + " checked block(s)" : "") +
+      "</div><div class='legend' style='margin-top:6px'><b>Start-up verification jumps:</b> " + ckOn + " active, " + ckOff + " deleted, " + ckHits.length + " found</div>" +
+      "<div class='legend' style='margin-top:6px'><b>Code added by someone else:</b> no generic stock-fingerprint comparison is available for this image; known factory/tool signatures were checked individually instead.</div>" +
+      "<div class='legend' style='margin-top:6px'><b>CAN mailboxes:</b> " + (x.mailboxes.length ? x.mailboxes.map(function (m) { return "<span class='xr-chip'><span class='mono'>" + esc(m.id) + "</span> " + esc(m.name) + (m.addr ? " → " + esc(m.addr) : "") + "</span>"; }).join(" ") : "no mailbox addresses matched") + "</div></div>";
+
+    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " runs of at least 128 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
       (x.free.runs.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>File offset</th><th>Run</th><th>Size</th></tr></thead><tbody>" +
         x.free.runs.map(function (r) { return "<tr><td class='mono'>" + hex(r.off) + "</td><td class='mono'>" + hex(r.off) + "–" + hex(r.off + r.len - 1) + "</td><td>" + r.len + " B</td></tr>"; }).join("") +
         "</tbody></table>" : "<div class='warnbox'>No C3 run of at least 128 bytes was found.</div>") + "</div>";
@@ -6620,7 +6654,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     if ($("#xrayDownload")) $("#xrayDownload").onclick = function () {
       var lines = ["EDC15P Web — File X-ray", "file: " + S.name, "software: " + ((S.info && S.info.sw) || "?"), "", "COUNTS",
         "CAN signals: " + c.signals + "/11", "hook anchors: " + c.hooks, "codeblocks: " + c.codeblocks, "named maps: " + c.namedMaps,
-        "free flash: " + c.freeFlash + " bytes in " + x.free.runCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "auto RAM labels: " + c.labels, "", "SIGNALS"];
+        "free flash: " + c.freeFlash + " bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "auto RAM labels: " + c.labels, "", "SIGNALS"];
       x.signals.forEach(function (s) { lines.push((s.found ? "found " : "missing ") + s.name + " | " + s.can + " | " + (s.found ? hex(s.addr) : "—") + " | " + s.bytes); });
       lines.push("", "NAMED CAN FRAME FIELDS");
       x.frameFields.forEach(function (f) { lines.push((f.found ? "found " : "missing ") + f.name + " | " + f.frame + " byte " + f.byte + " | " + (f.found ? hex(f.addr) : "—")); });
@@ -6628,6 +6662,9 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       x.labels.forEach(function (r) { lines.push(r.addr + " | " + r.label + " | " + (r.kind || "") + " | " + r.meaning); });
       lines.push("", "TOOLS ON THIS FILE");
       toolRows.forEach(function (t) { lines.push(t.name + " | " + t.state + " | " + (t.ok ? "available" : "not available")); });
+      lines.push("", "FILE CHECKS", "checksums: " + (ckBad == null ? "layout not derivable" : (ckBad === 0 ? "all valid" : ckBad + " stale block(s)")) + (ckAuto ? " | " + ckAuto.mode + " | " + ckAuto.blocks + " checked blocks" : ""),
+        "start-up verification jumps: " + ckOn + " active, " + ckOff + " deleted, " + ckHits.length + " found", "foreign-code detection: generic stock fingerprint unavailable", "CAN mailboxes:");
+      x.mailboxes.forEach(function (m) { lines.push("  " + m.id + " | " + m.name + " | " + m.addr); });
       lines.push("", "HOOK ANCHORS");
       x.hooks.forEach(function (q) { lines.push(q.name + " | CPU " + (q.off != null ? hex(q.off) : "—") + " | file " + (q.fileOff != null ? hex(q.fileOff) : "—") + " | " + q.detail); });
       lines.push("", "RAM ANCHORS");
@@ -6640,6 +6677,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = String(S.name || "file").replace(/\.[^.]+$/, "") + "_xray.txt"; a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     };
+    if ($("#xrayDownloadHtml")) $("#xrayDownloadHtml").onclick = function () { downloadXrayHtml(el); };
   }
 
   function renderCompare() {
