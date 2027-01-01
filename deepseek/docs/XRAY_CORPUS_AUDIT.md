@@ -121,20 +121,22 @@ Counts over all 601 EDC15 files:
 
 | Detected hook sites | Files |
 |---:|---:|
-| 7 | 79 |
-| 6 | 418 |
-| 5 | 61 |
+| 7 | 272 |
+| 6 | 231 |
+| 5 | 55 |
 | 3 | 4 |
 | 2 | 17 |
 | 0 | 22 |
 
-The generic scans now find all 7 reference hook classes on DF, on the newly
-supplied older A4 `1037352254` report original, and on HH 363171 finds the
-preview's 6. The older-family report added alternative map-ID signatures for
-torque (0x125C), N75 (0x10D8), the tail-entry SOI clamp, and the glow-lamp
-block selector (E1 28). An extra N75 output-write anchor used by our own Vane
-sweep tool is shown separately and is not counted among the seven reference
-hook classes.
+The generic scans now find all 7 reference hook classes on DF, the older A4
+`1037352254` report original, and the DE `1037363698` report original.
+The older-family report added alternative map-ID signatures for torque
+(0x125C), N75 (0x10D8), the tail-entry SOI clamp, and the glow-lamp block
+selector (E1 28). The DE report added torque ID 0x1336 and N75 ID 0x1172 and
+showed that the generic 0x1136 short scan could point at a different lookup in
+newer families; family-specific full callsite patterns now take precedence.
+An extra N75 output-write anchor used by our own Vane sweep tool is shown
+separately and is not counted among the seven reference hook classes.
 
 ## Free flash
 
@@ -144,17 +146,19 @@ address order. The second report proved that a 124-byte run is accepted while
 reference totals we hold exactly: DF 59,018; CC/CJ 180,676; DE 94,004;
 GQ 30,674; old A4 209,282.
 
-## Second exact reference profile
+## Exact reference profiles
 
-The supplied report for old A4 SW `1037352254` is now bundled as a second
-exact profile (135 labels, 7 hook sites, 11 signals, 16 free-RAM holes =
-307 bytes, 11 free-flash runs, 3 codeblocks). It is fingerprint-gated to the
-original file hash; other files fall back to the generic scanner.
+Three supplied reports are bundled, each fingerprint-gated to its original:
+DF `1037360018` (188 labels, 7 hook sites), old A4 `1037352254` (135 labels,
+7 hooks, 11 signals, 16 free-RAM holes = 307 bytes, 11 free-flash runs), and
+DE `1037363698` (188 labels, 7 hooks, 11 signals, 16 free-RAM holes = 225
+bytes, 16 free-flash runs = 94,004 bytes). Other files fall back to the
+generic scanner.
 
 ## Still open
 
-- Generic free RAM is not available; only the two exact reference profiles have it.
-- Hook signatures still miss 1–2 sites on several older/newer SW families.
+- Generic free RAM is not available; only the three exact reference profiles have it.
+- Hook signatures still miss 1–5 sites on some older/newer SW families.
 - Free-flash matches all six available reference totals, but corpus-wide exactness
   on SW families without a report is not yet proven.
 - Only representative originals were checked against the preview; the

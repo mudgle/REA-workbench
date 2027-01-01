@@ -16,7 +16,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 | **Multimap** | install the 3-map seat switch with or without the rpm/IAT/boost gauge toggle (both persist to EEPROM byte 0x20), remove a VIN lock, copy/clone codeblocks with an explicit source DPP |
 | **DTC** | byte-exact disable/restore for the captured software versions, plus a **generic value-located scan** that works on any EDC15P file (403 codes found on the DF image, confidence-tagged); searchable VAG reference list; every code patched in every codeblock copy and re-sealed |
 | **Tools** | Ghost cam (chop / lope idle),  multi smoke limiters, EGR setpoint → 0, MAP sensor range (3/4/6 bar), immobiliser off / restore, **rev limiter (SVRL)**, **MAF/airmass scaling**, **codeblock sync**, **Idle & VNT** (deep idle 100 % in the idle corner **plus** turbo choo 0 % on the zero-load column, together or separately), and a torque / power / air / MAF calculator |
-| **X-ray** | local file X-ray: for two exact-report SWs (1037360018 and 1037352254) the exact reference inventory (signals, 7 hook sites, named RAM labels, codeblocks, tools, free flash and free RAM); every mapped SW also gets a derived Bosch RAM-label inventory read from its own message map (581 of 601 EDC15 dump files), with Engine speed, Road speed and Accelerator pedal resolved to their actual RAM variables (`dzmNmit`, `fgmFGAKT`, `mrmPWGPBM`). Other signal rows show the per-SW CAN frame-buffer slot. Also includes 22 named CAN frame fields, hook anchors and available Tools-on-this-file status. Live row filter and downloadable text report. Nothing leaves the browser. Audit: `../docs/XRAY_CORPUS_AUDIT.md` |
+| **X-ray** | local file X-ray: for three exact-report SWs (1037360018, 1037352254, 1037363698) the exact reference inventory (signals, 7 hook sites, named RAM labels, codeblocks, tools, free flash and free RAM); every mapped SW also gets a derived Bosch RAM-label inventory read from its own message map (581 of 601 EDC15 dump files), with Engine speed, Road speed and Accelerator pedal resolved to their actual RAM variables (`dzmNmit`, `fgmFGAKT`, `mrmPWGPBM`). Other signal rows show the per-SW CAN frame-buffer slot. Also includes 22 named CAN frame fields, hook anchors and available Tools-on-this-file status. Live row filter and downloadable text report. Nothing leaves the browser. Audit: `../docs/XRAY_CORPUS_AUDIT.md` |
 | **Compare** | load a second image, see the byte-diff count and the per-map changed cells / max delta |
 | **Checksums** | per-block stored vs computed values, re-seal on demand, and **delete/restore the boot checksum verify** (0x2D ↔ 0x0D at the `cmpb RL4,#0xD1` site); layout is recovered from the checksum trailer tag even when the stored sums are broken (the trailer-derived method) |
 | **Defs** | open a `.edcdef` definition pack (the definition pack format: Simos18 SC8F90 family, 17 definitions / ~119k objects; BMW EDC15M packs, 2 definitions with TSV objects) and edit its maps by address/scaling. **Checksums are not implemented for these families** — the badge stays `checksums: external` and you seal with the family's own tool |
@@ -25,7 +25,7 @@ Built from static analysis of the bundled map catalog, engine data, and referenc
 
 X-ray reference profiles are keyed by exact software number and the fingerprint of the original image. A profile is never applied to another SW, and a modified copy of the same SW falls back to the generic scanner because its free space, tool states and code hooks may have changed.
 
-Bundled profiles: `1037360018` (188 labels, 7 hook sites, 16 free-flash runs, 16 free-RAM holes) and older A4 `1037352254` (135 labels, 7 hook sites, 11 free-flash runs, 16 free-RAM holes). Each is also gated by the original file fingerprint.
+Bundled profiles: `1037360018` (188 labels, 7 hook sites, 16 free-flash runs, 16 free-RAM holes), older A4 `1037352254` (135 labels, 7 hook sites, 11 free-flash runs, 16 free-RAM holes), and DE `1037363698` (188 labels, 7 hook sites, 16 free-flash runs, 16 free-RAM holes). Each is also gated by the original file fingerprint.
 
 ## GPLv3 data and licence
 
@@ -49,7 +49,7 @@ Private use is unaffected. This is a short practical summary, not legal advice.
 * `dtc_db` — 678 VAG fault-code descriptions
 * `vehicles` — 122 part-number → make/model/engine rows
 * `engines` — 71 engine rows (displacement, bore/stroke, turbo, stock hp/Nm …)
-* `xray_refs` — supplied exact X-ray inventory for 1037360018: 188 named RAM labels, 7 hook sites, signal addresses/scales, codeblocks, tool states and free-space holes
+* `xray_refs` — supplied exact X-ray inventories for 1037360018, 1037352254 and 1037363698: RAM labels, 7 hook sites, signal addresses/scales, codeblocks, tool states and free-space holes
 * `xray_msgcat` — GPLv3 Bosch message-number catalogue and its generated browser lookup
 
 Bundled with the tool from the map catalog and reference data.
@@ -175,6 +175,8 @@ chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_misc
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_rolling_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_nls_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_xray_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_xray_old_ui_test.html
+chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_xray_de_ui_test.html
 chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_xray_generic_ui_test.html
 ```
 

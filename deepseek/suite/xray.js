@@ -269,20 +269,34 @@
         detail: "CALLS after MOV R12,#0x125C; old-family opcode signature", found: true, source: "signature"
       });
     }
+    if (!out.some(function (h) { return h.name === "Torque-limiter lookup"; })) {
+      var tNew = patternHits(buf, [0xF2,0xFC,0x36,0x13,0xF2,0xFD,null,null,0xF2,0xFE,null,null,0xDA,0x00,0xDC,0x0C]);
+      if (tNew.length) out.push({
+        name: "Torque-limiter lookup", off: tNew[0] + 12 + FLASH_BASE, fileOff: tNew[0] + 12,
+        detail: "CALLS after MOV R12,#0x1336; newer-family opcode signature", found: true, source: "signature"
+      });
+    }
+    // Prefer the family-specific helper IDs. In newer families the old
+    // 0x1136 pattern can point at a different lookup function; requiring the
+    // full callsite context (helper target 0x0CDC) avoids that false hit.
     var n75 = patternHits(buf, [0xF2,0xFC,0x36,0x11]);
-    if (n75.length) {
-      var nc = findCallNear(buf, n75[0] + 4, 22);
+    var nAlt = patternHits(buf, [0xF2,0xFC,0xD8,0x10,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
+    var nNew = patternHits(buf, [0xF2,0xFC,0x72,0x11,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
+    if (nNew.length) out.push({
+      name: "N75 duty-cycle lookup", off: nNew[0] + 10 + FLASH_BASE, fileOff: nNew[0] + 10,
+      detail: "CALLS after MOV R12,#0x1172; newer-family opcode signature", found: true, source: "signature"
+    });
+    else if (nAlt.length) out.push({
+      name: "N75 duty-cycle lookup", off: nAlt[0] + 10 + FLASH_BASE, fileOff: nAlt[0] + 10,
+      detail: "CALLS after MOV R12,#0x10D8; old-family opcode signature", found: true, source: "signature"
+    });
+    else if (n75.length) {
+      var nc = -1;
+      for (var ni = 0; ni < n75.length && nc < 0; ni++) nc = findCallNear(buf, n75[ni] + 4, 22);
       if (nc >= 0) out.push({
         name: "N75 duty-cycle lookup", off: nc + FLASH_BASE, fileOff: nc,
         detail: "CALLS after MOV R12,#0x1136" + (n75.length > 1 ? " (first of " + n75.length + " matching reads)" : ""),
         found: true, source: "signature"
-      });
-    }
-    if (!n75.length) {
-      var nAlt = patternHits(buf, [0xF2,0xFC,0xD8,0x10,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
-      if (nAlt.length) out.push({
-        name: "N75 duty-cycle lookup", off: nAlt[0] + 10 + FLASH_BASE, fileOff: nAlt[0] + 10,
-        detail: "CALLS after MOV R12,#0x10D8; old-family opcode signature", found: true, source: "signature"
       });
     }
     var soi = patternHits(buf, [0x42,0xF9,null,null,0xCD,0x02,0xF6,0xF9,null,null]);
