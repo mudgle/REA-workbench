@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Multimap X-ray input picker UI test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:1000px;border:0"></iframe>
+<script>
+var lines=[];function log(s){lines.push(s);document.getElementById("out").textContent=lines.join("\n");}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+document.getElementById("f").onload=async function(){try{
+ var d=this.contentDocument,w=this.contentWindow;
+ var bytes=await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
+ var dt=new DataTransfer();dt.items.add(new File([bytes],"df.bin",{type:"application/octet-stream"}));
+ var input=d.getElementById("file");input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}));
+ for(var i=0;i<80&&d.getElementById("fileCard").classList.contains("hidden");i++)await wait(100);
+ await wait(800);
+ var tb=d.querySelector('.tab[data-v="multimap"]');tb.click();await wait(300);
+ var t1=d.querySelector("#mmTrig1"),t2=d.querySelector("#mmTrig2"),man=d.querySelector("#trigBits");
+ var opts=t1?t1.querySelectorAll("option").length:0;
+ log("gauge pickers: "+!!t1+" / "+!!t2+" | options="+opts+" | selected="+(t1?t1.value:"-")+","+(t2?t2.value:"-")+" | state="+w.__edc.triggerBits);
+ log("manual override synced: "+(man&&man.value===w.__edc.triggerBits));
+ var gaugeOk=!!t1&&!!t2&&opts>4&&t1.value==="0xC31D"&&t2.value==="0xC326"&&man&&man.value==="0xC31D,0xC326";
+ var optText=[].map.call(t1.querySelectorAll("option"),function(o){return o.textContent;}).join(" | ").indexOf("Cruise stalk")>=0;
+ log("X-ray switch choices include cruise flags: "+optText);
+ d.getElementById("optB").click();await wait(300);
+ var bs=d.querySelector("#mmBrakeSel"),ts=d.querySelector("#mmThrSel"),mb=d.querySelector("#brkAddr"),mt=d.querySelector("#thrAddr");
+ log("brake pickers: "+!!bs+" / "+!!ts+" | selected="+(bs?bs.value:"-")+","+(ts?ts.value:"-"));
+ log("manual brake/throttle synced: "+((mb?mb.value:"")+","+(mt?mt.value:"")));
+ var brakeOk=!!bs&&!!ts&&bs.value==="0xC320"&&ts.value==="0xC0B6";
+ if(bs){bs.value="0xC31D";bs.dispatchEvent(new Event("change",{bubbles:true}));await wait(50);}
+ log("selecting an X-ray input updates state/manual field: "+(w.__edc.brakeAddr==="0xC31D"&&mb&&mb.value==="0xC31D"));
+ var chooseOk=w.__edc.brakeAddr==="0xC31D"&&mb&&mb.value==="0xC31D";
+ var ok=gaugeOk&&optText&&brakeOk&&chooseOk;
+ log("RESULT: "+(ok?"PASS":"FAIL"));document.title="DONE";
+}catch(e){log("ERROR "+e.stack);document.title="ERR";}};
+</script>

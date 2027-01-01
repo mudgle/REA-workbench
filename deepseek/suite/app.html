@@ -519,6 +519,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         S.info = null; S.maps = [];
       }
       S.sel = null; S.mapDirty = false; S.dtcSel = {}; S.vinJustRemoved = false;
+      S.triggerBits = ""; S.brakeAddr = ""; S.throttleAddr = "";
       S.undoStack = []; S.redoStack = []; S.undoForMap = null;
       S.dtcScan = null; S.dtcScanSel = {}; S.ref = null; S.refName = null;
       updateUndoButtons();
@@ -2707,6 +2708,51 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   }
 
   
+  // Multimap trigger pickers use the same per-image signal analysis as the
+  // X-ray tab: Bosch-labelled RAM addresses, the verified signature resolvers,
+  // and (only for a fingerprint-matched original) the exact reference rows.
+  function mmXrayInputSignals() {
+    if (!S.buf || !S.info || !window.EDC_XRAY) return [];
+    var x, out = [], seen = {};
+    try { x = window.EDC_XRAY.scan(S.buf, S.info, S.maps); } catch (e) { return []; }
+    (x.signals || []).forEach(function (s) {
+      if (!s || s.addr == null || s.addrSource === "frame") return;
+      seen[s.name] = out.length;
+      out.push({ name: s.name, addr: s.addr, source: s.addrSource });
+    });
+    try {
+      var rc = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS[S.info.sw];
+      if (rc && rc.fingerprint === window.EDC_XRAY.fingerprint(S.buf)) {
+        (rc.signals || []).forEach(function (s) {
+          var m = /^0x([0-9a-f]+)$/i.exec(String(s.ram || "").trim());
+          if (!m) return;
+          var rec = { name: s.name, addr: parseInt(m[1], 16), source: "reference" };
+          if (seen[s.name] != null) out[seen[s.name]] = rec;
+          else { seen[s.name] = out.length; out.push(rec); }
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function mmAddrNumber(v) {
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    var s = String(v == null ? "" : v).trim().replace(/^0x/i, "");
+    return /^[0-9a-f]{1,4}$/i.test(s) ? parseInt(s, 16) : null;
+  }
+  function mmAddrText(v) { return "0x" + v.toString(16).toUpperCase().padStart(4, "0"); }
+  function mmSignalSelect(id, sigs, current, placeholder) {
+    var h = "<select id='" + id + "' style='max-width:340px'><option value=''>" + esc(placeholder || "— choose —") + "</option>", has = false;
+    sigs.forEach(function (s) {
+      var hit = current != null && s.addr === current;
+      if (hit) has = true;
+      h += "<option value='" + mmAddrText(s.addr) + "'" + (hit ? " selected" : "") + ">" +
+        esc(s.name + " — " + mmAddrText(s.addr) + " (" + s.source + ")") + "</option>";
+    });
+    if (current != null && !has) h += "<option value='" + mmAddrText(current) + "' selected manually>" + esc("Manual — " + mmAddrText(current)) + "</option>";
+    return h + "</select>";
+  }
+
   function renderMultimap() {
     if (!S.buf) { $("#mmBody").innerHTML = "<div class='legend'>Open a file first.</div>"; $("#cbBody").innerHTML = ""; return; }
     var inf = S.info, h = "";
@@ -2744,6 +2790,32 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     } else if (!inf.free) {
       h = "<div class='warnbox'>No erased region large enough for the stub.</div>";
     } else {
+      var mmXr = mmXrayInputSignals(), mmTblBits = mt.bits || [];
+      function mmXrSignal(re) { for (var mi = 0; mi < mmXr.length; mi++) if (re.test(mmXr[mi].name)) return mmXr[mi]; return null; }
+      var xrClutch = mmXrSignal(/^Clutch pedal$/i), xrBrake = mmXrSignal(/^Brake pedal$/i), xrPedal = mmXrSignal(/^Accelerator pedal$/i);
+      var xrSet = mmXrSignal(/Cruise stalk .* set$/i), xrCancel = mmXrSignal(/Cruise stalk .* cancel$/i);
+      // Seed from the image's own X-ray addresses when available. Older manual
+      // values and the legacy table remain fallbacks and stay editable.
+      var mmCurBits = (S.triggerBits || "").split(",").map(mmAddrNumber);
+      if (!(mmCurBits.length === 2 && mmCurBits[0] != null && mmCurBits[1] != null)) mmCurBits = null;
+      if (!mmCurBits && S.mmMode !== "brake") {
+        var mmBitA = xrClutch ? xrClutch.addr : (mmTblBits[0] != null ? mmTblBits[0] : null);
+        var mmBitB = mt.setEncoded
+          ? (xrCancel ? xrCancel.addr : (mt.cancel != null ? mt.cancel : (mmTblBits[1] != null ? mmTblBits[1] : null)))
+          : (xrSet ? xrSet.addr : (mmTblBits[1] != null ? mmTblBits[1] : null));
+        if (mmBitA != null && mmBitB != null) { S.triggerBits = mmAddrText(mmBitA) + "," + mmAddrText(mmBitB); mmCurBits = [mmBitA, mmBitB]; }
+        else mmCurBits = null;
+      }
+      if (!S.brakeAddr) {
+        var mmBrakeAuto = xrBrake ? xrBrake.addr : (mt.brake && mt.brake[0] != null ? mt.brake[0] : null);
+        if (mmBrakeAuto != null) S.brakeAddr = mmAddrText(mmBrakeAuto);
+      }
+      if (!S.throttleAddr) {
+        var mmThrAuto = xrPedal ? xrPedal.addr : (mt.brake && mt.brake[1] != null ? mt.brake[1] : null);
+        if (mmThrAuto != null) S.throttleAddr = mmAddrText(mmThrAuto);
+      }
+      var mmBitAView = mmCurBits ? mmCurBits[0] : (xrClutch ? xrClutch.addr : (mmTblBits[0] != null ? mmTblBits[0] : null));
+      var mmBitBView = mmCurBits ? mmCurBits[1] : (mt.setEncoded ? (xrCancel ? xrCancel.addr : (mt.cancel != null ? mt.cancel : null)) : (xrSet ? xrSet.addr : (mmTblBits[1] != null ? mmTblBits[1] : null)));
       h = "<label class='opt' id='optG' style='display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer'>" +
         "<input type='radio' name='g' " + (S.mmMode === "gauge" ? "checked" : "") + "> <b>With gauge toggle</b> — clutch + CANCEL cycles rpm / IAT / boost" +
         "<div class='legend'>" + (mt.setEncoded ? "clutch + encoded SET (0xC377 = 0x06 or 0x08)" : "clutch + SET") + " steps maps, clutch + CANCEL toggles IAT / boost; tacho flashes 1000 / 2000 / 3000 rpm for the active map.</div></label>" +
@@ -2753,20 +2825,26 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         "<label class='opt' id='optB' style='display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer'>" +
         "<input type='radio' name='g' " + (S.mmMode === "brake" ? "checked" : "") + "> <b>Brake + accelerator trigger</b> — for cars without any cruise stalk" +
         "<div class='legend'>Brake + full throttle (TPS 100 %) steps the maps. Tacho flashes 1000/2000/3000 rpm.</div></label>" +
-        "<div class='row' style='margin:8px 0'><label class='legend'>" +
-        (mt.setEncoded ? "clutch,cancel addresses (encoded SET handled automatically): " : "trigger bits (optional, full stub only): ") +
-        "<input id='trigBits' size='18' placeholder='(SW default)' value='" + esc(S.triggerBits) + "'></label></div>" +
         (S.mmMode === "brake"
-          ? "<div class='row' style='margin:6px 0'><label class='legend'>brake address <input id='brkAddr' size='8' placeholder='0xC1F6' value='" + esc(S.brakeAddr) + "'></label>" +
-            "<label class='legend' style='margin-left:10px'>throttle address <input id='thrAddr' size='8' placeholder='(SW default)' value='" + esc(S.throttleAddr) + "'></label>" +
-            "</div>" + (function () {
+          ? "<div class='card' style='margin:8px 0;padding:10px'><h2>Brake + accelerator inputs — X-ray detected</h2><div class='legend'>Pick RAM addresses found in this image. The stub tests the brake flag and compares the accelerator value with the 100% threshold.</div>" +
+            "<div class='row' style='margin:6px 0'><label class='legend'>brake input " +
+            mmSignalSelect("mmBrakeSel", mmXr, mmAddrNumber(S.brakeAddr), "— choose detected input —") + "</label>" +
+            "<label class='legend' style='margin-left:10px'>throttle input " +
+            mmSignalSelect("mmThrSel", mmXr, mmAddrNumber(S.throttleAddr), "— choose detected input —") + "</label></div>" +
+            "<div class='row' style='margin:4px 0'><label class='legend'>Manual override: brake <input id='brkAddr' size='8' value='" + esc(S.brakeAddr) + "'></label>" +
+            "<label class='legend'>throttle <input id='thrAddr' size='8' value='" + esc(S.throttleAddr) + "'></label></div></div>" + (function () {
               var lfb = S.maps.filter(function (m) { return !m.hidden && /left foot brake/i.test(String(m.name || "")); });
               if (!lfb.length) return "<div class='legend'>No Left Foot Brake Switch map in this file - check the trigger on the car.</div>";
               var on = lfb.filter(function (m) { var v = S.buf[m.a] | (S.buf[m.a + 1] << 8); return v !== 0; }).length;
               return "<div class='warnbox' style='margin-top:6px'>Left Foot Brake Switch: " + (on ? "<b>" + on + " block(s) still cut fuel with the brake pressed</b> - brake+throttle will not rev." : "off in all blocks") +
                 (on ? " <button id='lfbOff' class='ghost small'>Set it to 0</button>" : "") + "</div>";
             })()
-          : "") +
+          : "<div class='card' style='margin:8px 0;padding:10px'><h2>Trigger inputs — X-ray detected</h2><div class='legend'>Choose two detected RAM inputs. In encoded SET mode the second picker is the CANCEL flag. A trigger bit is a flag/switch — prefer Clutch, Brake or Cruise signals over numeric values.</div>" +
+            "<div class='row' style='margin:6px 0'><label class='legend'>trigger input 1 " +
+            mmSignalSelect("mmTrig1", mmXr, mmBitAView, "— choose detected input —") + "</label>" +
+            "<label class='legend' style='margin-left:10px'>" + (mt.setEncoded ? "clutch / cancel input 2" : "SET input 2") + " " +
+            mmSignalSelect("mmTrig2", mmXr, mmBitBView, "— choose detected input —") + "</label></div>" +
+            "<div class='row' style='margin:4px 0'><label class='legend'>Manual override pair <input id='trigBits' size='18' placeholder='(SW default)' value='" + esc(S.triggerBits) + "'></label><span class='legend'>comma-separated addresses, e.g. 0xC31D,0xC323</span></div></div>") +
         "<div class='note'>Both save the active map to <b>EEPROM byte 0x20</b> (reserved free byte on all EDC15) through the ECU's own routine.</div>" +
         (S.lay && S.lay.variant === "E441" && S.lay.blocks.length !== 8
           ? "<div class='warnbox'><b>Non-standard KC layout.</b> This image has " + S.lay.blocks.length + " blocks; the 6-block 0xE441 layout is not reproduced by our model (the 8-block one is supported). Re-seal this file before flashing.</div>"
@@ -2798,9 +2876,28 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "<span class='legend' id='probeOut'></span></div></div>";
 
     $("#mmBody").innerHTML = h;
-    if ($("#trigBits")) $("#trigBits").oninput = function (e) { S.triggerBits = e.target.value; };
-    if ($("#brkAddr")) $("#brkAddr").oninput = function (e) { S.brakeAddr = e.target.value; };
-    if ($("#thrAddr")) $("#thrAddr").oninput = function (e) { S.throttleAddr = e.target.value; };
+    function mmSyncSelect(id, text) {
+      var sel = $("#" + id); if (!sel) return;
+      var num = mmAddrNumber(text);
+      if (num == null) { sel.value = ""; return; }
+      var v = mmAddrText(num); sel.value = sel.querySelector("option[value='" + v + "']") ? v : "";
+    }
+    function mmChooseBits() {
+      var a = mmAddrNumber($("#mmTrig1") ? $("#mmTrig1").value : ""), b = mmAddrNumber($("#mmTrig2") ? $("#mmTrig2").value : "");
+      S.triggerBits = a != null && b != null ? mmAddrText(a) + "," + mmAddrText(b) : "";
+      if ($("#trigBits")) $("#trigBits").value = S.triggerBits;
+    }
+    if ($("#mmTrig1")) $("#mmTrig1").onchange = mmChooseBits;
+    if ($("#mmTrig2")) $("#mmTrig2").onchange = mmChooseBits;
+    if ($("#mmBrakeSel")) $("#mmBrakeSel").onchange = function (e) { S.brakeAddr = e.target.value; if ($("#brkAddr")) $("#brkAddr").value = S.brakeAddr; };
+    if ($("#mmThrSel")) $("#mmThrSel").onchange = function (e) { S.throttleAddr = e.target.value; if ($("#thrAddr")) $("#thrAddr").value = S.throttleAddr; };
+    if ($("#trigBits")) $("#trigBits").oninput = function (e) {
+      S.triggerBits = e.target.value;
+      var q = (S.triggerBits || "").split(",").map(mmAddrNumber);
+      mmSyncSelect("mmTrig1", q[0]); mmSyncSelect("mmTrig2", q[1]);
+    };
+    if ($("#brkAddr")) $("#brkAddr").oninput = function (e) { S.brakeAddr = e.target.value; mmSyncSelect("mmBrakeSel", S.brakeAddr); };
+    if ($("#thrAddr")) $("#thrAddr").oninput = function (e) { S.throttleAddr = e.target.value; mmSyncSelect("mmThrSel", S.throttleAddr); };
     if ($("#lfbOff")) $("#lfbOff").onclick = function () {
       var lfb = S.maps.filter(function (m) { return !m.hidden && /left foot brake/i.test(String(m.name || "")); });
       pushUndo("brake switch off");
