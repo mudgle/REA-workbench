@@ -161,6 +161,8 @@ for those files and the app says so: checksums are yours to handle.
 
 ```bat
 python suite\build.py          :: inline sources -> index.html
+python tools\build_release.py  :: build + Node/browser tests + site/full release archives
+python tests\run_ui_tests.py   :: all *_ui_test.html suites (needs local firmware fixtures)
 node tests\suite_test.js       :: map detection, DTC patch, map edit, multimap parity
 ```
 
@@ -192,3 +194,7 @@ captured RPM held via IQ cut), not a vendor port. See
 
 K-line live data, the ECU emulator/dyno and the online licence/AI layer also
 remain out of scope: they need hardware access, a server, or an internal ROM.
+
+## Multimap input safety
+
+X-ray trigger dropdowns offer only detected switch flags; numeric measurements are not offered as bit triggers. Accelerator is offered only for the brake+accelerator threshold input. Manual override addresses remain editable, but installing with an address that is not an X-ray-resolved switch flag requires explicit confirmation. Polarity and gauge-mode caveats (including the `dimKLI` A/C input) are documented in `../docs/XRAY_MULTIMAP_INPUTS.md`.

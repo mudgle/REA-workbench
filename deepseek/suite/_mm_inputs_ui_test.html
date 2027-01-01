@@ -19,8 +19,13 @@ document.getElementById("f").onload=async function(){try{
  log("gauge pickers: "+!!t1+" / "+!!t2+" | options="+opts+" | selected="+(t1?t1.value:"-")+","+(t2?t2.value:"-")+" | state="+w.__edc.triggerBits);
  log("manual override synced: "+(man&&man.value===w.__edc.triggerBits));
  var gaugeOk=!!t1&&!!t2&&opts>4&&t1.value==="0xC31D"&&t2.value==="0xC326"&&man&&man.value==="0xC31D,0xC326";
- var optText=[].map.call(t1.querySelectorAll("option"),function(o){return o.textContent;}).join(" | ").indexOf("Cruise stalk")>=0;
- log("X-ray switch choices include cruise flags: "+optText);
+ var optText=[].map.call(t1.querySelectorAll("option"),function(o){return o.textContent;}).join(" | ");
+ var hasCruise=optText.indexOf("Cruise stalk")>=0;
+ log("X-ray switch choices include cruise flags: "+hasCruise);
+ var vals=[].map.call(t1.querySelectorAll("option"),function(o){return o.value;});
+ var flagOnlyOk=vals.indexOf("0xF948")<0&&vals.indexOf("0xC0B6")<0&&vals.indexOf("0xC354")<0&&vals.indexOf("0xC31B")>=0;
+ var confidenceOk=optText.indexOf("exact report")>=0&&optText.indexOf("derived Bosch label dimKLI")>=0;
+ log("role-restricted switch list="+flagOnlyOk+" | confidence labels="+confidenceOk+" | values="+vals.join(","));
  var acOpt=t1.querySelector("option[value='0xC31B']");
  if(acOpt){t2.value=acOpt.value;t2.dispatchEvent(new Event("change",{bubbles:true}));await wait(50);}
  var acOk=!!acOpt&&/A\/C switch input/.test(acOpt.textContent)&&w.__edc.triggerBits==="0xC31D,0xC31B"&&man&&man.value==="0xC31D,0xC31B";
@@ -30,10 +35,18 @@ document.getElementById("f").onload=async function(){try{
  log("brake pickers: "+!!bs+" / "+!!ts+" | selected="+(bs?bs.value:"-")+","+(ts?ts.value:"-"));
  log("manual brake/throttle synced: "+((mb?mb.value:"")+","+(mt?mt.value:"")));
  var brakeOk=!!bs&&!!ts&&bs.value==="0xC320"&&ts.value==="0xC0B6";
+ var thrOnlyOk=ts.options.length===2&&ts.options[1].value==="0xC0B6";
+ log("throttle picker restricted to Accelerator pedal: "+thrOnlyOk);
  if(bs){bs.value="0xC31D";bs.dispatchEvent(new Event("change",{bubbles:true}));await wait(50);}
  log("selecting an X-ray input updates state/manual field: "+(w.__edc.brakeAddr==="0xC31D"&&mb&&mb.value==="0xC31D"));
  var chooseOk=w.__edc.brakeAddr==="0xC31D"&&mb&&mb.value==="0xC31D";
- var ok=gaugeOk&&optText&&acOk&&brakeOk&&chooseOk;
+ var riskConfirm="",prevInstalled=w.__edc.info.installed;
+ if(mb){mb.value="0x1111";mb.dispatchEvent(new Event("input",{bubbles:true}));await wait(50);}
+ w.confirm=function(msg){riskConfirm=msg;return false;};
+ d.getElementById("btnInstall").click();await wait(100);
+ var riskOk=riskConfirm.indexOf("Unverified multimap input addresses")>=0&&w.__edc.info.installed===prevInstalled;
+ log("manual/unusual address requires confirmation: "+riskOk);
+ var ok=gaugeOk&&hasCruise&&acOk&&brakeOk&&chooseOk&&flagOnlyOk&&confidenceOk&&thrOnlyOk&&riskOk;
  log("RESULT: "+(ok?"PASS":"FAIL"));document.title="DONE";
 }catch(e){log("ERROR "+e.stack);document.title="ERR";}};
 </script>

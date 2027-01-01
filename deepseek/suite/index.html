@@ -158,7 +158,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 01:10</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 01:31</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -5166,12 +5166,13 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
   
   function mmXrayInputSignals() {
     if (!S.buf || !S.info || !window.EDC_XRAY) return [];
+    function isSwitchName(n) { return /^(Clutch pedal|Brake pedal|Cruise stalk\b|A\/C switch input)/i.test(String(n || "")); }
     var x, out = [], seen = {};
     try { x = window.EDC_XRAY.scan(S.buf, S.info, S.maps); } catch (e) { return []; }
     (x.signals || []).forEach(function (s) {
       if (!s || s.addr == null || s.addrSource === "frame") return;
       seen[s.name] = out.length;
-      out.push({ name: s.name, addr: s.addr, source: s.addrSource });
+      out.push({ name: s.name, addr: s.addr, source: s.addrSource, flag: isSwitchName(s.name) });
     });
     
     
@@ -5179,7 +5180,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     (x.labels || []).forEach(function (l) {
       if (l.label !== "dimKLI" || seen["A/C switch input"] != null) return;
       var a = parseInt(String(l.addr || "").replace(/^0x/i, ""), 16);
-      if (a === a) { seen["A/C switch input"] = out.length; out.push({ name: "A/C switch input", addr: a, source: "Bosch label dimKLI" }); }
+      if (a === a) { seen["A/C switch input"] = out.length; out.push({ name: "A/C switch input", addr: a, source: "Bosch label dimKLI", flag: true }); }
     });
     try {
       var rc = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS[S.info.sw];
@@ -5187,7 +5188,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         (rc.signals || []).forEach(function (s) {
           var m = /^0x([0-9a-f]+)$/i.exec(String(s.ram || "").trim());
           if (!m) return;
-          var rec = { name: s.name, addr: parseInt(m[1], 16), source: "reference" };
+          var rec = { name: s.name, addr: parseInt(m[1], 16), source: "reference", flag: isSwitchName(s.name) };
           if (seen[s.name] != null) out[seen[s.name]] = rec;
           else { seen[s.name] = out.length; out.push(rec); }
         });
@@ -5202,16 +5203,35 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     return /^[0-9a-f]{1,4}$/i.test(s) ? parseInt(s, 16) : null;
   }
   function mmAddrText(v) { return "0x" + v.toString(16).toUpperCase().padStart(4, "0"); }
+  function mmSourceLabel(src) {
+    if (src === "reference") return "exact report";
+    if (src === "label") return "derived Bosch label";
+    if (src === "signature") return "verified signature";
+    if (/dimKLI/.test(src || "")) return "derived Bosch label dimKLI";
+    return src || "X-ray";
+  }
   function mmSignalSelect(id, sigs, current, placeholder) {
     var h = "<select id='" + id + "' style='max-width:340px'><option value=''>" + esc(placeholder || "— choose —") + "</option>", has = false;
     sigs.forEach(function (s) {
       var hit = current != null && s.addr === current;
       if (hit) has = true;
       h += "<option value='" + mmAddrText(s.addr) + "'" + (hit ? " selected" : "") + ">" +
-        esc(s.name + " — " + mmAddrText(s.addr) + " (" + s.source + ")") + "</option>";
+        esc(s.name + " — " + mmAddrText(s.addr) + " (" + mmSourceLabel(s.source) + ")") + "</option>";
     });
     if (current != null && !has) h += "<option value='" + mmAddrText(current) + "' selected manually>" + esc("Manual — " + mmAddrText(current)) + "</option>";
     return h + "</select>";
+  }
+  function mmInputRisk(mode, bitsOverride, bbOverride) {
+    var xr = mmXrayInputSignals(), flags = {}, pedals = {};
+    xr.forEach(function (s) { if (s.flag) flags[s.addr] = 1; if (s.name === "Accelerator pedal") pedals[s.addr] = 1; });
+    if (mode === "brake") {
+      var ba = bbOverride ? bbOverride[0] : mmAddrNumber(S.brakeAddr), ta = bbOverride ? bbOverride[1] : mmAddrNumber(S.throttleAddr);
+      if (ba == null || ta == null) return "";
+      return (flags[ba] && pedals[ta]) ? "" : "The brake or throttle address is not an X-ray-resolved switch / accelerator input.";
+    }
+    var q = bitsOverride || (S.triggerBits || "").split(",").map(mmAddrNumber);
+    if (!(q.length === 2 && q[0] != null && q[1] != null)) return "";
+    return (flags[q[0]] && flags[q[1]]) ? "" : "One or both trigger addresses are not X-ray-resolved switch flags.";
   }
 
   function renderMultimap() {
@@ -5277,6 +5297,9 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       }
       var mmBitAView = mmCurBits ? mmCurBits[0] : (xrClutch ? xrClutch.addr : (mmTblBits[0] != null ? mmTblBits[0] : null));
       var mmBitBView = mmCurBits ? mmCurBits[1] : (mt.setEncoded ? (xrCancel ? xrCancel.addr : (mt.cancel != null ? mt.cancel : null)) : (xrSet ? xrSet.addr : (mmTblBits[1] != null ? mmTblBits[1] : null)));
+      var mmFlagSignals = mmXr.filter(function (s) { return s.flag; });
+      var mmPedalSignals = mmXr.filter(function (s) { return s.name === "Accelerator pedal"; });
+      var mmRisk = mmInputRisk(S.mmMode);
       h = "<label class='opt' id='optG' style='display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer'>" +
         "<input type='radio' name='g' " + (S.mmMode === "gauge" ? "checked" : "") + "> <b>With gauge toggle</b> — clutch + CANCEL cycles rpm / IAT / boost" +
         "<div class='legend'>" + (mt.setEncoded ? "clutch + encoded SET (0xC377 = 0x06 or 0x08)" : "clutch + SET") + " steps maps, clutch + CANCEL toggles IAT / boost; tacho flashes 1000 / 2000 / 3000 rpm for the active map.</div></label>" +
@@ -5287,25 +5310,30 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         "<input type='radio' name='g' " + (S.mmMode === "brake" ? "checked" : "") + "> <b>Brake + accelerator trigger</b> — for cars without any cruise stalk" +
         "<div class='legend'>Brake + full throttle (TPS 100 %) steps the maps. Tacho flashes 1000/2000/3000 rpm.</div></label>" +
         (S.mmMode === "brake"
-          ? "<div class='card' style='margin:8px 0;padding:10px'><h2>Brake + accelerator inputs — X-ray detected</h2><div class='legend'>Pick RAM addresses found in this image. The stub tests the brake flag and compares the accelerator value with the 100% threshold.</div>" +
+          ? "<div class='card' style='margin:8px 0;padding:10px'><h2>Brake + accelerator inputs — X-ray detected</h2><div class='legend'>Only detected switch flags are offered for brake and only the Accelerator pedal for the threshold input. The stub tests the brake flag and compares the accelerator value with the 100% threshold.</div>" +
             "<div class='row' style='margin:6px 0'><label class='legend'>brake input " +
-            mmSignalSelect("mmBrakeSel", mmXr, mmAddrNumber(S.brakeAddr), "— choose detected input —") + "</label>" +
+            mmSignalSelect("mmBrakeSel", mmFlagSignals, mmAddrNumber(S.brakeAddr), "— choose detected switch —") + "</label>" +
             "<label class='legend' style='margin-left:10px'>throttle input " +
-            mmSignalSelect("mmThrSel", mmXr, mmAddrNumber(S.throttleAddr), "— choose detected input —") + "</label></div>" +
+            mmSignalSelect("mmThrSel", mmPedalSignals, mmAddrNumber(S.throttleAddr), "— choose Accelerator pedal —") + "</label></div>" +
             "<div class='row' style='margin:4px 0'><label class='legend'>Manual override: brake <input id='brkAddr' size='8' value='" + esc(S.brakeAddr) + "'></label>" +
-            "<label class='legend'>throttle <input id='thrAddr' size='8' value='" + esc(S.throttleAddr) + "'></label></div></div>" + (function () {
+            "<label class='legend'>throttle <input id='thrAddr' size='8' value='" + esc(S.throttleAddr) + "'></label></div>" +
+            "<div class='legend'>Report evidence: Brake is a byte flag with nonzero = pressed. Accelerator is scaled 0.01 % per bit; 10000 = 100 %.</div>" +
+            (mmRisk ? "<div class='warnbox'><b>Unverified input:</b> " + esc(mmRisk) + " Installation will ask for confirmation.</div>" : "") + "</div>" + (function () {
               var lfb = S.maps.filter(function (m) { return !m.hidden && /left foot brake/i.test(String(m.name || "")); });
               if (!lfb.length) return "<div class='legend'>No Left Foot Brake Switch map in this file - check the trigger on the car.</div>";
               var on = lfb.filter(function (m) { var v = S.buf[m.a] | (S.buf[m.a + 1] << 8); return v !== 0; }).length;
               return "<div class='warnbox' style='margin-top:6px'>Left Foot Brake Switch: " + (on ? "<b>" + on + " block(s) still cut fuel with the brake pressed</b> - brake+throttle will not rev." : "off in all blocks") +
                 (on ? " <button id='lfbOff' class='ghost small'>Set it to 0</button>" : "") + "</div>";
             })()
-          : "<div class='card' style='margin:8px 0;padding:10px'><h2>Trigger inputs — X-ray detected</h2><div class='legend'>Choose two detected RAM inputs. In encoded SET mode the second picker is the CANCEL flag. A trigger bit is a flag/switch — prefer Clutch, Brake or Cruise signals over numeric values.</div>" +
+          : "<div class='card' style='margin:8px 0;padding:10px'><h2>Trigger inputs — X-ray detected</h2><div class='legend'>Only detected switch flags are offered. In encoded SET mode the second picker is the CANCEL flag. Numeric measurements are not valid trigger-bit choices.</div>" +
             "<div class='row' style='margin:6px 0'><label class='legend'>trigger input 1 " +
-            mmSignalSelect("mmTrig1", mmXr, mmBitAView, "— choose detected input —") + "</label>" +
+            mmSignalSelect("mmTrig1", mmFlagSignals, mmBitAView, "— choose detected switch —") + "</label>" +
             "<label class='legend' style='margin-left:10px'>" + (mt.setEncoded ? "clutch / cancel input 2" : "SET input 2") + " " +
-            mmSignalSelect("mmTrig2", mmXr, mmBitBView, "— choose detected input —") + "</label></div>" +
-            "<div class='row' style='margin:4px 0'><label class='legend'>Manual override pair <input id='trigBits' size='18' placeholder='(SW default)' value='" + esc(S.triggerBits) + "'></label><span class='legend'>comma-separated addresses, e.g. 0xC31D,0xC323</span></div></div>") +
+            mmSignalSelect("mmTrig2", mmFlagSignals, mmBitBView, "— choose detected switch —") + "</label></div>" +
+            "<div class='row' style='margin:4px 0'><label class='legend'>Manual override pair <input id='trigBits' size='18' placeholder='(SW default)' value='" + esc(S.triggerBits) + "'></label><span class='legend'>comma-separated addresses, e.g. 0xC31D,0xC323</span></div>" +
+            "<div class='legend'><b>Polarity / bench notes:</b> Clutch and Brake reports define these byte flags as nonzero = pressed. Cruise flags are byte tests; their active level still needs a bench check. A/C dimKLI is a raw switch input label — its polarity is not documented in the reports. " +
+            (mt.setEncoded ? "Encoded SET mode: input 2 is CANCEL and is also read by the gauge toggle." : "Normal gauge mode: input 2 is the map-step input; gauge cycling still reads the fixed CANCEL input, not input 2.") + "</div>" +
+            (mmRisk ? "<div class='warnbox'><b>Unverified input:</b> " + esc(mmRisk) + " Installation will ask for confirmation.</div>" : "") + "</div>") +
         "<div class='note'>Both save the active map to <b>EEPROM byte 0x20</b> (reserved free byte on all EDC15) through the ECU's own routine.</div>" +
         (S.lay && S.lay.variant === "E441" && S.lay.blocks.length !== 8
           ? "<div class='warnbox'><b>Non-standard KC layout.</b> This image has " + S.lay.blocks.length + " blocks; the 6-block 0xE441 layout is not reproduced by our model (the 8-block one is supported). Re-seal this file before flashing.</div>"
@@ -5409,13 +5437,21 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     };
     if ($("#btnInstall")) $("#btnInstall").onclick = function () {
       try {
-        pushUndo("install multimap");
         var bits = (S.triggerBits || "").split(",").map(function (x) { return parseInt(x.trim(), 16); }).filter(function (x) { return isFinite(x); });
         var tbl = (TRIGGER_TABLE[S.info && S.info.sw] || {});
         var bb = [parseInt(S.brakeAddr, 16), parseInt(S.throttleAddr, 16)];
         if (!bb.every(isFinite) && tbl.brake) bb = tbl.brake;
         var enc = !!(tbl.setEncoded && S.mmMode !== "brake" && S.mmMode !== "clutchset");
         var bits2 = bits.length === 2 ? bits : (tbl.bits || null);
+        if (S.mmMode !== "clutchset") {
+          var risk = mmInputRisk(S.mmMode, bits2, S.mmMode === "brake" ? bb : null);
+          if (risk && !window.confirm("Unverified multimap input addresses:\n\n" + risk +
+              "\n\nProceed only if you have bench-tested these inputs. Continue?")) {
+            log("multimap install cancelled — unverified trigger input", "warn");
+            return;
+          }
+        }
+        pushUndo("install multimap");
         var opts = S.mmMode === "brake" ? { profile: "brake", brakeBits: bb.every(isFinite) ? bb : null, throttleLimit: 10000 }
           : (S.mmMode === "clutchset" ? { profile: "clutchset" }
           : { gauge: S.gauge, triggerBits: bits2, encodedSet: enc ? tbl.setEncoded : undefined,
@@ -6753,6 +6789,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         x.free.runs.map(function (r) { return "<tr><td class='mono'>" + hex(r.off) + "</td><td class='mono'>" + hex(r.off) + "–" + hex(r.off + r.len - 1) + "</td><td>" + r.len + " B</td></tr>"; }).join("") +
         "</tbody></table>" : "<div class='warnbox'>No C3 run of at least 64 bytes was found.</div>") + "</div>";
 
+    h += "<div class='card'><h2>Free RAM</h2><div class='legend'>Not reported for this SW. Verified generic free-RAM detection is not available because safe holes depend on code/data references, indirect accesses and tool workspace reservations that cannot be inferred reliably from the image alone. Only the four fingerprint-matched reference profiles above show verified free-RAM holes.</div></div>";
     h += "<div class='legend'>X-ray reports only the hook and RAM patterns this offline scanner knows. It does not claim that every possible code hook has been located.</div>";
     el.innerHTML = h;
     if ($("#xrayFilter")) $("#xrayFilter").oninput = function () {

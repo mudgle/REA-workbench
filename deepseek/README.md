@@ -14,7 +14,7 @@ Everything here was reverse-engineered from the supplied working multimap image
 * Saves the active map through the ECU's own EEPROM write routine, so it
   **survives key-off** (EEPROM byte 0x20 — the reserved free byte on all EDC15
   ECUs, same place everywhere), and restores it on key-on.
-* **Strips the VIN lock**: the donor stub only works on VIN `WVWXXXXXXXXXXXXXX`
+* **Strips the VIN lock**: the donor stub only works on VIN `WVWZZZ3BZ4E307439`
   (17 XOR-0xDA constants at stub 0x05C). The tool removes the gate and zeroes the
   dead comparison block.
 * **Portable across software versions**: the stub is relocated by AOB signature
@@ -70,6 +70,11 @@ and byte-exact DTC disable records for the captured software versions.
 ![Maps](docs/suite_maps.png)
 ![DTC](docs/suite_dtc.png)
 ![Tools](docs/suite_tools.png)
+
+![X-ray tab](docs/xray_tab.png)
+![Multimap trigger inputs from the X-ray](docs/suite_mm_inputs.png)
+
+See [docs/XRAY_MULTIMAP_INPUTS.md](docs/XRAY_MULTIMAP_INPUTS.md) for which inputs are selectable in each multimap role, the evidence behind them, and the polarity/gauge caveats.
 
 What is *not* ported (and why) is listed in the RE report: antilag / launch /
 rev limit / immo, K-line live data, the ECU emulator and the
@@ -198,6 +203,8 @@ docs/suite_maps.png          screenshot of the suite map editor
 docs/suite_dtc.png           screenshot of the suite DTC tab
 docs/suite_stage1.png        screenshot of the suite Tuning tab
 docs/suite_tools.png         screenshot of the suite Tools tab
+docs/xray_tab.png            screenshot of the current X-ray tab
+docs/suite_mm_inputs.png    screenshot of the multimap X-ray trigger-input picker
 out/                         generated images
 originals/                   copies of every input file (sources left untouched)
 ```
