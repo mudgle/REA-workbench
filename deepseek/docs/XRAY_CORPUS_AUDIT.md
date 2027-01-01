@@ -106,6 +106,9 @@ real RAM addresses for:
 | `mrmPWGPBM` | Accelerator pedal | 579 |
 
 The remaining signal rows continue to show their per-SW CAN frame-buffer slot.
+Where a matched Bosch label has a scaling/read note in the DF reference
+vocabulary, that note is carried into the generic signal row and marked as
+reference-derived rather than bench-verified on the other SW.
 
 ## Generic hook signatures
 

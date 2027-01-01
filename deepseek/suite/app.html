@@ -4143,11 +4143,12 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "</div></div>";
 
     h += "<div class='card'><h2>CAN signals → RAM</h2><div class='legend'>Engine speed, Road speed and Accelerator pedal resolve to their actual RAM variable through the derived Bosch labels. The other rows show the per-software CAN frame-buffer slot, which is where that signal byte lives on the bus side.</div>" +
-      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>Resolved RAM</th><th>Kind</th></tr></thead><tbody>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>Resolved RAM</th><th>Kind / scale / read</th></tr></thead><tbody>" +
       x.signals.map(function (s) {
         return "<tr><td class='" + (s.found ? "xr-ok" : "xr-no") + "'>" + (s.found ? "●" : "○") + " " + esc(s.name) +
           (s.note ? "<br><span class='legend'>" + esc(s.note) + "</span>" : "") + "</td><td class='legend'>" + esc(s.can) + "</td>" +
-          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + (s.label ? "<br><span class='legend'>" + esc(s.label) + "</span>" : "<br><span class='legend'>frame slot</span>") + "</td><td class='legend'>" + esc(s.bytes) + "</td></tr>";
+          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + (s.label ? "<br><span class='legend'>" + esc(s.label) + "</span>" : "<br><span class='legend'>frame slot</span>") + "</td><td class='legend'>" + esc(s.bytes) +
+          (s.scaling ? "<br><b>" + esc(s.scaling) + "</b>" : "") + (s.patch ? "<br>" + esc(s.patch) : "") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
     h += "<div class='card'><h2>Named CAN frame fields</h2><div class='legend'>Other documented fields in the three motor frames. Addresses are frame buffer + 2 + byte.</div>" +
@@ -4208,7 +4209,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       var lines = ["EDC15P Web — File X-ray", "file: " + S.name, "software: " + ((S.info && S.info.sw) || "?"), "", "COUNTS",
         "CAN signals: " + c.signals + "/11", "hook anchors: " + c.hooks, "codeblocks: " + c.codeblocks, "named maps: " + c.namedMaps,
         "free flash: " + c.freeFlash + " bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "auto RAM labels: " + c.labels, "", "SIGNALS"];
-      x.signals.forEach(function (s) { lines.push((s.found ? "found " : "missing ") + s.name + " | " + s.can + " | " + (s.found ? hex(s.addr) : "—") + " | " + s.bytes); });
+      x.signals.forEach(function (s) { lines.push((s.found ? "found " : "missing ") + s.name + " | " + s.can + " | " + (s.found ? hex(s.addr) : "—") + " | " + s.bytes + (s.scaling ? " | " + s.scaling : "") + (s.patch ? " | " + s.patch : "")); });
       lines.push("", "NAMED CAN FRAME FIELDS");
       x.frameFields.forEach(function (f) { lines.push((f.found ? "found " : "missing ") + f.name + " | " + f.frame + " byte " + f.byte + " | " + (f.found ? hex(f.addr) : "—")); });
       lines.push("", "BOSCH RAM LABELS (DERIVED FROM MESSAGE MAP)");

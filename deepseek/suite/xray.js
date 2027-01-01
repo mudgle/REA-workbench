@@ -301,14 +301,18 @@
     var mm = messageMap(buf);
     var stock = stockInfo(buf, info.sw);
     var mbs = mailboxes(buf);
-    var byLabel = {}, SIGNAL_LABEL = {
+    var byLabel = {}, byBosch = {}, byName = {}, SIGNAL_LABEL = {
       "Engine speed": "dzmNmit",
       "Road speed": "fgmFGAKT",
       "Accelerator pedal": "mrmPWGPBM"
     };
     labels.forEach(function (l) { byLabel[l.label] = l.addr; });
+    var refSem = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS["1037360018"];
+    if (refSem && refSem.signals) refSem.signals.forEach(function (r) { byName[r.name] = r; if (r.bosch) byBosch[r.bosch] = r; });
     signals.forEach(function (s) {
       var ln = SIGNAL_LABEL[s.name];
+      var sem = (ln && byBosch[ln]) || byName[s.name];
+      if (sem) { s.scaling = sem.scaling || ""; s.patch = sem.patch || ""; s.semanticSource = "DF reference signal vocabulary"; }
       if (ln && byLabel[ln]) {
         s.frameAddr = s.addr;
         s.addr = parseInt(byLabel[ln], 16);
