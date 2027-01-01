@@ -121,33 +121,42 @@ Counts over all 601 EDC15 files:
 
 | Detected hook sites | Files |
 |---:|---:|
-| 7 | 49 |
-| 6 | 336 |
+| 7 | 79 |
+| 6 | 418 |
 | 5 | 61 |
-| 4 | 112 |
 | 3 | 4 |
 | 2 | 17 |
 | 0 | 22 |
 
-The generic DF scan now finds all 7 reference hook classes, and the older HH
-363171 sample finds 6 vs the preview's 6. Other sampled families are still
-partial (4–6 detected vs 6–7 reported), because some code families use
-different helper IDs or instruction layouts that are not covered yet.
-An extra N75 output-write anchor used by our own Vane sweep tool is shown
-separately and is not counted among the seven reference hook classes.
+The generic scans now find all 7 reference hook classes on DF, on the newly
+supplied older A4 `1037352254` report original, and on HH 363171 finds the
+preview's 6. The older-family report added alternative map-ID signatures for
+torque (0x125C), N75 (0x10D8), the tail-entry SOI clamp, and the glow-lamp
+block selector (E1 28). An extra N75 output-write anchor used by our own Vane
+sweep tool is shown separately and is not counted among the seven reference
+hook classes.
 
 ## Free flash
 
-The generic free-flash view now uses the first 16 long (>=128 C3 bytes) runs
-in address order. This reproduces the DF, CC and CJ preview totals exactly.
-It is closer but not exact on DE (100,598 vs 94,004) and GQ (30,836 vs
-30,674). Prefer the exact reference profile where available.
+The generic free-flash view uses the first 16 C3 runs of at least 64 bytes in
+address order. The second report proved that a 124-byte run is accepted while
+42/44-byte runs are not. With the 64-byte floor this reproduces all six
+reference totals we hold exactly: DF 59,018; CC/CJ 180,676; DE 94,004;
+GQ 30,674; old A4 209,282.
+
+## Second exact reference profile
+
+The supplied report for old A4 SW `1037352254` is now bundled as a second
+exact profile (135 labels, 7 hook sites, 11 signals, 16 free-RAM holes =
+307 bytes, 11 free-flash runs, 3 codeblocks). It is fingerprint-gated to the
+original file hash; other files fall back to the generic scanner.
 
 ## Still open
 
-- Generic free RAM is not available; only the DF reference profile has it.
-- Hook signatures still miss 1–3 sites on several older/newer SW families.
-- The generic free-flash cap is not exact on DE/GQ.
+- Generic free RAM is not available; only the two exact reference profiles have it.
+- Hook signatures still miss 1–2 sites on several older/newer SW families.
+- Free-flash matches all six available reference totals, but corpus-wide exactness
+  on SW families without a report is not yet proven.
 - Only representative originals were checked against the preview; the
   corpus-wide audit is local extraction coverage, not 601 paid reports.
 

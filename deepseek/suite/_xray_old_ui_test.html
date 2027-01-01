@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>X-ray old A4 reference UI test</title>
+<pre id="out">running</pre>
+<iframe id="f" src="index.html" style="width:1320px;height:900px;border:0"></iframe>
+<script>
+var lines=[];function log(s){lines.push(s);document.getElementById("out").textContent=lines.join("\n");}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+document.getElementById("f").onload=async function(){try{
+ var d=this.contentDocument,w=this.contentWindow;
+ var url="../dump/Audi_A4_1.9_TDI_2000_Turbodiesel___80.9KWKW_Bosch_0281010199_038906012BL_352254_93C5.Original";
+ var bytes=await (await fetch(url)).arrayBuffer();var dt=new DataTransfer();dt.items.add(new File([bytes],"old.bin",{type:"application/octet-stream"}));
+ var input=d.getElementById("file");input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}));
+ for(var i=0;i<80&&d.getElementById("fileCard").classList.contains("hidden");i++)await wait(100);await wait(800);
+ var tb=d.querySelector('.tab[data-v="xray"]');if(tb){tb.click();await wait(400);}
+ var text=d.getElementById("xrayBody").textContent;
+ var x=w.EDC_XRAY.scan(w.__edc.buf,w.__edc.info,w.__edc.maps);
+ log("sw="+w.__edc.info.sw+" fingerprint="+w.EDC_XRAY.fingerprint(w.__edc.buf)+" genericLabels="+x.counts.labels+" genericHooks="+x.counts.hooks+" freeFlash="+x.counts.freeFlash);
+ log("reference heading: "+(text.indexOf("reference inventory")>=0));
+ log("135 labels: "+text.indexOf("Bosch RAM labels (135)")+" | old free RAM 307: "+(text.indexOf("307 bytes")>=0)+" | old free flash 209,282: "+(text.indexOf("209,282")>=0));
+ log("specific old address 0xC299: "+(text.indexOf("0xC299")>=0)+" | SOI tail entry: "+(text.indexOf("SOI limiter clamp (timing, tail entry)")>=0));
+ var ok=!!tb&&w.__edc.info.sw==="1037352254"&&text.indexOf("reference inventory")>=0&&text.indexOf("Bosch RAM labels (135)")>=0&&text.indexOf("307 bytes")>=0&&text.indexOf("209,282")>=0&&x.counts.labels===135&&x.counts.hooks===7&&x.counts.freeFlash===209282;
+ log("RESULT: "+(ok?"PASS":"FAIL"));document.title="DONE";
+}catch(e){log("ERROR "+e.stack);document.title="ERR";}};
+</script>

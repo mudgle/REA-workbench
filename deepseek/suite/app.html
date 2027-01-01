@@ -4190,10 +4190,10 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "<div class='legend' style='margin-top:6px'><b>Code changed vs stock:</b> " + esc(stockMsg) + ". Code fingerprints cover 0x10000–0x4FFFF; map/calibration differences outside that range are not counted here.</div>" +
       "<div class='legend' style='margin-top:6px'><b>CAN mailboxes:</b> " + (x.mailboxes.length ? x.mailboxes.map(function (m) { return "<span class='xr-chip'><span class='mono'>" + esc(m.id) + "</span> " + esc(m.name) + (m.addr ? " → " + esc(m.addr) : "") + "</span>"; }).join(" ") : "no mailbox addresses matched") + "</div></div>";
 
-    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " runs of at least 128 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
+    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " runs of at least 64 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
       (x.free.runs.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>File offset</th><th>Run</th><th>Size</th></tr></thead><tbody>" +
         x.free.runs.map(function (r) { return "<tr><td class='mono'>" + hex(r.off) + "</td><td class='mono'>" + hex(r.off) + "–" + hex(r.off + r.len - 1) + "</td><td>" + r.len + " B</td></tr>"; }).join("") +
-        "</tbody></table>" : "<div class='warnbox'>No C3 run of at least 128 bytes was found.</div>") + "</div>";
+        "</tbody></table>" : "<div class='warnbox'>No C3 run of at least 64 bytes was found.</div>") + "</div>";
 
     h += "<div class='legend'>X-ray reports only the hook and RAM patterns this offline scanner knows. It does not claim that every possible code hook has been located.</div>";
     el.innerHTML = h;

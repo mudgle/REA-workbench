@@ -160,11 +160,10 @@
     return out;
   }
 
-  // Count contiguous 0xC3 (erased/flash-fill) runs of at least 128 bytes.
-  // The minimum and the address-independent scan match the supplied reference
-  // on the CC/CJ family; it remains an estimate on other software until a
-  // reference profile for that exact SW is available. The normal free-flash
-  // finder still checks size, alignment and overlap before anything is written.
+  // Count contiguous 0xC3 (erased/flash-fill) runs of at least 64 bytes.
+  // A second supplied report showed that its reference accepts a 124-byte run
+  // and rejects 42/44-byte runs. The first 16 matches in address order are
+  // summed, which reproduces every reference total we have (DF/CC/CJ/DE/GQ/old A4).
   function freeFlash(buf) {
     var out = { bytes: 0, runCount: 0, totalRunCount: 0, largest: 0, runs: [] }, all = [];
     for (var i = 0; i < buf.length;) {
@@ -172,7 +171,7 @@
       var j = i + 1;
       while (j < buf.length && buf[j] === 0xC3) j++;
       var len = j - i;
-      if (len >= 128) {
+      if (len >= 64) {
         if (len > out.largest) out.largest = len;
         all.push({ off: i, len: len });
       }
@@ -229,16 +228,21 @@
     // the glow-lamp hook pair. The pattern is opcode-based, so it survives
     // RAM-address and calibration shifts between SW versions.
     var glowHead = [0xF2,0xF4,null,null,0x46,0xF4,0x88,0x13,0xAD,0x07,0x48,0x40,0x3D,0x08,0xF2,0xF5];
-    var glows = patternHits(buf, glowHead);
-    if (glows.length >= 2) {
-      var gs = glows[glows.length - 1];
+    var glows = patternHits(buf, glowHead), gs = -1;
+    for (var gi = 0; gi < glows.length; gi++) {
+      var gp = glows[gi];
+      // The glow-lamp block is the one that loads #2 for the lamp bit
+      // (E1 28 / MOVB RL4,#0x28). The similar block loads #8 instead.
+      if (gp + 26 < buf.length && buf[gp + 24] === 0xE1 && buf[gp + 25] === 0x28) { gs = gp; break; }
+    }
+    if (gs >= 0) {
       var orb = -1;
       for (var j = gs + 16; j < Math.min(buf.length - 2, gs + 72); j++) {
         if (buf[j] === 0x75 && buf[j + 1] === 0xF8) { orb = j; break; }
       }
       out.push({
         name: "Glow-lamp duty load (CAN 0x480 packer)", off: gs + FLASH_BASE, fileOff: gs,
-        detail: "MOV Rx,<lamp duty>; opcode signature matched" + (glows.length > 2 ? " (picked last of " + glows.length + " similar blocks)" : ""),
+        detail: "MOV Rx,<lamp duty>; opcode signature matched" + (glows.length > 2 ? " (picked e1-28 block among " + glows.length + ")" : ""),
         found: true, source: "signature"
       });
       if (orb >= 0) out.push({
@@ -258,6 +262,13 @@
         detail: "CALLS after MOV R12,#0x12E8; opcode signature", found: true, source: "signature"
       });
     }
+    if (!torque.length) {
+      var tAlt = patternHits(buf, [0xF2,0xFC,0x5C,0x12,0xF2,0xFD,null,null,0xF2,0xFE,null,null,0xDA,0x00,0xDC,0x0C]);
+      if (tAlt.length) out.push({
+        name: "Torque-limiter lookup", off: tAlt[0] + 12 + FLASH_BASE, fileOff: tAlt[0] + 12,
+        detail: "CALLS after MOV R12,#0x125C; old-family opcode signature", found: true, source: "signature"
+      });
+    }
     var n75 = patternHits(buf, [0xF2,0xFC,0x36,0x11]);
     if (n75.length) {
       var nc = findCallNear(buf, n75[0] + 4, 22);
@@ -267,11 +278,25 @@
         found: true, source: "signature"
       });
     }
+    if (!n75.length) {
+      var nAlt = patternHits(buf, [0xF2,0xFC,0xD8,0x10,0xF2,0xFD,null,null,0xF0,0xE9,0xDA,0x00,0xDC,0x0C]);
+      if (nAlt.length) out.push({
+        name: "N75 duty-cycle lookup", off: nAlt[0] + 10 + FLASH_BASE, fileOff: nAlt[0] + 10,
+        detail: "CALLS after MOV R12,#0x10D8; old-family opcode signature", found: true, source: "signature"
+      });
+    }
     var soi = patternHits(buf, [0x42,0xF9,null,null,0xCD,0x02,0xF6,0xF9,null,null]);
     if (soi.length) out.push({
       name: "SOI limiter (timing)", off: soi[0] + FLASH_BASE, fileOff: soi[0],
       detail: "clamp compare CMP R9,<limit>; opcode signature", found: true, source: "signature"
     });
+    else {
+      var sAlt = patternHits(buf, [0x42,0xF4,null,null,0xCD,0x04,0xF2,0xF2,null,null,0xF6,0xF2,null,null,0xF2,0xF4,null,null,0xF6,0xF4,null,null]);
+      if (sAlt.length) out.push({
+        name: "SOI limiter clamp (timing, tail entry)", off: sAlt[0] + FLASH_BASE, fileOff: sAlt[0],
+        detail: "tail-entry clamp CMP R4,<limit>; old-family opcode signature", found: true, source: "signature"
+      });
+    }
 
     // Our own vanes-sweep detector finds an output-write hook that is not one
     // of the seven reference classes. Keep it as an uncounted extra anchor.
