@@ -155,3 +155,30 @@ bench validation.
   from the browser relay. Its software is `038906019DD`, not our GQ file.
 - An MHH Auto thread on EDC15P antilag+NLS returned HTTP 403 from the fetch
   relay.
+
+## 0.4.12 static follow-up: SOL1 is a server-supplied stub
+
+A targeted Capstone xref sweep and a Ghidra decompilation of VAGTuner 0.4.12
+`sub_140364410` show that the rolling-antilag path consumes a server/licence
+payload tagged `SOL1` (vane sweep uses `VNS1`). The parser is actually an
+installer:
+
+- it requires `SOL1` at payload offset +2 and rejects a plan bound to another
+  file (`The plan is for another file.`);
+- it checks expected C166 tail bytes and routine patterns with messages such as
+  `The stub does not end the way it must.` and `The rolling antilag routines
+  are not the ones asked for.`;
+- it copies the SOL1 bytes into a free-flash area of the image and rewrites
+  the factory hook with a C166 `CALLS` (`0xDA`) to the installed stub;
+- it patches additional hook sites and the per-codeblock rev-limit locations;
+- it is only reached from the Solutions UI through `sub_1416DF5B0`.
+
+No `SOL1`/`VNS1` record is cached in the local VAGTuner AppData/project files,
+the known EDC15P SW numbers are not embedded in the executable (string or
+little-endian integer form), and the fixed stub-tail byte pattern appears once
+in `.text` as the validator's comparison immediate, not as a starter blob.
+The executable therefore contains the generic installer and the schema checks,
+but not an obvious local copy of the per-file rolling-antilag/NLS machine code.
+Obtaining an actual SOL1 payload (from a licensed build/response) or the
+vendor's server-side definitions would be necessary to reproduce those patches
+exactly.
