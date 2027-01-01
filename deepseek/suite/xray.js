@@ -299,6 +299,7 @@
     var free = freeFlash(buf);
     var labels = derivedLabels(buf);
     var mm = messageMap(buf);
+    var stock = stockInfo(buf, info.sw);
     var mbs = mailboxes(buf);
     var byLabel = {}, SIGNAL_LABEL = {
       "Engine speed": "dzmNmit",
@@ -319,6 +320,7 @@
     return {
       can: cb, signals: signals, frameFields: frameFields, ram: ram, hooks: hooks, free: free, labels: labels, mailboxes: mbs,
       messageMap: mm ? { offset: mm.offset, size: mm.size } : null,
+      stock: stock,
       counts: {
         signals: signals.filter(function (s) { return s.found; }).length,
         hooks: hooks.filter(function (h) { return h.found && !h.extra; }).length,
@@ -338,5 +340,22 @@
     return ("0000000" + h.toString(16)).slice(-8);
   }
 
-  window.EDC_XRAY = { scan: scan, freeFlash: freeFlash, canMap: canMap, fingerprint: fingerprint, messageMap: messageMap, derivedLabels: derivedLabels };
+  function stockInfo(buf, sw) {
+    var db = window.EDC_XRAY_STOCK && window.EDC_XRAY_STOCK[sw];
+    if (!db || buf.length !== 0x80000) return { available: false };
+    var cur = [];
+    for (var o = 0x10000; o < 0x50000; o += 0x1000) cur.push(fingerprint(buf.subarray(o, o + 0x1000)));
+    var best = null;
+    db.forEach(function (ref) {
+      var idx = [];
+      for (var i = 0; i < cur.length; i++) if (cur[i] !== ref[i]) idx.push(i);
+      if (!best || idx.length < best.idx.length) best = { idx: idx, variants: db.length };
+    });
+    return {
+      available: true, stockMatch: best.idx.length === 0, variants: db.length,
+      changed: best.idx.map(function (i) { return { off: 0x10000 + i * 0x1000, len: 0x1000 }; })
+    };
+  }
+
+  window.EDC_XRAY = { scan: scan, freeFlash: freeFlash, canMap: canMap, fingerprint: fingerprint, messageMap: messageMap, derivedLabels: derivedLabels, stockInfo: stockInfo };
 })();

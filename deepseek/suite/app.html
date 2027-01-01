@@ -316,6 +316,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   <script src="mapsigs.js"></script>
   <script src="extras.js"></script>
   <script src="xray_msgcat.js"></script>
+  <script src="xray_stock.js"></script>
   <script src="xray.js"></script>
   <script src="xray_refs.js"></script>
 <script src="vendor_multimap.js"></script>
@@ -4112,6 +4113,11 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     var ckBad = ckAuto && ckAuto.bad != null ? ckAuto.bad.length : null;
     var ckOn = ckHits.filter(function (q) { return q.state === "active"; }).length;
     var ckOff = ckHits.filter(function (q) { return q.state === "deleted"; }).length;
+    var stockMsg;
+    if (!x.stock || !x.stock.available) stockMsg = "no stock code fingerprint for this SW in the local baseline database";
+    else if (x.stock.stockMatch) stockMsg = "code matches a stock .Original baseline (" + x.stock.variants + " candidate profile(s))";
+    else stockMsg = x.stock.changed.length + " changed 4 KiB code window(s) vs the nearest stock baseline: " +
+      x.stock.changed.slice(0, 12).map(function (q) { return hex(q.off); }).join(", ") + (x.stock.changed.length > 12 ? " …" : "");
     var gBanks = (S.info.banks || []).slice().sort(function (a, b) { return a.off - b.off; });
     function dppTriple(n) {
       if (n == null) return "—";
@@ -4180,7 +4186,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       (ckBad == null ? "layout not derivable" : (ckBad === 0 ? "all valid" : ckBad + " stale block(s)")) +
       (ckAuto ? " · " + esc(ckAuto.mode || "?") + " · " + ckAuto.blocks + " checked block(s)" : "") +
       "</div><div class='legend' style='margin-top:6px'><b>Start-up verification jumps:</b> " + ckOn + " active, " + ckOff + " deleted, " + ckHits.length + " found</div>" +
-      "<div class='legend' style='margin-top:6px'><b>Code added by someone else:</b> no generic stock-fingerprint comparison is available for this image; known factory/tool signatures were checked individually instead.</div>" +
+      "<div class='legend' style='margin-top:6px'><b>Code changed vs stock:</b> " + esc(stockMsg) + ". Code fingerprints cover 0x10000–0x4FFFF; map/calibration differences outside that range are not counted here.</div>" +
       "<div class='legend' style='margin-top:6px'><b>CAN mailboxes:</b> " + (x.mailboxes.length ? x.mailboxes.map(function (m) { return "<span class='xr-chip'><span class='mono'>" + esc(m.id) + "</span> " + esc(m.name) + (m.addr ? " → " + esc(m.addr) : "") + "</span>"; }).join(" ") : "no mailbox addresses matched") + "</div></div>";
 
     h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " runs of at least 128 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
@@ -4210,7 +4216,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       lines.push("", "TOOLS ON THIS FILE");
       toolRows.forEach(function (t) { lines.push(t.name + " | " + t.state + " | " + (t.ok ? "available" : "not available")); });
       lines.push("", "FILE CHECKS", "checksums: " + (ckBad == null ? "layout not derivable" : (ckBad === 0 ? "all valid" : ckBad + " stale block(s)")) + (ckAuto ? " | " + ckAuto.mode + " | " + ckAuto.blocks + " checked blocks" : ""),
-        "start-up verification jumps: " + ckOn + " active, " + ckOff + " deleted, " + ckHits.length + " found", "foreign-code detection: generic stock fingerprint unavailable", "CAN mailboxes:");
+        "start-up verification jumps: " + ckOn + " active, " + ckOff + " deleted, " + ckHits.length + " found", "code changed vs stock: " + stockMsg, "CAN mailboxes:");
       x.mailboxes.forEach(function (m) { lines.push("  " + m.id + " | " + m.name + " | " + m.addr); });
       lines.push("", "HOOK ANCHORS");
       x.hooks.forEach(function (q) { lines.push(q.name + " | CPU " + (q.off != null ? hex(q.off) : "—") + " | file " + (q.fileOff != null ? hex(q.fileOff) : "—") + " | " + q.detail); });

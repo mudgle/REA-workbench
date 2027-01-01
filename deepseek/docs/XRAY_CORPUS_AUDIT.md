@@ -147,3 +147,13 @@ It is closer but not exact on DE (100,598 vs 94,004) and GQ (30,836 vs
 - The generic free-flash cap is not exact on DE/GQ.
 - Only representative originals were checked against the preview; the
   corpus-wide audit is local extraction coverage, not 601 paid reports.
+
+## Stock fingerprints
+
+`suite/xray_stock.js` stores FNV-1a/32 hashes for sixty-four 4 KiB code windows
+(file range `0x10000-0x4FFFF`) from the usable dump `.Original` images:
+170 SW numbers, 176 distinct baseline variants, from 224 parsed originals.
+The generic File checks section compares the loaded image with the nearest
+baseline for its SW and lists changed code windows. Exact `.Original` files
+match; modified/tuned copies report changed windows. This is a change detector,
+not proof that every change is foreign code.
