@@ -182,3 +182,13 @@ but not an obvious local copy of the per-file rolling-antilag/NLS machine code.
 Obtaining an actual SOL1 payload (from a licensed build/response) or the
 vendor's server-side definitions would be necessary to reproduce those patches
 exactly.
+
+A later decompile of `sub_140365E20` (the 6.3 KB helper called from the
+Solutions UI, which calls place validator `sub_140362E00`) shows the local side
+is more substantial than the installer alone: it scans the candidate image for
+hook words (`0x94F00408` / C166 `CALLS` `0xDA` targets), checks rev-limit
+locations and gathers map/hook/switch places into a target context. It also
+contains hard-coded per-software exceptions. So the local code can locate and
+validate at least many of the patch sites; the exact split between locally
+found places and addresses arriving in the server SOL1 stub remains to be
+nailed down. The missing part is still the actual C166 stub code bytes.
