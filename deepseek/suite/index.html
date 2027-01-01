@@ -152,7 +152,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 01:57</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 11:23</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -2352,6 +2352,39 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   }
 
   
+  
+  
+  function lightLoadTrim(buf, maps, pct) {
+    pct = Number(pct);
+    if (!isFinite(pct)) pct = 0;
+    pct = Math.max(-30, Math.min(30, pct));
+    var maxMg = 15, factor = 1 + pct / 100;
+    var ms = roleMaps(maps, /^Injector duration/i), changedMaps = 0, rows = 0, cells = 0;
+    ms.forEach(function (m) {
+      var ax = null, isY = false;
+      if (/mg/i.test(m.yu || "") && m.ya) { ax = { addr: m.ya, n: m.ny, f: m.yf, o: m.yo }; isY = true; }
+      else if (/mg/i.test(m.xu || "") && m.xa) { ax = { addr: m.xa, n: m.nx, f: m.xf, o: m.xo }; }
+      if (!ax) return;
+      var mapRows = 0;
+      for (var j = 0; j < ax.n; j++) {
+        var mg = realOf(u16(buf, ax.addr + 2 * j), ax.f, ax.o, false);
+        if (!(mg > 0) || mg > maxMg + 1e-6) continue;
+        var n = isY ? m.nx : m.ny, hit = 0;
+        for (var k = 0; k < n; k++) {
+          var idx = isY ? j * m.nx + k : k * m.nx + j;
+          var o = m.a + 2 * idx, raw = u16(buf, o);
+          var v = realOf(raw, m.fac, m.off, m.sg) * factor;
+          var nr = rawOf(v, m.fac, m.off, m.sg);
+          if (nr !== raw) { buf[o] = nr & 0xFF; buf[o + 1] = (nr >> 8) & 0xFF; cells++; hit++; }
+        }
+        if (hit) { rows++; mapRows++; }
+      }
+      if (mapRows) changedMaps++;
+    });
+    return { maps: changedMaps, rows: rows, cells: cells, pct: pct, maxMg: maxMg };
+  }
+
+  
   function smokeCopyPlan(buf, maps) {
     var smoke = maps.filter(function (m) { return m.name === "Smoke limiter"; });
     var src = smoke.filter(function (m) { return m.a >= 0x70000 && m.a < 0x7C000; })[0] ||
@@ -2696,7 +2729,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter, vntZeroLoad: vntZeroLoad,
     hotStartFix: hotStartFix, scaleDuration: scaleDuration, scaleInjectorRange: scaleInjectorRange,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
-    injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
+    injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, lightLoadTrim: lightLoadTrim, diagIQInfo: diagIQInfo,
     setDiagIQ: setDiagIQ, diagInfo: diagInfo, diagSet: diagSet,
     turboCap: turboCap, turboApply: turboApply,
     svrlHits: svrlHits, setSvrl: setSvrl,
@@ -4588,7 +4621,13 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<button id='codInjApply' class='primary small'>Apply injector duration</button><span class='legend' id='codInjOut'></span></div><div id='codInjReport'></div>" +
       "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Fuel delivery max <input id='codInjFuelPct' size='4' value='" + S.codInjFuelPct + "'> % of current IQ axis</label>" +
       "<button id='codInjFuelPreview' class='ghost small'>Preview range</button><button id='codInjFuelApply' class='primary small'>Rescale fuel range</button><span class='legend' id='codInjFuelOut'></span></div>" +
-      "<div class='legend'>This widens the IQ-axis range only; power stays as it is until the fuel limiters are raised. Light-load fuel trim is not implemented.</div>";
+      "<div class='legend'>This widens the IQ-axis range only; power stays as it is until the fuel limiters are raised.</div>" +
+      "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Light load fuel <input id='codInjLightPct' size='4' value='0'> %</label>" +
+      "<button id='codInjLightPreview' class='ghost small'>Preview light-load trim</button><button id='codInjLightApply' class='primary small'>Apply light-load trim</button><span class='legend' id='codInjLightOut'></span></div>" +
+      "<div class='legend'>Light-load fuel trims only duration-map rows with a requested-IQ breakpoint of 15 mg or less. The ECU still maintains the idle itself. Use negative values to take smoke out, positive to add light-load fuel.</div>" +
+      "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Set the VCDS fuel reading to <input id='codInjVcdsMg' size='4' value='" + S.codDiagMg + "'> mg</label>" +
+      "<button id='codInjVcdsSet' class='ghost small'>Set VCDS ceiling</button><span class='legend' id='codInjVcdsOut'></span></div>" +
+      "<div class='legend'>The VCDS setting changes only the diagnostic display ceiling, not how the engine runs. It uses the same IQ scaling as Diagnosis limits.</div>";
     return h;
   }
 
@@ -4869,6 +4908,34 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
         S.codInjFuelPct = 100;
         log("codings injectors: duration-map IQ axis rescaled to " + res.pct + " % (" + res.axes + " axis(es), " + res.cells + " value(s)); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      function lightPct() { var x = parseFloat(out("codInjLightPct").value); return isFinite(x) ? x : 0; }
+      out("codInjLightPreview").onclick = function () {
+        var dry = T.lightLoadTrim(S.buf.slice(0), S.maps, lightPct());
+        out("codInjLightOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.rows + " low-load row(s), " + dry.cells + " value(s) would change at " + (dry.pct >= 0 ? "+" : "") + dry.pct.toFixed(2) + " %") : "no low-load Injector duration cells change at " + dry.pct.toFixed(2) + " %";
+      };
+      out("codInjLightApply").onclick = function () {
+        var pct = lightPct(), dry = T.lightLoadTrim(S.buf.slice(0), S.maps, pct);
+        out("codInjLightOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.rows + " low-load row(s), " + dry.cells + " value(s) changed at " + (dry.pct >= 0 ? "+" : "") + dry.pct.toFixed(2) + " %") : "no low-load Injector duration cells change at " + dry.pct.toFixed(2) + " %";
+        if (!dry.cells) return;
+        pushUndo("Codings: light-load fuel trim");
+        var res = T.lightLoadTrim(S.buf, S.maps, pct);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings injectors: light-load trim " + (res.pct >= 0 ? "+" : "") + res.pct.toFixed(2) + " % on " + res.rows + " row(s) across " + res.maps + " map(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      out("codInjVcdsSet").onclick = function () {
+        var want = parseFloat(out("codInjVcdsMg").value);
+        if (!isFinite(want)) { out("codInjVcdsOut").textContent = "enter a value between 10 and 250 mg"; return; }
+        var dry = T.diagSet(S.buf.slice(0), S.maps, "iq", want);
+        if (!dry.maps) { out("codInjVcdsOut").textContent = "no exact-SW VCDS Diagnostic IQ Limit maps in this file"; return; }
+        if (!dry.cells) { out("codInjVcdsOut").textContent = "VCDS fuel ceiling is already " + fmtVal(dry.value) + " mg"; S.codDiagMg = dry.value; return; }
+        pushUndo("Codings: VCDS fuel ceiling");
+        var res = T.diagSet(S.buf, S.maps, "iq", want);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        S.codDiagMg = res.value;
+        log("codings injectors: VCDS fuel display ceiling set to " + fmtVal(res.value) + " mg across " + res.maps + " map(s); checksums re-sealed", "ok");
         updateBadges(); renderCodings();
       };
       return;

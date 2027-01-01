@@ -78,7 +78,9 @@ The **Codings** tab is the left-hand settings menu, with one page per setting:
   scale the Injector duration maps by stock-flow ÷ new-flow. **Fuel delivery**
   rescales the requested-IQ axis of those maps (for example 250 % turns a
   55 mg axis into 137.5 mg); preview shows the new range, and the counter
-  resets after Apply. Light-load fuel trim is not implemented.
+  resets after Apply. **Light load fuel** trims only duration-map rows with an
+  IQ breakpoint ≤ 15 mg. **Set the VCDS fuel reading to … mg** sets the same
+  IQ display ceiling as the Diagnosis page (display only, not engine fuelling).
 * **MAP sensor** — 3, 4 or 6 bar selection rewrites the MAP linearisation high point.
 * **Turbo** — choose VNT15/VNT17/VNT20/VNT22/GT1749/GT1752/GTB1756/K03/K04 to
   scale the Boost target map, Boost limit maps and overboost protection so their

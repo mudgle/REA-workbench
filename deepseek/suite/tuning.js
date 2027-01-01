@@ -182,6 +182,39 @@
     return { maps: axes, axes: axes, cells: cells, pct: pct };
   }
 
+  // VAGTuner's "Light load fuel": trim only cells whose requested-IQ
+  // breakpoint is at or below 15 mg. The ECU still maintains idle speed; this
+  // is a light-load duration trim, not an idle-speed change.
+  function lightLoadTrim(buf, maps, pct) {
+    pct = Number(pct);
+    if (!isFinite(pct)) pct = 0;
+    pct = Math.max(-30, Math.min(30, pct));
+    var maxMg = 15, factor = 1 + pct / 100;
+    var ms = roleMaps(maps, /^Injector duration/i), changedMaps = 0, rows = 0, cells = 0;
+    ms.forEach(function (m) {
+      var ax = null, isY = false;
+      if (/mg/i.test(m.yu || "") && m.ya) { ax = { addr: m.ya, n: m.ny, f: m.yf, o: m.yo }; isY = true; }
+      else if (/mg/i.test(m.xu || "") && m.xa) { ax = { addr: m.xa, n: m.nx, f: m.xf, o: m.xo }; }
+      if (!ax) return;
+      var mapRows = 0;
+      for (var j = 0; j < ax.n; j++) {
+        var mg = realOf(u16(buf, ax.addr + 2 * j), ax.f, ax.o, false);
+        if (!(mg > 0) || mg > maxMg + 1e-6) continue;
+        var n = isY ? m.nx : m.ny, hit = 0;
+        for (var k = 0; k < n; k++) {
+          var idx = isY ? j * m.nx + k : k * m.nx + j;
+          var o = m.a + 2 * idx, raw = u16(buf, o);
+          var v = realOf(raw, m.fac, m.off, m.sg) * factor;
+          var nr = rawOf(v, m.fac, m.off, m.sg);
+          if (nr !== raw) { buf[o] = nr & 0xFF; buf[o + 1] = (nr >> 8) & 0xFF; cells++; hit++; }
+        }
+        if (hit) { rows++; mapRows++; }
+      }
+      if (mapRows) changedMaps++;
+    });
+    return { maps: changedMaps, rows: rows, cells: cells, pct: pct, maxMg: maxMg };
+  }
+
   
   function smokeCopyPlan(buf, maps) {
     var smoke = maps.filter(function (m) { return m.name === "Smoke limiter"; });
@@ -527,7 +560,7 @@
     n75Maps: n75Maps, deepIdle: deepIdle, vntFlutter: vntFlutter, vntZeroLoad: vntZeroLoad,
     hotStartFix: hotStartFix, scaleDuration: scaleDuration, scaleInjectorRange: scaleInjectorRange,
     smokeCopyPlan: smokeCopyPlan, smokeCopy: smokeCopy, quickTune: quickTune,
-    injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, diagIQInfo: diagIQInfo,
+    injectorFlows: INJECTOR_FLOWS, injectorFlow: injectorFlow, lightLoadTrim: lightLoadTrim, diagIQInfo: diagIQInfo,
     setDiagIQ: setDiagIQ, diagInfo: diagInfo, diagSet: diagSet,
     turboCap: turboCap, turboApply: turboApply,
     svrlHits: svrlHits, setSvrl: setSvrl,

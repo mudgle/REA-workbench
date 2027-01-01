@@ -2168,7 +2168,13 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "<button id='codInjApply' class='primary small'>Apply injector duration</button><span class='legend' id='codInjOut'></span></div><div id='codInjReport'></div>" +
       "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Fuel delivery max <input id='codInjFuelPct' size='4' value='" + S.codInjFuelPct + "'> % of current IQ axis</label>" +
       "<button id='codInjFuelPreview' class='ghost small'>Preview range</button><button id='codInjFuelApply' class='primary small'>Rescale fuel range</button><span class='legend' id='codInjFuelOut'></span></div>" +
-      "<div class='legend'>This widens the IQ-axis range only; power stays as it is until the fuel limiters are raised. Light-load fuel trim is not implemented.</div>";
+      "<div class='legend'>This widens the IQ-axis range only; power stays as it is until the fuel limiters are raised.</div>" +
+      "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Light load fuel <input id='codInjLightPct' size='4' value='0'> %</label>" +
+      "<button id='codInjLightPreview' class='ghost small'>Preview light-load trim</button><button id='codInjLightApply' class='primary small'>Apply light-load trim</button><span class='legend' id='codInjLightOut'></span></div>" +
+      "<div class='legend'>Light-load fuel trims only duration-map rows with a requested-IQ breakpoint of 15 mg or less. The ECU still maintains the idle itself. Use negative values to take smoke out, positive to add light-load fuel.</div>" +
+      "<div class='row' style='margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap'><label>Set the VCDS fuel reading to <input id='codInjVcdsMg' size='4' value='" + S.codDiagMg + "'> mg</label>" +
+      "<button id='codInjVcdsSet' class='ghost small'>Set VCDS ceiling</button><span class='legend' id='codInjVcdsOut'></span></div>" +
+      "<div class='legend'>The VCDS setting changes only the diagnostic display ceiling, not how the engine runs. It uses the same IQ scaling as Diagnosis limits.</div>";
     return h;
   }
 
@@ -2449,6 +2455,34 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
         S.codInjFuelPct = 100;
         log("codings injectors: duration-map IQ axis rescaled to " + res.pct + " % (" + res.axes + " axis(es), " + res.cells + " value(s)); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      function lightPct() { var x = parseFloat(out("codInjLightPct").value); return isFinite(x) ? x : 0; }
+      out("codInjLightPreview").onclick = function () {
+        var dry = T.lightLoadTrim(S.buf.slice(0), S.maps, lightPct());
+        out("codInjLightOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.rows + " low-load row(s), " + dry.cells + " value(s) would change at " + (dry.pct >= 0 ? "+" : "") + dry.pct.toFixed(2) + " %") : "no low-load Injector duration cells change at " + dry.pct.toFixed(2) + " %";
+      };
+      out("codInjLightApply").onclick = function () {
+        var pct = lightPct(), dry = T.lightLoadTrim(S.buf.slice(0), S.maps, pct);
+        out("codInjLightOut").textContent = dry.cells ? (dry.maps + " map(s), " + dry.rows + " low-load row(s), " + dry.cells + " value(s) changed at " + (dry.pct >= 0 ? "+" : "") + dry.pct.toFixed(2) + " %") : "no low-load Injector duration cells change at " + dry.pct.toFixed(2) + " %";
+        if (!dry.cells) return;
+        pushUndo("Codings: light-load fuel trim");
+        var res = T.lightLoadTrim(S.buf, S.maps, pct);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        log("codings injectors: light-load trim " + (res.pct >= 0 ? "+" : "") + res.pct.toFixed(2) + " % on " + res.rows + " row(s) across " + res.maps + " map(s); checksums re-sealed", "ok");
+        updateBadges(); renderCodings();
+      };
+      out("codInjVcdsSet").onclick = function () {
+        var want = parseFloat(out("codInjVcdsMg").value);
+        if (!isFinite(want)) { out("codInjVcdsOut").textContent = "enter a value between 10 and 250 mg"; return; }
+        var dry = T.diagSet(S.buf.slice(0), S.maps, "iq", want);
+        if (!dry.maps) { out("codInjVcdsOut").textContent = "no exact-SW VCDS Diagnostic IQ Limit maps in this file"; return; }
+        if (!dry.cells) { out("codInjVcdsOut").textContent = "VCDS fuel ceiling is already " + fmtVal(dry.value) + " mg"; S.codDiagMg = dry.value; return; }
+        pushUndo("Codings: VCDS fuel ceiling");
+        var res = T.diagSet(S.buf, S.maps, "iq", want);
+        if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
+        S.codDiagMg = res.value;
+        log("codings injectors: VCDS fuel display ceiling set to " + fmtVal(res.value) + " mg across " + res.maps + " map(s); checksums re-sealed", "ok");
         updateBadges(); renderCodings();
       };
       return;

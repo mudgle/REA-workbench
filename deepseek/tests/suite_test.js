@@ -234,6 +234,20 @@ console.log("== Codings helpers");
   const beforeRange = iqAxisMax(rb);
   const ir = T.scaleInjectorRange(rb, maps, 250);
   check("injector fuel range rescales IQ axes", ir.cells > 0 && ir.axes > 0 && Math.abs(iqAxisMax(rb) - beforeRange * 2.5) < 1, beforeRange + " -> " + iqAxisMax(rb) + " mg");
+  const lb = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
+  const lbefore = lb.slice(0), lr = T.lightLoadTrim(lb, maps, 10);
+  let lowChanged = 0, highChanged = 0;
+  maps.filter(m => /^Injector duration/i.test(m.name || "") && /mg/i.test(m.yu || "") && m.ya).forEach(m => {
+    for (let j = 0; j < m.ny; j++) {
+      const mg = (lbefore[m.ya + 2 * j] | (lbefore[m.ya + 2 * j + 1] << 8)) * (m.yf || 1) + (m.yo || 0);
+      for (let k = 0; k < m.nx; k++) {
+        const o = m.a + 2 * (j * m.nx + k), changed = lb[o] !== lbefore[o] || lb[o + 1] !== lbefore[o + 1];
+        if (changed && mg <= 15) lowChanged++;
+        if (changed && mg > 15) highChanged++;
+      }
+    }
+  });
+  check("light-load fuel trims only <=15 mg rows", lr.cells > 0 && lowChanged > 0 && highChanged === 0 && lr.rows > 0, lr.rows + " rows / " + lr.cells + " cells; high changed " + highChanged);
   const tb = load(path.join(ROOT, "originals", "test_019DF_1037360018.bin"));
   const tr = T.turboCap(tb, maps, 2350);
   check("turbo ceiling caps boost maps", tr.cells > 0 && tr.maps > 0, tr.maps + " maps / " + tr.cells + " cells");
@@ -452,7 +466,7 @@ console.log("== extras: report, search, tweaks, calculators");
   const r8 = X.mapOp(b8, m8, "scale", 100);
   check("8-bit map scale", r8.cells === 4 && b8[0] === 20 && b8[3] === 80, Array.from(b8).join(","));
   const bundle = X.projectBundle({ name: "x", buf: mb, info: { sw: "1037363698" }, xdfDefs: [{ a: 1 }] }, "note");
-  check("project bundle fields", bundle.app === "edc-suite" && bundle.sw === "1037363698" && bundle.imageHash.length === 8);
+  check("project bundle fields", bundle.app === "edc15p-web" && bundle.version === 1 && bundle.sw === "1037363698" && bundle.imageHash.length === 8);
   const applied = X.applyBundle({ buf: mb, info: { sw: "1037363698" }, xdfDefs: [] }, bundle);
   check("bundle round-trip", applied.same === true && applied.note === "note" && applied.defs === 1);
 }

@@ -40,6 +40,14 @@ document.getElementById("f").onload = async function () {
     log("injector preview: " + d.getElementById("codInjOut").textContent);
     d.getElementById("codInjApply").click(); await wait(500);
     log("injector log: " + (d.getElementById("log").textContent.indexOf("codings injectors:") >= 0));
+    d.getElementById("codInjLightPct").value = "10";
+    d.getElementById("codInjLightPreview").click(); await wait(200);
+    log("light-load preview: " + d.getElementById("codInjLightOut").textContent);
+    d.getElementById("codInjLightApply").click(); await wait(500);
+    log("light-load log: " + (d.getElementById("log").textContent.indexOf("light-load trim") >= 0));
+    d.getElementById("codInjVcdsMg").value = "140";
+    d.getElementById("codInjVcdsSet").click(); await wait(500);
+    log("VCDS ceiling log: " + (d.getElementById("log").textContent.indexOf("VCDS fuel display ceiling set") >= 0));
     d.getElementById("codInjFuelPct").value = "250";
     d.getElementById("codInjFuelPreview").click(); await wait(200);
     log("fuel range preview: " + d.getElementById("codInjFuelOut").textContent);
@@ -78,6 +86,7 @@ document.getElementById("f").onload = async function () {
     var ok = nav.length === 9 && nav.indexOf("quick") >= 0 && nav.indexOf("diagnosis") >= 0 && nav.indexOf("rollingals") >= 0 && nav.indexOf("nls") >= 0 &&
       d.getElementById("ckBadge").textContent.indexOf("OK") >= 0 &&
       logs.indexOf("codings quick tune:") >= 0 && logs.indexOf("codings injectors:") >= 0 &&
+      logs.indexOf("light-load trim") >= 0 && logs.indexOf("VCDS fuel display ceiling set") >= 0 &&
       logs.indexOf("duration-map IQ axis rescaled") >= 0 &&
       logs.indexOf("codings MAP sensor:") >= 0 && logs.indexOf("codings turbo:") >= 0;
     log("RESULT: " + (ok ? "PASS" : "FAIL"));
