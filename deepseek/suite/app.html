@@ -3988,7 +3988,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       return;
     }
     if (!window.EDC_XRAY) { el.innerHTML = "<div class='card'><h2>File X-ray</h2><div class='warnbox'>The local X-ray module is not loaded.</div></div>"; return; }
-    var x = window.EDC_XRAY.scan(S.buf, S.info, S.maps), c = x.counts;
+    var x = window.EDC_XRAY.scan(S.buf, S.info, S.maps), c = x.counts, toolRows = xrayToolRows(x);
     function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
     var h = "<div class='card'><h2>File X-ray</h2>" +
       "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser.</div>" +
@@ -3998,11 +3998,12 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "<div class='xr-tile'><b>" + c.codeblocks + "</b><span>codeblocks</span></div>" +
       "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
       "<div class='xr-tile'><b>" + kb(c.freeFlash) + "</b><span>free flash in C3 runs</span></div>" +
+      "<div class='xr-tile'><b>" + c.frameFields + "</b><span>named CAN frame fields</span></div>" +
       "<div class='xr-tile'><b>" + c.ramAnchors + "</b><span>known RAM anchors</span></div>" +
       "</div><div class='row' style='gap:8px;align-items:center;flex-wrap:wrap'><input id='xrayFilter' type='search' placeholder='Filter signal, CAN id or address…' style='min-width:260px'>" +
       "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div></div>" +
       "<div class='card'><h2>Tools on this file</h2><div class='xr-chips'>" +
-      xrayToolRows(x).map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
+      toolRows.map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
       "</div></div>";
 
     h += "<div class='card'><h2>CAN signals and their RAM</h2><div class='legend'>Each row maps a signal carried in a CAN frame to the RAM location the ECU code uses.</div>" +
@@ -4011,6 +4012,13 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         return "<tr><td class='" + (s.found ? "xr-ok" : "xr-no") + "'>" + (s.found ? "●" : "○") + " " + esc(s.name) +
           (s.note ? "<br><span class='legend'>" + esc(s.note) + "</span>" : "") + "</td><td class='legend'>" + esc(s.can) + "</td>" +
           "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + "</td><td class='legend'>" + esc(s.bytes) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Named CAN frame fields</h2><div class='legend'>Other documented fields in the three motor frames. Addresses are frame buffer + 2 + byte.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Field</th><th>Frame / byte</th><th>RAM address</th></tr></thead><tbody>" +
+      x.frameFields.map(function (f) {
+        return "<tr><td class='" + (f.found ? "xr-ok" : "xr-no") + "'>" + esc(f.name) + "</td><td class='legend'>" + esc(f.frame) + " byte " + f.byte + "</td>" +
+          "<td class='mono'>" + (f.found ? hex(f.addr) : "not found") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
     h += "<div class='card'><h2>Hook anchors</h2><div class='legend'>Code sites this local scanner can identify from existing patterns.</div>" +
@@ -4050,6 +4058,10 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
         "CAN signals: " + c.signals + "/11", "hook anchors: " + c.hooks, "codeblocks: " + c.codeblocks, "named maps: " + c.namedMaps,
         "free flash: " + c.freeFlash + " bytes in " + x.free.runCount + " C3 runs", "RAM anchors: " + c.ramAnchors, "", "SIGNALS"];
       x.signals.forEach(function (s) { lines.push((s.found ? "found " : "missing ") + s.name + " | " + s.can + " | " + (s.found ? hex(s.addr) : "—") + " | " + s.bytes); });
+      lines.push("", "NAMED CAN FRAME FIELDS");
+      x.frameFields.forEach(function (f) { lines.push((f.found ? "found " : "missing ") + f.name + " | " + f.frame + " byte " + f.byte + " | " + (f.found ? hex(f.addr) : "—")); });
+      lines.push("", "TOOLS ON THIS FILE");
+      toolRows.forEach(function (t) { lines.push(t.name + " | " + t.state + " | " + (t.ok ? "available" : "not available")); });
       lines.push("", "HOOK ANCHORS");
       x.hooks.forEach(function (q) { lines.push(q.name + " | CPU " + (q.off != null ? hex(q.off) : "—") + " | file " + (q.fileOff != null ? hex(q.fileOff) : "—") + " | " + q.detail); });
       lines.push("", "RAM ANCHORS");
