@@ -158,7 +158,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 01:07</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 01:10</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -5172,6 +5172,14 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       if (!s || s.addr == null || s.addrSource === "frame") return;
       seen[s.name] = out.length;
       out.push({ name: s.name, addr: s.addr, source: s.addrSource });
+    });
+    
+    
+    
+    (x.labels || []).forEach(function (l) {
+      if (l.label !== "dimKLI" || seen["A/C switch input"] != null) return;
+      var a = parseInt(String(l.addr || "").replace(/^0x/i, ""), 16);
+      if (a === a) { seen["A/C switch input"] = out.length; out.push({ name: "A/C switch input", addr: a, source: "Bosch label dimKLI" }); }
     });
     try {
       var rc = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS[S.info.sw];

@@ -2720,6 +2720,14 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       seen[s.name] = out.length;
       out.push({ name: s.name, addr: s.addr, source: s.addrSource });
     });
+    // dimKLI is the per-image Bosch label for the climate-control switch
+    // input flag. It is not one of the 11 bus signals, but works as a second
+    // multimap trigger bit on images whose message map exposes it.
+    (x.labels || []).forEach(function (l) {
+      if (l.label !== "dimKLI" || seen["A/C switch input"] != null) return;
+      var a = parseInt(String(l.addr || "").replace(/^0x/i, ""), 16);
+      if (a === a) { seen["A/C switch input"] = out.length; out.push({ name: "A/C switch input", addr: a, source: "Bosch label dimKLI" }); }
+    });
     try {
       var rc = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS[S.info.sw];
       if (rc && rc.fingerprint === window.EDC_XRAY.fingerprint(S.buf)) {

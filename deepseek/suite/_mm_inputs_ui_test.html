@@ -21,6 +21,10 @@ document.getElementById("f").onload=async function(){try{
  var gaugeOk=!!t1&&!!t2&&opts>4&&t1.value==="0xC31D"&&t2.value==="0xC326"&&man&&man.value==="0xC31D,0xC326";
  var optText=[].map.call(t1.querySelectorAll("option"),function(o){return o.textContent;}).join(" | ").indexOf("Cruise stalk")>=0;
  log("X-ray switch choices include cruise flags: "+optText);
+ var acOpt=t1.querySelector("option[value='0xC31B']");
+ if(acOpt){t2.value=acOpt.value;t2.dispatchEvent(new Event("change",{bubbles:true}));await wait(50);}
+ var acOk=!!acOpt&&/A\/C switch input/.test(acOpt.textContent)&&w.__edc.triggerBits==="0xC31D,0xC31B"&&man&&man.value==="0xC31D,0xC31B";
+ log("A/C switch input option: "+!!acOpt+" | selected pair="+w.__edc.triggerBits);
  d.getElementById("optB").click();await wait(300);
  var bs=d.querySelector("#mmBrakeSel"),ts=d.querySelector("#mmThrSel"),mb=d.querySelector("#brkAddr"),mt=d.querySelector("#thrAddr");
  log("brake pickers: "+!!bs+" / "+!!ts+" | selected="+(bs?bs.value:"-")+","+(ts?ts.value:"-"));
@@ -29,7 +33,7 @@ document.getElementById("f").onload=async function(){try{
  if(bs){bs.value="0xC31D";bs.dispatchEvent(new Event("change",{bubbles:true}));await wait(50);}
  log("selecting an X-ray input updates state/manual field: "+(w.__edc.brakeAddr==="0xC31D"&&mb&&mb.value==="0xC31D"));
  var chooseOk=w.__edc.brakeAddr==="0xC31D"&&mb&&mb.value==="0xC31D";
- var ok=gaugeOk&&optText&&brakeOk&&chooseOk;
+ var ok=gaugeOk&&optText&&acOk&&brakeOk&&chooseOk;
  log("RESULT: "+(ok?"PASS":"FAIL"));document.title="DONE";
 }catch(e){log("ERROR "+e.stack);document.title="ERR";}};
 </script>
