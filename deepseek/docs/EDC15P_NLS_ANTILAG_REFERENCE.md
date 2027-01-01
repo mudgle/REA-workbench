@@ -192,3 +192,19 @@ contains hard-coded per-software exceptions. So the local code can locate and
 validate at least many of the patch sites; the exact split between locally
 found places and addresses arriving in the server SOL1 stub remains to be
 nailed down. The missing part is still the actual C166 stub code bytes.
+
+The next decompile closed that gap: `sub_1416DF5B0` passes the local plan
+builder's result to `sub_1415ADD70` before invoking the SOL1 installer.
+`sub_1415ADD70` runs anti-debug checks, copies the target context into its
+request state, performs the licence-server round trip, and returns the payload
+that is passed straight to `sub_140364410`. Its error paths say `The licence
+server did not respond. Nothing was applied.` and `Sign in to use launch
+control, flat shift and antilag.` The resulting data flow is:
+
+`Solutions UI -> local place builder -> licence-server request -> server SOL1
+bytes -> SOL1 installer`.
+
+The local builder's file-specific findings are sent to the server; the server
+returns the finished stub. That explains why the executable needs no universal
+C166 template for every software version. A valid licensed SOL1 response is the
+missing artifact for reproducing the vendor's exact patch.
