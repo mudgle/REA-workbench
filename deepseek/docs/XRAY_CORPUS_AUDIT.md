@@ -121,9 +121,9 @@ Counts over all 601 EDC15 files:
 
 | Detected hook sites | Files |
 |---:|---:|
-| 7 | 272 |
-| 6 | 231 |
-| 5 | 55 |
+| 7 | 458 |
+| 6 | 53 |
+| 5 | 47 |
 | 3 | 4 |
 | 2 | 17 |
 | 0 | 22 |
@@ -135,6 +135,10 @@ The older-family report added alternative map-ID signatures for torque
 selector (E1 28). The DE report added torque ID 0x1336 and N75 ID 0x1172 and
 showed that the generic 0x1136 short scan could point at a different lookup in
 newer families; family-specific full callsite patterns now take precedence.
+For the remaining torque gaps, the detector follows the derived `mrmBM_EMOM`
+RAM label: it finds the code that reads that variable and takes the
+second-nearest map-lookup CALLS before the read. This reproduces the known DF
+and old-A4 hook offsets and fills groups 203, 240, 256 and 266.
 An extra N75 output-write anchor used by our own Vane sweep tool is shown
 separately and is not counted among the seven reference hook classes.
 

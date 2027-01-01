@@ -206,6 +206,31 @@
     return -1;
   }
 
+  // The torque-limiter value is written shortly after two consecutive map
+  // lookups. On the families without a fixed map-ID signature, locate the
+  // mrmBM_EMOM RAM label from the derived map, find the code that reads it,
+  // and take the second-nearest lookup CALLS before that read. This reproduces
+  // the reported torque hook on DF, the old A4, and groups 203/240/256/266.
+  function torqueByXref(buf) {
+    var labels = derivedLabels(buf), lab = null;
+    for (var li = 0; li < labels.length; li++) if (labels[li].label === "mrmBM_EMOM") { lab = labels[li]; break; }
+    if (!lab) return -1;
+    var addr = parseInt(lab.addr.slice(2), 16), le = addr & 0xFF, hi = (addr >> 8) & 0xFF;
+    var cands = [], refs = [];
+    var callShape = [0xF2,0xFC,null,null,0xF2,0xFD,null,null,0xF2,0xFE,null,null,0xDA,0x00,0xDC,0x0C];
+    for (var i = 0x10000; i < Math.min(0x50000, buf.length - 1); i++) {
+      if (buf[i] === le && buf[i + 1] === hi) refs.push(i);
+      if (patternAt(buf, i, callShape)) cands.push(i);
+    }
+    for (var ri = 0; ri < refs.length; ri++) {
+      var near = [];
+      for (var ci = 0; ci < cands.length; ci++) { var d = refs[ri] - cands[ci]; if (d > 0 && d < 0x500) near.push({ d: d, off: cands[ci] }); }
+      near.sort(function (a, b) { return a.d - b.d; });
+      if (near.length >= 2) return near[1].off + 12;
+    }
+    return -1;
+  }
+
   function hookRows(buf, info, cb) {
     var out = [];
     if (info && info.hook && info.hook.off != null) {
@@ -274,6 +299,13 @@
       if (tNew.length) out.push({
         name: "Torque-limiter lookup", off: tNew[0] + 12 + FLASH_BASE, fileOff: tNew[0] + 12,
         detail: "CALLS after MOV R12,#0x1336; newer-family opcode signature", found: true, source: "signature"
+      });
+    }
+    if (!out.some(function (h) { return h.name === "Torque-limiter lookup"; })) {
+      var tx = torqueByXref(buf);
+      if (tx >= 0) out.push({
+        name: "Torque-limiter lookup", off: tx + FLASH_BASE, fileOff: tx,
+        detail: "second-nearest map lookup before the mrmBM_EMOM read; derived-label xref rule", found: true, source: "signature+xref"
       });
     }
     // Prefer the family-specific helper IDs. In newer families the old
