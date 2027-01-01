@@ -1,4 +1,4 @@
-"""Build suite/edc15defs.js from VAGSuite symbol CSVs.
+"""Build suite/edc15defs.js from RefSuite symbol CSVs.
 
 Inputs : catalogue/edc15p_symbols.csv, catalogue/originals_symbols.csv (from
          tools/vs_extract_symbols.ps1)

@@ -6,27 +6,27 @@
 
 ## Why the screenshot looked wrong
 
-VAGSuite shows the two plain **Smoke limiter** maps as **16 × 16** maps:
+RefSuite shows the two plain **Smoke limiter** maps as **16 × 16** maps:
 
 - `Smoke limiter [codeblock 2, manual]` at `0x4D0B2`
 - `Smoke limiter [codeblock 3, 4x4]` at `0x5D0B2`
 
 The suite's map detector had read those same maps as **13 × 16**, so the previous
 scale-to-66 pass touched only 208 of the 256 cells. The remaining 48 cells were
-left at their old values, which is why the VAGSuite screenshot still showed cells
+left at their old values, which is why the RefSuite screenshot still showed cells
 above the 66 mg plateau.
 
 The earlier pass also touched a region at `0x6D0B2` that the suite had detected
-as a third plain Smoke limiter. VAGSuite does not list that as a plain map; it
+as a third plain Smoke limiter. RefSuite does not list that as a plain map; it
 belongs to the codeblock-1 temperature-dependent region. That region has been
 restored to the pre-edit data.
 
 ## Corrected files
 
-Both VAGSuite plain Smoke limiter maps (`0x4D0B2` and `0x5D0B2`) are now scaled
+Both RefSuite plain Smoke limiter maps (`0x4D0B2` and `0x5D0B2`) are now scaled
 across the full 16 × 16 grid to a **66.0 mg** ceiling:
 
-| Map | Address | VAGSuite label | Result |
+| Map | Address | RefSuite label | Result |
 |---|---:|---|---|
 | `0x4D0B2` | 315570 | Smoke limiter [codeblock 2, manual] | 16 × 16, max 66.0 mg |
 | `0x5D0B2` | 381106 | Smoke limiter [codeblock 3, 4x4] | 16 × 16, max 66.0 mg |
@@ -42,7 +42,7 @@ Files (corrected, same names as the previous revision):
 
 The red cell at the bottom-left of each map is a **signed negative** low-airflow /
 low-rpm cell. It is a `-` value in the ECU map and is being displayed unsigned by
-VAGSuite. It is not a 464.73 mg fuel request and was present in the base
+RefSuite. It is not a 464.73 mg fuel request and was present in the base
 calibration. The usable positive plateau is the 66 mg area.
 
 ## Still unchanged

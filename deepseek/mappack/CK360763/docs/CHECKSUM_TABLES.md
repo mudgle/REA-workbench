@@ -1,7 +1,7 @@
-# Checksum tables recovered from VAG EDC+ Suite (VAGSuite.exe)
+# Checksum tables recovered from Reference suite (RefSuite.exe)
 
-Extracted from the embedded managed assembly (`C:\REA\vagsuite_embedded.exe`,
-found at file offset 0xB3614 of `tools/vagedcsuite/VAGSuite.exe`) with dnfile/dncil.
+Extracted from the embedded managed assembly (`C:\REA\refsuite_embedded.exe`,
+found at file offset 0xB3614 of `tools/referencemapeditor/RefSuite.exe`) with dnfile/dncil.
 
 Every table is a `uint[]` of start/end boundaries; the value is the rolling hash over
 `[0x10000, end)` with seeds 0x8631/0xEFCD, stored little-endian at `end-4`.
@@ -20,7 +20,7 @@ Every table is a `uint[]` of start/end boundaries; the value is the rolling hash
 - 512 KB EDC15VM: same table as EDC15P, so a 512 KB VM image gets the same handling.
 - 512 KB EDC15P V2 (E124): canonical four blocks plus the V2 codeblock checksum
   (0x58B80) when present - implemented and confirmed: `out/CC_3map.bin` (five
-  checksums) passes VAG EDC+ Suite. 0x70000 is erased on CC and is skipped.
+  checksums) passes Reference suite. 0x70000 is erased on CC and is skipped.
 - 256 KB / 1 MB VM and MSA15: tables not integrated (suite is 512 KB only).
 
 ## EDC16 (03G906021AB / 1037382417, 2 MB)
@@ -48,7 +48,7 @@ Implemented as `MM.e16Regions/e16Verify/e16Reseal` and CLI `edc16`.
 | VIN (17 chars) | 320 and copy 370 |
 | coding word (16-bit LE) | 352 |
 | immobiliser byte (0x60 off / 0x73 on) | 432 and copy 478 |
-| mileage (31-bit LE value, bit 7 of byte 450 is a flag, /100 km) | 447..450 (read-only in vagsuite UI) |
+| mileage (31-bit LE value, bit 7 of byte 450 is a flag, /100 km) | 447..450 (read-only in refsuite UI) |
 
 The suite's EEPROM tab implements VIN, key, coding and the immo toggle from this,
 with mileage shown read-only.

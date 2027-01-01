@@ -2480,7 +2480,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         }
         var named = S.maps.filter(function (m) { return m.source !== "structural"; }).length;
         log("detected " + S.maps.length + " maps (" + named + " named, " + (S.maps.length - named) + " structural)");
-        if (applied) log("VAGSuite definitions for " + S.info.sw + ": " + applied.renamed + " named, " + applied.added + " added");
+        if (applied) log("RefSuite definitions for " + S.info.sw + ": " + applied.renamed + " named, " + applied.added + " added");
         if (!S.info.hook) log("hook signature not found — multimap not available for this SW", "err");
         renderAll();
         switchTab("file");
@@ -2538,7 +2538,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         
         
         if (m.source === "structural" || m.nx !== nx || m.ny !== ny) {
-          m.name = d.name; m.source = "vagsuite"; m.conf = "high";
+          m.name = d.name; m.source = "refsuite"; m.conf = "high";
           if (m.nx === nx && m.ny === ny) {
             m.xa = d.xa || 0; m.ya = d.ya || 0;
           } else {
@@ -2571,7 +2571,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         xkind: null, ykind: null, kind: kind, name: d.name, fac: d.fac, off: d.off, u: d.u || "",
         xu: d.xu || "", yu: d.yu || "", xf: axisFac(d.xu), yf: axisFac(d.yu),
         xu: d.xu, yu: d.yu, bits: d.bits || 16, xbits: d.xbits || 16, ybits: d.ybits || 16,
-        source: "vagsuite", conf: "high", sg: false, lo: d.a, hi: d.a + len, cb: d.cb || 0 });
+        source: "refsuite", conf: "high", sg: false, lo: d.a, hi: d.a + len, cb: d.cb || 0 });
       added++;
     }
     return { renamed: renamed, added: added };
@@ -3381,7 +3381,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       return "<div class='maprow" + (S.sel === idx ? " on" : "") + "' data-i='" + idx + "'>" +
         "<span class='n'>" + esc(m.name || "Unnamed") + "</span>" +
         "<span class='m'>" + hex(m.a) + " · " + m.nx + "x" + m.ny +
-        " · <span class='tag " + (m.source === "exact" || m.source === "vagsuite" ? "ok" : (m.source === "auto" ? "info" : "dim")) + "'>" + (m.source === "vagsuite" ? "defs" : m.source) + "</span></span></div>";
+        " · <span class='tag " + (m.source === "exact" || m.source === "refsuite" ? "ok" : (m.source === "auto" ? "info" : "dim")) + "'>" + (m.source === "refsuite" ? "defs" : m.source) + "</span></span></div>";
     };
     var html = gkeys.map(function (k) {
       var g = groups[k], collapsed = !!S.collapsedCats[k];
@@ -3813,7 +3813,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<label>Engine</label><select id='s1Engine' style='max-width:420px'><option value=''>auto (detected)</option>" + opts + "</select>" +
       "<label style='margin-left:12px'>Preset</label><select id='s1Preset'>" +
       "<option value='stage1'" + (S.s1.preset === "stage1" ? " selected" : "") + ">Stage 1 — mild</option>" +
-      "<option value='stage2'" + (S.s1.preset === "stage2" ? " selected" : "") + ">Stage 2 — WinOLS recipe</option>" +
+      "<option value='stage2'" + (S.s1.preset === "stage2" ? " selected" : "") + ">Stage 2 — ExternalMapEditor recipe</option>" +
       "<option value='stage3'" + (S.s1.preset === "stage3" ? " selected" : "") + ">Stage 3 — aggressive</option>" +
       "<option value='smoky'" + (S.s1.preset === "smoky" ? " selected" : "") + ">Smoky — rich λ, -300 mbar</option>" +
       "<option value='measured'" + (S.s1.preset === "measured" ? " selected" : "") + ">Measured — dump average</option>" +
@@ -3994,7 +3994,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
           : "") +
         "<div class='note'>Both save the active map to <b>EEPROM byte 0x20</b> (reserved free byte on all EDC15) through the ECU's own routine.</div>" +
         (S.lay && S.lay.variant === "E441" && S.lay.blocks.length !== 8
-          ? "<div class='warnbox'><b>Non-standard KC layout.</b> This image has " + S.lay.blocks.length + " blocks; the 6-block 0xE441 layout is not reproduced by our model (the 8-block one is, and vagsuite accepts our 8-block output). Re-seal this file in vagsuite before flashing.</div>"
+          ? "<div class='warnbox'><b>Non-standard KC layout.</b> This image has " + S.lay.blocks.length + " blocks; the 6-block 0xE441 layout is not reproduced by our model (the 8-block one is, and refsuite accepts our 8-block output). Re-seal this file in refsuite before flashing.</div>"
           : "") +
         (function () {
           var t = TRIGGER_TABLE[S.info && S.info.sw];
@@ -4135,10 +4135,10 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     }).join("");
     var vcbOpts = Object.keys(vcbBest).sort(function (a, b) { return a - b; }).map(function (cb) {
       var d = vcbBest[cb];
-      return "<option value='" + d + "'>VAGSuite codeblock " + cb + " -> " + cbLabel(d) + "</option>";
+      return "<option value='" + d + "'>RefSuite codeblock " + cb + " -> " + cbLabel(d) + "</option>";
     }).join("");
     var vcbLegend = Object.keys(vcbBest).length
-      ? "<div class='legend'>VAGSuite annotations in this file: " + Object.keys(vcbBest).sort(function (a, b) { return a - b; }).map(function (cb) {
+      ? "<div class='legend'>RefSuite annotations in this file: " + Object.keys(vcbBest).sort(function (a, b) { return a - b; }).map(function (cb) {
           return "codeblock " + cb + " -> " + cbLabel(vcbBest[cb]);
         }).join(" · ") + "</div>"
       : "";
@@ -4370,7 +4370,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       maps.forEach(function (m) { by[m.a] = m; });
       defs.m.forEach(function (d) {
         var m = by[d[1]];
-        if (m && m.source === "structural") { m.name = d[0]; m.source = "vagsuite"; m.fac = 1; m.off = 0; }
+        if (m && m.source === "structural") { m.name = d[0]; m.source = "refsuite"; m.fac = 1; m.off = 0; }
       });
     }
     return maps;
@@ -4583,7 +4583,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     }
     if (lgHits) {
       h += "<div class='card'><h2>Activate launch control (legacy patch)</h2>" +
-        "<div class='legend'>This calibration carries the factory launch-control table placeholder. The patch writes the 15-word road-speed table the launch code reads - the exact patch the old VAGSuite applies (" + lgHits + " site(s)). Field-proven: VAGSuite launch tested working.</div>" +
+        "<div class='legend'>This calibration carries the factory launch-control table placeholder. The patch writes the 15-word road-speed table the launch code reads - the exact patch the old RefSuite applies (" + lgHits + " site(s)). Field-proven: RefSuite launch tested working.</div>" +
         "<div class='row' style='margin-top:8px'><button id='lgApply' class='primary small'>Activate launch control</button>" +
         "<span class='legend'>checksums are re-sealed afterwards</span></div></div>";
     }
@@ -5354,7 +5354,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       var immo = buf[432] !== 0x60;
       var coding = buf[352] | (buf[353] << 8);
       var mileage = (buf[447] | (buf[448] << 8) | (buf[449] << 16) | ((buf[450] & 0x7F) << 24)) / 100;
-      h += "<div class='eeform'><div class='row'><b>EDC15P EEPROM</b><span class='legend'>512-byte layout from VAG EDC+ Suite's EDC15P_EEPROM</span></div>" +
+      h += "<div class='eeform'><div class='row'><b>EDC15P EEPROM</b><span class='legend'>512-byte layout from Reference suite's EDC15P_EEPROM</span></div>" +
         "<div class='ee-fields'>" +
         "<label>VIN <input id='eeVin' maxlength='17' size='19' value='" + esc(vin1.trim()) + "'></label>" +
         "<label>Key / coding <input id='eeKey' maxlength='14' size='16' value='" + esc(key1.trim()) + "'></label>" +

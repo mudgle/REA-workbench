@@ -4,7 +4,7 @@
 |---|---|
 | `CK360763_VERIFIED_EXTRACTION.md` | Prior detailed CK 360763 extraction report: boot/CRC paths, ADC/KAN mapping, Bosch RAM scales, diagnostic table, per-bank map addresses, F81A task/runtime blocker, Capture A results and evidence inventory. |
 | `CK360763_DIAG_TABLE.csv` | Annotated word dump of the CK diagnostic table at file `0x72740–0x730CA`. |
-| `CHECKSUM_TABLES.md` | VAGSuite-derived EDC15P checksum tables and external EEPROM structure. |
+| `CHECKSUM_TABLES.md` | RefSuite-derived EDC15P checksum tables and external EEPROM structure. |
 | `OLS_370445_NOTES.md` | Notes from the 370445 OLS reference used for map-scale context. |
 
 These files were copied from `C:\REA\deepseek\docs\` so the mappack is

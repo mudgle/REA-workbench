@@ -1,15 +1,15 @@
-# VAG EDC+ Suite 0.3.57 — reverse-engineering report
+# Reference suite 0.3.57 — reverse-engineering report
 
-Static analysis of the binary imported into this workspace (`deepseek/vagsuite.exe`),
+Static analysis of the binary imported into this workspace (`deepseek/refsuite.exe`),
 plus the data extraction behind the self-hosted web suite in [`../suite/`](../suite/).
 No part of the binary was executed.
 
 | | |
 |---|---|
-| file | `deepseek/vagsuite.exe` |
+| file | `deepseek/refsuite.exe` |
 | size | 39,706,112 bytes (37.9 MiB) |
 | SHA-256 | `d39ef5af10e66bf9106531f7d0033221de6aef6aabea8c279165a16544d7ac25` |
-| version | **0.3.57**, internal name `vag-edc-suite`, product "VAG EDC+ Suite" |
+| version | **0.3.57**, internal name `vag-edc-suite`, product "Reference suite" |
 | previous build in workspace | 0.3.47 (29,989,888 bytes) — 0.3.57 adds ~9 MiB of `.rdata` |
 
 ---
@@ -166,7 +166,7 @@ low  = A - 0x8631 - 0x2554
 high = B ^ 0xDF9B          (0xDF9B = rotl16(0xEFCD, 1))
 ```
 
-with seeds `0x8631` / `0xEFCD` — identical to the vagsuite-derived engine
+with seeds `0x8631` / `0xEFCD` — identical to the refsuite-derived engine
 (`docs/REVERSE_ENGINEERING.md` §6).
 
 **Block discovery.** Every block trailer is `[filler][2-byte tag][32-bit checksum]`.
@@ -232,13 +232,13 @@ project` / id) and edits its objects by address and scaling. Block/pointer packs
 (`#!bmwpack` hex + `#!slot` tables) are parsed but not editable. Checksums for these
 families are not implemented and are left to the user.
 
-## 6.8 WinOLS Stage 2 reference (Passat 038906019KC)
+## 6.8 ExternalMapEditor Stage 2 reference (Passat 038906019KC)
 
 `passat.ori` is the stock image of the same SW as the multimap donor
-(038906019KC / 1037366500 / 0281011204). Its WinOLS "STAGE 2 EGR OFF" counterpart
+(038906019KC / 1037366500 / 0281011204). Its ExternalMapEditor "STAGE 2 EGR OFF" counterpart
 differs in 7,106 bytes over 1,774 runs; mapped per object:
 
-| object | stock → WinOLS |
+| object | stock → ExternalMapEditor |
 |---|---|
 | Smoke limiter (0x6DC68) | 47.1 → **64.5 mg** |
 | Torque limiter 0x4D932 / 0x6D932 | 66.2 → **60**, 46.2 → **60** (flattened) |
@@ -253,7 +253,7 @@ The suite's **Stage 2** preset follows that recipe: fuel = stock × 1.45 (64.7 m
 ATD), torque limiters capped at 0.93 × fuel (60.1), boost limit at boost + 35 mbar
 (2385), duration +2 %, N75 untouched, boost-target map untouched, EGR untouched.
 Run against `passat.ori` it reaches 64.7 mg on the smoke limiter and a 60.1 torque
-plateau — the same numbers as the WinOLS file within rounding.
+plateau — the same numbers as the ExternalMapEditor file within rounding.
 
 ## 6.9 EK stage ladder (038906019EK, 1037362051)
 
@@ -273,14 +273,14 @@ Stage 1, Stage 2 and Stage 3 images. Map-level deltas against the original:
 
 Stage 1 and Stage 2 are nearly identical in this provider (Stage 2 only nudges the
 driver wish); Stage 3 is the real step (fuel +37 % over stock, boost +11 %). The
-suite maps this to a preset ladder: **Stage 1** (vagsuite preset, ~+23 %),
-**Stage 2** (WinOLS KC recipe, +45 % with a torque plateau), **Stage 3** (EK-style,
+suite maps this to a preset ladder: **Stage 1** (refsuite preset, ~+23 %),
+**Stage 2** (ExternalMapEditor KC recipe, +45 % with a torque plateau), **Stage 3** (EK-style,
 +55 % capped), **Max** (cap/ceiling) and **Custom** (user fuel/boost). EGR is never
 changed by a Stage preset — it stays a separate Tools action.
 
-## 6.10 Ported from the vagsuite tool set
+## 6.10 Ported from the refsuite tool set
 
-| vagsuite module | suite implementation |
+| refsuite module | suite implementation |
 |---|---|
 | `turbo.rs` compressor envelopes | turbo-fit check in the Stage-1 review (VNT15/17/20/22, GT1749/1752, K03/K04 envelopes, bar gauge → mbar abs) |
 | `airmass.rs` MAF scaling | Tools → MAF/airmass scaling (all `airmass`/`MAF` maps, factor %, sanity that they are 16-bit 2-D maps) |
@@ -301,7 +301,7 @@ Implemented in `tuning.js` (`deepIdle`), Tools → Deep idle, CLI `deepidle`.
 
 ## 6.10c Turbo choo (VNT flutter)
 
-vagsuite's own description: "N75 zero-load column, 11 rpm rows below idle
+refsuite's own description: "N75 zero-load column, 11 rpm rows below idle
 (~1150-3507) → 0 % duty". Implemented as `tuning.vntFlutter`: it finds the zero-load
 index on the IQ axis of every N75 map and writes 0 % duty for the rpm rows in the
 given range (10 rows on the DF image because its axis starts at 1200). Tools →
@@ -531,11 +531,11 @@ not a codeblock. The Tuning selector builds its list from map addresses, so it s
 that fourth entry — now labelled `DPP 0x30 - fixed bank (shared)` with a note, while the
 File tab still lists only the three codeblocks.
 
-## 6.19 Checksums: merged with VAG EDC+ Suite's own table
+## 6.19 Checksums: merged with Reference suite's own table
 
-`VAGSuite.exe` turned out to be a native loader with the managed assembly embedded at
-`0xB3614`. Extracting it (`C:\REA\vagsuite_embedded.exe`) and disassembling
-`VAGSuite.EDC15P_checksum.tdi41_checksum_search` revealed the real V4.1 location table:
+`RefSuite.exe` turned out to be a native loader with the managed assembly embedded at
+`0xB3614`. Extracting it (`C:\REA\refsuite_embedded.exe`) and disassembling
+`RefSuite.EDC15P_checksum.tdi41_checksum_search` revealed the real V4.1 location table:
 
 ```
 0x10000  start of the hashed range
@@ -549,7 +549,7 @@ rolling hash over `[0x10000, end)` with seeds `0x8631`/`0xEFCD` and constant `0x
 stored little-endian at `end-4`.
 
 Verified: with this table every checksum matches on DF (E094), on the KC donor
-(E441) and on `out/correct chk.bin` produced by vagsuite; a file resealed by the
+(E441) and on `out/correct chk.bin` produced by refsuite; a file resealed by the
 suite now satisfies all 11. Families with tag `0xE124` (DE/CC/CJ/AN) use the V2
 layout and keep the derived block list; `0xE094`/`0xE441` use the 11-entry table.
 `KC_orig.bin` is genuinely stale (10 of 11 fail), not a layout mismatch.
@@ -626,7 +626,7 @@ account, no telemetry and no network calls.
 
 ## 11. Porting assessment
 
-| vagsuite capability | portable to a static web app? | status here |
+| refsuite capability | portable to a static web app? | status here |
 |---|---|---|
 | open/identify EDC15P image, checksums | yes — algorithm already ported | **done** (`suite`, `web`) |
 | map detection + browse/edit (EDC15P) | yes — structural locator + catalog | **done** (871 maps on DF) |
@@ -659,7 +659,7 @@ account, no telemetry and no network calls.
 
 ### Legal note
 
-The binary embeds GPL-3.0 code from **ZedSuite** (`github.com/LeZed97/ZedSuite`,
+The binary embeds GPL-3.0 code from **ExternalMapEditor** (`example.invalid/removed-reference`,
 release 1.2.6) for the EDC16 DTC control table, with attribution retained in
 `assets/dtc_edc16_control.tsv`. The extracted tables are factual data; the suite
 itself is an independent implementation.

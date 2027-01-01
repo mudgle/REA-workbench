@@ -27,7 +27,7 @@ Conventions:
 1. **The real vehicle identity / immobiliser data is not in the 512 KB flash.**
    The flash boots by reading a **512-byte image from an external serial EEPROM**
    into RAM `0xC800–0xC9FF`. The code at CPU `0x91440` (`boot_entry` →
-   `FUN_092a26`) performs this read. The decoded layout matches the VAGSuite
+   `FUN_092a26`) performs this read. The decoded layout matches the RefSuite
    external-EEPROM layout: key/coding at 0x131, VIN at 0x140, immobiliser byte at
    0x1B0, mileage at 0x1BF. The flash contains only placeholder ASCII
    (`V4.11234567890…`) and no real VIN. **[V]**
@@ -50,11 +50,11 @@ Conventions:
    comparisons at `0xA5E4C` and `0xA7562`). **[V]**
 
 4. **The actual immobiliser state is an EEPROM byte.** EEPROM offset `0x1B0`
-   (432, the VAGSuite immobiliser byte) is copied by the boot to RAM
+   (432, the RefSuite immobiliser byte) is copied by the boot to RAM
    `0xCA14` → `0xC394` → `0xC2FC`. `task00_init` accepts `0x73` / `0x33` as
    "immobiliser present/active", uses `0x60` as the off value, and writes `0x53`
    if the VIN/key/coding consistency check fails. **[V]** The meaning
-   `0x60=off, 0x73=on` also comes from the VAGSuite EEPROM documentation. **[I]**
+   `0x60=off, 0x73=on` also comes from the RefSuite EEPROM documentation. **[I]**
 
 5. **There is a real immobiliser code check in the flash, but it is not KWP
    service 0x27 and not a seed/key exchange.** In `task63` at CPU `0xA561E` a
@@ -86,7 +86,7 @@ Conventions:
    checksum gate is earlier at CPU `0x914D0` (32-bit hash equals the seed
    `0xEFCD8631`). **[V]**
 
-8. **The image-layout rolling checksums match the VAGSuite layout at the five
+8. **The image-layout rolling checksums match the RefSuite layout at the five
    primary block ends** (0x14000, 0x4C000, 0x50000, 0x50B80, 0x5C000); the
    mirrored copies at 0x70000 / 0x70B80 repeat the 0x50000 / 0x50B80 values and
    do not match a recomputation over the full range. The 0x7C000 stored value
@@ -165,32 +165,32 @@ EEPROM offsets; RAM column is the copy (`0xC800+offset`).
 |---:|---:|---:|---|---|
 | 0x04F (79) | 1 | 0xC84F | 0x91550, 0x93540 | signature byte; compared with 0xD1 |
 | 0x12E (302) | 2 | 0xC92E | 0x932AC | 2-byte field, XOR-check key 0x55, copy at +0x32 |
-| 0x131 (305) | 14 | 0xC931 | 0x932BE | **key/coding** (VAGSuite 305); copy at 0x163; check byte at 0x13F |
-| 0x140 (320) | 17 | 0xC940 | 0x932D0 | **VIN** (VAGSuite 320); copy at 0x172; check byte at 0x151 |
+| 0x131 (305) | 14 | 0xC931 | 0x932BE | **key/coding** (RefSuite 305); copy at 0x163; check byte at 0x13F |
+| 0x140 (320) | 17 | 0xC940 | 0x932D0 | **VIN** (RefSuite 320); copy at 0x172; check byte at 0x151 |
 | 0x152 (338) | 3 | 0xC952 | 0x932E4 | 3-byte field, XOR-check key 0xA5, copy at +0x32 |
 | 0x19C (412) | 0x2E | 0xC99C→0xCA00 | 0x93204 | 46-byte block copied to RAM; selector 0xC99B chooses output slot |
 | 0x1AA (426) | 2 | 0xCA0E→0xC13E | 0x9330A | **16-bit immobiliser code** used by task63 auth |
 | 0x1AC (428) | 2 | 0xCA10→0xC1CC | 0x93326 | 16-bit value to engine RAM |
 | 0x1AE (430) | 2 | 0xCA12→0xC1DE | 0x93316 | 16-bit value to engine RAM |
-| 0x1B0 (432) | 1 | 0xCA14→0xC394→0xC2FC | 0x93274, 0x93302 | **immobiliser byte** (VAGSuite 432); copy at 0x1DE |
+| 0x1B0 (432) | 1 | 0xCA14→0xC394→0xC2FC | 0x93274, 0x93302 | **immobiliser byte** (RefSuite 432); copy at 0x1DE |
 | 0x1B1 (433) | 1 | 0xCA15→0xC39A | 0x93336 | byte to 0xC39A |
-| 0x1BF–0x1C2 (447–450) | 4 | 0xCA23..0xCA26 → 0xC018..0xC01B | 0x933C4 | **mileage** (VAGSuite 447–450) |
+| 0x1BF–0x1C2 (447–450) | 4 | 0xCA23..0xCA26 → 0xC018..0xC01B | 0x933C4 | **mileage** (RefSuite 447–450) |
 | 0x1C6 (454) | 1 | 0xCA2A | 0x9323E | nibble-swapped byte to 0xC5B6/0xC52A |
 | 0x03E / 0x042 / 0x052 | 2 each | 0xC83E / 0xC842 / 0xC852 | 0xA5352 | three redundant immobiliser-code copies, majority-voted |
 | 0x040 / 0x050 / 0x060 | 2 each | 0xC840/0xC850/0xC860 | 0x92B66–0x92BCA | set-A redundant 16-bit values; check bytes at 0x04E/0x05C/0x067. Additional set-B/other validated words and the 0x068 byte have checks at 0x05D/0x05E/0x05F/0x064/0x065/0x066/0x069 and 0x0C7; see `../eeprom/README.md` |
 | 0x1F8 | 7 | 0xC9F8→0xCAB6 | 0x93560 | 7-byte block copied to RAM |
 
-The offsets 0x131/0x140/0x1B0/0x1BF agree with the VAGSuite external EEPROM
+The offsets 0x131/0x140/0x1B0/0x1BF agree with the RefSuite external EEPROM
 layout in `CHECKSUM_TABLES.md` (“key/coding 305 and 355; VIN 320 and 370; coding
 word 352; immobiliser byte 432 and 478; mileage 447..450”). The flash
 independently references the 14-byte 0x131 field, 17-byte 0x140 field and
 0x1B0/0x1BF fields at exactly those addresses. **[V]**
 
-Not directly referenced by the stock CK flash: the VAGSuite **coding word at
+Not directly referenced by the stock CK flash: the RefSuite **coding word at
 EEPROM offset 0x160 (352)** has no `0xC960` reference in the Ghidra index, and
 the **immobiliser-byte copy at 0x1DE (478)** is not read directly; the code
 reads the primary 0x1B0 byte. The 16-bit values at 0xC840/0xC850/0xC860 are
-separate fields from the VAGSuite coding word and are not at 0x160. The
+separate fields from the RefSuite coding word and are not at 0x160. The
 diagnostic I2C service code can read EEPROM address ranges supplied by its
 descriptor table, but no stock code reference to 0x160 was found. **[V] for the
 absence of a direct reference; [U] whether an indirect/runtime path reads it.**
@@ -419,7 +419,7 @@ is the immobiliser authentication/learning step (WFS) — the peer/message names
 are not in the flash.**
 
 The success path writes 0x73 (or 0xF3) into the live immo status, which is the
-same value VAGSuite's EEPROM documentation calls "immobiliser on". The failure
+same value RefSuite's EEPROM documentation calls "immobiliser on". The failure
 path does not set 0x53 here; it retries other copies. The boot's key/VIN failure
 path sets 0x53. **[V]**
 
@@ -476,7 +476,7 @@ After the EEPROM read, `boot_entry` calls the mask-ROM rolling-hash routine
 The expected `r6:r1` after the final subtraction is zero, i.e. the rolling hash
 of the selected flash ranges must return `0xEFCD8631`. The seed pair
 `0x8631/0xEFCD` and the hash routine at `0x1584` are the same pair used by the
-VAGSuite EDC15P image checksum (`CHECKSUM_TABLES.md`, seeding over
+RefSuite EDC15P image checksum (`CHECKSUM_TABLES.md`, seeding over
 `[0x10000, end)`). The exact original mask-ROM implementation is not in the
 512 KB image; the available `irom_boot5.bin` is simulator-patched and is not
 used here as proof of original ROM code. **[V] for the flash-side call
@@ -555,12 +555,12 @@ calling `0x918FC`. **[V]**
 
 The app image itself starts with `TSW V2.10 071298 3115 CC556/ESB ` at file
 0x8000 and ends with `TSW V2.10 071298 3115 CC553` at file 0xFFE0. This block is
-not in the VAGSuite 11-block checksum table (which begins at file 0x10000); it
+not in the RefSuite 11-block checksum table (which begins at file 0x10000); it
 has its own signature and hash. **[V]**
 
 ### 5.5 Image-layout checksum tables
 
-VAGSuite's documented EDC15P 512 KB layout has eleven block ends
+RefSuite's documented EDC15P 512 KB layout has eleven block ends
 (`0x14000, 0x4C000, 0x50000, 0x50B80, 0x5C000, 0x60000, 0x60B80, 0x6C000,
 0x70000, 0x70B80, 0x7C000`). Every valid trailer consists of `… C3 C3 C3 C3 C3
 C3 C3 C3 C3 C3 94 E0 <32-bit checksum>`; the 2-byte tag at end-6 is `0xE094`
@@ -584,7 +584,7 @@ I recomputed the documented rolling hash on the CK image
 | 0x70B80 | 0xE094 | 0xBCB9:0x9206 (same as 0x50B80) | 0x2E61:0x426D | mismatch |
 | 0x7C000 | 0xE094 | 0xFD0D:0x5BEE | 0xAA70:0x855B | mismatch |
 
-The VAGSuite engine treats 0x70000/0x70B80 as mirrored codeblock copies of the
+The RefSuite engine treats 0x70000/0x70B80 as mirrored codeblock copies of the
 0x50000/0x50B80 checksums (stale under full-range recomputation). The 0x7C000
 value is not explained by the plain rolling hash either; whether a skip rule
 (e.g. skipped all-0xC3 pages) or a different family layout applies is unresolved.
@@ -634,7 +634,7 @@ Search scope and result:
   It is not a KWP SecurityAccess (0x27) seed/key exchange. The flash contains
   the fixed constant 0x4281 and the OR constant 0xA542, but no 4-digit SKC or
   ASCII login.
-* **VAGSuite's "Login key"/4-digit immobiliser login/SKC**: this is a tool-side
+* **RefSuite's "Login key"/4-digit immobiliser login/SKC**: this is a tool-side
   field associated with the separate external EEPROM/immobiliser workflow, not a
   string or constant found in the 512 KB flash. The documented external EEPROM
   layout contains VIN/key/coding/immo/mileage only; no login/SKC field is
@@ -662,7 +662,7 @@ Search scope and result:
 | 0xA5668 compares a received 4-byte-derived value with `~( (code \| 0xA542) ^ 0x4281)`; match sets 0x73/0xF3 | **V** | 0xA561E–0xA566C, 0xA5570–0xA5584, 0xA56BE–0xA56EE |
 | No KWP 0x27 handler; table entry 0x27 is zero | **V** | 0x8A922–0x8AD2C; table at 0x8A814 |
 | No real VIN/SKC/login string or service-0x27 seed-key routine in flash | **V** | full ASCII scan; refs/index; dispatcher |
-| Boot/app rolling hash uses seed 0xEFCD8631 and is the VAGSuite EDC15P hash | **V** | 0x91434, 0x914C8, 0x91924; documented table |
+| Boot/app rolling hash uses seed 0xEFCD8631 and is the RefSuite EDC15P hash | **V** | 0x91434, 0x914C8, 0x91924; documented table |
 | 5 primary checksum blocks match; 0x7C000/mirrored 0x70000 blocks do not | **V** | checksum_layout.csv |
 | Original mask-ROM 0x1584/0x2A1E/0x2D12 semantics | **U** | ROM not in image; only simulator-patched ROM |
 | Physical EEPROM type and whether boot/app drivers share one chip | **U** | flash code shows pins/addresses, not hardware |
@@ -702,7 +702,7 @@ Search scope and result:
    board connection of P2.8/P2.9. The boot bit-bang protocol and the app I2C
    driver both use the same two pins but have different frame handling; confirm
    whether they address the same device and what the 0x600 offset means.
-6. **VAGSuite internals** for the 4-digit "Login key"/SKC field. The flash does
+6. **RefSuite internals** for the 4-digit "Login key"/SKC field. The flash does
    not contain it; the tool's source/algorithm is not part of this image.
 
 ### 7.3 What not to conclude
@@ -729,7 +729,7 @@ All under `C:\REA\deepseek\mappack\CK360763\research\`:
 * `eeprom_field_map.csv` — EEPROM offsets, RAM copies, first code use.
 * `eeprom_call_graph.csv` — direct call edges for the EEPROM path.
 * `eeprom_init_descriptors.csv` — 243-entry default-EEPROM descriptor table.
-* `checksum_layout.csv` — stored vs computed rolling checksums for the 11 VAGSuite
+* `checksum_layout.csv` — stored vs computed rolling checksums for the 11 RefSuite
   block ends.
 * `asm/` — extracted Ghidra disassembly slices for every cited function/range.
 * `decomp_serial.c`, `decomp_boot.c`, `decomp_task63.c`, `decomp_i2c.c`,

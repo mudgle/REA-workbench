@@ -1,7 +1,7 @@
-# New VAG EDC+ Suite build — launch / NLS / antilag
+# New Reference suite build — launch / NLS / antilag
 
-Source: `vagsuite.exe` (39,120,896 bytes, 64-bit native, Rust, 2026-12-11).
-It is a different codebase from the old .NET VAGSuite: native Rust UI (wry),
+Source: `refsuite.exe` (39,120,896 bytes, 64-bit native, Rust, 2026-12-11).
+It is a different codebase from the old .NET RefSuite: native Rust UI (wry),
 with an embedded MCP server (`rmcp`, `/mcp`) for AI clients.
 
 ## Features present
@@ -67,9 +67,9 @@ allowed IQ. That one is a map edit, not a patch.
 Until then our tool keeps the map-level tools (SVRL rev limiter, torque limiter,
 smoke limiter) and does not pretend to offer launch/NLS/antilag.
 
-## Legacy VAGSuite launch activation (implemented)
+## Legacy RefSuite launch activation (implemented)
 
-The old .NET VAGSuite (`VAGEDCSuite/VAGSuite.exe`, `btnActivateLaunchControl`)
+The old .NET RefSuite (`ReferenceMapEditor/RefSuite.exe`, `btnActivateLaunchControl`)
 activates launch control with a masked byte patch:
 
 - 16-byte pattern, 16-byte mask (1 = byte must match, 0 = wildcard):
@@ -90,6 +90,6 @@ all 215 patch and re-seal with `verifyAuto` = 0 bad. The remaining 20 are the
 In the app: Tools -> "Activate launch control (legacy patch)" appears when the
 pattern is present.
 
-**Validated:** the VAGSuite launch activation has been road-tested and works
+**Validated:** the RefSuite launch activation has been road-tested and works
 100%. Our `legacyLaunch()` writes the identical bytes at the same sites and
 re-seals, so the port is field-proven by construction.

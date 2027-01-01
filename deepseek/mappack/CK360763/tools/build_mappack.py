@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build the CK 360763 super mappack from the CK source image, the CK VAGSuite map
-list, and the WinOLS-style reference map pack.
+"""Build the CK 360763 super mappack from the CK source image, the CK RefSuite map
+list, and the ExternalMapEditor-style reference map pack.
 
 Addresses written to JSON/CSV are file offsets into the 512 KiB flash image.
 Ghidra CPU address = file offset + 0x80000.
@@ -79,7 +79,7 @@ REFS = json.load(open(REF_MAPPACK, encoding="latin-1"))["maps"]
 # ---------------------------------------------------------------------------
 # Address / bank layout
 # ---------------------------------------------------------------------------
-# CK/VAGSuite codeblock numbering and physical layout, recovered from the map
+# CK/RefSuite codeblock numbering and physical layout, recovered from the map
 # addresses, the switch-map names, and the task-table locations.
 BANKS = {
     "cb2_manual": {
@@ -150,7 +150,7 @@ def extract_symbol(name):
 
 def clean_ref_base(name):
     s = str(name)
-    # Some WinOLS names have a malformed quotation prefix.  Pull out the section
+    # Some ExternalMapEditor names have a malformed quotation prefix.  Pull out the section
     # that contains the actual map name when that pattern is present.
     if s.lower().startswith("codeblock") and '("' in s:
         s = s.split('("', 1)[1]
@@ -181,7 +181,7 @@ def name_variants(name):
     for v in list(out):
         vv = re.sub(r"\b(4x4|manual|automatic|auto|codeblock \d)\b", " ", v)
         out.add(re.sub(r"\s+", " ", vv).strip())
-    # Remove an address-code tail often present in older VAGSuite names.
+    # Remove an address-code tail often present in older RefSuite names.
     for v in list(out):
         out.add(re.sub(r"\b[0-9a-f]{6,8}\b", " ", v).strip())
     return {x for x in out if x}
@@ -376,12 +376,12 @@ def make_sig_key(xa, cols, ya, rows):
 
 
 # ---------------------------------------------------------------------------
-# Build CK-specific map entries (the VAGSuite/VAG EDC+ detected 138 maps)
+# Build CK-specific map entries (the RefSuite/Reference suite detected 138 maps)
 # ---------------------------------------------------------------------------
 ck_maps = []
 for idx, d in enumerate(CK_DEFS):
     name, addr, size, x, y, xa, ya, fac, ux, uy = d
-    # VAGSuite stores x as the row count and y as the column count for these
+    # RefSuite stores x as the row count and y as the column count for these
     # CK defs; the axis addresses are xa for columns and ya for rows.
     cols, rows = int(y), int(x)
     bank_id = bank_from_file_addr(addr)
@@ -521,7 +521,7 @@ for idx, d in enumerate(CK_DEFS):
             display_name += f" [codeblock {bank['codeblock']}, {variant}]"
     entry = {
         "id": f"CK-{len(ck_maps) + 1:04d}",
-        "source": "ck_vagsuite_detected",
+        "source": "ck_refsuite_detected",
         "ck_def_index": idx,
         "ck_name": name,
         "ck_name_base": name,
@@ -822,7 +822,7 @@ BANK_ORDER = {"cb2_manual": 0, "cb3_4x4": 1}
 all_maps.sort(key=lambda e: (
     BANK_ORDER.get(e.get("bank_id"), 9),
     e.get("address_file") if e.get("address_file") is not None else 1 << 60,
-    0 if e.get("source") == "ck_vagsuite_detected" else 1,
+    0 if e.get("source") == "ck_refsuite_detected" else 1,
 ))
 ck_maps_sorted = sorted(ck_maps, key=lambda e: (
     BANK_ORDER.get(e.get("bank_id"), 9), e.get("address_file") or 0,
@@ -854,9 +854,9 @@ meta = {
         "ghidra_program": "ck360763.bin",
     },
     "sources": [
-        {"name": "CK VAGSuite map list", "path": "C:/REA/deepseek/suite/edc15defs.js", "key": "1037360763", "role": "CK-specific map addresses/dimensions/axes and codeblock factor"},
-        {"name": "CK VAGSuite catalogue", "path": "C:/REA/deepseek/catalogue/edc15p_maps.json", "key": "1037360763", "role": "CK-specific map category and codeblock/variant labels"},
-        {"name": "WinOLS reference mappack", "path": "C:/REA/deepseek/originals/Mappack work_multimap.json", "role": "map names, Bosch symbols, scale factors/offsets, units and full map universe"},
+        {"name": "CK RefSuite map list", "path": "C:/REA/deepseek/suite/edc15defs.js", "key": "1037360763", "role": "CK-specific map addresses/dimensions/axes and codeblock factor"},
+        {"name": "CK RefSuite catalogue", "path": "C:/REA/deepseek/catalogue/edc15p_maps.json", "key": "1037360763", "role": "CK-specific map category and codeblock/variant labels"},
+        {"name": "ExternalMapEditor reference mappack", "path": "C:/REA/deepseek/originals/Mappack work_multimap.json", "role": "map names, Bosch symbols, scale factors/offsets, units and full map universe"},
         {"name": "EDC_REFSIG", "path": "C:/REA/deepseek/suite/data.js", "role": "exact axis-signature cross-check for 18 CK maps"},
     ],
     "bank_layout": [
@@ -885,10 +885,10 @@ meta = {
     ),
     "field_notes": {
         "addresses": "All numeric addresses in the per-map entries are file offsets unless suffixed _cpu; CPU = file + 0x80000.",
-        "ck_orientations": "CK/VAGSuite defs store x=rows and y=columns; the x axis address (xa) is the column axis and ya is the row axis. The map data arrays here are row-major with 'columns' and 'rows'.",
+        "ck_orientations": "CK/RefSuite defs store x=rows and y=columns; the x axis address (xa) is the column axis and ya is the row axis. The map data arrays here are row-major with 'columns' and 'rows'.",
         "map_values": "data_raw contains unsigned 16-bit little-endian words. 'scale.signed' tells whether a cell is signed 16-bit before applying value_factor/value_offset.",
         "scale_confidence": "high/medium/low reflects how the scale metadata was matched to the CK-specific map; it is independent of whether the CK map data/axes are structurally valid.",
-        "switch_maps": "CK has two MAP/MAF switch maps that are not in the WinOLS reference pack; their scale_source records that only the raw switch value is known.",
+        "switch_maps": "CK has two MAP/MAF switch maps that are not in the ExternalMapEditor reference pack; their scale_source records that only the raw switch value is known.",
         "erased_bank": "CK codeblock 1 (0x5C000-0x6BFFF, body 0x60000) is erased; the reference pack's 252 maps for that bank are listed separately as reference-only.",
         "variant_labels": (
             "The codeblock numbers 2 and 3 are firmware-verified by the bytes at file 0x71B62 (value 2) "
@@ -899,7 +899,7 @@ meta = {
         ),
     },
     "counts": {
-        "ck_vagsuite_maps": len(ck_maps),
+        "ck_refsuite_maps": len(ck_maps),
         "ck_validated": sum(1 for e in ck_maps if e["verified_in_ck_image"]),
         "reference_active_groups": len(ref_groups),
         "reference_active_groups_covered_by_ck": covered_group_count,
@@ -914,7 +914,7 @@ meta = {
     },
     "overlaps_within_active_bank": overlaps,
     "maps": all_maps,
-    "ck_vagsuite_maps": ck_maps_sorted,
+    "ck_refsuite_maps": ck_maps_sorted,
     "extended_reference_maps": extended_sorted,
     "excluded_reference_active_maps": excluded_active_final,
     "reference_erased_bank_maps": absent_bank,

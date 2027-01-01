@@ -35,11 +35,11 @@ meaning is unresolved.
 At CPU `0x918FC` the app verify/launch calls `FUN_091960`, which checks the
 `TSW V` signatures at file `0x8000`/`0xFFE0`, hashes the app range, and compares
 the result before jumping to the app vector/app entry. This is separate from the
-VAGSuite image checksum blocks (which begin at file `0x10000`).
+RefSuite image checksum blocks (which begin at file `0x10000`).
 
-## VAGSuite 11-end table and CK results
+## RefSuite 11-end table and CK results
 
-VAGSuite's documented 512 KiB EDC15P layout uses 11 block ends:
+RefSuite's documented 512 KiB EDC15P layout uses 11 block ends:
 
 `0x14000, 0x4C000, 0x50000, 0x50B80, 0x5C000, 0x60000, 0x60B80, 0x6C000,
 0x70000, 0x70B80, 0x7C000`
@@ -81,7 +81,7 @@ tail.
 
 ## Sources
 
-- `../docs/CHECKSUM_TABLES.md` — VAGSuite-derived tables and external-EEPROM
+- `../docs/CHECKSUM_TABLES.md` — RefSuite-derived tables and external-EEPROM
   layout.
 - `../security/security_login.md` — verified CK checksum/signature results and
   EEPROM signature check.

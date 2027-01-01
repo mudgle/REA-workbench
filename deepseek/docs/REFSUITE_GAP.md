@@ -1,12 +1,12 @@
-# VAG EDC+ Suite vs EDC Suite Web - feature gap analysis
+# Reference suite vs EDC Suite Web - feature gap analysis
 
-Source: `tools/vagedcsuite` (VAGSuite.exe 0.3.57, VAGSuite.pdb, two manuals).
+Source: `tools/referencemapeditor` (RefSuite.exe 0.3.57, RefSuite.pdb, two manuals).
 The PDB lists the original source files, which is the most reliable feature map.
 Manuals are image-only (no extractable text).
 
 ## Implemented new in this pass
 
-| vagsuite module | our equivalent | status |
+| refsuite module | our equivalent | status |
 |---|---|---|
 | hexviewer.cs | Maps > Hex panel with address jump and map-range highlight | done |
 | frmgoto.cs | Maps > Hex address field | done |
@@ -16,7 +16,7 @@ Manuals are image-only (no extractable text).
 
 ## Missing, feasible later
 
-| vagsuite module | what it does | effort |
+| refsuite module | what it does | effort |
 |---|---|---|
 | frmeepromeditor.cs + edc15p_eeprom.cs | EEPROM image editor | done (raw byte editor tab; structure map not modelled) |
 | frmbinmerger.cs | merge two bins by map | done (Compare > copy changed maps from reference) |

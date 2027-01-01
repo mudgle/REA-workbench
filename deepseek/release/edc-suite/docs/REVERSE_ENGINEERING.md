@@ -195,7 +195,7 @@ patched image (see [`asm/gauge_off_patch.txt`](asm/gauge_off_patch.txt)).
 | cruise **SET** | 0xC374 | 0 | `F3 F8 74 C3` in CC/CJ at file 0x378F4, in DF at 0x16E9E |
 | cruise **CANCEL** | 0xC377 | 0 | `F3 F6 77 C3` in DF at 0x17062, `F3 F8 77 C3` in CC/CJ at 0x37928 |
 
-These live in the ECU's CAN-receive/conditioned-input RAM block (vagsuite's
+These live in the ECU's CAN-receive/conditioned-input RAM block (refsuite's
 multimap report calls the source "CAN 0x288 brake group / first non-clutch
 switch"). The addresses are **identical across the tested SW versions** even
 though the surrounding code and the RAM addresses of unrelated variables differ,
@@ -236,7 +236,7 @@ while DF can be unified and a single-codeblock image can be grown to three.
 
 EDC15P uses a nested rolling hash (Edc15pV41 / Edc15pV41V2). The engine in
 `src/edc15p_checksum.py` is a port of the one in `edcweb/checksum.js`, itself a
-byte-exact reimplementation of vagsuite's `checksum.rs`. Block layouts:
+byte-exact reimplementation of refsuite's `checksum.rs`. Block layouts:
 
 ```
 Edc15pV41   : 0x14000 0x4C000 0x50000 0x5C000 0x60000 0x6C000 0x70000 0x7C000
@@ -247,7 +247,7 @@ The layout is derived from the file's own stored checksums, so every image is
 re-sealed with the layout it was built with. When the checksums are stale or
 broken, the block set is recovered from the **checksum trailer tag** (the 2-byte
 word at `end-6`, repeated at every block end) — the same method the Alientech KESS
-`DEV013.dll` module uses (see `re/VAGSUITE_0.3.57.md` §6.4). That is how the KC
+`DEV013.dll` module uses (see `re/REFSUITE_0.3.57.md` §6.4). That is how the KC
 multimap donor, which has 7 broken blocks, is still laid out and re-sealed. Verified on all stock sample images
 (re-seal changes 0 bytes; CJ arrived with one stale block and is repaired on the
 canonical layout). The KC multimap donor itself has **no valid upper-block

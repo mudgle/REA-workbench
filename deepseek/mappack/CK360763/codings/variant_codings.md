@@ -1,6 +1,6 @@
 # CK 360763 — codeblock/variant labels, switches and external EEPROM
 
-> **Codeblock ID mapping (VAGSuite/EDC Suite):** ID **1 = automatic**,
+> **Codeblock ID mapping (RefSuite/EDC Suite):** ID **1 = automatic**,
 > **2 = manual**, **3 = 4x4**. CK 360763 has ID3 (4x4) at `0x4C000`, ID2
 > (manual) at `0x6C000`, and the ID1 (automatic) slot erased at `0x5C000`.
 > The ID bytes are the variant identifiers; see
@@ -8,7 +8,7 @@
 
 ## Codeblocks: firmware identity vs catalogue labels
 
-| CK codeblock | Firmware ID byte | VAGSuite variant | Physical window | Status |
+| CK codeblock | Firmware ID byte | RefSuite variant | Physical window | Status |
 |---|---|---|---|---|
 | 2 | file `0x71B62` = `0x02` | **manual** | `0x6C000–0x7BFFF` (body `0x70000`, DPP0 `0x3C`) | active boot bank |
 | 3 | file `0x51B62` = `0x03` | **4x4** | `0x4C000–0x5BFFF` (body `0x50000`, DPP0 `0x34`) | alternate bank |
@@ -27,8 +27,8 @@
   executed path fixes DPP0=`0x3C` (codeblock 2). The exact selection criteria
   are not fully decoded.
 - The internal `mm_core.js` `CODEBLOCKS[].name` values are DPP-slot handles, not
-  VAGSuite codeblock IDs. The tool now reads the file ID byte and labels the
-  banks as CB3 (4x4) and CB2 (manual). Older WinOLS reference-map naming used a
+  RefSuite codeblock IDs. The tool now reads the file ID byte and labels the
+  banks as CB3 (4x4) and CB2 (manual). Older ExternalMapEditor reference-map naming used a
   shifted/reversed convention; the ID bytes and EDC Suite map labels are
   authoritative. See `bank_layout.md`.
 
@@ -59,7 +59,7 @@ image.
 | EEPROM field | Offset (hex / decimal) | Notes |
 |---|---|---|
 | signature byte | `0x04F` / 79 | expected `0xD1`; checked at CPU 0x91550 and 0x93540 |
-| key / coding, 14 chars | `0x131` / 305 (copy `0x163` / 355) | VAGSuite "Immo code (14 ch)" |
+| key / coding, 14 chars | `0x131` / 305 (copy `0x163` / 355) | RefSuite "Immo code (14 ch)" |
 | VIN, 17 chars | `0x140` / 320 (copy `0x172` / 370) | no real VIN in flash |
 | coding word | `0x160` / 352 | no direct stock flash reference found |
 | immobiliser code | `0x1AA` / 426 | 16-bit code used in task62/63 authentication |
@@ -75,7 +75,7 @@ immobiliser record" heuristic is a false positive on the timing block at
 
 ## "Login key" / SKC
 
-The full field/copy/check map is in `../eeprom/README.md`. VAGSuite's EEPROM editor UI has a **Login key** / "4-digit immobiliser login/SKC
+The full field/copy/check map is in `../eeprom/README.md`. RefSuite's EEPROM editor UI has a **Login key** / "4-digit immobiliser login/SKC
 code (decimal)" field, but:
 
 - the documented EEPROM layout contains no such field;
@@ -84,5 +84,5 @@ code (decimal)" field, but:
 - the app service table at CPU 0x8A814 has a zero entry for 0x27.
 
 The Login key is therefore tool-side/external. Recovering it would require the
-external EEPROM context and/or a verified VAGSuite derivation; it cannot be
+external EEPROM context and/or a verified RefSuite derivation; it cannot be
 recovered from this flash image alone. See `../security/security_login.md`.

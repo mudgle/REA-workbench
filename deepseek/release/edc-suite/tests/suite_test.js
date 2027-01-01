@@ -92,7 +92,7 @@ console.log("== Auto Stage 1 (engine preset)");
   check("no second-pass fuel changes", S1.plan(buf, maps, row, { preset: "stage1", n75: false, duration: false }).items.filter(i => i.role === "fuel").length === 0);
 }
 
-console.log("== Stage 2 preset (WinOLS Passat reference)");
+console.log("== Stage 2 preset (ExternalMapEditor Passat reference)");
 {
   const buf = load(path.join(ROOT, "originals", "passat_ori.bin"));
   const maps = require(path.join(ROOT, "suite", "locator.js")).locate(buf, [[0x8000, buf.length - 16]], global.window.EDC_REFSIG, global.window.EDC_CATALOG, {}).filter(m => !m.hidden);

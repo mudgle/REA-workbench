@@ -167,9 +167,9 @@ The firmware ID bytes at 0x51B62=0x03 and 0x71B62=0x02 independently confirm the
 numbers 3 and 2 for those windows. The CK catalogue does not label any map `codeblock 1`;
 0x60000 is erased, so codeblock 1's contents are unrecoverable from this image.
 
-### 4.2 Conflict with the suite and the WinOLS reference pack
+### 4.2 Conflict with the suite and the ExternalMapEditor reference pack
 
-| physical window | CK catalogue / firmware | suite `mm_core.js` CODEBLOCKS | WinOLS reference pack (`Mappack work_multimap.json`) |
+| physical window | CK catalogue / firmware | suite `mm_core.js` CODEBLOCKS | ExternalMapEditor reference pack (`Mappack work_multimap.json`) |
 |---|---|---|---|
 | 0x4C000–0x5BFFF | **codeblock 3, 4x4** (ID 0x03) | cb2 (DPP 0x34) | `[codeblock 2, manual]` |
 | 0x5C000–0x6BFFF | **codeblock 1**, erased | cb3 (DPP 0x38) | `[codeblock 3, 4x4]` |
@@ -251,7 +251,7 @@ byte-for-byte, which independently confirms that the suite's "same rolling hash 
 
 The CK image uses the EDC15P V4.1 layout: 11 end boundaries
 `0x14000, 0x4C000, 0x50000, 0x50B80, 0x5C000, 0x60000, 0x60B80, 0x6C000, 0x70000, 0x70B80, 0x7C000`
-(VAGSuite table; tag word at `end-6` = 0xE094, stored 32-bit value at `end-4`).
+(RefSuite table; tag word at `end-6` = 0xE094, stored 32-bit value at `end-4`).
 Machine-readable: `checksum_boundaries.csv`.
 
 | end | stored at end-4 | tag at end-6 | suite hash over [0x10000,end) | result |
@@ -269,7 +269,7 @@ Machine-readable: `checksum_boundaries.csv`.
 | 0x7C000 | 0x5BEEFD0D | 0xE094 | 0x855BAA70 | **mismatch** |
 
 Interpretation (verified facts):
-* The VAGSuite V41 `[0x10000,end)` model reproduces the CK stored values exactly for the
+* The RefSuite V41 `[0x10000,end)` model reproduces the CK stored values exactly for the
   lower five boundaries (0x14000–0x5C000).
 * The 0x60000/0x60B80/0x6C000 trailers are erased because the whole codeblock-1 window
   (0x5C000–0x6BFFF) is erased.

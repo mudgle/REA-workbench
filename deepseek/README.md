@@ -24,8 +24,8 @@ Everything here was reverse-engineered from the supplied working multimap image
   0x34/0x38/0x3C) over the other slots, with an explicit **source** selection:
   fill empty slots up to 2 or 3 codeblocks, or unify all three on the car's own
   (stock) codeblock so an automatic/4x4 dataset can never be selected by mistake.
-  The target codeblock's VAGSuite ID byte is preserved when overwriting a
-  populated slot. VAGSuite IDs are **1 = automatic, 2 = manual, 3 = 4x4**; see
+  The target codeblock's RefSuite ID byte is preserved when overwriting a
+  populated slot. RefSuite IDs are **1 = automatic, 2 = manual, 3 = 4x4**; see
   [`docs/CODEBLOCK_TYPES.md`](docs/CODEBLOCK_TYPES.md).
 * Re-seals the EDC15P checksums in each file's own layout — recovered from the
   checksum trailer tag when the stored sums are broken (the KESS `DEV013.dll`
@@ -38,8 +38,8 @@ Everything here was reverse-engineered from the supplied working multimap image
 [`suite/index.html`](suite/index.html) is a self-contained (0.5 MB) static app with
 nine tabs: **File**, **Maps**, **Tuning**, **Multimap**, **DTC**, **Tools**,
 **Compare**, **Defs**, **Checksums**, with undo/redo across every edit. It was built
-from a static reverse engineering of **VAG EDC+ Suite 0.3.57** (see
-[`re/VAGSUITE_0.3.57.md`](re/VAGSUITE_0.3.57.md)) and bundles the data extracted
+from a static reverse engineering of **Reference suite 0.3.57** (see
+[`re/REFSUITE_0.3.57.md`](re/REFSUITE_0.3.57.md)) and bundles the data extracted
 from it: the map catalog, 678 VAG fault codes, 71 engine rows, 122 vehicle rows
 and byte-exact DTC disable records for the captured software versions.
 
@@ -182,7 +182,7 @@ Last run: **all checks passed** (`docs/asm/selftest_output.txt`).
 web/index.html             multimap/checksum browser app (open this)
 suite/index.html           full suite: maps, multimap, DTC, checksums (open this)
 suite/app.html,suite/*.js,suite/build.py   suite sources + data + inliner
-re/                        VAG EDC+ Suite 0.3.57 RE report and extracted assets
+re/                        Reference suite 0.3.57 RE report and extracted assets
 web/app.html, web/mm_core.js, web/build.py   web sources + inliner
 src/edc15p_multimap.py     installer / cloner / verifier CLI
 src/edc15p_checksum.py     Edc15pV41 + V2 checksum engine

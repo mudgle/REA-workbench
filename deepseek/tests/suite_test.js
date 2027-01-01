@@ -92,7 +92,7 @@ console.log("== Auto Stage 1 (engine preset)");
   check("no second-pass fuel changes", S1.plan(buf, maps, row, { preset: "stage1", n75: false, duration: false }).items.filter(i => i.role === "fuel").length === 0);
 }
 
-console.log("== Stage 2 preset (WinOLS Passat reference)");
+console.log("== Stage 2 preset (ExternalMapEditor Passat reference)");
 {
   const buf = load(path.join(ROOT, "originals", "passat_ori.bin"));
   const maps = require(path.join(ROOT, "suite", "locator.js")).locate(buf, [[0x8000, buf.length - 16]], global.window.EDC_REFSIG, global.window.EDC_CATALOG, {}).filter(m => !m.hidden);
@@ -272,7 +272,7 @@ console.log("== Codings helpers");
   check("turbo picker result peaks at the envelope", Math.abs(maxAfter - 2350) < 1, maxAfter);
   const dbuf = new Uint8Array(2), dm = { name: "VCDS Diagnostic IQ Limit 1", a: 0, nx: 1, ny: 1, fac: 1, off: 0 };
   const ds = T.setDiagIQ(dbuf, [dm], 100);
-  check("diagnosis IQ limit uses the WinOLS scaling", ds.raw === 25639 && (dbuf[0] | (dbuf[1] << 8)) === 25639, ds.raw);
+  check("diagnosis IQ limit uses the ExternalMapEditor scaling", ds.raw === 25639 && (dbuf[0] | (dbuf[1] << 8)) === 25639, ds.raw);
   check("diagnosis IQ limit reads back", T.diagIQInfo(dbuf, [dm]).mg === 100);
   const mafb = new Uint8Array(2), maftq = new Uint8Array(4);
   T.diagSet(mafb, [{ name: "VCDS Diagnostic MAF Limit 1", a: 0, nx: 1, ny: 1 }], "maf", 1000);
@@ -368,7 +368,7 @@ console.log("== multimap + ghost (duo)");
   check("duo stub size", MM.DUO_LEN === 322, MM.DUO_LEN);
 }
 
-console.log("== VAGSuite definition catalogue");
+console.log("== RefSuite definition catalogue");
 {
   require(path.join(ROOT, "suite", "edc15defs.js"));
   const defs = global.window.EDC15_DEFS;
@@ -389,14 +389,14 @@ console.log("== extras: report, search, tweaks, calculators");
   check("extras loaded", !!X && typeof X.reportHtml === "function");
   const buf = new Uint8Array(0x1000), orig = new Uint8Array(0x1000);
   buf.set([1, 2, 3, 4], 0x100);
-  const maps = [{ a: 0x100, nx: 2, ny: 2, name: "Test map", source: "vagsuite", fac: 1, off: 0 }];
+  const maps = [{ a: 0x100, nx: 2, ny: 2, name: "Test map", source: "refsuite", fac: 1, off: 0 }];
   const dm = X.diffMaps({ buf: buf, orig: orig, maps: maps });
   check("diff finds changed cells", dm.length === 1 && dm[0].changed === 2, dm.length + "/" + (dm[0] && dm[0].changed));
   const rep = X.reportHtml({ name: "t", buf: buf, orig: orig, maps: maps, info: { sw: "1" } }, { ck: "OK" });
   check("report names the map", rep.indexOf("Test map") > 0 && rep.indexOf("Tune report") > 0);
   const found = X.searchMaps([{ a: 0x100, nx: 2, ny: 2, name: "x", fac: 1, off: 0 }], buf, "513", "value");
   check("value search finds raw 0x0201", found.length === 1);
-  const b2 = new Uint8Array([10,0,10,0,10,0,10,0,0,0,0,0,0,0,0,0]), m2 = [{ a: 0, nx: 1, ny: 4, name: "Smoke limiter", source: "vagsuite", fac: 1, off: 0 }];
+  const b2 = new Uint8Array([10,0,10,0,10,0,10,0,0,0,0,0,0,0,0,0]), m2 = [{ a: 0, nx: 1, ny: 4, name: "Smoke limiter", source: "refsuite", fac: 1, off: 0 }];
   const tw = X.tweak(m2, b2, "smoke", 10);
   check("smoke tweak writes cells", tw.cells === 4, tw.cells + " cells");
   const cc = X.compressorCalc({ cc: 1896, rpm: 4000, boost: 1.2 });
@@ -495,7 +495,7 @@ console.log("== legacy launch-control patch");
   let out = "";
   for (let i = 0x1002; i < 0x1002 + 30; i++) out += b[i].toString(16).padStart(2, "0");
   check("legacy launch finds the site", n === 1, "hits=" + n);
-  check("legacy launch writes the VAGSuite table", out === "0e000000140028003c005000640078008c00a000b400c800dc00f0000401", out);
+  check("legacy launch writes the RefSuite table", out === "0e000000140028003c005000640078008c00a000b400c800dc00f0000401", out);
 }
 
 console.log("== LLR lope gains");

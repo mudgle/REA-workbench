@@ -1,7 +1,7 @@
 param([string]$Folder="C:\REA\deepseek\dump",[string]$Out="C:\REA\parity_vs.csv")
 $ErrorActionPreference='Stop'
-$asm=[System.Reflection.Assembly]::Load([IO.File]::ReadAllBytes('C:\REA\vagsuite_embedded.exe'))
-$t=$asm.GetType('VAGSuite.EDC15P_checksum')
+$asm=[System.Reflection.Assembly]::Load([IO.File]::ReadAllBytes('C:\REA\refsuite_embedded.exe'))
+$t=$asm.GetType('RefSuite.EDC15P_checksum')
 $m41=$t.GetMethods() | ? { $_.Name -eq 'tdi41_checksum_search' } | Select-Object -First 1
 $mv2=$t.GetMethods() | ? { $_.Name -eq 'tdi41v2_checksum_search' } | Select-Object -First 1
 $m02=$t.GetMethods() | ? { $_.Name -eq 'tdi41_2002_checksum_search' } | Select-Object -First 1

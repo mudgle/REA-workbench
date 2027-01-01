@@ -36,7 +36,7 @@ Key results:
   `~((code | 0xA542) ^ 0x4281)`; on match they set state 0x73 (or 0xF3 when the
   variant bit is set). It is not KWP service 0x27.
 - No KWP 0x27 handler, seed/key routine, 4-digit SKC or login string is in the
-  512 KiB flash. VAGSuite's "Login key" is external/tool-side.
+  512 KiB flash. RefSuite's "Login key" is external/tool-side.
 - CPU `0x91550` is an EEPROM signature check (`0x4F == 0xD1`), not the flash
   checksum gate (`0x914D0`).
 

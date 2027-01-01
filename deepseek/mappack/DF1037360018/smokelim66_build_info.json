@@ -29,7 +29,7 @@
     "main": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff.bin",
     "bench": "C:/REA/deepseek/mappack/DF1037360018/038906019DF_1037360018_multimap_stage2-stage3-smoky_egroff_bench_nopersist.bin"
   },
-  "correction": "VAGSuite shows 16x16 Smoke limiter maps; earlier 13x16 detector pass left 48 cells unscaled. Each VAGSuite map now fully scaled across 16x16 to 66 mg.",
+  "correction": "RefSuite shows 16x16 Smoke limiter maps; earlier 13x16 detector pass left 48 cells unscaled. Each RefSuite map now fully scaled across 16x16 to 66 mg.",
   "smokeMaps": [
     {
       "address": "0x4D0B2",
@@ -44,5 +44,5 @@
       "max_mg": 66
     }
   ],
-  "note": "0x6D0B2 region restored to pre-edit data; it belongs to the codeblock-1 temperature-dependent area, not a plain VAGSuite Smoke limiter map. Red cell is a signed negative low-load cell shown unsigned by VAGSuite."
+  "note": "0x6D0B2 region restored to pre-edit data; it belongs to the codeblock-1 temperature-dependent area, not a plain RefSuite Smoke limiter map. Red cell is a signed negative low-load cell shown unsigned by RefSuite."
 }

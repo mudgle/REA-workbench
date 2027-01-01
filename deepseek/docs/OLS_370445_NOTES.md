@@ -1,6 +1,6 @@
-# WinOLS project EDC15P_370445_038906019LJ_0281011222.ols - findings
+# ExternalMapEditor project EDC15P_370445_038906019LJ_0281011222.ols - findings
 
-This is far more useful than the PDF: it is a **WinOLS project with the full
+This is far more useful than the PDF: it is a **ExternalMapEditor project with the full
 Bosch symbol list** for SW 370445 / 038906019LJ / 0281011222, including the
 English map names, the Bosch labels (mrw...), conversion factors and the file
 addresses. The original 512 KB binary is embedded in the project at `0xC41788`
@@ -8,7 +8,7 @@ and matches `dump/Audi_A4_..._370445_4690.Original` byte-for-byte.
 
 ## Format (enough to parse)
 
-- Header: length-prefixed `WinOLS File`.
+- Header: length-prefixed `ExternalMapEditor File`.
 - Each symbol: length-prefixed name, flags, length-prefixed Bosch label,
   conversion block (unit string + double factor/offset), then address pairs.
 - For maps the pair is `[dataStart][dataEnd]` in file offsets (e.g. Idle RPM
@@ -26,7 +26,7 @@ and matches `dump/Audi_A4_..._370445_4690.Original` byte-for-byte.
 
 `mrwADB_KF` is 4 cells (2x2), all `0x2710` (10000) in the factory file; the
 axes are engine speed and vehicle/engine speed ratio. This is the factory
-launch-limiter map the new VAGSuite and the OLS both refer to.
+launch-limiter map the new RefSuite and the OLS both refer to.
 
 ## Idle governor (LLR) parameter block
 

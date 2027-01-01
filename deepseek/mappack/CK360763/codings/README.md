@@ -18,7 +18,7 @@ image and the associated Ghidra/security research.
 | `../research/codeblocks_codings.md` | Codeblock headers, checksums, variant and diagnostics research. |
 | `../docs/CK360763_VERIFIED_EXTRACTION.md` | Prior detailed CK extraction report; several claims are corrected by the research reports. |
 | `../docs/CK360763_DIAG_TABLE.csv` | Annotated diagnostic-table word dump. |
-| `../docs/CHECKSUM_TABLES.md` | VAGSuite-derived checksum and external EEPROM field tables. |
+| `../docs/CHECKSUM_TABLES.md` | RefSuite-derived checksum and external EEPROM field tables. |
 | `../docs/OLS_370445_NOTES.md` | 370445 OLS reference notes used for map-scale context. |
 
 ## Important corrections

@@ -6,14 +6,14 @@ public reference, its reuse boundary and the limits of the implementation.
 
 ## Why this exists
 
-`VAGSUITE_NEW_FEATURES.md` concluded that the vendor's launch/NLS/antilag code
+`REFSUITE_NEW_FEATURES.md` concluded that the vendor's launch/NLS/antilag code
 patches are not recoverable from the vendor binary alone: they need per-SW
 pre/post-patch bins or a bench ECU. A public community project now provides a
 partial, readable alternative implementation to study.
 
 ## Reference project
 
-- Repository: <https://github.com/jumers11-ai/Multimap>
+- Repository: <https://example.invalid/removed-reference>
 - Commit inspected: `f86fc61d4e15477c5fc17442ebc144e92ece01da`
   (2026-12-29, `docs: rozpisany listing procedur dla układu A`)
 - Browser engine: `web/core.js` (C166 assembler, patch source generator,
@@ -30,7 +30,7 @@ It advertises EDC15P/P+ support for:
 - **standing ALS** — stationary, clutch pressed, throttle >= 90 %, timed.
 
 This is close to our missing **rolling antilag**, but it is not the same feature
-as VAGTuner's switch-operated "rolling antilag": VAGTuner describes a cruise
+as Reference tool's switch-operated "rolling antilag": Reference tool describes a cruise
 switch gate, a timed late-fuel phase after lift-off, and an automatic-off after
 the next pull. The public project also does **not** implement a distinct
 **no-lift shift** feature.
@@ -73,7 +73,7 @@ project under an explicit licence/permission.
 - `docs/EDC15P_PG6_NOTES.md` — Bosch functional names: `dimKUP`, `fgmFGAKT`,
   `dzmNmit`, `mrmPWG_roh`, HGB/rev limiting.
 - `docs/RAM_VARIABLES_HOWTO.md` — how to recover the per-SW inputs statically.
-- `docs/VAGSUITE_NEW_FEATURES.md` — why the vendor binary alone is insufficient.
+- `docs/REFSUITE_NEW_FEATURES.md` — why the vendor binary alone is insufficient.
 
 ## Check against our actual GQ 1037366929 original
 
@@ -136,17 +136,17 @@ checksum view at `checksums OK (10 blocks)`. A Node simulation using the
 reference `sim.js` also confirmed capture/limit/release behaviour at
 `nls=7`, pedal 5,000-10,000, speed 5-80 km/h and RPM 1,500-5,000.
 
-This is **not** VAGTuner's NLS and is **not bench-tested**. It should be treated
+This is **not** Reference tool's NLS and is **not bench-tested**. It should be treated
 as a race-only experimental patch; do not flash it to a road car without a
 bench validation.
 
 ## Other public sources checked
 
-- [ZedSuite](https://github.com/LeZed97/ZedSuite) (GPL-3.0): has launch
+- [ExternalMapEditor](https://example.invalid/removed-reference) (GPL-3.0): has launch
   control, not a rolling-antilag or NLS implementation found in the tree.
-- [VAGEDCSuitePlus](https://github.com/guillaumepaulhe/VAGEDCSuitePlus)
+- [ReferenceMapEditorPlus](https://example.invalid/removed-reference)
   (GPL-3.0) / related EDC15P map editors: no NLS/antilag generator found.
-- [SkaudeTuning RACE15 PD](https://skaudetuning.com/whats-new/rolling-anti-lag-pd018/)
+- [ExternalTuningService RACE15 PD](https://example.invalid/removed-reference)
   advertises launching/rolling start and **no-lift shift cut**, but it is a
   commercial tool and no source is published.
 - An [ecuedit EDC15P NLS thread](https://www.ecuedit.com/hex-patch-edc15p-nls-script-t29153)
@@ -158,7 +158,7 @@ bench validation.
 
 ## 0.4.12 static follow-up: SOL1 is a server-supplied stub
 
-A targeted Capstone xref sweep and a Ghidra decompilation of VAGTuner 0.4.12
+A targeted Capstone xref sweep and a Ghidra decompilation of Reference tool 0.4.12
 `sub_140364410` show that the rolling-antilag path consumes a server/licence
 payload tagged `SOL1` (vane sweep uses `VNS1`). The parser is actually an
 installer:
@@ -173,7 +173,7 @@ installer:
 - it patches additional hook sites and the per-codeblock rev-limit locations;
 - it is only reached from the Solutions UI through `sub_1416DF5B0`.
 
-No `SOL1`/`VNS1` record is cached in the local VAGTuner AppData/project files,
+No `SOL1`/`VNS1` record is cached in the local Reference tool AppData/project files,
 the known EDC15P SW numbers are not embedded in the executable (string or
 little-endian integer form), and the fixed stub-tail byte pattern appears once
 in `.text` as the validator's comparison immediate, not as a starter blob.

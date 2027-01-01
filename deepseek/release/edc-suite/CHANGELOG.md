@@ -45,7 +45,7 @@
 - Tools: compressor/airflow calculator, injector/power estimate, offline part/SW lookup.
 - index.html now loads edc15defs.js, lookup.js and extras.js as separate files.
 
-- EDC15 map definitions: 233 software versions / 19,420 names extracted from VAG EDC+
+- EDC15 map definitions: 233 software versions / 19,420 names extracted from Reference suite
   Suite by loading its assembly with .NET reflection and calling `EDC15PFileParser`
   directly. On load the app renames matching maps and adds the ones the structural
   locator missed (DE: 729 -> 789 maps, 284 -> 370 named). 98.7% of corpus files with a
@@ -62,15 +62,15 @@
 - CLI: `audit <dir>` checksum coverage report (ok / stale / checksum-off / incomplete)
   and `triggers <bin>` extracting the trigger addresses from an installed stub.
 - V2 (E124) checksums extended with the 0x58B80 codeblock checksum; CC output
-  confirmed by VAG EDC+ Suite.
+  confirmed by Reference suite.
 - EEPROM tab: structured EDC15P fields (VIN, key, coding, immo) from the
-  vagsuite EDC15P_EEPROM class; mileage read-only.
+  refsuite EDC15P_EEPROM class; mileage read-only.
 - Multimap: guided probe helper (rpm -> address) with per-SW storage.
 - bench/ folder with four flash-ready test images and BENCH.md.
 
-- Checksums: V4.1 layout corrected to the 11-checksum table taken from VAG EDC+ Suite
+- Checksums: V4.1 layout corrected to the 11-checksum table taken from Reference suite
   itself (8 block + 3 codeblock checksums at +0xB7A). Files resealed by the suite now
-  satisfy vagsuite's full count.
+  satisfy refsuite's full count.
 
 - Multimap + ghost cam in one stub (profile `duo`): clutch+SET map switching,
   EEPROM save, tacho, and idle bank alternation below 1500 rpm; UI button
@@ -87,7 +87,7 @@
 - Stage 1 tab renamed **Tuning**; the preset now applies to a chosen codeblock
   (`all` or one DPP bank), so each multimap slot can be tuned separately.
 - Tools → Idle & VNT gains a codeblock selector when a multimap is installed.
-- Maps tab: collapsible categories, WinOLS-style heat table with two-decimal
+- Maps tab: collapsible categories, ExternalMapEditor-style heat table with two-decimal
   values and a fixed/auto colour range.
 - Multimap: generated brake + full-throttle stub with 5 s startup guard and
   EEPROM save, Studio trigger probe, per-SW trigger table.

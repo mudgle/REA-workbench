@@ -54,7 +54,7 @@ The description gives the exact function/signal names:
 - idle state: `mrmCASE_L`
 - rev/speed limiting: `mrwHGB*`
 
-That matches what the new VAGSuite needs for launch/flat-shift/antilag. Once
+That matches what the new RefSuite needs for launch/flat-shift/antilag. Once
 those RAM cells are located for a given SW, the patch logic becomes the same
 kind of stub we already write for the multimap.
 
@@ -63,7 +63,7 @@ kind of stub we already write for the multimap.
 1. The single-codeblock ghost cam can be attempted as a **calibration-only
    governor edit** (PI gains or setpoint ramp steps), not as a code patch -
    with the caveat that the result must be dialled in on a car.
-2. The launch/NLS/antilag description in the new VAGSuite maps cleanly to the
+2. The launch/NLS/antilag description in the new RefSuite maps cleanly to the
    Bosch signals above; the missing piece remains the per-SW RAM addresses.
 3. It gives us the names to look for while reversing the idle governor: a
    cluster of small P/I/D calibration values per state near the idle maps.

@@ -76,14 +76,14 @@ DF, etc.) are separate targets and are not included here.
 
 ### Codeblocks and banks
 
-| CK codeblock | Firmware ID byte | VAGSuite variant | Window | Active status | DPP0 at boot |
+| CK codeblock | Firmware ID byte | RefSuite variant | Window | Active status | DPP0 at boot |
 |---|---|---|---|---|---|
 | 2 | file `0x71B62` = `0x02` | **manual** | `0x6C000–0x7BFFF` | active boot bank | `0x3C` |
 | 3 | file `0x51B62` = `0x03` | **4x4** | `0x4C000–0x5BFFF` | alternate bank | `0x34` |
 | 1 | file `0x61B62` erased | **automatic** (slot erased) | `0x5C000–0x6BFFF` | erased | `0x38` |
 
 - Codeblock numbers 2 and 3 are **firmware-verified** by the ID bytes. The
-  VAGSuite/EDC Suite ID mapping is **1 = automatic, 2 = manual, 3 = 4x4**;
+  RefSuite/EDC Suite ID mapping is **1 = automatic, 2 = manual, 3 = 4x4**;
   see [`../../docs/CODEBLOCK_TYPES.md`](../../docs/CODEBLOCK_TYPES.md).
 - The two populated banks are **near-identical**: the `0x4C000–0x4FFFF` and
   `0x6C000–0x6FFFF` halves are byte-identical, and the `0x50000`/`0x70000` bodies
@@ -96,15 +96,15 @@ DF, etc.) are separate targets and are not included here.
   are not fully decoded.
 - EDC Suite's parser/map list follows the ID bytes: `[codeblock 3, 4x4]` at
   `0x4C000` and `[codeblock 2, manual]` at `0x6C000`. Internal `mm_core.js`
-  `CODEBLOCKS[].name` values are DPP-slot handles, not VAGSuite IDs; the web tool
+  `CODEBLOCKS[].name` values are DPP-slot handles, not RefSuite IDs; the web tool
   now reads the file ID byte for its labels. Older reference-map naming used a
   shifted/reversed convention. See `codings/bank_layout.md`.
 
 ### Maps
 
-- **500 active maps** (250 per populated bank): **138 CK/VAGSuite detected** and
+- **500 active maps** (250 per populated bank): **138 CK/RefSuite detected** and
   **362 reference-extended** maps.
-- The maps include the full WinOLS map layout for the two CK banks. The reference
+- The maps include the full ExternalMapEditor map layout for the two CK banks. The reference
   pack's 252 maps for the erased codeblock 1 bank are listed separately in
   `maps/maps_reference_erased_bank.json`.
 - CK scale confidence: 120 high, 2 medium (the two MAP/MAF switch maps), 16 low
@@ -150,7 +150,7 @@ DF, etc.) are separate targets and are not included here.
 - The flash boots by reading a 512-byte image from an **external serial EEPROM**
   into RAM `0xC800–0xC9FF` (boot `0x91440` → `FUN_092a26`; read via `FUN_0902f2`,
   byte write via `FUN_0902be`, a bit-banged P2.8/P2.9 interface).
-- EEPROM fields (hex, with VAGSuite decimal equivalents): signature byte 0x4F
+- EEPROM fields (hex, with RefSuite decimal equivalents): signature byte 0x4F
   (`0xD1` expected); key/coding 0x131 (14 bytes, copy 0x163; 305/355); VIN 0x140
   (17 bytes, copy 0x172; 320/370); coding word 0x160 (352); immobiliser byte
   0x1B0 (copy 0x1DE; 432/478); mileage 0x1BF–0x1C2 (447–450). The dedicated
@@ -164,7 +164,7 @@ DF, etc.) are separate targets and are not included here.
   DTC and flash counters, toggles the immobiliser flags at 0x12/0x22, and
   recalculates the 16-byte-row 95040 checksums and backup rows.
 - The flash reads VIN/key/coding and can repair a bad copy via `FUN_0935e8`.
-  It does not contain a real VIN. The VAGSuite coding word at 0x160 has no direct
+  It does not contain a real VIN. The RefSuite coding word at 0x160 has no direct
   stock reference; its indirect/runtime use is unresolved.
 - **Real immobiliser state** is the EEPROM byte at 0x1B0 → RAM
   `0xCA14→0xC394→0xC2FC`. Observed values: `0x60` off, `0x73` on/accepted,
@@ -185,13 +185,13 @@ DF, etc.) are separate targets and are not included here.
 - **No KWP service 0x27 handler, seed/key algorithm, 4-digit SKC or login string
   exists in the 512 KiB flash.** The app service dispatcher `FUN_08a874` has a
   zero descriptor for 0x27; populated entries cover 0x10, 0x11, 0x12, 0x1C and
-  0x20. VAGSuite's "Login key"/4-digit immobiliser login/SKC is a tool-side item
+  0x20. RefSuite's "Login key"/4-digit immobiliser login/SKC is a tool-side item
   associated with the external EEPROM; the actual EEPROM data or a verified
   tool-side derivation is required. See `security/security_login.md`.
 - Flash checksum gate at CPU `0x914D0` uses the rolling hash seed `0xEFCD8631`.
   CPU `0x91550` is **not** the flash checksum; it compares EEPROM byte 0x4F with
   `0xD1`. The app block has a separate signature/hash check at `0x918FC`/`0x91960`
-  (`TSW V` strings). The VAGSuite 11-end checksum table matches the five primary
+  (`TSW V` strings). The RefSuite 11-end checksum table matches the five primary
   ends; the 0x60000 family is erased, 0x70000/0x70B80 contain copies of the
   0x50000/0x50B80 values, and 0x7C000 does not match the simple cumulative hash.
   See `codings/checksums.md` and `research/codeblocks_codings.md`.
@@ -233,7 +233,7 @@ position is in the linked reports above:
 
 **Verified in this pack**
 
-- 138 CK VAGSuite map definitions validated structurally; 488 valid active
+- 138 CK RefSuite map definitions validated structurally; 488 valid active
   reference groups; 500 active maps merged; 252 reference maps for the erased bank
   and 2 global unverified maps separated.
 - Codeblock layout, firmware ID bytes, boot-bank execution path, task table and
@@ -258,8 +258,8 @@ position is in the linked reports above:
 - Boot-block role; details of the 0x9152E guard and the 0x7C000 checksum/trailer
   rule.
 - Map-to-task usage through the mask-ROM map helper; the 16 low-confidence map
-  scales; identity/confidence of reference-extended maps not in CK VAGSuite.
-- Whether a real EEPROM VAGSuite "Login key" can be derived; the tool's internal
+  scales; identity/confidence of reference-extended maps not in CK RefSuite.
+- Whether a real EEPROM RefSuite "Login key" can be derived; the tool's internal
   computation was not run.
 
 ## Ghidra reproduction
@@ -274,7 +274,7 @@ alongside it.
 
 - The image is treated as read-only for analysis; all generated files are under
   this mappack.
-- No VAGSuite execution or debugger attachment was performed for this pack.
+- No RefSuite execution or debugger attachment was performed for this pack.
 - The pack does not claim values not present in the image: unknown/absent items
   are recorded as unresolved, and external EEPROM/login data is explicitly
   separated from flash findings.

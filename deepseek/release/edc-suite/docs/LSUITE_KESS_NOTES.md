@@ -41,9 +41,9 @@ half files.
 
 ## What it changed in our engine
 
-Nothing: the EDC15P checksum model was merged from VAG EDC+ Suite's own assembly
-(`VAGSuite.EDC15P_checksum.tdi41_checksum_search`), which gave the V4.1 11-checksum
-table and matched every value on vagsuite-corrected files. That is the validated
+Nothing: the EDC15P checksum model was merged from Reference suite's own assembly
+(`RefSuite.EDC15P_checksum.tdi41_checksum_search`), which gave the V4.1 11-checksum
+table and matched every value on refsuite-corrected files. That is the validated
 path; the DEV dll set remains a possible source for families we do not support yet
 (EDC15VM, MSA15, EDC16...), each needing its own reverse-engineering.
 

@@ -5,13 +5,13 @@ All offsets are file offsets into the 512 KiB image; CPU address = file offset +
 
 ## Physical layout
 
-| CK/VAGSuite codeblock | Firmware ID byte | VAGSuite variant | Window (file) | Body | DPP0 | Status |
+| CK/RefSuite codeblock | Firmware ID byte | RefSuite variant | Window (file) | Body | DPP0 | Status |
 |---|---|---|---|---|---|---|
 | 2 | `0x71B62` = `0x02` | **manual** | `0x6C000–0x7BFFF` | `0x70000` | `0x3C` | active boot bank |
 | 3 | `0x51B62` = `0x03` | **4x4** | `0x4C000–0x5BFFF` | `0x50000` | `0x34` | alternate bank |
 | 1 | `0x61B62` erased | **automatic** (slot erased) | `0x5C000–0x6BFFF` | `0x60000` | `0x38` | erased (all `0xC3`) |
 
-**VAGSuite/EDC Suite ID mapping: 1 = automatic, 2 = manual, 3 = 4x4.**
+**RefSuite/EDC Suite ID mapping: 1 = automatic, 2 = manual, 3 = 4x4.**
 The ID value, not the slot position, is the variant. See
 [`../../../docs/CODEBLOCK_TYPES.md`](../../../docs/CODEBLOCK_TYPES.md).
 
@@ -50,13 +50,13 @@ The firmware's own codeblock number is stored at body offset `0x1B62`:
 | CK codeblock 2 | `0x71B62` | `0x02` (active) |
 
 The codeblock numbers 2/3 are firmware-verified. The ID value maps to the
-VAGSuite variant: **1 automatic, 2 manual, 3 4x4**. `4x4` also has support in
+RefSuite variant: **1 automatic, 2 manual, 3 4x4**. `4x4` also has support in
 the CK 4x4 boost-map titles. The switch values are identical in both banks and
 do not encode the variant.
 
 ## Naming conflicts
 
-| Physical bank | Firmware/VAGSuite ID | Tool label (file ID) | Old reference map pack label (not authoritative) |
+| Physical bank | Firmware/RefSuite ID | Tool label (file ID) | Old reference map pack label (not authoritative) |
 |---|---|---|---|
 | `0x4C000–0x5BFFF` | codeblock 3, ID `03` | **CB3 4x4** | codeblock 2, manual |
 | `0x5C000–0x6BFFF` | codeblock 1, ID erased | empty | codeblock 3, 4x4 |
@@ -66,7 +66,7 @@ EDC Suite's parser and map list follow the ID bytes: codeblock 3 is labeled
 `[codeblock 3, 4x4]`, codeblock 2 is `[codeblock 2, manual]`. Some older
 reference map packs used a shifted/reversed naming convention; those must not be
 used to relabel the CK banks. The internal `CODEBLOCKS[].name` handles in
-`mm_core.js` are DPP-slot names, not VAGSuite codeblock IDs; the UI now reads the
+`mm_core.js` are DPP-slot names, not RefSuite codeblock IDs; the UI now reads the
 file ID byte.
 
 ## Boot-bank selection
@@ -102,8 +102,8 @@ external EEPROM byte 0x1B0 and the authentication check is in task62/63; see
 - CPU `0x91550` (file `0x11550`): an **EEPROM signature check** comparing EEPROM
   byte 0x4F with `0xD1`, not the flash checksum.
 - App block signature/hash: CPU `0x918FC`/`0x91960`; "TSW V" strings at file
-  `0x8000`/`0xFFE0`; separate from the VAGSuite image checksum blocks.
-- VAGSuite 11-end layout matches the stored values at the five primary ends
+  `0x8000`/`0xFFE0`; separate from the RefSuite image checksum blocks.
+- RefSuite 11-end layout matches the stored values at the five primary ends
   `0x14000`, `0x4C000`, `0x50000`, `0x50B80`, `0x5C000`; `0x60000`/`0x60B80`/
   `0x6C000` are erased, `0x70000`/`0x70B80` contain copies of the
   `0x50000`/`0x50B80` values, and `0x7C000` does not match the simple cumulative

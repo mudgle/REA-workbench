@@ -85,7 +85,7 @@ XDF definitions and warns when the software or image size does not match the loa
 - Import XDF parses TunerPro `.xdf` tables: `EMBEDDEDDATA` address and row counts,
   **8-bit and 16-bit** elements, and `MATH` equations. Linear forms are applied as a
   factor/offset; non-linear formulas (e.g. `X*X`) are evaluated per cell and edited
-  through a numerical inverse (monotonic formulas). Imported definitions are merged with the built-in VAGSuite catalogue and
+  through a numerical inverse (monotonic formulas). Imported definitions are merged with the built-in RefSuite catalogue and
   stored in localStorage per software number.
 
 ## Pre-flash safety check (File tab)
@@ -164,7 +164,7 @@ has per-row checkboxes.
 A working editor for 512 B - 4 KB EEPROM dumps:
 
 - raw hex byte editing per 256-byte page with a Go-to address box;
-- structured **EDC15P fields** (from VAGSuite's EDC15P_EEPROM): VIN (320 + copy 370),
+- structured **EDC15P fields** (from RefSuite's EDC15P_EEPROM): VIN (320 + copy 370),
   key/coding (305 + copy 355), coding word (352), immobiliser byte (432 + 478),
   mileage read-only;
 - **immobiliser**: `Delete immobiliser` writes 0x60 (off) to bytes 432/478, `Enable`

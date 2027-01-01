@@ -8,9 +8,9 @@ file offset + `0x80000`.
 
 | Field | Meaning |
 |---|---|
-| `id` | Stable map-pack ID (`CK-####` for CK/VAGSuite-detected maps, `EXT-####` for reference-extended maps). |
-| `source` | `ck_vagsuite_detected` (in the CK/VAGSuite 138-map list) or `reference_extended` (structurally validated WinOLS reference map, not in the CK detected list). |
-| `ck_name` | Exact CK/VAGSuite map name (for CK-detected entries). |
+| `id` | Stable map-pack ID (`CK-####` for CK/RefSuite-detected maps, `EXT-####` for reference-extended maps). |
+| `source` | `ck_refsuite_detected` (in the CK/RefSuite 138-map list) or `reference_extended` (structurally validated ExternalMapEditor reference map, not in the CK detected list). |
+| `ck_name` | Exact CK/RefSuite map name (for CK-detected entries). |
 | `display_name` | Human-readable name with CK codeblock/variant suffix. |
 | `symbol` | Bosch-style symbol extracted from the reference name, when present. |
 | `address_file` / `address_cpu` | Map data start (file offset / CPU address). |
@@ -19,7 +19,7 @@ file offset + `0x80000`.
 | `xaxis_file` / `xaxis_cpu` | X-axis start (0 if absent). |
 | `yaxis_file` / `yaxis_cpu` | Y-axis start (0 if absent). |
 | `bank_id` | `cb2_manual`, `cb3_4x4` (or `cb1_erased` in reference-only material). |
-| `codeblock` | CK/VAGSuite codeblock number (2 = 0x70000 window, 3 = 0x50000 window; firmware-verified by the ID bytes at file 0x71B62/0x51B62). |
+| `codeblock` | CK/RefSuite codeblock number (2 = 0x70000 window, 3 = 0x50000 window; firmware-verified by the ID bytes at file 0x71B62/0x51B62). |
 | `variant` | CK catalogue label (`manual` / `4x4`). This is metadata, not a firmware coding field. |
 | `variant_label_source` / `variant_firmware_verified` | Provenance/flag for the label; the codeblock number is separately firmware-verified. |
 | `body_base_file` / `tail_base_file` / `dpp0` / `window_start_file` / `window_end_file` | Physical bank layout. |
@@ -36,7 +36,7 @@ file offset + `0x80000`.
 | `validation_reasons` | Empty for active maps; reference-only/rejected material records reasons. |
 | `reference_match` | Matching details for the CK-detected map (reference index/name/address/dimensions/flags). |
 | `reference_validation` | For CK-detected maps, records if the corresponding reference version failed CK validation. |
-| `reference_record` | Full original WinOLS reference-map record (all `Fieldvalues.*`, axis fields, etc.) when a reference map was matched; null otherwise. |
+| `reference_record` | Full original ExternalMapEditor reference-map record (all `Fieldvalues.*`, axis fields, etc.) when a reference map was matched; null otherwise. |
 | `ghidra_direct_xrefs` | Manually verified direct Ghidra code references to this map's data/axes (empty for most maps). |
 | `ghidra_direct_xref_count` | Number of verified direct references. |
 

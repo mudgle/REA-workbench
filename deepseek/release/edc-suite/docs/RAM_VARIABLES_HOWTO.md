@@ -19,7 +19,7 @@ required.
 - **Ghidra** (free) - the only essential tool. C166 module: `C166:LE:16:default`.
 - **Python** - batch pattern scans across the corpus (we already use it).
 - **Our suite** - calibration addresses, map shapes, checksum/reseal.
-- Optional: WinOLS/OLS for calibration names, a bench ECU or C166 emulator for
+- Optional: ExternalMapEditor/OLS for calibration names, a bench ECU or C166 emulator for
   confirmation. IDA Pro is not needed.
 
 ## Method A - anchor on a known calibration parameter
@@ -88,7 +88,7 @@ Static naming is a hypothesis until confirmed. Cheap confirmations:
 - Ghidra's C166 emulator: set a breakpoint on the RAM cell, feed a value,
   watch the branch.
 - Bench ECU: read the cell over CCP/KWP while pressing the clutch (the new
-  VAGSuite already speaks to the ECU; a simple logger is enough).
+  RefSuite already speaks to the ECU; a simple logger is enough).
 - A road log where the cell moves only when the clutch is pressed.
 
 ## Transferring to other SWs

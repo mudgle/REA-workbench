@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
-$asm=[System.Reflection.Assembly]::Load([IO.File]::ReadAllBytes('C:\REA\vagsuite_embedded.exe'))
-$t=$asm.GetType('VAGSuite.EDC15PFileParser')
+$asm=[System.Reflection.Assembly]::Load([IO.File]::ReadAllBytes('C:\REA\refsuite_embedded.exe'))
+$t=$asm.GetType('RefSuite.EDC15PFileParser')
 $pf=$t.GetMethods() | Where-Object { $_.Name -eq 'parseFile' } | Select-Object -First 1
 $mPart=$t.GetMethods() | Where-Object { $_.Name -eq 'ExtractPartnumber' } | Select-Object -First 1
 $mSw=$t.GetMethods() | Where-Object { $_.Name -eq 'ExtractSoftwareNumber' } | Select-Object -First 1

@@ -1,15 +1,15 @@
 """EDC15P (Edc15pV41 / Edc15pV41V2) checksum engine - Python port.
 
-Faithful port of the rolling-hash worker of VAG EDC+ Suite's checksum.rs
-(vagsuite.exe FUN_140250f40), as re-implemented byte-exactly in edcweb/checksum.js
-and validated against real vagsuite-sealed images.
+Faithful port of the rolling-hash worker of Reference suite's checksum.rs
+(refsuite.exe FUN_140250f40), as re-implemented byte-exactly in edcweb/checksum.js
+and validated against real refsuite-sealed images.
 
 Layout per family (block "end" = address AFTER the block, checksum stored in the
 last 4 bytes of the block):
 
   Edc15pV41    : 0x14000, 0x4C000, 0x50000, 0x50B80, 0x5C000, 0x60000, 0x60B80,
                  0x6C000, 0x70000, 0x70B80, 0x7C000   (11 = 8 blocks + 3 codeblock
-                 checksums at +0xB7A, taken from VAGSuite EDC15P_checksum's table)
+                 checksums at +0xB7A, taken from RefSuite EDC15P_checksum's table)
   Edc15pV41V2  : 0x14000, 0x58000, 0x64000, 0x7C000   (top block skips all-0xC3 pages >= 0x60000)
 
 The layout is DERIVED from the file's own stored checksums whenever they are

@@ -11,19 +11,19 @@
  },
  "sources": [
   {
-   "name": "CK VAGSuite map list",
+   "name": "CK RefSuite map list",
    "path": "C:/REA/deepseek/suite/edc15defs.js",
    "key": "1037360763",
    "role": "CK-specific map addresses/dimensions/axes and codeblock factor"
   },
   {
-   "name": "CK VAGSuite catalogue",
+   "name": "CK RefSuite catalogue",
    "path": "C:/REA/deepseek/catalogue/edc15p_maps.json",
    "key": "1037360763",
    "role": "CK-specific map category and codeblock/variant labels"
   },
   {
-   "name": "WinOLS reference mappack",
+   "name": "ExternalMapEditor reference mappack",
    "path": "C:/REA/deepseek/originals/Mappack work_multimap.json",
    "role": "map names, Bosch symbols, scale factors/offsets, units and full map universe"
   },
@@ -116,16 +116,16 @@
  "bank_equivalence": "CK codeblocks 2 and 3 are near-identical: the map/parameter halves at 0x4C000-0x4FFFF and 0x6C000-0x6FFFF are byte-identical, and the 0x50000 and 0x70000 bodies differ in 14 bytes (codeblock IDs, a few code/data bytes and the stored checksums). The map content does not encode a manual/4x4 drivetrain difference and no drivetrain coding byte was found in the flash.",
  "field_notes": {
   "addresses": "All numeric addresses in the per-map entries are file offsets unless suffixed _cpu; CPU = file + 0x80000.",
-  "ck_orientations": "CK/VAGSuite defs store x=rows and y=columns; the x axis address (xa) is the column axis and ya is the row axis. The map data arrays here are row-major with 'columns' and 'rows'.",
+  "ck_orientations": "CK/RefSuite defs store x=rows and y=columns; the x axis address (xa) is the column axis and ya is the row axis. The map data arrays here are row-major with 'columns' and 'rows'.",
   "map_values": "data_raw contains unsigned 16-bit little-endian words. 'scale.signed' tells whether a cell is signed 16-bit before applying value_factor/value_offset.",
   "scale_confidence": "high/medium/low reflects how the scale metadata was matched to the CK-specific map; it is independent of whether the CK map data/axes are structurally valid.",
-  "switch_maps": "CK has two MAP/MAF switch maps that are not in the WinOLS reference pack; their scale_source records that only the raw switch value is known.",
+  "switch_maps": "CK has two MAP/MAF switch maps that are not in the ExternalMapEditor reference pack; their scale_source records that only the raw switch value is known.",
   "erased_bank": "CK codeblock 1 (0x5C000-0x6BFFF, body 0x60000) is erased; the reference pack's 252 maps for that bank are listed separately as reference-only.",
   "variant_labels": "The codeblock numbers 2 and 3 are firmware-verified by the bytes at file 0x71B62 (value 2) and 0x51B62 (value 3). The manual/4x4 variant names are CK catalogue/definition metadata, not firmware-verified: 4x4 has support in the CK 4x4 boost-map titles, while 'manual' is only catalogue metadata. The two populated banks have near-identical map data and identical MAP/MAF and Left Foot Brake switch values; no drivetrain coding byte was located.",
   "direct_xrefs": "ghidra_direct_xrefs/ghidra_direct_xref_count are a manually verified subset of ghidra/exports/references.csv. Raw Ghidra register-indirect references can mis-resolve DPP3/RAM bases as DPP0=0x3C and produce false 0xFxxxx flash targets, so only references whose base-register pointer chain was verified are retained: MAP/MAF switch via task24_init/task24_main, Left Foot Brake switch via task47_main, and SVBL Boost limiter via task56_main. Other map data is accessed through the mask-ROM map helper; the active-bank DPP context is the one resolved here."
  },
  "counts": {
-  "ck_vagsuite_maps": 138,
+  "ck_refsuite_maps": 138,
   "ck_validated": 138,
   "reference_active_groups": 500,
   "reference_active_groups_covered_by_ck": 126,
@@ -1907,7 +1907,7 @@
   },
   {
    "id": "CK-0070",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 69,
    "ck_name": "Inverse driver wish",
    "ck_name_base": "Inverse driver wish",
@@ -2289,7 +2289,7 @@
   },
   {
    "id": "CK-0071",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 70,
    "ck_name": "Driver wish",
    "ck_name_base": "Driver wish",
@@ -2601,7 +2601,7 @@
   },
   {
    "id": "CK-0072",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 71,
    "ck_name": "Start IQ (1)",
    "ck_name_base": "Start IQ (1)",
@@ -2850,7 +2850,7 @@
   },
   {
    "id": "CK-0073",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 72,
    "ck_name": "Start IQ (2)",
    "ck_name_base": "Start IQ (2)",
@@ -3099,7 +3099,7 @@
   },
   {
    "id": "CK-0074",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 73,
    "ck_name": "Idle RPM (1)",
    "ck_name_base": "Idle RPM (1)",
@@ -3663,7 +3663,7 @@
   },
   {
    "id": "CK-0075",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 74,
    "ck_name": "Torque limiter",
    "ck_name_base": "Torque limiter",
@@ -4426,7 +4426,7 @@
   },
   {
    "id": "CK-0076",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 75,
    "ck_name": "Smoke limiter",
    "ck_name_base": "Smoke limiter",
@@ -5181,7 +5181,7 @@
   },
   {
    "id": "CK-0077",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 76,
    "ck_name": "Boost map 0006D638 C01C DA6C",
    "ck_name_base": "Boost map 0006D638 C01C DA6C",
@@ -5528,7 +5528,7 @@
   },
   {
    "id": "CK-0078",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 77,
    "ck_name": "IQ by MAP limiter",
    "ck_name_base": "IQ by MAP limiter",
@@ -11622,7 +11622,7 @@
   },
   {
    "id": "CK-0079",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 78,
    "ck_name": "MAP linearization",
    "ck_name_base": "MAP linearization",
@@ -12933,7 +12933,7 @@
   },
   {
    "id": "CK-0080",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 79,
    "ck_name": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
    "ck_name_base": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
@@ -13061,7 +13061,7 @@
   },
   {
    "id": "CK-0081",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 80,
    "ck_name": "SVBL Boost limiter",
    "ck_name_base": "SVBL Boost limiter",
@@ -13509,7 +13509,7 @@
   },
   {
    "id": "CK-0082",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 81,
    "ck_name": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
    "ck_name_base": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
@@ -13681,7 +13681,7 @@
   },
   {
    "id": "CK-0083",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 82,
    "ck_name": "Boost map 00071FAA DA6E DA6C",
    "ck_name_base": "Boost map 00071FAA DA6E DA6C",
@@ -14028,7 +14028,7 @@
   },
   {
    "id": "CK-0084",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 83,
    "ck_name": "VCDS Diagnostic IQ Limit 1",
    "ck_name_base": "VCDS Diagnostic IQ Limit 1",
@@ -14189,7 +14189,7 @@
   },
   {
    "id": "CK-0085",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 84,
    "ck_name": "VCDS Diagnostic MAF Limit 1",
    "ck_name_base": "VCDS Diagnostic MAF Limit 1",
@@ -14350,7 +14350,7 @@
   },
   {
    "id": "CK-0086",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 85,
    "ck_name": "VCDS Diagnostic MAP Limit 1",
    "ck_name_base": "VCDS Diagnostic MAP Limit 1",
@@ -14511,7 +14511,7 @@
   },
   {
    "id": "CK-0087",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 86,
    "ck_name": "VCDS Diagnostic MAP Limit 2",
    "ck_name_base": "VCDS Diagnostic MAP Limit 2",
@@ -14672,7 +14672,7 @@
   },
   {
    "id": "CK-0088",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 87,
    "ck_name": "VCDS Diagnostic IQ Limit 2",
    "ck_name_base": "VCDS Diagnostic IQ Limit 2",
@@ -14833,7 +14833,7 @@
   },
   {
    "id": "CK-0089",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 88,
    "ck_name": "VCDS Diagnostic IQ Limit 3",
    "ck_name_base": "VCDS Diagnostic IQ Limit 3",
@@ -14994,7 +14994,7 @@
   },
   {
    "id": "CK-0090",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 89,
    "ck_name": "VCDS Diagnostic MAP Limit 3",
    "ck_name_base": "VCDS Diagnostic MAP Limit 3",
@@ -15155,7 +15155,7 @@
   },
   {
    "id": "CK-0091",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 90,
    "ck_name": "VCDS Diagnostic MAF Limit 2",
    "ck_name_base": "VCDS Diagnostic MAF Limit 2",
@@ -15316,7 +15316,7 @@
   },
   {
    "id": "CK-0092",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 91,
    "ck_name": "VCDS Diagnostic IQ Limit 4",
    "ck_name_base": "VCDS Diagnostic IQ Limit 4",
@@ -15477,7 +15477,7 @@
   },
   {
    "id": "CK-0093",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 92,
    "ck_name": "VCDS Diagnostic IQ Limit 5",
    "ck_name_base": "VCDS Diagnostic IQ Limit 5",
@@ -15638,7 +15638,7 @@
   },
   {
    "id": "CK-0094",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 93,
    "ck_name": "VCDS Diagnostic IQ Limit 6",
    "ck_name_base": "VCDS Diagnostic IQ Limit 6",
@@ -15799,7 +15799,7 @@
   },
   {
    "id": "CK-0095",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 94,
    "ck_name": "VCDS Diagnostic IQ Limit 7",
    "ck_name_base": "VCDS Diagnostic IQ Limit 7",
@@ -15960,7 +15960,7 @@
   },
   {
    "id": "CK-0096",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 95,
    "ck_name": "VCDS Diagnostic Torque Limit",
    "ck_name_base": "VCDS Diagnostic Torque Limit",
@@ -16121,7 +16121,7 @@
   },
   {
    "id": "CK-0097",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 96,
    "ck_name": "VCDS Diagnostic IQ Limit 8",
    "ck_name_base": "VCDS Diagnostic IQ Limit 8",
@@ -16282,7 +16282,7 @@
   },
   {
    "id": "CK-0098",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 97,
    "ck_name": "VCDS Diagnostic IQ Limit 9",
    "ck_name_base": "VCDS Diagnostic IQ Limit 9",
@@ -16443,7 +16443,7 @@
   },
   {
    "id": "CK-0099",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 98,
    "ck_name": "VCDS Diagnostic IQ Limit 10",
    "ck_name_base": "VCDS Diagnostic IQ Limit 10",
@@ -16604,7 +16604,7 @@
   },
   {
    "id": "CK-0100",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 99,
    "ck_name": "VCDS Diagnostic Torque Display offset",
    "ck_name_base": "VCDS Diagnostic Torque Display offset",
@@ -16765,7 +16765,7 @@
   },
   {
    "id": "CK-0101",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 100,
    "ck_name": "VCDS Diagnostic MAF Display offset",
    "ck_name_base": "VCDS Diagnostic MAF Display offset",
@@ -16926,7 +16926,7 @@
   },
   {
    "id": "CK-0102",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 101,
    "ck_name": "VCDS Diagnostic MAP Display offset",
    "ck_name_base": "VCDS Diagnostic MAP Display offset",
@@ -17087,7 +17087,7 @@
   },
   {
    "id": "CK-0103",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 102,
    "ck_name": "VCDS Diagnostic IQ Display offset",
    "ck_name_base": "VCDS Diagnostic IQ Display offset",
@@ -17248,7 +17248,7 @@
   },
   {
    "id": "CK-0104",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 103,
    "ck_name": "MAF linearization",
    "ck_name_base": "MAF linearization",
@@ -17473,7 +17473,7 @@
   },
   {
    "id": "CK-0105",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 104,
    "ck_name": "SVRL (Single Value Rev Limiter )",
    "ck_name_base": "SVRL (Single Value Rev Limiter )",
@@ -17634,7 +17634,7 @@
   },
   {
    "id": "CK-0106",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 105,
    "ck_name": "BIP Basic characteristic line",
    "ck_name_base": "BIP Basic characteristic line",
@@ -17993,7 +17993,7 @@
   },
   {
    "id": "CK-0107",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 106,
    "ck_name": "BIP SOI Correction Map",
    "ck_name_base": "BIP SOI Correction Map",
@@ -18253,7 +18253,7 @@
   },
   {
    "id": "CK-0108",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 107,
    "ck_name": "BIP temperature correction",
    "ck_name_base": "BIP temperature correction",
@@ -18606,7 +18606,7 @@
   },
   {
    "id": "CK-0109",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 108,
    "ck_name": "Injector duration 00",
    "ck_name_base": "Injector duration 00",
@@ -18888,7 +18888,7 @@
   },
   {
    "id": "CK-0110",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 109,
    "ck_name": "Injector duration 01",
    "ck_name_base": "Injector duration 01",
@@ -19319,7 +19319,7 @@
   },
   {
    "id": "CK-0111",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 110,
    "ck_name": "Injector duration 02",
    "ck_name_base": "Injector duration 02",
@@ -19750,7 +19750,7 @@
   },
   {
    "id": "CK-0112",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 111,
    "ck_name": "Injector duration 03",
    "ck_name_base": "Injector duration 03",
@@ -20181,7 +20181,7 @@
   },
   {
    "id": "CK-0113",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 112,
    "ck_name": "Injector duration 04",
    "ck_name_base": "Injector duration 04",
@@ -20612,7 +20612,7 @@
   },
   {
    "id": "CK-0114",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 113,
    "ck_name": "Injector duration 05",
    "ck_name_base": "Injector duration 05",
@@ -20894,7 +20894,7 @@
   },
   {
    "id": "CK-0115",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 114,
    "ck_name": "Expected fuel temperature",
    "ck_name_base": "Expected fuel temperature",
@@ -21136,7 +21136,7 @@
   },
   {
    "id": "CK-0116",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 115,
    "ck_name": "Fuel volume correction map",
    "ck_name_base": "Fuel volume correction map",
@@ -21387,7 +21387,7 @@
   },
   {
    "id": "CK-0117",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 116,
    "ck_name": "Selector for injector duration",
    "ck_name_base": "Selector for injector duration",
@@ -22974,7 +22974,7 @@
   },
   {
    "id": "CK-0118",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 117,
    "ck_name": "EGR 01",
    "ck_name_base": "EGR 01",
@@ -28236,7 +28236,7 @@
   },
   {
    "id": "CK-0119",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 118,
    "ck_name": "PID map",
    "ck_name_base": "PID map",
@@ -28789,7 +28789,7 @@
   },
   {
    "id": "CK-0120",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 119,
    "ck_name": "PID map I",
    "ck_name_base": "PID map I",
@@ -28981,7 +28981,7 @@
   },
   {
    "id": "CK-0121",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 120,
    "ck_name": "PID map D",
    "ck_name_base": "PID map D",
@@ -29335,7 +29335,7 @@
   },
   {
    "id": "CK-0122",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 121,
    "ck_name": "Boost target map",
    "ck_name_base": "Boost target map",
@@ -29855,7 +29855,7 @@
   },
   {
    "id": "CK-0123",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 122,
    "ck_name": "PID map P",
    "ck_name_base": "PID map P",
@@ -30404,7 +30404,7 @@
   },
   {
    "id": "CK-0124",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 123,
    "ck_name": "N75 duty cycle",
    "ck_name_base": "N75 duty cycle",
@@ -31153,7 +31153,7 @@
   },
   {
    "id": "CK-0125",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 124,
    "ck_name": "Boost limit map",
    "ck_name_base": "Boost limit map",
@@ -31840,7 +31840,7 @@
   },
   {
    "id": "CK-0126",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 125,
    "ck_name": "MAF correction by temperature 00",
    "ck_name_base": "MAF correction by temperature 00",
@@ -32082,7 +32082,7 @@
   },
   {
    "id": "CK-0127",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 126,
    "ck_name": "Idle RPM (2)",
    "ck_name_base": "Idle RPM (2)",
@@ -42269,7 +42269,7 @@
   },
   {
    "id": "CK-0128",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 127,
    "ck_name": "Start of injection (SOI) -20 °C",
    "ck_name_base": "Start of injection (SOI) -20 °C",
@@ -42685,7 +42685,7 @@
   },
   {
    "id": "CK-0129",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 128,
    "ck_name": "Start of injection (SOI) -10 °C",
    "ck_name_base": "Start of injection (SOI) -10 °C",
@@ -43101,7 +43101,7 @@
   },
   {
    "id": "CK-0130",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 129,
    "ck_name": "Start of injection (SOI) 0 °C",
    "ck_name_base": "Start of injection (SOI) 0 °C",
@@ -43517,7 +43517,7 @@
   },
   {
    "id": "CK-0131",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 130,
    "ck_name": "Start of injection (SOI) 10 °C",
    "ck_name_base": "Start of injection (SOI) 10 °C",
@@ -43933,7 +43933,7 @@
   },
   {
    "id": "CK-0132",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 131,
    "ck_name": "Start of injection (SOI) 30 °C",
    "ck_name_base": "Start of injection (SOI) 30 °C",
@@ -44349,7 +44349,7 @@
   },
   {
    "id": "CK-0133",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 132,
    "ck_name": "Start of injection (SOI) 50 °C",
    "ck_name_base": "Start of injection (SOI) 50 °C",
@@ -44765,7 +44765,7 @@
   },
   {
    "id": "CK-0134",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 133,
    "ck_name": "Start of injection (SOI) 60 °C",
    "ck_name_base": "Start of injection (SOI) 60 °C",
@@ -45181,7 +45181,7 @@
   },
   {
    "id": "CK-0135",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 134,
    "ck_name": "Start of injection (SOI) 70 °C",
    "ck_name_base": "Start of injection (SOI) 70 °C",
@@ -45597,7 +45597,7 @@
   },
   {
    "id": "CK-0136",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 135,
    "ck_name": "Start of injection (SOI) 80 °C",
    "ck_name_base": "Start of injection (SOI) 80 °C",
@@ -46013,7 +46013,7 @@
   },
   {
    "id": "CK-0137",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 136,
    "ck_name": "Start of injection (SOI) 90 °C",
    "ck_name_base": "Start of injection (SOI) 90 °C",
@@ -52179,7 +52179,7 @@
   },
   {
    "id": "CK-0138",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 137,
    "ck_name": "SOI limiter (temperature)",
    "ck_name_base": "SOI limiter (temperature)",
@@ -57918,7 +57918,7 @@
   },
   {
    "id": "CK-0001",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 0,
    "ck_name": "Inverse driver wish",
    "ck_name_base": "Inverse driver wish",
@@ -58300,7 +58300,7 @@
   },
   {
    "id": "CK-0002",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 1,
    "ck_name": "Driver wish",
    "ck_name_base": "Driver wish",
@@ -58612,7 +58612,7 @@
   },
   {
    "id": "CK-0003",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 2,
    "ck_name": "Start IQ (1)",
    "ck_name_base": "Start IQ (1)",
@@ -58861,7 +58861,7 @@
   },
   {
    "id": "CK-0004",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 3,
    "ck_name": "Start IQ (2)",
    "ck_name_base": "Start IQ (2)",
@@ -59110,7 +59110,7 @@
   },
   {
    "id": "CK-0005",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 4,
    "ck_name": "Idle RPM (1)",
    "ck_name_base": "Idle RPM (1)",
@@ -59674,7 +59674,7 @@
   },
   {
    "id": "CK-0006",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 5,
    "ck_name": "Torque limiter",
    "ck_name_base": "Torque limiter",
@@ -60437,7 +60437,7 @@
   },
   {
    "id": "CK-0007",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 6,
    "ck_name": "Smoke limiter",
    "ck_name_base": "Smoke limiter",
@@ -61192,7 +61192,7 @@
   },
   {
    "id": "CK-0008",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 7,
    "ck_name": "Boost map , 4x4] 0004D638 C01C DA6C",
    "ck_name_base": "Boost map , 4x4] 0004D638 C01C DA6C",
@@ -61539,7 +61539,7 @@
   },
   {
    "id": "CK-0009",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 8,
    "ck_name": "IQ by MAP limiter",
    "ck_name_base": "IQ by MAP limiter",
@@ -67633,7 +67633,7 @@
   },
   {
    "id": "CK-0010",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 9,
    "ck_name": "MAP linearization",
    "ck_name_base": "MAP linearization",
@@ -68944,7 +68944,7 @@
   },
   {
    "id": "CK-0011",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 10,
    "ck_name": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
    "ck_name_base": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
@@ -69031,7 +69031,7 @@
   },
   {
    "id": "CK-0012",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 11,
    "ck_name": "SVBL Boost limiter",
    "ck_name_base": "SVBL Boost limiter",
@@ -69458,7 +69458,7 @@
   },
   {
    "id": "CK-0013",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 12,
    "ck_name": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
    "ck_name_base": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
@@ -69619,7 +69619,7 @@
   },
   {
    "id": "CK-0014",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 13,
    "ck_name": "Boost map , 4x4] 00051FAA DA6E DA6C",
    "ck_name_base": "Boost map , 4x4] 00051FAA DA6E DA6C",
@@ -69966,7 +69966,7 @@
   },
   {
    "id": "CK-0015",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 14,
    "ck_name": "VCDS Diagnostic IQ Limit 1",
    "ck_name_base": "VCDS Diagnostic IQ Limit 1",
@@ -70127,7 +70127,7 @@
   },
   {
    "id": "CK-0016",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 15,
    "ck_name": "VCDS Diagnostic MAF Limit 1",
    "ck_name_base": "VCDS Diagnostic MAF Limit 1",
@@ -70288,7 +70288,7 @@
   },
   {
    "id": "CK-0017",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 16,
    "ck_name": "VCDS Diagnostic MAP Limit 1",
    "ck_name_base": "VCDS Diagnostic MAP Limit 1",
@@ -70449,7 +70449,7 @@
   },
   {
    "id": "CK-0018",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 17,
    "ck_name": "VCDS Diagnostic MAP Limit 2",
    "ck_name_base": "VCDS Diagnostic MAP Limit 2",
@@ -70610,7 +70610,7 @@
   },
   {
    "id": "CK-0019",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 18,
    "ck_name": "VCDS Diagnostic IQ Limit 2",
    "ck_name_base": "VCDS Diagnostic IQ Limit 2",
@@ -70771,7 +70771,7 @@
   },
   {
    "id": "CK-0020",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 19,
    "ck_name": "VCDS Diagnostic IQ Limit 3",
    "ck_name_base": "VCDS Diagnostic IQ Limit 3",
@@ -70932,7 +70932,7 @@
   },
   {
    "id": "CK-0021",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 20,
    "ck_name": "VCDS Diagnostic MAP Limit 3",
    "ck_name_base": "VCDS Diagnostic MAP Limit 3",
@@ -71093,7 +71093,7 @@
   },
   {
    "id": "CK-0022",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 21,
    "ck_name": "VCDS Diagnostic MAF Limit 2",
    "ck_name_base": "VCDS Diagnostic MAF Limit 2",
@@ -71254,7 +71254,7 @@
   },
   {
    "id": "CK-0023",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 22,
    "ck_name": "VCDS Diagnostic IQ Limit 4",
    "ck_name_base": "VCDS Diagnostic IQ Limit 4",
@@ -71415,7 +71415,7 @@
   },
   {
    "id": "CK-0024",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 23,
    "ck_name": "VCDS Diagnostic IQ Limit 5",
    "ck_name_base": "VCDS Diagnostic IQ Limit 5",
@@ -71576,7 +71576,7 @@
   },
   {
    "id": "CK-0025",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 24,
    "ck_name": "VCDS Diagnostic IQ Limit 6",
    "ck_name_base": "VCDS Diagnostic IQ Limit 6",
@@ -71737,7 +71737,7 @@
   },
   {
    "id": "CK-0026",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 25,
    "ck_name": "VCDS Diagnostic IQ Limit 7",
    "ck_name_base": "VCDS Diagnostic IQ Limit 7",
@@ -71898,7 +71898,7 @@
   },
   {
    "id": "CK-0027",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 26,
    "ck_name": "VCDS Diagnostic Torque Limit",
    "ck_name_base": "VCDS Diagnostic Torque Limit",
@@ -72059,7 +72059,7 @@
   },
   {
    "id": "CK-0028",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 27,
    "ck_name": "VCDS Diagnostic IQ Limit 8",
    "ck_name_base": "VCDS Diagnostic IQ Limit 8",
@@ -72220,7 +72220,7 @@
   },
   {
    "id": "CK-0029",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 28,
    "ck_name": "VCDS Diagnostic IQ Limit 9",
    "ck_name_base": "VCDS Diagnostic IQ Limit 9",
@@ -72381,7 +72381,7 @@
   },
   {
    "id": "CK-0030",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 29,
    "ck_name": "VCDS Diagnostic IQ Limit 10",
    "ck_name_base": "VCDS Diagnostic IQ Limit 10",
@@ -72542,7 +72542,7 @@
   },
   {
    "id": "CK-0031",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 30,
    "ck_name": "VCDS Diagnostic Torque Display offset",
    "ck_name_base": "VCDS Diagnostic Torque Display offset",
@@ -72703,7 +72703,7 @@
   },
   {
    "id": "CK-0032",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 31,
    "ck_name": "VCDS Diagnostic MAF Display offset",
    "ck_name_base": "VCDS Diagnostic MAF Display offset",
@@ -72864,7 +72864,7 @@
   },
   {
    "id": "CK-0033",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 32,
    "ck_name": "VCDS Diagnostic MAP Display offset",
    "ck_name_base": "VCDS Diagnostic MAP Display offset",
@@ -73025,7 +73025,7 @@
   },
   {
    "id": "CK-0034",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 33,
    "ck_name": "VCDS Diagnostic IQ Display offset",
    "ck_name_base": "VCDS Diagnostic IQ Display offset",
@@ -73186,7 +73186,7 @@
   },
   {
    "id": "CK-0035",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 34,
    "ck_name": "MAF linearization",
    "ck_name_base": "MAF linearization",
@@ -73411,7 +73411,7 @@
   },
   {
    "id": "CK-0036",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 35,
    "ck_name": "SVRL (Single Value Rev Limiter )",
    "ck_name_base": "SVRL (Single Value Rev Limiter )",
@@ -73572,7 +73572,7 @@
   },
   {
    "id": "CK-0037",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 36,
    "ck_name": "BIP Basic characteristic line",
    "ck_name_base": "BIP Basic characteristic line",
@@ -73931,7 +73931,7 @@
   },
   {
    "id": "CK-0038",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 37,
    "ck_name": "BIP SOI Correction Map",
    "ck_name_base": "BIP SOI Correction Map",
@@ -74191,7 +74191,7 @@
   },
   {
    "id": "CK-0039",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 38,
    "ck_name": "BIP temperature correction",
    "ck_name_base": "BIP temperature correction",
@@ -74544,7 +74544,7 @@
   },
   {
    "id": "CK-0040",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 39,
    "ck_name": "Injector duration 00",
    "ck_name_base": "Injector duration 00",
@@ -74826,7 +74826,7 @@
   },
   {
    "id": "CK-0041",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 40,
    "ck_name": "Injector duration 01",
    "ck_name_base": "Injector duration 01",
@@ -75257,7 +75257,7 @@
   },
   {
    "id": "CK-0042",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 41,
    "ck_name": "Injector duration 02",
    "ck_name_base": "Injector duration 02",
@@ -75688,7 +75688,7 @@
   },
   {
    "id": "CK-0043",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 42,
    "ck_name": "Injector duration 03",
    "ck_name_base": "Injector duration 03",
@@ -76119,7 +76119,7 @@
   },
   {
    "id": "CK-0044",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 43,
    "ck_name": "Injector duration 04",
    "ck_name_base": "Injector duration 04",
@@ -76550,7 +76550,7 @@
   },
   {
    "id": "CK-0045",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 44,
    "ck_name": "Injector duration 05",
    "ck_name_base": "Injector duration 05",
@@ -76832,7 +76832,7 @@
   },
   {
    "id": "CK-0046",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 45,
    "ck_name": "Expected fuel temperature",
    "ck_name_base": "Expected fuel temperature",
@@ -77074,7 +77074,7 @@
   },
   {
    "id": "CK-0047",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 46,
    "ck_name": "Fuel volume correction map",
    "ck_name_base": "Fuel volume correction map",
@@ -77325,7 +77325,7 @@
   },
   {
    "id": "CK-0048",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 47,
    "ck_name": "Selector for injector duration",
    "ck_name_base": "Selector for injector duration",
@@ -78912,7 +78912,7 @@
   },
   {
    "id": "CK-0049",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 48,
    "ck_name": "EGR 01",
    "ck_name_base": "EGR 01",
@@ -84174,7 +84174,7 @@
   },
   {
    "id": "CK-0050",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 49,
    "ck_name": "PID map",
    "ck_name_base": "PID map",
@@ -84727,7 +84727,7 @@
   },
   {
    "id": "CK-0051",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 50,
    "ck_name": "PID map I",
    "ck_name_base": "PID map I",
@@ -84919,7 +84919,7 @@
   },
   {
    "id": "CK-0052",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 51,
    "ck_name": "PID map D",
    "ck_name_base": "PID map D",
@@ -85273,7 +85273,7 @@
   },
   {
    "id": "CK-0053",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 52,
    "ck_name": "Boost target map",
    "ck_name_base": "Boost target map",
@@ -85793,7 +85793,7 @@
   },
   {
    "id": "CK-0054",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 53,
    "ck_name": "PID map P",
    "ck_name_base": "PID map P",
@@ -86342,7 +86342,7 @@
   },
   {
    "id": "CK-0055",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 54,
    "ck_name": "N75 duty cycle",
    "ck_name_base": "N75 duty cycle",
@@ -87091,7 +87091,7 @@
   },
   {
    "id": "CK-0056",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 55,
    "ck_name": "Boost limit map",
    "ck_name_base": "Boost limit map",
@@ -87778,7 +87778,7 @@
   },
   {
    "id": "CK-0057",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 56,
    "ck_name": "MAF correction by temperature 00",
    "ck_name_base": "MAF correction by temperature 00",
@@ -88020,7 +88020,7 @@
   },
   {
    "id": "CK-0058",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 57,
    "ck_name": "Idle RPM (2)",
    "ck_name_base": "Idle RPM (2)",
@@ -98207,7 +98207,7 @@
   },
   {
    "id": "CK-0059",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 58,
    "ck_name": "Start of injection (SOI) -20 °C",
    "ck_name_base": "Start of injection (SOI) -20 °C",
@@ -98623,7 +98623,7 @@
   },
   {
    "id": "CK-0060",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 59,
    "ck_name": "Start of injection (SOI) -10 °C",
    "ck_name_base": "Start of injection (SOI) -10 °C",
@@ -99039,7 +99039,7 @@
   },
   {
    "id": "CK-0061",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 60,
    "ck_name": "Start of injection (SOI) 0 °C",
    "ck_name_base": "Start of injection (SOI) 0 °C",
@@ -99455,7 +99455,7 @@
   },
   {
    "id": "CK-0062",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 61,
    "ck_name": "Start of injection (SOI) 10 °C",
    "ck_name_base": "Start of injection (SOI) 10 °C",
@@ -99871,7 +99871,7 @@
   },
   {
    "id": "CK-0063",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 62,
    "ck_name": "Start of injection (SOI) 30 °C",
    "ck_name_base": "Start of injection (SOI) 30 °C",
@@ -100287,7 +100287,7 @@
   },
   {
    "id": "CK-0064",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 63,
    "ck_name": "Start of injection (SOI) 50 °C",
    "ck_name_base": "Start of injection (SOI) 50 °C",
@@ -100703,7 +100703,7 @@
   },
   {
    "id": "CK-0065",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 64,
    "ck_name": "Start of injection (SOI) 60 °C",
    "ck_name_base": "Start of injection (SOI) 60 °C",
@@ -101119,7 +101119,7 @@
   },
   {
    "id": "CK-0066",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 65,
    "ck_name": "Start of injection (SOI) 70 °C",
    "ck_name_base": "Start of injection (SOI) 70 °C",
@@ -101535,7 +101535,7 @@
   },
   {
    "id": "CK-0067",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 66,
    "ck_name": "Start of injection (SOI) 80 °C",
    "ck_name_base": "Start of injection (SOI) 80 °C",
@@ -101951,7 +101951,7 @@
   },
   {
    "id": "CK-0068",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 67,
    "ck_name": "Start of injection (SOI) 90 °C",
    "ck_name_base": "Start of injection (SOI) 90 °C",
@@ -108117,7 +108117,7 @@
   },
   {
    "id": "CK-0069",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 68,
    "ck_name": "SOI limiter (temperature)",
    "ck_name_base": "SOI limiter (temperature)",
@@ -112095,10 +112095,10 @@
    "ghidra_direct_xref_count": 0
   }
  ],
- "ck_vagsuite_maps": [
+ "ck_refsuite_maps": [
   {
    "id": "CK-0070",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 69,
    "ck_name": "Inverse driver wish",
    "ck_name_base": "Inverse driver wish",
@@ -112478,7 +112478,7 @@
   },
   {
    "id": "CK-0071",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 70,
    "ck_name": "Driver wish",
    "ck_name_base": "Driver wish",
@@ -112788,7 +112788,7 @@
   },
   {
    "id": "CK-0072",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 71,
    "ck_name": "Start IQ (1)",
    "ck_name_base": "Start IQ (1)",
@@ -113035,7 +113035,7 @@
   },
   {
    "id": "CK-0073",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 72,
    "ck_name": "Start IQ (2)",
    "ck_name_base": "Start IQ (2)",
@@ -113282,7 +113282,7 @@
   },
   {
    "id": "CK-0074",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 73,
    "ck_name": "Idle RPM (1)",
    "ck_name_base": "Idle RPM (1)",
@@ -113445,7 +113445,7 @@
   },
   {
    "id": "CK-0075",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 74,
    "ck_name": "Torque limiter",
    "ck_name_base": "Torque limiter",
@@ -113690,7 +113690,7 @@
   },
   {
    "id": "CK-0076",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 75,
    "ck_name": "Smoke limiter",
    "ck_name_base": "Smoke limiter",
@@ -114087,7 +114087,7 @@
   },
   {
    "id": "CK-0077",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 76,
    "ck_name": "Boost map 0006D638 C01C DA6C",
    "ck_name_base": "Boost map 0006D638 C01C DA6C",
@@ -114432,7 +114432,7 @@
   },
   {
    "id": "CK-0078",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 77,
    "ck_name": "IQ by MAP limiter",
    "ck_name_base": "IQ by MAP limiter",
@@ -114778,7 +114778,7 @@
   },
   {
    "id": "CK-0079",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 78,
    "ck_name": "MAP linearization",
    "ck_name_base": "MAP linearization",
@@ -114941,7 +114941,7 @@
   },
   {
    "id": "CK-0080",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 79,
    "ck_name": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
    "ck_name_base": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
@@ -115026,7 +115026,7 @@
   },
   {
    "id": "CK-0081",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 80,
    "ck_name": "SVBL Boost limiter",
    "ck_name_base": "SVBL Boost limiter",
@@ -115185,7 +115185,7 @@
   },
   {
    "id": "CK-0082",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 81,
    "ck_name": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
    "ck_name_base": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
@@ -115344,7 +115344,7 @@
   },
   {
    "id": "CK-0083",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 82,
    "ck_name": "Boost map 00071FAA DA6E DA6C",
    "ck_name_base": "Boost map 00071FAA DA6E DA6C",
@@ -115689,7 +115689,7 @@
   },
   {
    "id": "CK-0084",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 83,
    "ck_name": "VCDS Diagnostic IQ Limit 1",
    "ck_name_base": "VCDS Diagnostic IQ Limit 1",
@@ -115848,7 +115848,7 @@
   },
   {
    "id": "CK-0085",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 84,
    "ck_name": "VCDS Diagnostic MAF Limit 1",
    "ck_name_base": "VCDS Diagnostic MAF Limit 1",
@@ -116007,7 +116007,7 @@
   },
   {
    "id": "CK-0086",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 85,
    "ck_name": "VCDS Diagnostic MAP Limit 1",
    "ck_name_base": "VCDS Diagnostic MAP Limit 1",
@@ -116166,7 +116166,7 @@
   },
   {
    "id": "CK-0087",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 86,
    "ck_name": "VCDS Diagnostic MAP Limit 2",
    "ck_name_base": "VCDS Diagnostic MAP Limit 2",
@@ -116325,7 +116325,7 @@
   },
   {
    "id": "CK-0088",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 87,
    "ck_name": "VCDS Diagnostic IQ Limit 2",
    "ck_name_base": "VCDS Diagnostic IQ Limit 2",
@@ -116484,7 +116484,7 @@
   },
   {
    "id": "CK-0089",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 88,
    "ck_name": "VCDS Diagnostic IQ Limit 3",
    "ck_name_base": "VCDS Diagnostic IQ Limit 3",
@@ -116643,7 +116643,7 @@
   },
   {
    "id": "CK-0090",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 89,
    "ck_name": "VCDS Diagnostic MAP Limit 3",
    "ck_name_base": "VCDS Diagnostic MAP Limit 3",
@@ -116802,7 +116802,7 @@
   },
   {
    "id": "CK-0091",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 90,
    "ck_name": "VCDS Diagnostic MAF Limit 2",
    "ck_name_base": "VCDS Diagnostic MAF Limit 2",
@@ -116961,7 +116961,7 @@
   },
   {
    "id": "CK-0092",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 91,
    "ck_name": "VCDS Diagnostic IQ Limit 4",
    "ck_name_base": "VCDS Diagnostic IQ Limit 4",
@@ -117120,7 +117120,7 @@
   },
   {
    "id": "CK-0093",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 92,
    "ck_name": "VCDS Diagnostic IQ Limit 5",
    "ck_name_base": "VCDS Diagnostic IQ Limit 5",
@@ -117279,7 +117279,7 @@
   },
   {
    "id": "CK-0094",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 93,
    "ck_name": "VCDS Diagnostic IQ Limit 6",
    "ck_name_base": "VCDS Diagnostic IQ Limit 6",
@@ -117438,7 +117438,7 @@
   },
   {
    "id": "CK-0095",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 94,
    "ck_name": "VCDS Diagnostic IQ Limit 7",
    "ck_name_base": "VCDS Diagnostic IQ Limit 7",
@@ -117597,7 +117597,7 @@
   },
   {
    "id": "CK-0096",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 95,
    "ck_name": "VCDS Diagnostic Torque Limit",
    "ck_name_base": "VCDS Diagnostic Torque Limit",
@@ -117756,7 +117756,7 @@
   },
   {
    "id": "CK-0097",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 96,
    "ck_name": "VCDS Diagnostic IQ Limit 8",
    "ck_name_base": "VCDS Diagnostic IQ Limit 8",
@@ -117915,7 +117915,7 @@
   },
   {
    "id": "CK-0098",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 97,
    "ck_name": "VCDS Diagnostic IQ Limit 9",
    "ck_name_base": "VCDS Diagnostic IQ Limit 9",
@@ -118074,7 +118074,7 @@
   },
   {
    "id": "CK-0099",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 98,
    "ck_name": "VCDS Diagnostic IQ Limit 10",
    "ck_name_base": "VCDS Diagnostic IQ Limit 10",
@@ -118233,7 +118233,7 @@
   },
   {
    "id": "CK-0100",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 99,
    "ck_name": "VCDS Diagnostic Torque Display offset",
    "ck_name_base": "VCDS Diagnostic Torque Display offset",
@@ -118392,7 +118392,7 @@
   },
   {
    "id": "CK-0101",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 100,
    "ck_name": "VCDS Diagnostic MAF Display offset",
    "ck_name_base": "VCDS Diagnostic MAF Display offset",
@@ -118551,7 +118551,7 @@
   },
   {
    "id": "CK-0102",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 101,
    "ck_name": "VCDS Diagnostic MAP Display offset",
    "ck_name_base": "VCDS Diagnostic MAP Display offset",
@@ -118710,7 +118710,7 @@
   },
   {
    "id": "CK-0103",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 102,
    "ck_name": "VCDS Diagnostic IQ Display offset",
    "ck_name_base": "VCDS Diagnostic IQ Display offset",
@@ -118869,7 +118869,7 @@
   },
   {
    "id": "CK-0104",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 103,
    "ck_name": "MAF linearization",
    "ck_name_base": "MAF linearization",
@@ -119092,7 +119092,7 @@
   },
   {
    "id": "CK-0105",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 104,
    "ck_name": "SVRL (Single Value Rev Limiter )",
    "ck_name_base": "SVRL (Single Value Rev Limiter )",
@@ -119251,7 +119251,7 @@
   },
   {
    "id": "CK-0106",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 105,
    "ck_name": "BIP Basic characteristic line",
    "ck_name_base": "BIP Basic characteristic line",
@@ -119430,7 +119430,7 @@
   },
   {
    "id": "CK-0107",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 106,
    "ck_name": "BIP SOI Correction Map",
    "ck_name_base": "BIP SOI Correction Map",
@@ -119688,7 +119688,7 @@
   },
   {
    "id": "CK-0108",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 107,
    "ck_name": "BIP temperature correction",
    "ck_name_base": "BIP temperature correction",
@@ -119867,7 +119867,7 @@
   },
   {
    "id": "CK-0109",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 108,
    "ck_name": "Injector duration 00",
    "ck_name_base": "Injector duration 00",
@@ -120147,7 +120147,7 @@
   },
   {
    "id": "CK-0110",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 109,
    "ck_name": "Injector duration 01",
    "ck_name_base": "Injector duration 01",
@@ -120576,7 +120576,7 @@
   },
   {
    "id": "CK-0111",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 110,
    "ck_name": "Injector duration 02",
    "ck_name_base": "Injector duration 02",
@@ -121005,7 +121005,7 @@
   },
   {
    "id": "CK-0112",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 111,
    "ck_name": "Injector duration 03",
    "ck_name_base": "Injector duration 03",
@@ -121434,7 +121434,7 @@
   },
   {
    "id": "CK-0113",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 112,
    "ck_name": "Injector duration 04",
    "ck_name_base": "Injector duration 04",
@@ -121863,7 +121863,7 @@
   },
   {
    "id": "CK-0114",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 113,
    "ck_name": "Injector duration 05",
    "ck_name_base": "Injector duration 05",
@@ -122143,7 +122143,7 @@
   },
   {
    "id": "CK-0115",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 114,
    "ck_name": "Expected fuel temperature",
    "ck_name_base": "Expected fuel temperature",
@@ -122383,7 +122383,7 @@
   },
   {
    "id": "CK-0116",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 115,
    "ck_name": "Fuel volume correction map",
    "ck_name_base": "Fuel volume correction map",
@@ -122632,7 +122632,7 @@
   },
   {
    "id": "CK-0117",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 116,
    "ck_name": "Selector for injector duration",
    "ck_name_base": "Selector for injector duration",
@@ -122803,7 +122803,7 @@
   },
   {
    "id": "CK-0118",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 117,
    "ck_name": "EGR 01",
    "ck_name_base": "EGR 01",
@@ -123200,7 +123200,7 @@
   },
   {
    "id": "CK-0119",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 118,
    "ck_name": "PID map",
    "ck_name_base": "PID map",
@@ -123391,7 +123391,7 @@
   },
   {
    "id": "CK-0120",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 119,
    "ck_name": "PID map I",
    "ck_name_base": "PID map I",
@@ -123581,7 +123581,7 @@
   },
   {
    "id": "CK-0121",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 120,
    "ck_name": "PID map D",
    "ck_name_base": "PID map D",
@@ -123771,7 +123771,7 @@
   },
   {
    "id": "CK-0122",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 121,
    "ck_name": "Boost target map",
    "ck_name_base": "Boost target map",
@@ -124117,7 +124117,7 @@
   },
   {
    "id": "CK-0123",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 122,
    "ck_name": "PID map P",
    "ck_name_base": "PID map P",
@@ -124308,7 +124308,7 @@
   },
   {
    "id": "CK-0124",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 123,
    "ck_name": "N75 duty cycle",
    "ck_name_base": "N75 duty cycle",
@@ -124705,7 +124705,7 @@
   },
   {
    "id": "CK-0125",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 124,
    "ck_name": "Boost limit map",
    "ck_name_base": "Boost limit map",
@@ -124985,7 +124985,7 @@
   },
   {
    "id": "CK-0126",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 125,
    "ck_name": "MAF correction by temperature 00",
    "ck_name_base": "MAF correction by temperature 00",
@@ -125225,7 +125225,7 @@
   },
   {
    "id": "CK-0127",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 126,
    "ck_name": "Idle RPM (2)",
    "ck_name_base": "Idle RPM (2)",
@@ -125388,7 +125388,7 @@
   },
   {
    "id": "CK-0128",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 127,
    "ck_name": "Start of injection (SOI) -20 °C",
    "ck_name_base": "Start of injection (SOI) -20 °C",
@@ -125802,7 +125802,7 @@
   },
   {
    "id": "CK-0129",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 128,
    "ck_name": "Start of injection (SOI) -10 °C",
    "ck_name_base": "Start of injection (SOI) -10 °C",
@@ -126216,7 +126216,7 @@
   },
   {
    "id": "CK-0130",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 129,
    "ck_name": "Start of injection (SOI) 0 °C",
    "ck_name_base": "Start of injection (SOI) 0 °C",
@@ -126630,7 +126630,7 @@
   },
   {
    "id": "CK-0131",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 130,
    "ck_name": "Start of injection (SOI) 10 °C",
    "ck_name_base": "Start of injection (SOI) 10 °C",
@@ -127044,7 +127044,7 @@
   },
   {
    "id": "CK-0132",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 131,
    "ck_name": "Start of injection (SOI) 30 °C",
    "ck_name_base": "Start of injection (SOI) 30 °C",
@@ -127458,7 +127458,7 @@
   },
   {
    "id": "CK-0133",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 132,
    "ck_name": "Start of injection (SOI) 50 °C",
    "ck_name_base": "Start of injection (SOI) 50 °C",
@@ -127872,7 +127872,7 @@
   },
   {
    "id": "CK-0134",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 133,
    "ck_name": "Start of injection (SOI) 60 °C",
    "ck_name_base": "Start of injection (SOI) 60 °C",
@@ -128286,7 +128286,7 @@
   },
   {
    "id": "CK-0135",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 134,
    "ck_name": "Start of injection (SOI) 70 °C",
    "ck_name_base": "Start of injection (SOI) 70 °C",
@@ -128700,7 +128700,7 @@
   },
   {
    "id": "CK-0136",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 135,
    "ck_name": "Start of injection (SOI) 80 °C",
    "ck_name_base": "Start of injection (SOI) 80 °C",
@@ -129114,7 +129114,7 @@
   },
   {
    "id": "CK-0137",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 136,
    "ck_name": "Start of injection (SOI) 90 °C",
    "ck_name_base": "Start of injection (SOI) 90 °C",
@@ -129528,7 +129528,7 @@
   },
   {
    "id": "CK-0138",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 137,
    "ck_name": "SOI limiter (temperature)",
    "ck_name_base": "SOI limiter (temperature)",
@@ -129867,7 +129867,7 @@
   },
   {
    "id": "CK-0001",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 0,
    "ck_name": "Inverse driver wish",
    "ck_name_base": "Inverse driver wish",
@@ -130247,7 +130247,7 @@
   },
   {
    "id": "CK-0002",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 1,
    "ck_name": "Driver wish",
    "ck_name_base": "Driver wish",
@@ -130557,7 +130557,7 @@
   },
   {
    "id": "CK-0003",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 2,
    "ck_name": "Start IQ (1)",
    "ck_name_base": "Start IQ (1)",
@@ -130804,7 +130804,7 @@
   },
   {
    "id": "CK-0004",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 3,
    "ck_name": "Start IQ (2)",
    "ck_name_base": "Start IQ (2)",
@@ -131051,7 +131051,7 @@
   },
   {
    "id": "CK-0005",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 4,
    "ck_name": "Idle RPM (1)",
    "ck_name_base": "Idle RPM (1)",
@@ -131214,7 +131214,7 @@
   },
   {
    "id": "CK-0006",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 5,
    "ck_name": "Torque limiter",
    "ck_name_base": "Torque limiter",
@@ -131459,7 +131459,7 @@
   },
   {
    "id": "CK-0007",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 6,
    "ck_name": "Smoke limiter",
    "ck_name_base": "Smoke limiter",
@@ -131856,7 +131856,7 @@
   },
   {
    "id": "CK-0008",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 7,
    "ck_name": "Boost map , 4x4] 0004D638 C01C DA6C",
    "ck_name_base": "Boost map , 4x4] 0004D638 C01C DA6C",
@@ -132201,7 +132201,7 @@
   },
   {
    "id": "CK-0009",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 8,
    "ck_name": "IQ by MAP limiter",
    "ck_name_base": "IQ by MAP limiter",
@@ -132547,7 +132547,7 @@
   },
   {
    "id": "CK-0010",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 9,
    "ck_name": "MAP linearization",
    "ck_name_base": "MAP linearization",
@@ -132710,7 +132710,7 @@
   },
   {
    "id": "CK-0011",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 10,
    "ck_name": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
    "ck_name_base": "MAP/MAF switch (0 = MAF, 257/0x101 = MAP)",
@@ -132795,7 +132795,7 @@
   },
   {
    "id": "CK-0012",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 11,
    "ck_name": "SVBL Boost limiter",
    "ck_name_base": "SVBL Boost limiter",
@@ -132954,7 +132954,7 @@
   },
   {
    "id": "CK-0013",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 12,
    "ck_name": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
    "ck_name_base": "Left Foot Brake Switch (1 = ON (default), O = OFF)",
@@ -133113,7 +133113,7 @@
   },
   {
    "id": "CK-0014",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 13,
    "ck_name": "Boost map , 4x4] 00051FAA DA6E DA6C",
    "ck_name_base": "Boost map , 4x4] 00051FAA DA6E DA6C",
@@ -133458,7 +133458,7 @@
   },
   {
    "id": "CK-0015",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 14,
    "ck_name": "VCDS Diagnostic IQ Limit 1",
    "ck_name_base": "VCDS Diagnostic IQ Limit 1",
@@ -133617,7 +133617,7 @@
   },
   {
    "id": "CK-0016",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 15,
    "ck_name": "VCDS Diagnostic MAF Limit 1",
    "ck_name_base": "VCDS Diagnostic MAF Limit 1",
@@ -133776,7 +133776,7 @@
   },
   {
    "id": "CK-0017",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 16,
    "ck_name": "VCDS Diagnostic MAP Limit 1",
    "ck_name_base": "VCDS Diagnostic MAP Limit 1",
@@ -133935,7 +133935,7 @@
   },
   {
    "id": "CK-0018",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 17,
    "ck_name": "VCDS Diagnostic MAP Limit 2",
    "ck_name_base": "VCDS Diagnostic MAP Limit 2",
@@ -134094,7 +134094,7 @@
   },
   {
    "id": "CK-0019",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 18,
    "ck_name": "VCDS Diagnostic IQ Limit 2",
    "ck_name_base": "VCDS Diagnostic IQ Limit 2",
@@ -134253,7 +134253,7 @@
   },
   {
    "id": "CK-0020",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 19,
    "ck_name": "VCDS Diagnostic IQ Limit 3",
    "ck_name_base": "VCDS Diagnostic IQ Limit 3",
@@ -134412,7 +134412,7 @@
   },
   {
    "id": "CK-0021",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 20,
    "ck_name": "VCDS Diagnostic MAP Limit 3",
    "ck_name_base": "VCDS Diagnostic MAP Limit 3",
@@ -134571,7 +134571,7 @@
   },
   {
    "id": "CK-0022",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 21,
    "ck_name": "VCDS Diagnostic MAF Limit 2",
    "ck_name_base": "VCDS Diagnostic MAF Limit 2",
@@ -134730,7 +134730,7 @@
   },
   {
    "id": "CK-0023",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 22,
    "ck_name": "VCDS Diagnostic IQ Limit 4",
    "ck_name_base": "VCDS Diagnostic IQ Limit 4",
@@ -134889,7 +134889,7 @@
   },
   {
    "id": "CK-0024",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 23,
    "ck_name": "VCDS Diagnostic IQ Limit 5",
    "ck_name_base": "VCDS Diagnostic IQ Limit 5",
@@ -135048,7 +135048,7 @@
   },
   {
    "id": "CK-0025",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 24,
    "ck_name": "VCDS Diagnostic IQ Limit 6",
    "ck_name_base": "VCDS Diagnostic IQ Limit 6",
@@ -135207,7 +135207,7 @@
   },
   {
    "id": "CK-0026",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 25,
    "ck_name": "VCDS Diagnostic IQ Limit 7",
    "ck_name_base": "VCDS Diagnostic IQ Limit 7",
@@ -135366,7 +135366,7 @@
   },
   {
    "id": "CK-0027",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 26,
    "ck_name": "VCDS Diagnostic Torque Limit",
    "ck_name_base": "VCDS Diagnostic Torque Limit",
@@ -135525,7 +135525,7 @@
   },
   {
    "id": "CK-0028",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 27,
    "ck_name": "VCDS Diagnostic IQ Limit 8",
    "ck_name_base": "VCDS Diagnostic IQ Limit 8",
@@ -135684,7 +135684,7 @@
   },
   {
    "id": "CK-0029",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 28,
    "ck_name": "VCDS Diagnostic IQ Limit 9",
    "ck_name_base": "VCDS Diagnostic IQ Limit 9",
@@ -135843,7 +135843,7 @@
   },
   {
    "id": "CK-0030",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 29,
    "ck_name": "VCDS Diagnostic IQ Limit 10",
    "ck_name_base": "VCDS Diagnostic IQ Limit 10",
@@ -136002,7 +136002,7 @@
   },
   {
    "id": "CK-0031",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 30,
    "ck_name": "VCDS Diagnostic Torque Display offset",
    "ck_name_base": "VCDS Diagnostic Torque Display offset",
@@ -136161,7 +136161,7 @@
   },
   {
    "id": "CK-0032",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 31,
    "ck_name": "VCDS Diagnostic MAF Display offset",
    "ck_name_base": "VCDS Diagnostic MAF Display offset",
@@ -136320,7 +136320,7 @@
   },
   {
    "id": "CK-0033",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 32,
    "ck_name": "VCDS Diagnostic MAP Display offset",
    "ck_name_base": "VCDS Diagnostic MAP Display offset",
@@ -136479,7 +136479,7 @@
   },
   {
    "id": "CK-0034",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 33,
    "ck_name": "VCDS Diagnostic IQ Display offset",
    "ck_name_base": "VCDS Diagnostic IQ Display offset",
@@ -136638,7 +136638,7 @@
   },
   {
    "id": "CK-0035",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 34,
    "ck_name": "MAF linearization",
    "ck_name_base": "MAF linearization",
@@ -136861,7 +136861,7 @@
   },
   {
    "id": "CK-0036",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 35,
    "ck_name": "SVRL (Single Value Rev Limiter )",
    "ck_name_base": "SVRL (Single Value Rev Limiter )",
@@ -137020,7 +137020,7 @@
   },
   {
    "id": "CK-0037",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 36,
    "ck_name": "BIP Basic characteristic line",
    "ck_name_base": "BIP Basic characteristic line",
@@ -137199,7 +137199,7 @@
   },
   {
    "id": "CK-0038",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 37,
    "ck_name": "BIP SOI Correction Map",
    "ck_name_base": "BIP SOI Correction Map",
@@ -137457,7 +137457,7 @@
   },
   {
    "id": "CK-0039",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 38,
    "ck_name": "BIP temperature correction",
    "ck_name_base": "BIP temperature correction",
@@ -137636,7 +137636,7 @@
   },
   {
    "id": "CK-0040",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 39,
    "ck_name": "Injector duration 00",
    "ck_name_base": "Injector duration 00",
@@ -137916,7 +137916,7 @@
   },
   {
    "id": "CK-0041",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 40,
    "ck_name": "Injector duration 01",
    "ck_name_base": "Injector duration 01",
@@ -138345,7 +138345,7 @@
   },
   {
    "id": "CK-0042",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 41,
    "ck_name": "Injector duration 02",
    "ck_name_base": "Injector duration 02",
@@ -138774,7 +138774,7 @@
   },
   {
    "id": "CK-0043",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 42,
    "ck_name": "Injector duration 03",
    "ck_name_base": "Injector duration 03",
@@ -139203,7 +139203,7 @@
   },
   {
    "id": "CK-0044",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 43,
    "ck_name": "Injector duration 04",
    "ck_name_base": "Injector duration 04",
@@ -139632,7 +139632,7 @@
   },
   {
    "id": "CK-0045",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 44,
    "ck_name": "Injector duration 05",
    "ck_name_base": "Injector duration 05",
@@ -139912,7 +139912,7 @@
   },
   {
    "id": "CK-0046",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 45,
    "ck_name": "Expected fuel temperature",
    "ck_name_base": "Expected fuel temperature",
@@ -140152,7 +140152,7 @@
   },
   {
    "id": "CK-0047",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 46,
    "ck_name": "Fuel volume correction map",
    "ck_name_base": "Fuel volume correction map",
@@ -140401,7 +140401,7 @@
   },
   {
    "id": "CK-0048",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 47,
    "ck_name": "Selector for injector duration",
    "ck_name_base": "Selector for injector duration",
@@ -140572,7 +140572,7 @@
   },
   {
    "id": "CK-0049",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 48,
    "ck_name": "EGR 01",
    "ck_name_base": "EGR 01",
@@ -140969,7 +140969,7 @@
   },
   {
    "id": "CK-0050",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 49,
    "ck_name": "PID map",
    "ck_name_base": "PID map",
@@ -141160,7 +141160,7 @@
   },
   {
    "id": "CK-0051",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 50,
    "ck_name": "PID map I",
    "ck_name_base": "PID map I",
@@ -141350,7 +141350,7 @@
   },
   {
    "id": "CK-0052",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 51,
    "ck_name": "PID map D",
    "ck_name_base": "PID map D",
@@ -141540,7 +141540,7 @@
   },
   {
    "id": "CK-0053",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 52,
    "ck_name": "Boost target map",
    "ck_name_base": "Boost target map",
@@ -141886,7 +141886,7 @@
   },
   {
    "id": "CK-0054",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 53,
    "ck_name": "PID map P",
    "ck_name_base": "PID map P",
@@ -142077,7 +142077,7 @@
   },
   {
    "id": "CK-0055",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 54,
    "ck_name": "N75 duty cycle",
    "ck_name_base": "N75 duty cycle",
@@ -142474,7 +142474,7 @@
   },
   {
    "id": "CK-0056",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 55,
    "ck_name": "Boost limit map",
    "ck_name_base": "Boost limit map",
@@ -142754,7 +142754,7 @@
   },
   {
    "id": "CK-0057",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 56,
    "ck_name": "MAF correction by temperature 00",
    "ck_name_base": "MAF correction by temperature 00",
@@ -142994,7 +142994,7 @@
   },
   {
    "id": "CK-0058",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 57,
    "ck_name": "Idle RPM (2)",
    "ck_name_base": "Idle RPM (2)",
@@ -143157,7 +143157,7 @@
   },
   {
    "id": "CK-0059",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 58,
    "ck_name": "Start of injection (SOI) -20 °C",
    "ck_name_base": "Start of injection (SOI) -20 °C",
@@ -143571,7 +143571,7 @@
   },
   {
    "id": "CK-0060",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 59,
    "ck_name": "Start of injection (SOI) -10 °C",
    "ck_name_base": "Start of injection (SOI) -10 °C",
@@ -143985,7 +143985,7 @@
   },
   {
    "id": "CK-0061",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 60,
    "ck_name": "Start of injection (SOI) 0 °C",
    "ck_name_base": "Start of injection (SOI) 0 °C",
@@ -144399,7 +144399,7 @@
   },
   {
    "id": "CK-0062",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 61,
    "ck_name": "Start of injection (SOI) 10 °C",
    "ck_name_base": "Start of injection (SOI) 10 °C",
@@ -144813,7 +144813,7 @@
   },
   {
    "id": "CK-0063",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 62,
    "ck_name": "Start of injection (SOI) 30 °C",
    "ck_name_base": "Start of injection (SOI) 30 °C",
@@ -145227,7 +145227,7 @@
   },
   {
    "id": "CK-0064",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 63,
    "ck_name": "Start of injection (SOI) 50 °C",
    "ck_name_base": "Start of injection (SOI) 50 °C",
@@ -145641,7 +145641,7 @@
   },
   {
    "id": "CK-0065",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 64,
    "ck_name": "Start of injection (SOI) 60 °C",
    "ck_name_base": "Start of injection (SOI) 60 °C",
@@ -146055,7 +146055,7 @@
   },
   {
    "id": "CK-0066",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 65,
    "ck_name": "Start of injection (SOI) 70 °C",
    "ck_name_base": "Start of injection (SOI) 70 °C",
@@ -146469,7 +146469,7 @@
   },
   {
    "id": "CK-0067",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 66,
    "ck_name": "Start of injection (SOI) 80 °C",
    "ck_name_base": "Start of injection (SOI) 80 °C",
@@ -146883,7 +146883,7 @@
   },
   {
    "id": "CK-0068",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 67,
    "ck_name": "Start of injection (SOI) 90 °C",
    "ck_name_base": "Start of injection (SOI) 90 °C",
@@ -147297,7 +147297,7 @@
   },
   {
    "id": "CK-0069",
-   "source": "ck_vagsuite_detected",
+   "source": "ck_refsuite_detected",
    "ck_def_index": 68,
    "ck_name": "SOI limiter (temperature)",
    "ck_name_base": "SOI limiter (temperature)",

@@ -1,6 +1,6 @@
 # CK 360763 — map index
 
-All addresses are file offsets; CPU = file + 0x80000. The bank sections follow the CK-specific variant identity. `CK` = in the CK/VAGSuite detected 138-map list; `EXT` = structurally validated reference-extended map.
+All addresses are file offsets; CPU = file + 0x80000. The bank sections follow the CK-specific variant identity. `CK` = in the CK/RefSuite detected 138-map list; `EXT` = structurally validated reference-extended map.
 
 | Bank | Codeblock | Variant | Maps | Window | DPP0 |
 |---|---|---|---|---|---|

@@ -41,7 +41,7 @@ The flash boots by reading a 512-byte external serial EEPROM image into RAM
 `0xC800–0xC9FF` (boot CPU `0x91440` → `FUN_092a26`; read routine `FUN_0902f2`;
 byte write `FUN_0902be`, bit-banged on P2.8/P2.9).
 
-- EEPROM byte **0x1B0** (VAGSuite decimal 432; copy at 0x1DE) is copied to RAM
+- EEPROM byte **0x1B0** (RefSuite decimal 432; copy at 0x1DE) is copied to RAM
   `0xCA14`, then `0xC394`, then the live status `0xC2FC`.
 - `task00_init` accepts `0x73` / `0x33` as immobiliser present/active, uses
   `0x60` as the off value, and writes `0x53` if the key/coding/VIN consistency
@@ -50,7 +50,7 @@ byte write `FUN_0902be`, bit-banged on P2.8/P2.9).
   values include `0x60` (off), `0x73` (on/accepted), `0x33`, `0x53` (invalid),
   `0x0F` and `0xF3`. The code does not use `0x01` or `0xFF` as a state value.
 
-VAGSuite's EEPROM editor's 0x60-off / 0x73-on model agrees with this flash code.
+RefSuite's EEPROM editor's 0x60-off / 0x73-on model agrees with this flash code.
 The actual EEPROM contents are not in the 512 KiB flash.
 
 ## Immobiliser authentication code (fixed 16-bit check)
@@ -75,7 +75,7 @@ No `LOGIN`, `SKC`, `VIN`, `SEED`, `KEY`, `IMMO` or vehicle-identity ASCII string
 exists in the 512 KiB flash, and no KWP service 0x27 handler is present. The app
 service dispatcher `FUN_08a874` uses a descriptor table at CPU `0x8A814` with a
 zero entry for 0x27; populated entries cover 0x10, 0x11, 0x12, 0x1C and 0x20.
-VAGSuite's "Login key"/4-digit immobiliser login/SKC is a tool-side/external
+RefSuite's "Login key"/4-digit immobiliser login/SKC is a tool-side/external
 EEPROM item; the flash contains no such value. To recover a vehicle's actual VIN,
 key/coding, code, immobiliser state or mileage, dump the external EEPROM.
 
@@ -87,4 +87,4 @@ key/coding, code, immobiliser state or mileage, dump the external EEPROM.
 - `../security/immo_record_readers.csv` — all readers of the timing block.
 - `../security/immo_records.json` — timing-block structure and correction data.
 - `../codings/variant_codings.md` — codeblock/variant caveats and EEPROM layout.
-- `../docs/CHECKSUM_TABLES.md` — VAGSuite's EEPROM field table.
+- `../docs/CHECKSUM_TABLES.md` — RefSuite's EEPROM field table.

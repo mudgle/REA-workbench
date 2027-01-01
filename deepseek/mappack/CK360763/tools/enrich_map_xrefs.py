@@ -126,7 +126,7 @@ with open(MAPS_PATH, "w", encoding="utf-8") as f:
     json.dump(meta, f, ensure_ascii=False, indent=1)
 
 # Regenerate the split JSONs from the enriched entries.
-for fn, src in (("maps_ck_verified.json", "ck_vagsuite_detected"), ("maps_extended.json", "reference_extended")):
+for fn, src in (("maps_ck_verified.json", "ck_refsuite_detected"), ("maps_extended.json", "reference_extended")):
     sub = [e for e in maps if e["source"] == src]
     with open(os.path.join(ROOT, "maps", fn), "w", encoding="utf-8") as f:
         json.dump({"format": meta["format"], "count": len(sub), "maps": sub}, f, ensure_ascii=False, indent=1)

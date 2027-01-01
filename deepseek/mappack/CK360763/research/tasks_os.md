@@ -209,7 +209,7 @@ were not resolved.
 
 **Diagnostic table / DTC** — see section 3. No flash task is verified to reference the
 diagnostic table; no DTC table or DTC strings were identified in the 512 KiB flash. Fault
-storage is expected in the separate external EEPROM (VAGSuite EEPROM model), not in this flash.
+storage is expected in the separate external EEPROM (RefSuite EEPROM model), not in this flash.
 
 **Mask-ROM service users** — task82_main calls mask-ROM functions 0x066E (7 call sites) and
 0x2FAA (4 call sites); task64_main calls 0x380C; task16 and task24/task47 call several mask-ROM
