@@ -97,17 +97,21 @@
   // Find that signature at an even offset and read both parallel arrays.
   function messageMap(buf) {
     var sig = [0x04, 0x00, 0x05, 0x00, 0x0B, 0x00, 0x0C, 0x00];
+    var best = null;
     for (var pos = 0; pos + 10 < buf.length; pos += 2) {
       var ok = true;
       for (var k = 0; k < sig.length; k++) if (buf[pos + 2 + k] !== sig[k]) { ok = false; break; }
       if (!ok) continue;
       var size = u16(buf, pos);
       if (size === 0 || size >= 512 || pos + 2 + size * 4 > buf.length) continue;
+      // Some images contain several small lookalike tables (message lists of
+      // individual banks). The real measurement map is the largest candidate.
+      if (best && size <= best.size) continue;
       var base = pos + 2, rows = [];
       for (var i = 0; i < size; i++) rows.push([u16(buf, base + i * 2), u16(buf, base + size * 2 + i * 2)]);
-      return { offset: pos, size: size, rows: rows };
+      best = { offset: pos, size: size, rows: rows };
     }
-    return null;
+    return best;
   }
 
   // Join the per-image message map to the public Bosch message catalogue.
@@ -200,6 +204,22 @@
     var hooks = hookRows(buf, info, cb);
     var free = freeFlash(buf);
     var labels = derivedLabels(buf);
+    var byLabel = {}, SIGNAL_LABEL = {
+      "Engine speed": "dzmNmit",
+      "Road speed": "fgmFGAKT",
+      "Accelerator pedal": "mrmPWGPBM"
+    };
+    labels.forEach(function (l) { byLabel[l.label] = l.addr; });
+    signals.forEach(function (s) {
+      var ln = SIGNAL_LABEL[s.name];
+      if (ln && byLabel[ln]) {
+        s.frameAddr = s.addr;
+        s.addr = parseInt(byLabel[ln], 16);
+        s.label = ln;
+        s.addrSource = "label";
+        s.found = true;
+      } else s.addrSource = "frame";
+    });
     return {
       can: cb, signals: signals, frameFields: frameFields, ram: ram, hooks: hooks, free: free, labels: labels,
       counts: {

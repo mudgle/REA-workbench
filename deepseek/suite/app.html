@@ -4112,12 +4112,12 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       toolRows.map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
       "</div></div>";
 
-    h += "<div class='card'><h2>CAN frame bytes</h2><div class='legend'>These are the per-software CAN frame-buffer addresses for each named signal byte. Internal engine-control variables can live at other RAM addresses; exact signal addresses are shown only for software with a reference profile.</div>" +
-      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>Frame-buffer RAM</th><th>Kind</th></tr></thead><tbody>" +
+    h += "<div class='card'><h2>CAN signals → RAM</h2><div class='legend'>Engine speed, Road speed and Accelerator pedal resolve to their actual RAM variable through the derived Bosch labels. The other rows show the per-software CAN frame-buffer slot, which is where that signal byte lives on the bus side.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>Resolved RAM</th><th>Kind</th></tr></thead><tbody>" +
       x.signals.map(function (s) {
         return "<tr><td class='" + (s.found ? "xr-ok" : "xr-no") + "'>" + (s.found ? "●" : "○") + " " + esc(s.name) +
           (s.note ? "<br><span class='legend'>" + esc(s.note) + "</span>" : "") + "</td><td class='legend'>" + esc(s.can) + "</td>" +
-          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + "</td><td class='legend'>" + esc(s.bytes) + "</td></tr>";
+          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + (s.label ? "<br><span class='legend'>" + esc(s.label) + "</span>" : "<br><span class='legend'>frame slot</span>") + "</td><td class='legend'>" + esc(s.bytes) + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
     h += "<div class='card'><h2>Named CAN frame fields</h2><div class='legend'>Other documented fields in the three motor frames. Addresses are frame buffer + 2 + byte.</div>" +

@@ -48,7 +48,7 @@ document.getElementById("f").onload = async function () {
       x.counts.frameFields === 22 && text.indexOf("N_WUNSCH") >= 0;
     w.__edc.buf[0x100] ^= 1; tb.click(); await wait(250);
     var changedText = d.getElementById("xrayBody").textContent;
-    var fallback = changedText.indexOf("reference inventory") < 0 && changedText.indexOf("reference profile exists") >= 0 && changedText.indexOf("CAN frame bytes") >= 0;
+    var fallback = changedText.indexOf("reference inventory") < 0 && changedText.indexOf("reference profile exists") >= 0 && changedText.indexOf("CAN signals → RAM") >= 0;
     log("modified DF falls back to generic scanner: " + fallback);
     ok = ok && fallback;
     log("RESULT: " + (ok ? "PASS" : "FAIL"));
