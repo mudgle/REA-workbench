@@ -83,20 +83,23 @@
     });
   }
 
-  // Count contiguous 0xC3 (erased/flash-fill) runs inside the calibration/code
-  // address window. This is a transparent local measure, not a flashability
-  // promise: the normal free-flash finder still checks size, alignment and
-  // overlap before anything is written.
+  // Count contiguous 0xC3 (erased/flash-fill) runs of at least 128 bytes.
+  // The minimum and the address-independent scan match the supplied reference
+  // on the CC/CJ family; it remains an estimate on other software until a
+  // reference profile for that exact SW is available. The normal free-flash
+  // finder still checks size, alignment and overlap before anything is written.
   function freeFlash(buf) {
     var out = { bytes: 0, runCount: 0, largest: 0, runs: [] };
-    for (var i = 0x10000; i < 0x7C000;) {
+    for (var i = 0; i < buf.length;) {
       if (buf[i] !== 0xC3) { i++; continue; }
       var j = i + 1;
-      while (j < 0x7C000 && buf[j] === 0xC3) j++;
+      while (j < buf.length && buf[j] === 0xC3) j++;
       var len = j - i;
-      out.bytes += len; out.runCount++;
-      if (len > out.largest) out.largest = len;
-      if (len >= 32) out.runs.push({ off: i, len: len });
+      if (len >= 128) {
+        out.bytes += len; out.runCount++;
+        if (len > out.largest) out.largest = len;
+        out.runs.push({ off: i, len: len });
+      }
       i = j;
     }
     out.runs.sort(function (a, b) { return b.len - a.len; });
@@ -116,8 +119,8 @@
       });
       if (off + 0xC + 2 <= buf.length) out.push({
         name: "Rev-counter high-byte store",
-        off: off + 0xC + FLASH_BASE, fileOff: off + 0xC,
-        detail: "after the low-byte store; 0xC past the hook", found: true
+        off: off + 8 + FLASH_BASE, fileOff: off + 8,
+        detail: "after the low-byte store; 0x8 past the hook", found: true
       });
     }
     try {
@@ -156,5 +159,11 @@
     };
   }
 
-  window.EDC_XRAY = { scan: scan, freeFlash: freeFlash, canMap: canMap };
+  function fingerprint(buf) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < buf.length; i++) h = Math.imul(h ^ buf[i], 16777619) >>> 0;
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+
+  window.EDC_XRAY = { scan: scan, freeFlash: freeFlash, canMap: canMap, fingerprint: fingerprint };
 })();

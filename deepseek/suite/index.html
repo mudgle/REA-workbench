@@ -158,7 +158,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 11:50</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 12:07</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -2769,6 +2769,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
   <script src="mapsigs.js"></script>
   <script src="extras.js"></script>
   <script src="xray.js"></script>
+  <script src="xray_refs.js"></script>
 <script src="vendor_multimap.js"></script>
 <script>
 (function () {
@@ -6433,6 +6434,104 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     return rows;
   }
 
+  function renderXrayReference(el, x, c, ref) {
+    function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
+    var ffTotal = ref.freeFlash.reduce(function (n, r) { return n + r.len; }, 0);
+    var frTotal = ref.freeRam.reduce(function (n, r) { return n + r.len; }, 0);
+    var h = "<div class='card'><h2>File X-ray — reference inventory</h2>" +
+      "<div class='legend'>Full inventory from the supplied reference report for software <b>" + esc(ref.software) + "</b>. This profile is used only when the opened image matches that software exactly. Other versions use the generic local scanner below.</div>" +
+      "<div class='xr-grid'>" +
+      "<div class='xr-tile'><b>" + c.signals + " / 11</b><span>CAN signals traced</span></div>" +
+      "<div class='xr-tile'><b>" + ref.hooks.length + "</b><span>hook sites</span></div>" +
+      "<div class='xr-tile'><b>" + ref.labels.length + "</b><span>named RAM labels</span></div>" +
+      "<div class='xr-tile'><b>" + ref.codeblocks.length + "</b><span>codeblocks</span></div>" +
+      "<div class='xr-tile'><b>" + kb(ffTotal) + "</b><span>free flash</span></div>" +
+      "<div class='xr-tile'><b>" + kb(frTotal) + "</b><span>free RAM</span></div>" +
+      "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
+      "<div class='xr-tile'><b>" + c.frameFields + "</b><span>extra CAN frame fields</span></div>" +
+      "</div><div class='row' style='gap:8px;align-items:center;flex-wrap:wrap'><input id='xrayFilter' type='search' placeholder='Filter signal, label, address or CAN id…' style='min-width:260px'>" +
+      "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div></div>";
+
+    h += "<div class='card'><h2>CAN signals → RAM</h2><div class='legend'>Exact signal addresses, scales, Bosch labels and read patterns for this software.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>On the bus</th><th>RAM</th><th>Scaling</th><th>Bosch label</th><th>How a patch reads it</th></tr></thead><tbody>" +
+      ref.signals.map(function (s) {
+        return "<tr><td>" + esc(s.name) + "</td><td class='legend'>" + esc(s.bus) + "</td><td class='mono'>" + esc(s.ram) + "</td><td class='legend'>" + esc(s.scaling) +
+          "</td><td class='mono'>" + esc(s.bosch || "—") + "</td><td class='legend'>" + esc(s.patch) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Hook sites</h2><div class='legend'>All seven reference hook sites for this software, with the file offsets a CALLS would replace.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Hook</th><th>File offset</th><th>What a CALLS there can do</th></tr></thead><tbody>" +
+      ref.hooks.map(function (q) { return "<tr><td>" + esc(q.name) + "</td><td class='mono'>" + esc(q.off) + "</td><td class='legend'>" + esc(q.desc) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Codeblocks</h2><div class='legend'>Map windows and selector-bank pointers for the three codeblocks.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Bank</th><th>Map window</th><th>DPP0-2</th><th>ID</th><th>Gearbox</th></tr></thead><tbody>" +
+      ref.codeblocks.map(function (b) { return "<tr><td>" + esc(b.bank) + "</td><td class='mono'>" + esc(b.mapWindow) + "</td><td class='mono'>" + esc(b.dpp) + "</td><td>" + esc(b.id) + "</td><td>" + esc(b.gearbox) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Already in this file</h2><table class='plain' style='margin-top:8px'><thead><tr><th>Tool</th><th>State</th><th>Detail</th></tr></thead><tbody>" +
+      ref.tools.map(function (t) { return "<tr><td>" + esc(t.name) + "</td><td>" + esc(t.state) + "</td><td class='legend'>" + esc(t.detail) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>File checks</h2><div class='legend'><b>Code added by someone else:</b> " + esc(ref.foreign) + "</div>" +
+      "<div class='legend' style='margin-top:6px'><b>Checksums:</b> " + esc(ref.checksums) + "</div>" +
+      "<div class='legend' style='margin-top:6px'><b>CAN mailboxes:</b> " + esc(ref.mailboxes) + "</div></div>";
+
+    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + ffTotal.toLocaleString() + " bytes in " + ref.freeFlash.length + " runs (fill 0xC3).</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>File offset</th><th>Length</th></tr></thead><tbody>" +
+      ref.freeFlash.map(function (r) { return "<tr><td class='mono'>" + esc(r.off) + "</td><td>" + r.len + " bytes</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Free RAM</h2><div class='legend'>" + frTotal.toLocaleString() + " bytes in " + ref.freeRam.length + " holes after the multimap, launch control and reference tools.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Start</th><th>Length</th></tr></thead><tbody>" +
+      ref.freeRam.map(function (r) { return "<tr><td class='mono'>" + esc(r.addr) + "</td><td>" + r.len + " bytes</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Bosch RAM labels (" + ref.labels.length + ")</h2><div class='legend'>Named RAM globals for this software. Use the filter above to narrow the inventory by address, label, kind or meaning.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>RAM</th><th>Label</th><th>Kind</th><th>Meaning</th></tr></thead><tbody>" +
+      ref.labels.map(function (r) { return "<tr><td class='mono'>" + esc(r.addr) + "</td><td class='mono'>" + esc(r.label) + "</td><td class='legend'>" + esc(r.kind) + "</td><td>" + esc(r.meaning) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    h += "<div class='card'><h2>Extra CAN frame fields</h2><div class='legend'>Additional documented fields from the local CAN map, beyond the 11 reference signals.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Field</th><th>Frame / byte</th><th>RAM address</th></tr></thead><tbody>" +
+      x.frameFields.map(function (f) { return "<tr><td>" + esc(f.name) + "</td><td class='legend'>" + esc(f.frame) + " byte " + f.byte + "</td><td class='mono'>" + (f.found ? hex(f.addr) : "not found") + "</td></tr>"; }).join("") +
+      "</tbody></table></div>";
+
+    el.innerHTML = h;
+    if ($("#xrayFilter")) $("#xrayFilter").oninput = function () {
+      var ts = this.value.toLowerCase().trim().split(/\s+/).filter(Boolean), rows = $$("#xrayBody tbody tr"), shown = 0;
+      rows.forEach(function (tr) {
+        var hay = tr.textContent.toLowerCase(), ok = ts.every(function (t) { return hay.indexOf(t) >= 0; });
+        tr.style.display = ok ? "" : "none"; if (ok) shown++;
+      });
+      if ($("#xrayMatch")) $("#xrayMatch").textContent = ts.length ? shown + " matching row(s)" : "";
+    };
+    if ($("#xrayDownload")) $("#xrayDownload").onclick = function () {
+      var lines = ["EDC15P Web — File X-ray reference inventory", "file: " + S.name, "software: " + ref.software, "variant: " + ref.variant + " · " + ref.size,
+        "CAN signals: " + ref.signals.length, "hook sites: " + ref.hooks.length, "RAM labels: " + ref.labels.length, "codeblocks: " + ref.codeblocks.length,
+        "free flash: " + ffTotal + " bytes", "free RAM: " + frTotal + " bytes", "", "CAN SIGNALS → RAM"];
+      ref.signals.forEach(function (s) { lines.push(s.name + " | " + s.bus + " | " + s.ram + " | " + s.scaling + " | " + (s.bosch || "—") + " | " + s.patch); });
+      lines.push("", "HOOK SITES");
+      ref.hooks.forEach(function (q) { lines.push(q.name + " | " + q.off + " | " + q.desc); });
+      lines.push("", "CODEBLOCKS");
+      ref.codeblocks.forEach(function (b) { lines.push(b.bank + " | " + b.mapWindow + " | " + b.dpp + " | id " + b.id + " | " + b.gearbox); });
+      lines.push("", "ALREADY IN THIS FILE");
+      ref.tools.forEach(function (t) { lines.push(t.name + " | " + t.state + " | " + t.detail); });
+      lines.push("", "CODE ADDED BY SOMEONE ELSE", ref.foreign, "", "CHECKSUMS", ref.checksums, "", "CAN MAILBOXES", ref.mailboxes);
+      lines.push("", "FREE FLASH");
+      ref.freeFlash.forEach(function (r) { lines.push(r.off + " | " + r.len + " bytes"); });
+      lines.push("", "FREE RAM");
+      ref.freeRam.forEach(function (r) { lines.push(r.addr + " | " + r.len + " bytes"); });
+      lines.push("", "BOSCH RAM LABELS");
+      ref.labels.forEach(function (r) { lines.push(r.addr + " | " + r.label + " | " + r.kind + " | " + r.meaning); });
+      lines.push("", "EXTRA CAN FRAME FIELDS");
+      x.frameFields.forEach(function (f) { lines.push(f.name + " | " + f.frame + " byte " + f.byte + " | " + (f.found ? hex(f.addr) : "not found")); });
+      var blob = new Blob([lines.join("\r\n")], { type: "text/plain" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = String(S.name || "file").replace(/\.[^.]+$/, "") + "_xray.txt"; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    };
+  }
+
   function renderXray() {
     var el = $("#xrayBody");
     if (!el) return;
@@ -6442,11 +6541,16 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     }
     if (!window.EDC_XRAY) { el.innerHTML = "<div class='card'><h2>File X-ray</h2><div class='warnbox'>The local X-ray module is not loaded.</div></div>"; return; }
     var x = window.EDC_XRAY.scan(S.buf, S.info, S.maps), c = x.counts, toolRows = xrayToolRows(x);
+    var refs = window.EDC_XRAY_REFS || {}, refCandidate = refs[S.info.sw] || null;
+    var ref = refCandidate && refCandidate.fingerprint === window.EDC_XRAY.fingerprint(S.buf) ? refCandidate : null;
+    if (ref) { renderXrayReference(el, x, c, ref); return; }
+    var refMismatch = refCandidate && !ref;
     function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
     var h = "<div class='card'><h2>File X-ray</h2>" +
-      "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser.</div>" +
+      "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser." +
+      (refMismatch ? " <b>A reference profile exists for this software, but this image differs from the exact original it was built from, so it is not applied.</b>" : "") + "</div>" +
       "<div class='xr-grid'>" +
-      "<div class='xr-tile'><b>" + c.signals + " / 11</b><span>CAN signals traced</span></div>" +
+      "<div class='xr-tile'><b>" + c.signals + " / 11</b><span>CAN signal bytes mapped</span></div>" +
       "<div class='xr-tile'><b>" + c.hooks + "</b><span>hook anchors detected</span></div>" +
       "<div class='xr-tile'><b>" + c.codeblocks + "</b><span>codeblocks</span></div>" +
       "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
@@ -6459,8 +6563,8 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       toolRows.map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
       "</div></div>";
 
-    h += "<div class='card'><h2>CAN signals and their RAM</h2><div class='legend'>Each row maps a signal carried in a CAN frame to the RAM location the ECU code uses.</div>" +
-      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>RAM address</th><th>Kind</th></tr></thead><tbody>" +
+    h += "<div class='card'><h2>CAN frame bytes</h2><div class='legend'>These are the per-software CAN frame-buffer addresses for each named signal byte. Internal engine-control variables can live at other RAM addresses; exact signal addresses are shown only for software with a reference profile.</div>" +
+      "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>Frame-buffer RAM</th><th>Kind</th></tr></thead><tbody>" +
       x.signals.map(function (s) {
         return "<tr><td class='" + (s.found ? "xr-ok" : "xr-no") + "'>" + (s.found ? "●" : "○") + " " + esc(s.name) +
           (s.note ? "<br><span class='legend'>" + esc(s.note) + "</span>" : "") + "</td><td class='legend'>" + esc(s.can) + "</td>" +
@@ -6491,10 +6595,10 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         return "<tr><td>" + esc(b.label || b.name || "—") + "</td><td class='mono'>" + hex(b.off) + "</td><td>" + esc(b.type || "—") + "</td><td class='legend'>" + esc(b.note || "") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
-    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes across " + x.free.runCount + " runs; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
+    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in " + x.free.runCount + " runs of at least 128 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
       (x.free.runs.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>File offset</th><th>Run</th><th>Size</th></tr></thead><tbody>" +
         x.free.runs.map(function (r) { return "<tr><td class='mono'>" + hex(r.off) + "</td><td class='mono'>" + hex(r.off) + "–" + hex(r.off + r.len - 1) + "</td><td>" + r.len + " B</td></tr>"; }).join("") +
-        "</tbody></table>" : "<div class='warnbox'>No C3 run at least 32 bytes was found in the 0x10000–0x7BFFF window.</div>") + "</div>";
+        "</tbody></table>" : "<div class='warnbox'>No C3 run of at least 128 bytes was found.</div>") + "</div>";
 
     h += "<div class='legend'>X-ray reports only the hook and RAM patterns this offline scanner knows. It does not claim that every possible code hook has been located.</div>";
     el.innerHTML = h;
