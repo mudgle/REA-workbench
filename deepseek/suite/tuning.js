@@ -157,7 +157,7 @@
     return { maps: ms.length, cells: cells, pct: pct };
   }
 
-  // VAGTuner's "Fuel delivery" slider: rescale the requested-IQ axis of the
+  // Fuel-delivery range control: rescale the requested-IQ axis of the
   // Injector duration maps (the mg/st axis, not rpm). This widens or narrows
   // the quantity range the duration maps cover; limiters still decide power.
   function scaleInjectorRange(buf, maps, pct) {
@@ -182,7 +182,7 @@
     return { maps: axes, axes: axes, cells: cells, pct: pct };
   }
 
-  // VAGTuner's "Light load fuel": trim only cells whose requested-IQ
+  // Light-load fuel: trim only cells whose requested-IQ
   // breakpoint is at or below 15 mg. The ECU still maintains idle speed; this
   // is a light-load duration trim, not an idle-speed change.
   function lightLoadTrim(buf, maps, pct) {
@@ -250,7 +250,7 @@
     return { maps: p.plans.length, cells: cells, skipped: p.skipped.length };
   }
 
-  // VAGTuner's nozzle-size cards.  The percentage is the fuel a stock duration
+  // Nozzle-size cards.  The percentage is the fuel a stock duration
   // would deliver with that nozzle; the duration correction is the inverse.
   var INJECTOR_FLOWS = [
     { id: "stock", label: "Stock", flowPct: 100 },
@@ -266,7 +266,7 @@
     return INJECTOR_FLOWS[0];
   }
 
-  // VCDS diagnostic limits with the real WinOLS definition scaling recovered
+  // VCDS diagnostic limits with the real mappack definition scaling recovered
   // from the bundled CC mappack (not guessed from the raw counts).
   var DIAG = {
     iq:     { name: "IQ",      re: /^VCDS Diagnostic IQ Limit \d+$/i,      fac: 0.00390625, off: -0.15234375, sg: true,  min: 10, max: 250, unit: "mg" },

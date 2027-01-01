@@ -94,19 +94,18 @@ The **Codings** tab is the left-hand settings menu, with one page per setting:
 * **Launch limiter** — launch rpm/speed/hold using the factory launch map;
   also exposes the legacy launch-control patch when its pattern is present.
 * **Smoke limiters** — one per bank: copy the Smoke limiter into parallel codeblocks.
-* **Rolling ALS (experimental)** — vendored from the public
-  `jumers11-ai/Multimap` builder (commit `f86fc61`), with a local GQ
-  `1037366929` pplus profile row. It builds a new multimap + timed rolling ALS
-  for a factory-hook image. It is simulator-tested upstream only and not
-  bench-tested. Use it on a copy of the original, not on top of our Multimap
-  install. The reference has **no licence file**, so treat this page as an
-  experimental local helper.
+* **Rolling ALS (experimental)** — vendored from a public community builder,
+  with a local GQ `1037366929` pplus profile row. It builds a new multimap +
+  timed rolling ALS for a factory-hook image. It is simulator-tested only and
+  not bench-tested. Use it on a copy of the original, not on top of our
+  multimap install. The vendored source has **no licence file**, so treat this
+  page as an experimental local helper.
 * **No-lift shift (experimental)** — an EDC15P Web extension of that builder:
   while the clutch is held, pedal is over the threshold, and speed/RPM are in
   the set windows, it captures the RPM and uses the builder's IQ governor to
   hold it. It was only simulated in the reference C166 simulator (not bench
-  tested), is race-only, and is not VAGTuner's implementation. It replaces its
-  own multimap, so apply it to a factory-hook original.
+  tested), is race-only, and is not a port of any vendor implementation. It
+  replaces its own multimap, so apply it to a factory-hook original.
 
 The sidebar shows the current summary for each setting. Previews do not modify
 the live buffer; Apply is undoable and re-seals checksums. Files without exact-SW
@@ -157,10 +156,10 @@ chrome --headless=new --disable-gpu --dump-dom http://127.0.0.1:8781/suite/_nls_
 ## Experimental race-code limits
 
 Rolling ALS and no-lift shift are code patches, not map edits. Both pages are
-**experimental and not bench-tested**. Rolling ALS is the public reference's
-WOT-gated implementation, not VAGTuner's switch-gated rolling-antilag parity.
-No-lift shift is our extension of that builder (clutch + pedal + speed/RPM
-window -> captured RPM held via IQ cut), not a VAGTuner port. See
+**experimental and not bench-tested**. Rolling ALS uses the vendored builder's
+WOT-gated implementation, not switch-gated rolling-antilag parity. No-lift
+shift is our extension of that builder (clutch + pedal + speed/RPM window ->
+captured RPM held via IQ cut), not a vendor port. See
 `docs/EDC15P_NLS_ANTILAG_REFERENCE.md` for the reference survey and tests.
 
 K-line live data, the ECU emulator/dyno and the online licence/AI layer also

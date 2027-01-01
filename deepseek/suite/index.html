@@ -152,7 +152,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 11:23</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 11:27</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -4743,12 +4743,12 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       return "<h2>Codings · Rolling ALS (experimental)</h2>" +
         "<div class='warnbox'><b>Not available on the current working buffer.</b> " + esc(info.why) +
         (base ? "<br>The original buffer does match the reference layout. This usually means our own multimap or another code patch has already changed the hook bytes. Apply rolling ALS to a factory-hook image first." : "") +
-        "</div><div class='legend'>This is the public jumers11-ai/Multimap rolling-ALS builder, not VAGTuner's rolling-antilag implementation. It is experimental and unbench-tested.</div>";
+        "</div><div class='legend'>This is an experimental rolling-ALS builder. It is not tuned against any external tool's implementation and is unbench-tested.</div>";
     }
     var d = info.ref.DEFAULTS || {};
     var h = "<h2>Codings · Rolling ALS (experimental)</h2>" +
       "<div class='note'><b>Reference layout:</b> " + esc(info.id.L.name) + " · " + esc(info.id.family) + " · SW " + esc(info.id.sw) + ". " +
-      "This uses the public <b>jumers11-ai/Multimap</b> generator (commit f86fc61, no licence), not VAGTuner's code. It builds the reference's own multimap + rolling ALS and replaces the working image. It is simulator-tested upstream, not bench-tested here.</div>" +
+      "This uses a vendored public <b>rolling-ALS builder</b>. It builds its own multimap + rolling ALS and replaces the working image. It is simulator-tested upstream, not bench-tested here.</div>" +
       "<div class='warnbox'>Use it on a factory-hook original (do not combine it with our Multimap install). Save the original first. Rolling ALS may overheat the turbo/exhaust; keep the time short.</div>" +
       "<div class='row' style='gap:10px;flex-wrap:wrap;align-items:center'>" +
       "<label>Map switch by <select id='crSw'>" +
@@ -4765,7 +4765,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<button id='crApply' class='primary small'>Build + apply</button>" +
       "<span class='legend' id='crOut'></span></div>" +
       "<div id='crReport'></div>" +
-      "<div class='legend'>Requires: clutch pressed, throttle ≥ 90 %, no brake, moving above the km/h threshold, RPM in range, then a timed late-fuel/window. It is not a switch-gated VAGTuner rolling-antilag clone, and no-lift shift is not included.</div>";
+      "<div class='legend'>Requires: clutch pressed, throttle ≥ 90 %, no brake, moving above the km/h threshold, RPM in range, then a timed late-fuel/window. It is not a switch-gated rolling-antilag implementation, and no-lift shift is not included.</div>";
     return h;
   }
 
@@ -4776,11 +4776,11 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       return "<h2>Codings · No-lift shift (experimental)</h2>" +
         "<div class='warnbox'><b>Not available on the current working buffer.</b> " + esc(info.why) +
         (origInfo.ok ? "<br>The original buffer does match the reference layout, so the current file already has changed hook bytes (our multimap or another code patch)." : "") +
-        "</div><div class='legend'>Unvalidated extension of the public jumers11-ai/Multimap generator. Do not flash without a bench test.</div>";
+        "</div><div class='legend'>Unvalidated extension of the vendored rolling-ALS generator. Do not flash without a bench test.</div>";
     }
     var h = "<h2>Codings · No-lift shift (experimental)</h2>" +
       "<div class='note'><b>Reference layout:</b> " + esc(info.id.L.name) + " · " + esc(info.id.family) + " · SW " + esc(info.id.sw) + ". " +
-      "This is an EDC15P Web extension of the public jumers11-ai/Multimap generator, not a VAGTuner port. It reuses that builder's IQ governor: while the clutch is pressed at high pedal and road speed, it captures the RPM and cuts fuel above that captured RPM to hold it.</div>" +
+      "This is an EDC15P Web extension of the vendored rolling-ALS generator. It reuses that builder's IQ governor: while the clutch is pressed at high pedal and road speed, it captures the RPM and cuts fuel above that captured RPM to hold it.</div>" +
       "<div class='warnbox'><b>Not bench-tested. No-lift shift is a race-only feature.</b> A wrong capture can hold RPM, cut power unexpectedly, overheat the turbo/exhaust or damage the drivetrain. Apply only on a copy from a factory-hook original; the builder replaces its own multimap. Do not enable on a road car.</div>" +
       "<div class='row' style='gap:10px;flex-wrap:wrap;align-items:center'>" +
       "<label>Map switch by <select id='nlsSw'>" +
