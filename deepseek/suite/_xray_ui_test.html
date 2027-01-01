@@ -26,11 +26,18 @@ document.getElementById("f").onload = async function () {
     log("has RAM anchors: " + (text.indexOf("ADC channel pointer") >= 0 && text.indexOf("0xFD02.4") >= 0));
     log("has codeblock: " + (text.indexOf("CB1 automatic") >= 0));
     log("has free flash: " + /free flash in C3 runs/i.test(text));
+    log("has tools-on-file chips: " + (text.indexOf("Tools on this file") >= 0 && text.indexOf("Multimap install") >= 0));
+    var filter = d.getElementById("xrayFilter"), allRows = d.querySelectorAll("#xrayBody tbody tr").length;
+    filter.value = "C736"; filter.dispatchEvent(new Event("input", { bubbles: true })); await wait(100);
+    var visibleRows = Array.prototype.filter.call(d.querySelectorAll("#xrayBody tbody tr"), function (tr) { return tr.style.display !== "none"; }).length;
+    log("filter visible rows: " + visibleRows + " / " + allRows + " (" + d.getElementById("xrayMatch").textContent + ")");
+    filter.value = ""; filter.dispatchEvent(new Event("input", { bubbles: true })); await wait(50);
     var x = w.EDC_XRAY.scan(w.__edc.buf, w.__edc.info, w.__edc.maps);
     log("counts: " + JSON.stringify(x.counts));
     log("download button: " + !!d.getElementById("xrayDownload"));
     var ok = !!tb && w.__edc.tab === "xray" && text.indexOf("11 / 11") >= 0 && text.indexOf("0x00C736") >= 0 &&
       text.indexOf("ADC channel pointer") >= 0 && x.counts.signals === 11 && x.counts.codeblocks === 3 && x.counts.hooks >= 2;
+    ok = ok && text.indexOf("Tools on this file") >= 0 && visibleRows > 0 && visibleRows < allRows;
     log("RESULT: " + (ok ? "PASS" : "FAIL"));
     document.title = "DONE";
   } catch (e) { log("ERROR " + e.stack); document.title = "ERR"; }

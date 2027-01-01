@@ -158,7 +158,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 11:43</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-01 11:47</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -6412,6 +6412,27 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
   }
 
   
+  function xrayToolRows(x) {
+    var rows = [], inf = S.info || {};
+    function add(name, state, ok) { rows.push({ name: name, state: state, ok: ok }); }
+    if (inf.hook) add("Multimap install", inf.installed ? "installed" : "possible", true);
+    else add("Multimap install", "hook signature not found", false);
+    var launch = S.maps.filter(function (m) { return !m.hidden && /launch/i.test(String(m.name || "")); }).length;
+    add("Launch limiter", launch ? "launch map found" : "no launch map", launch > 0);
+    var smoke = EDC_TUNING.smokeCopyPlan(S.buf, S.maps);
+    add("Smoke limiter copy", smoke.plans.length ? smoke.plans.length + " bank(s) can be copied" : "not available", smoke.plans.length > 0);
+    var diag = EDC_TUNING.diagInfo(S.buf, S.maps, "iq");
+    add("VCDS display limits", diag.maps ? "IQ map found" : "no IQ map", !!diag.maps);
+    var rr = codRollingInfo(S.buf), ro = codRollingInfo(S.orig);
+    add("Rolling ALS (experimental)", rr.ok ? "possible" : (ro.ok ? "hooks already changed" : "not supported"), !!rr.ok);
+    add("No-lift shift (experimental)", rr.ok ? "possible" : (ro.ok ? "hooks already changed" : "not supported"), !!rr.ok);
+    var n75 = x.hooks.some(function (q) { return /N75/.test(q.name); });
+    add("Vane sweep", n75 ? "N75 hook found" : "no matching N75 pattern", n75);
+    if (window.EDC_DTC && window.EDC_DTC[inf.sw]) add("DTC tables", "exact-SW table found", true);
+    else add("DTC tables", "generic scan only", false);
+    return rows;
+  }
+
   function renderXray() {
     var el = $("#xrayBody");
     if (!el) return;
@@ -6431,7 +6452,11 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       "<div class='xr-tile'><b>" + c.namedMaps + "</b><span>named maps</span></div>" +
       "<div class='xr-tile'><b>" + kb(c.freeFlash) + "</b><span>free flash in C3 runs</span></div>" +
       "<div class='xr-tile'><b>" + c.ramAnchors + "</b><span>known RAM anchors</span></div>" +
-      "</div><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div>";
+      "</div><div class='row' style='gap:8px;align-items:center;flex-wrap:wrap'><input id='xrayFilter' type='search' placeholder='Filter signal, CAN id or address…' style='min-width:260px'>" +
+      "<span class='legend' id='xrayMatch'></span><span class='spacer'></span><button id='xrayDownload' class='ghost small'>Download X-ray report</button></div></div>" +
+      "<div class='card'><h2>Tools on this file</h2><div class='xr-chips'>" +
+      xrayToolRows(x).map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
+      "</div></div>";
 
     h += "<div class='card'><h2>CAN signals and their RAM</h2><div class='legend'>Each row maps a signal carried in a CAN frame to the RAM location the ECU code uses.</div>" +
       "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>RAM address</th><th>Kind</th></tr></thead><tbody>" +
@@ -6465,6 +6490,14 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
 
     h += "<div class='legend'>X-ray reports only the hook and RAM patterns this offline scanner knows. It does not claim that every possible code hook has been located.</div>";
     el.innerHTML = h;
+    if ($("#xrayFilter")) $("#xrayFilter").oninput = function () {
+      var ts = this.value.toLowerCase().trim().split(/\s+/).filter(Boolean), rows = $$("#xrayBody tbody tr"), shown = 0;
+      rows.forEach(function (tr) {
+        var hay = tr.textContent.toLowerCase(), ok = ts.every(function (t) { return hay.indexOf(t) >= 0; });
+        tr.style.display = ok ? "" : "none"; if (ok) shown++;
+      });
+      if ($("#xrayMatch")) $("#xrayMatch").textContent = ts.length ? shown + " matching row(s)" : "";
+    };
     if ($("#xrayDownload")) $("#xrayDownload").onclick = function () {
       var lines = ["EDC15P Web — File X-ray", "file: " + S.name, "software: " + ((S.info && S.info.sw) || "?"), "", "COUNTS",
         "CAN signals: " + c.signals + "/11", "hook anchors: " + c.hooks, "codeblocks: " + c.codeblocks, "named maps: " + c.namedMaps,
