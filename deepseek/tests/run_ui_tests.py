@@ -70,9 +70,10 @@ def main():
                        "--virtual-time-budget=45000", "--dump-dom",
                        "http://127.0.0.1:%d/suite/%s" % (port, name)]
                 try:
-                    cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                    cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                         text=True, errors="replace", timeout=args.timeout)
                     dom = cp.stdout
+                    chrome_err = cp.stderr
                 except subprocess.TimeoutExpired:
                     print("TIMEOUT " + name)
                     failed.append(name)
@@ -85,6 +86,9 @@ def main():
                 failed.append(name)
                 if not m:
                     print("  no <pre id='out'> in browser output")
+                print("  --- test output tail ---")
+                print("\n".join("  " + line for line in out.splitlines()[-18:]))
+                print("  -----------------------")
     finally:
         server.shutdown()
         server.server_close()

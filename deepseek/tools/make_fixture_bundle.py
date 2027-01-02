@@ -32,7 +32,8 @@ def main():
             texts.append(p.read_text(encoding="utf-8", errors="ignore"))
     names = set()
     for text in texts:
-        for m in re.finditer(r"([^\"'`\n\r<> ]+\.(?:bin|Original))", text, re.I):
+        # File names may contain spaces (one original has a long descriptive name).
+        for m in re.finditer(r"([^\"'`\n\r<>]+?\.(?:bin|Original))", text, re.I):
             names.add(re.split(r"[/\\]", m.group(1))[-1])
     selected = []
     for n in sorted(names):
@@ -41,6 +42,15 @@ def main():
             if p.is_file():
                 selected.append((d + "/" + n, p))
                 break
+    # Non-firmware definition packs read by tests/suite_test.js for the
+    # Simos18 / EDC15M definition-parser coverage.
+    for rel in ("re/assets/edcdefs/01_simos-sc8f90.edcdef",
+                "re/assets/edcdefs/02_edc15m_4zb1379.edcdef",
+                "re/assets/edcdefs/03_edc15m_7786887_bmwdde3.edcdef",
+                "out/DF_3map.bin"):
+        p = ROOT / rel
+        if p.is_file() and all(r != rel for r, _ in selected):
+            selected.append((rel, p))
     if not selected:
         raise SystemExit("no firmware fixtures found under originals/ or dump/")
     out = Path(args.out)
