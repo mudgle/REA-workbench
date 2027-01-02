@@ -12,7 +12,8 @@ async function loadFile(d, bytes, name) {
   var dt = new DataTransfer(); dt.items.add(new File([bytes], name, { type: "application/octet-stream" }));
   var input = d.getElementById("file"); input.files = dt.files;
   input.dispatchEvent(new Event("change", { bubbles: true }));
-  await wait(1200);
+  await waitFor(function () { var z = d.defaultView.__edc; return !!z && z.name === name.replace(/\.bin$/i, ""); }, 20000);
+  await wait(400);
   await waitFor(function () { var z = d.defaultView.__edc; return !!z && ((z.maps && z.maps.length > 0) || (z.isEdc15p === false && !!z.readNotes)); }, 20000);
   await wait(300);
 }
