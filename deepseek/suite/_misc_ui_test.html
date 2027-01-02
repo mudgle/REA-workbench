@@ -7,12 +7,12 @@
 var lines = [];
 function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-async function waitFor(fn, timeout) { var end = Date.now() + (timeout || 15000); while (Date.now() < end) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; }
+async function waitFor(fn, timeout) { var n = Math.ceil((timeout || 15000) / 50); for (var i = 0; i < n; i++) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; }
 async function loadFile(d, bytes, name) {
   var dt = new DataTransfer(); dt.items.add(new File([bytes], name, { type: "application/octet-stream" }));
   var input = d.getElementById("file"); input.files = dt.files;
   input.dispatchEvent(new Event("change", { bubbles: true }));
-  await wait(500);
+  await wait(1200);
   await waitFor(function () { var z = d.defaultView.__edc; return !!z && ((z.maps && z.maps.length > 0) || (z.isEdc15p === false && !!z.readNotes)); }, 20000);
   await wait(300);
 }
