@@ -7,6 +7,7 @@
 var lines = [];
 function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function waitFor(fn, timeout) { var end = Date.now() + (timeout || 15000); while (Date.now() < end) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; }
 document.getElementById("f").onload = async function () {
   try {
     var d = this.contentDocument, w = this.contentWindow;
@@ -14,10 +15,11 @@ document.getElementById("f").onload = async function () {
     var dt = new DataTransfer(); dt.items.add(new File([bytes], "df.bin", { type: "application/octet-stream" }));
     var input = d.getElementById("file"); input.files = dt.files; input.dispatchEvent(new Event("change", { bubbles: true }));
     for (var i = 0; i < 80 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
-    await wait(800);
+    await wait(1000);
+    await waitFor(function () { return w.__edc && w.__edc.maps && w.__edc.maps.length > 0; }, 20000);
     var tb = d.querySelector('.tab[data-v="xray"]');
     log("xray tab exists: " + !!tb);
-    if (tb) { tb.click(); await wait(400); }
+    if (tb) { tb.click(); await waitFor(function () { return !!d.getElementById("xrayFilter"); }, 15000); }
     var text = d.getElementById("xrayBody").textContent;
     log("xray active: " + (w.__edc.tab === "xray"));
     log("has signal tile: " + (text.indexOf("CAN signals traced") >= 0));

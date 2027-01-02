@@ -43,8 +43,8 @@ def main():
                     help="deepseek root containing suite/, originals/ and dump/")
     ap.add_argument("--chrome")
     ap.add_argument("--timeout", type=int, default=120)
-    ap.add_argument("--retries", type=int, default=2,
-                    help="retry a flaky browser suite this many extra times (default 2)")
+    ap.add_argument("--retries", type=int, default=0,
+                    help="optional extra retries for a flaky browser suite (default 0: fail a real flake)")
     args = ap.parse_args()
     root = Path(args.root).resolve()
     suite = root / "suite"

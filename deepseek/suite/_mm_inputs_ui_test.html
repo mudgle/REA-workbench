@@ -6,14 +6,17 @@
 <script>
 var lines=[];function log(s){lines.push(s);document.getElementById("out").textContent=lines.join("\n");}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function waitFor(fn,timeout){var end=Date.now()+(timeout||15000);while(Date.now()<end){try{if(fn())return true;}catch(e){}await wait(50);}return false;}
 document.getElementById("f").onload=async function(){try{
  var d=this.contentDocument,w=this.contentWindow;
  var bytes=await (await fetch("../originals/test_019DF_1037360018.bin")).arrayBuffer();
  var dt=new DataTransfer();dt.items.add(new File([bytes],"df.bin",{type:"application/octet-stream"}));
  var input=d.getElementById("file");input.files=dt.files;input.dispatchEvent(new Event("change",{bubbles:true}));
  for(var i=0;i<80&&d.getElementById("fileCard").classList.contains("hidden");i++)await wait(100);
- await wait(800);
- var tb=d.querySelector('.tab[data-v="multimap"]');tb.click();await wait(300);
+ await wait(1000);
+ await waitFor(function(){var z=w.__edc;return !!z&&!!z.maps&&z.maps.length>0;},20000);
+ var tb=d.querySelector('.tab[data-v="multimap"]');tb.click();
+ await waitFor(function(){return !!d.getElementById("mmTrig1");},15000);
  var t1=d.querySelector("#mmTrig1"),t2=d.querySelector("#mmTrig2"),man=d.querySelector("#trigBits");
  var opts=t1?t1.querySelectorAll("option").length:0;
  log("gauge pickers: "+!!t1+" / "+!!t2+" | options="+opts+" | selected="+(t1?t1.value:"-")+","+(t2?t2.value:"-")+" | state="+w.__edc.triggerBits);

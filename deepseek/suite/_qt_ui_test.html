@@ -7,6 +7,7 @@
 var lines = [];
 function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function waitFor(fn, timeout) { var end = Date.now() + (timeout || 15000); while (Date.now() < end) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; }
 function tab(d, v) { d.querySelector('.tab[data-v="' + v + '"]').click(); }
 
 document.getElementById("f").onload = async function () {
@@ -19,17 +20,21 @@ document.getElementById("f").onload = async function () {
     input.files = dt.files;
     input.dispatchEvent(new Event("change", { bubbles: true }));
     for (var i = 0; i < 80 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
-    await wait(800);
-    tab(d, "stage1"); await wait(500);
+    await wait(1200);
+    await waitFor(function () { return d.defaultView.__edc && d.defaultView.__edc.maps && d.defaultView.__edc.maps.length > 0; }, 20000);
+    tab(d, "stage1");
+    await waitFor(function () { return !!d.getElementById("qtDeep"); }, 15000);
     var bx = ["qtDeep", "qtRemoveChoo", "qtEnableChoo", "qtHot", "qtDur", "qtSmoke"];
     log("preset tune controls: " + bx.map(function (id) { return !!d.getElementById(id); }).join(","));
     var pick = ["qtDeep", "qtEnableChoo", "qtDur", "qtSmoke"];
     pick.forEach(function (id) { var c = d.getElementById(id); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); });
-    d.getElementById("qtPreview").click(); await wait(600);
+    d.getElementById("qtPreview").click();
+    await waitFor(function () { return d.querySelectorAll("#qtReport tbody tr").length > 0; }, 10000);
     var pr = d.querySelectorAll("#qtReport tbody tr").length;
     log("preview report rows: " + pr);
     log("preview text: " + d.getElementById("qtOut").textContent);
-    d.getElementById("qtApply").click(); await wait(700);
+    d.getElementById("qtApply").click();
+    await waitFor(function () { return d.getElementById("log").textContent.indexOf("preset tunes:") >= 0; }, 10000);
     log("log has preset tunes: " + (d.getElementById("log").textContent.indexOf("preset tunes:") >= 0));
     log("checksum badge: " + d.getElementById("ckBadge").textContent);
     log("modified badge: " + d.getElementById("modBadge").textContent);

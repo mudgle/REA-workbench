@@ -7,6 +7,7 @@
 var lines = [];
 function log(s) { lines.push(s); document.getElementById("out").textContent = lines.join("\n"); }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+async function waitFor(fn, timeout) { var end = Date.now() + (timeout || 15000); while (Date.now() < end) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; }
 function tab(d, v) { d.querySelector('.tab[data-v="' + v + '"]').click(); }
 
 document.getElementById("f").onload = async function () {
@@ -20,11 +21,13 @@ document.getElementById("f").onload = async function () {
     input.dispatchEvent(new Event("change", { bubbles: true }));
     for (var i = 0; i < 60 && d.getElementById("fileCard").classList.contains("hidden"); i++) await wait(100);
     await wait(1200);
+    await waitFor(function () { var z = d.defaultView.__edc; return !!z && !!z.maps && z.maps.length > 0; }, 25000);
 
     tab(d, "dtc"); await wait(250);
+    await waitFor(function () { return !!d.getElementById("dtcScanBtn"); }, 10000);
     var scan = d.getElementById("dtcScanBtn");
     log("scan button: " + !!scan);
-    if (scan) { scan.click(); await wait(1200); }
+    if (scan) { scan.click(); await waitFor(function () { return d.querySelectorAll(".gchk").length > 0; }, 20000); }
     var gchk = d.querySelectorAll(".gchk");
     log("generic codes: " + gchk.length);
     if (gchk.length) {
@@ -42,6 +45,7 @@ document.getElementById("f").onload = async function () {
     log("after redo: " + d.getElementById("modBadge").textContent);
 
     tab(d, "maps"); await wait(300);
+    await waitFor(function () { return d.querySelectorAll("#mapList .maprow[data-i]").length > 0; }, 20000);
     var mrows = d.querySelectorAll("#mapList .maprow[data-i]");
     var pick = null;
     for (var mi = 0; mi < mrows.length; mi++) {
@@ -59,6 +63,7 @@ document.getElementById("f").onload = async function () {
     log("axis changed by linearise: " + (afterAxis !== firstAxis) + " checksums " + d.getElementById("ckBadge").textContent);
 
     tab(d, "tools"); await wait(300);
+    await waitFor(function () { return !!d.getElementById("immoOff"); }, 15000);
     log("immo buttons: " + (!!d.getElementById("immoOff")) + "/" + (!!d.getElementById("immoOn")));
     if (d.getElementById("immoOff")) { d.getElementById("immoOff").click(); await wait(300); }
     var immoTxt = d.querySelector("#toolsBody .card:last-child") ? d.querySelector("#toolsBody .card:last-child").textContent : "";
