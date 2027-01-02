@@ -25,7 +25,7 @@ SUITE = ROOT / "suite"
 RELEASE = ROOT / "release"
 RUNTIME = [
     "index.html", "edc15defs.js", "lookup.js", "mapsigs.js", "extras.js",
-    "xray_msgcat.js", "xray_stock.js", "xray.js", "xray_refs.js",
+    "xray_msgcat.js", "xray_stock.js", "xray.js", "xray_refs.js", "forensics.js",
     "vendor_multimap.js", "LICENSE", "README.md",
     "third_party/README.md",
     "third_party/vagedc15logger/LICENSE",

@@ -430,6 +430,15 @@
   
   
   function verifyAuto(buf) {
+    // E094/E441/E124 carry an explicit checksum-family marker at 0x13FFA.
+    // Prefer that explicit layout over the heuristic DEV013 block scan, which
+    // otherwise mistakes the repeated V4.1 trailer tag for DEV013 blocks.
+    var tag0 = buf[0x13FFA] | (buf[0x13FFB] << 8);
+    if (tag0 === 0xE094 || tag0 === 0xE441) {
+      var explicitLay = derive(buf);
+      return { mode: explicitLay.source || "tag", layout: explicitLay,
+        blocks: explicitLay.blocks.length, bad: verify(buf, explicitLay) };
+    }
     var devBlocks = dev013Blocks(buf);
     if (devBlocks.length) return { mode: "dev013", blocks: devBlocks.length, bad: dev013Verify(buf) };
     var lay = derive(buf);
@@ -437,6 +446,11 @@
     return { mode: lay.source || "legacy", blocks: lay.blocks.length, bad: verify(buf, lay) };
   }
   function resealAuto(buf) {
+    var tag0 = buf[0x13FFA] | (buf[0x13FFB] << 8);
+    if (tag0 === 0xE094 || tag0 === 0xE441) {
+      var explicitLay = derive(buf);
+      return { mode: explicitLay.source || "tag", changed: reseal(buf, explicitLay) };
+    }
     if (dev013Blocks(buf).length) return { mode: "dev013", changed: dev013Reseal(buf) };
     var lay = derive(buf);
     if (!lay.complete) return { mode: "none", changed: 0 };

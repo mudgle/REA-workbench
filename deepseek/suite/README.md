@@ -202,3 +202,7 @@ X-ray trigger dropdowns offer only detected switch flags; numeric measurements a
 ### Evidence grades in the X-ray
 
 The X-ray now labels every result instead of presenting all detections as equal: `reference verified` is a fingerprint-matched supplied report, `corpus verified` is reserved for independent preview/count agreement, `signature derived` is a deterministic pattern/xref result, `derived label` is a per-image Bosch message-map join, `structural estimate` is a candidate/heuristic and `unavailable` means not computed (including generic free RAM). Badges appear on signal rows, frame fields, hooks, derived labels, layout inference and free-space cards; tooltip/legend text is in the X-ray tab and export.
+
+### Modified-file validation and change audit
+
+The File tab shows a per-file validation card: exact-reference match, SW-level evidence, known hook count, checksum confidence and custom-code marker status. Checksums for explicit E094/E441 layouts are checked against the V4.1 block table rather than the DEV013 heuristic. Compare now classifies every byte range as checksum field, map span, known custom-code hook/stub, or outside identified maps, shows old -> new cell samples and can export a hash-bound change audit. A deliberately structured CANBOOST V3 4BAR signature is reported as custom ECU code with its CAN effect. See `../docs/MODIFIED_FILE_AUDIT.md`.

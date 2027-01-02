@@ -963,6 +963,18 @@
     else if (bad === 0) add("ok", "Checksums", (ctx.ckBlocks || (lay.blocks ? lay.blocks.length : "?")) + " block(s) verify");
     else add("bad", "Checksums", bad + " block(s) stale - do not flash until resealed");
 
+    if (ctx.customCode && ctx.customCode.length) {
+      ctx.customCode.forEach(function (f) { add("warn", "Custom ECU code", f.title + " - " + f.detail); });
+    }
+    if (ctx.diffAudit) {
+      var da = ctx.diffAudit;
+      if (da.kinds["outside-maps"] > 0)
+        add("warn", "Changes outside identified maps", da.kinds["outside-maps"] + " changed byte(s) are not in named/structural map spans or checksum fields - inspect the Compare ranges before flashing");
+      if (da.kinds["custom-code"] > 0)
+        add("warn", "Custom-code changes in diff", da.kinds["custom-code"] + " changed byte(s) are in detected custom-code ranges");
+      if (da.bytes === 0) add("ok", "Reference comparison", "current buffer equals the loaded reference");
+    }
+
     
     var vin = "", i;
     var re = /[A-HJ-NPR-Z0-9]{17}/g, txt = "";

@@ -683,6 +683,22 @@ console.log("== multimap install still byte-identical to the Python tool");
   check("install == DF_3map.bin", diff === 0, diff + " bytes differ");
 }
 
+console.log("== offline forensics helpers");
+{
+  require(path.join(ROOT, "suite", "forensics.js"));
+  const F = global.window.EDC_FORENSICS;
+  check("SHA-256 known vector", F.sha256(new TextEncoder().encode("abc")) === "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  const cur = new Uint8Array(64), ref = new Uint8Array(64);
+  cur[10] = 1; cur[20] = 1; cur[30] = 1; cur[42] = 1;
+  const audit = F.diffImages(cur, ref, [{ a: 40, lo: 40, hi: 44, name: "synthetic map" }], { blocks: [{ end: 24 }] },
+    [{ title: "synthetic custom", off: 28, len: 4, hookOff: -1, hookLen: 0 }]);
+  check("diff bytes/ranges", audit.bytes === 4 && audit.regionCount === 4, JSON.stringify(audit.kinds));
+  check("diff map range classified", audit.kinds.map === 1 && audit.changedMapAddresses[0] === 40);
+  check("diff checksum field classified", audit.kinds.checksum === 1);
+  check("diff custom code classified", audit.kinds["custom-code"] === 1);
+  check("diff unexplained byte flagged outside maps", audit.kinds["outside-maps"] === 1);
+}
+
 console.log("");
 if (fails) { console.log(fails + " CHECK(S) FAILED"); process.exit(1); }
 console.log("ALL SUITE CHECKS PASSED");

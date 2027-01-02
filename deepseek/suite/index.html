@@ -163,7 +163,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 08:37</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 09:19</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -742,6 +742,15 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   
   
   function verifyAuto(buf) {
+    
+    
+    
+    var tag0 = buf[0x13FFA] | (buf[0x13FFB] << 8);
+    if (tag0 === 0xE094 || tag0 === 0xE441) {
+      var explicitLay = derive(buf);
+      return { mode: explicitLay.source || "tag", layout: explicitLay,
+        blocks: explicitLay.blocks.length, bad: verify(buf, explicitLay) };
+    }
     var devBlocks = dev013Blocks(buf);
     if (devBlocks.length) return { mode: "dev013", blocks: devBlocks.length, bad: dev013Verify(buf) };
     var lay = derive(buf);
@@ -749,6 +758,11 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     return { mode: lay.source || "legacy", blocks: lay.blocks.length, bad: verify(buf, lay) };
   }
   function resealAuto(buf) {
+    var tag0 = buf[0x13FFA] | (buf[0x13FFB] << 8);
+    if (tag0 === 0xE094 || tag0 === 0xE441) {
+      var explicitLay = derive(buf);
+      return { mode: explicitLay.source || "tag", changed: reseal(buf, explicitLay) };
+    }
     if (dev013Blocks(buf).length) return { mode: "dev013", changed: dev013Reseal(buf) };
     var lay = derive(buf);
     if (!lay.complete) return { mode: "none", changed: 0 };
@@ -2777,6 +2791,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
   <script src="xray_stock.js"></script>
   <script src="xray.js"></script>
   <script src="xray_refs.js"></script>
+  <script src="forensics.js"></script>
 <script src="vendor_multimap.js"></script>
 <script>
 (function () {
@@ -3142,6 +3157,44 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     "1037354461": "structurally verified - bench test recommended"
   };
 
+  function customFindings(buf) {
+    try { return window.EDC_FORENSICS ? window.EDC_FORENSICS.scanCustom(buf) : []; }
+    catch (e) { return []; }
+  }
+
+  
+  
+  function fileValidationHtml() {
+    if (!S.isEdc15p || !S.info) return "";
+    var auto = MM.verifyAuto(S.buf), findings = customFindings(S.buf);
+    var cks, ckTone;
+    if (auto.bad == null) {
+      ckTone = "warn"; cks = "Checksum layout not recovered — not verified. Do not assume valid; diagnose externally.";
+    } else if (!auto.bad.length) {
+      ckTone = "ok"; cks = "Checksums verify — " + auto.blocks + " stored blocks OK (" + auto.mode + ").";
+    } else {
+      ckTone = "bad"; cks = "Checksum mismatch — " + auto.bad.length + " of " + auto.blocks + " stored blocks do not verify (" + auto.mode + "). Do not treat this file as checksum-valid.";
+    }
+    var ref = (window.EDC_XRAY_REFS || {})[S.info.sw] || null;
+    var exact = !!(ref && window.EDC_XRAY && window.EDC_XRAY.fingerprint && ref.fingerprint === window.EDC_XRAY.fingerprint(S.buf));
+    var idState = exact ? "Exact supplied reference fingerprint match." :
+      (S.info.installed ? "Multimap is installed in this buffer — this is not a stock image." :
+        "No fingerprint-matched reference report for this image. Known hooks are structural evidence, not a stock-patch approval.");
+    var x = null; try { x = window.EDC_XRAY ? window.EDC_XRAY.scan(S.buf, S.info, S.maps) : null; } catch (e) {}
+    var hash = window.EDC_FORENSICS ? window.EDC_FORENSICS.sha256(S.buf) : "unavailable";
+    var h = "<div class='card' style='margin-top:12px'><h2>Validation status for this file</h2>" +
+      "<table class='plain'><tbody>" +
+      "<tr><td>Identity</td><td class='mono'>" + esc(S.info.part || "?") + " / " + esc(S.info.sw || "?") + "</td><td>" + esc(idState) + "</td></tr>" +
+      "<tr><td>Checksums</td><td><span class='tag " + ckTone + "'>" + (ckTone === "ok" ? "VERIFIED" : (ckTone === "bad" ? "MISMATCH" : "NOT VERIFIED")) + "</span></td><td>" + esc(cks) + "</td></tr>" +
+      "<tr><td>Software evidence</td><td>" + esc(BENCH_SW[S.info.sw] || "untested SW — structural only") + "</td><td>Evidence recorded for this SW does not certify added third-party code.</td></tr>" +
+      "<tr><td>Known hook anchors</td><td>" + (x ? x.counts.hooks + " / 7 common anchors" : "unavailable") + "</td><td>Signature matches only; they do not prove the surrounding code is stock.</td></tr>" +
+      "<tr><td>Custom-code markers</td><td>" + (findings.length ? "<span class='tag warn'>" + findings.length + " DETECTED</span>" : "<span class='tag dim'>none matched</span>") + "</td><td>" +
+      (findings.length ? findings.map(function (f) { return esc(f.title) + ": " + esc(f.detail); }).join("<br>") : "No known marker matched. This is not proof that the image is unmodified.") + "</td></tr>" +
+      "<tr><td>Open-buffer SHA-256</td><td colspan='2' class='mono' style='word-break:break-all'>" + esc(hash) + "</td></tr>" +
+      "</tbody></table><div class='legend' style='margin-top:6px'>Status is recalculated from the current buffer. Checksum counts come from the detected stored checksum fields; a changed file can be structurally valid yet still fail its own checksums.</div></div>";
+    return h;
+  }
+
   function partGuess(buf, name) {
     var txt = "";
     for (var i = 0; i < Math.min(buf.length, 0x80000); i += 0x2000) {
@@ -3173,6 +3226,9 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     var bad = auto.bad ? auto.bad.length : -1;
     var cks = MM.ckVerifyHits(S.buf), ckdel = cks.some(function (x) { return x.state === "deleted"; });
     checks.push({ ok: bad === 0 || ckdel, label: "Checksums", detail: bad === 0 ? "all valid" : (ckdel ? "boot verify deleted" : bad + " block(s) bad") });
+    var custom = customFindings(S.buf);
+    if (custom.length) checks.push({ ok: false, label: "Custom ECU code",
+      detail: custom.map(function (f) { return f.title; }).join("; ") + " - review the custom-code warning before flashing" });
     var bench = BENCH_SW[inf.sw];
     checks.push({ ok: !!bench, label: "Software", detail: bench || "untested - bench test before flashing" });
     var hard = checks.filter(function (c) { return !c.neutral; });
@@ -3371,6 +3427,11 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     var auto = MM.verifyAuto(S.buf);
     ctx.ckBad = auto.bad ? auto.bad.length : null;
     ctx.ckBlocks = auto.blocks;
+    ctx.ckMode = auto.mode || "";
+    ctx.customCode = customFindings(S.buf);
+    if (S.ref && S.ref.length === S.buf.length && window.EDC_FORENSICS) {
+      ctx.diffAudit = window.EDC_FORENSICS.diffImages(S.buf, S.ref, S.maps, S.lay, ctx.customCode);
+    }
     var hits = MM.immoHits ? MM.immoHits(S.buf) : [];
     if (hits.some(function (h) { return h.state === "off"; })) ctx.immo = "off";
     else if (hits.length) ctx.immo = "on";
@@ -3506,6 +3567,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
         " · " + esc(en[3] || "?") + " cc · " + esc(en[18] || "?") + " hp / " + esc(en[19] || "?") + " Nm" +
         (en[12] ? " · turbo " + esc(en[12]) : "") + (en[33] ? " · " + esc(en[33]) : "") + "</div>";
     }
+    veh += fileValidationHtml();
     var noteKey = "edc.note." + ((S.info && S.info.sw) || S.part || S.name);
     var note = ""; try { note = localStorage.getItem(noteKey) || ""; } catch (e) {}
     var dm = window.EDC_EXTRAS ? window.EDC_EXTRAS.diffMaps(S) : [];
@@ -6756,6 +6818,11 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       toolRows.map(function (t) { return "<span class='xr-chip " + (t.ok ? "xr-ok" : "xr-no") + "'>" + esc(t.name) + " · " + esc(t.state) + "</span>"; }).join("") +
       "</div></div>";
 
+    var custom = customFindings(S.buf);
+    if (custom.length) h += "<div class='card'><h2>Custom ECU code detected</h2>" +
+      custom.map(function (f) { return "<div class='warnbox'><b>" + esc(f.title) + "</b> - detected by code structure and marker, not a stock reference.<br>" + esc(f.detail) +
+        "<br>Marker: <span class='mono'>" + esc(f.marker) + "</span> at file " + hex(f.markerOff) + ". Stub: " + hex(f.off) + " - " + hex(f.off + f.len - 1) + ". " +
+        "A CAN field normally used for a Bosch signal may be repurposed. Check the cluster/other CAN consumers before flashing this together with unrelated tuning.</div>"; }).join("") + "</div>";
     h += "<div class='card'><h2>CAN signals → RAM</h2><div class='legend'>Engine speed, Road speed and Accelerator pedal resolve to their actual RAM variable through the derived Bosch labels. The other rows show the per-software CAN frame-buffer slot, which is where that signal byte lives on the bus side.</div>" +
       "<table class='plain' style='margin-top:8px'><thead><tr><th>Signal</th><th>CAN frame</th><th>Resolved RAM</th><th>Kind / scale / read</th></tr></thead><tbody>" +
       x.signals.map(function (s) {
@@ -6833,6 +6900,9 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       x.labels.forEach(function (r) { lines.push(r.addr + " | " + r.label + " | " + (r.kind || "") + " | " + r.meaning); });
       lines.push("", "TOOLS ON THIS FILE");
       toolRows.forEach(function (t) { lines.push(t.name + " | " + t.state + " | " + (t.ok ? "available" : "not available")); });
+      lines.push("", "CUSTOM CODE");
+      if (custom.length) custom.forEach(function (f) { lines.push(f.title + " | marker " + f.marker + " at " + hex(f.markerOff) + " | " + f.detail); });
+      else lines.push("No known custom-code marker matched (not proof that the file is unmodified).");
       lines.push("", "FILE CHECKS", "checksums: " + (ckBad == null ? "layout not derivable" : (ckBad === 0 ? "all valid" : ckBad + " stale block(s)")) + (ckAuto ? " | " + ckAuto.mode + " | " + ckAuto.blocks + " checked blocks" : ""),
         "start-up verification jumps: " + ckOn + " active, " + ckOff + " deleted, " + ckHits.length + " found", "code changed vs stock: " + stockMsg, "CAN mailboxes:");
       x.mailboxes.forEach(function (m) { lines.push("  " + m.id + " | " + m.name + " | " + m.addr); });
@@ -6859,45 +6929,78 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     if (!S.ref) {
       h += "<div class='note' style='margin-top:10px'>Load a second image (for example the stock read) to see which maps were changed and by how much. Both files are compared in the browser; nothing is uploaded.</div>";
     } else if (S.ref.length !== S.buf.length) {
-      h += "<div class='warnbox'>The reference is " + S.ref.length + " bytes, the open file " + S.buf.length + " — not comparable.</div>";
+      h += "<div class='warnbox'>The reference is " + S.ref.length + " bytes, the open file " + S.buf.length + " - not comparable.</div>";
     } else {
-      var bytes = 0, runs = 0, inRun = false;
-      for (var i = 0; i < S.buf.length; i++) {
-        if (S.buf[i] !== S.ref[i]) { bytes++; if (!inRun) { runs++; inRun = true; } } else inRun = false;
+      var findings = customFindings(S.buf);
+      var audit = window.EDC_FORENSICS ? window.EDC_FORENSICS.diffImages(S.buf, S.ref, S.maps, S.lay, findings) : null;
+      var bytes = audit ? audit.bytes : 0, runs = audit ? audit.regionCount : 0;
+      h += "<div class='note' style='margin-top:10px'><b>" + bytes.toLocaleString() + "</b> bytes differ across <b>" + runs + "</b> region(s). Reference is " + esc(S.refName) + "; current image is " + esc(S.name) + ". Old values below are from the reference, new values from the open image.</div>";
+      if (audit) {
+        h += "<div class='xr-grid' style='margin-top:8px'>" +
+          "<div class='xr-tile'><b>" + audit.bytes + " B</b><span>total differences</span></div>" +
+          "<div class='xr-tile'><b>" + audit.kinds["map"] + " B</b><span>inside identified maps</span></div>" +
+          "<div class='xr-tile'><b>" + audit.kinds["checksum"] + " B</b><span>stored checksum fields</span></div>" +
+          "<div class='xr-tile'><b>" + (audit.kinds["custom-code"] + audit.kinds["outside-maps"]) + " B</b><span>custom code / outside maps</span></div></div>";
+        if (audit.kinds["outside-maps"] > 0)
+          h += "<div class='warnbox' style='margin-top:8px'><b>Changes outside identified maps:</b> " + audit.kinds["outside-maps"] + " byte(s). This can be modified code, an embedded constant, or unknown data. Inspect the ranges below and do not assume this is a calibration-only tune.</div>";
       }
-      h += "<div class='note' style='margin-top:10px'><b>" + bytes.toLocaleString() + "</b> bytes differ across <b>" + runs + "</b> region(s).</div>";
+      if (findings.length) h += "<div class='warnbox' style='margin-top:8px'><b>Known custom ECU code detected:</b> " + findings.map(function (f) { return esc(f.title) + " - " + esc(f.detail); }).join("<br>") + "</div>";
+      if (audit) {
+        var kl = { checksum: "checksum field", "custom-code": "known custom code", map: "identified map", "outside-maps": "OUTSIDE MAPS / code / unknown" };
+        h += "<div class='card'><h2>Changed ranges</h2><table class='plain'><thead><tr><th>File range</th><th>Bytes</th><th>Classification</th><th>Detail</th></tr></thead><tbody>" +
+          audit.ranges.slice(0, 120).map(function (r) {
+            var cl = r.kind === "outside-maps" ? "bad" : (r.kind === "checksum" ? "dim" : (r.kind === "custom-code" ? "warn" : "info"));
+            return "<tr><td class='mono'>" + hex(r.start) + " - " + hex(r.end) + "</td><td class='mono'>" + r.len + "</td><td><span class='tag " + cl + "'>" + esc(kl[r.kind] || r.kind) + "</span></td><td class='legend'>" + esc(r.detail) + "</td></tr>";
+          }).join("") + "</tbody></table>" + (audit.ranges.length > 120 ? "<div class='legend'>showing first 120 of " + audit.ranges.length + " changed ranges</div>" : "") +
+          "<div class='row' style='margin-top:8px'><button id='cmpReport' class='ghost small'>Download change audit .txt</button><span class='legend'>includes SHA-256 of both images, range classification and changed-map samples</span></div></div>";
+      }
       var rows = [];
       S.maps.forEach(function (m) {
         if (m.source === "structural" || !m.name) return;
-        var changed = 0, maxd = 0;
+        var changed = 0, maxd = 0, span = mapSpan(m), samples = [];
+        function cv(raw) { var v = (m.sg && m.bits !== 8 && raw >= 0x8000 ? raw - 0x10000 : raw); return v * (m.fac != null ? m.fac : 1) + (m.off || 0); }
         for (var k = 0; k < m.nx * m.ny; k++) {
-          var o = m.a + 2 * k;
-          var a = S.buf[o] | (S.buf[o + 1] << 8), b = S.ref[o] | (S.ref[o + 1] << 8);
-          if (a !== b) { changed++; var d = Math.abs(a - b) * Math.abs(m.fac != null ? m.fac : 1); if (d > maxd) maxd = d; }
+          var o = m.a + span * k;
+          var a = span === 1 ? S.buf[o] : (S.buf[o] | (S.buf[o + 1] << 8));
+          var b = span === 1 ? S.ref[o] : (S.ref[o] | (S.ref[o + 1] << 8));
+          if (a !== b) {
+            changed++; var d = Math.abs(cv(a) - cv(b)); if (d > maxd) maxd = d;
+            if (samples.length < 4) samples.push(fmt2(cv(b)) + " -> " + fmt2(cv(a)));
+          }
         }
-        if (changed) rows.push({ name: m.name, changed: changed, cells: m.nx * m.ny, maxd: maxd, a: m.a, u: m.u || "" });
+        if (changed) rows.push({ name: m.name, changed: changed, cells: m.nx * m.ny, maxd: maxd, a: m.a, u: m.u || "", samples: samples });
       });
       rows.sort(function (a, b) { return b.changed - a.changed; });
-      h += "<table class='plain'><thead><tr><th>Map</th><th>Cells changed</th><th>Max Δ</th><th>Address</th><th></th></tr></thead><tbody>" +
+      h += "<table class='plain'><thead><tr><th>Map</th><th>Cells changed</th><th>Max delta</th><th>Address</th><th>Example old -> new</th><th></th></tr></thead><tbody>" +
         rows.slice(0, 60).map(function (r) {
           return "<tr><td>" + esc(r.name) + "</td><td class='mono'>" + r.changed + " / " + r.cells + "</td><td class='mono'>" +
             (r.maxd >= 100 ? r.maxd.toFixed(0) : r.maxd.toFixed(3)) + " " + esc(r.u) + "</td><td class='mono'>" + hex(r.a) +
-            "</td><td><button class='ghost small' data-useref='" + r.a + "'>Use reference</button></td></tr>";
+            "</td><td class='mono'>" + esc(r.samples.join("; ")) + "</td><td><button class='ghost small' data-useref='" + r.a + "'>Use reference</button></td></tr>";
         }).join("") + "</tbody></table>";
       if (rows.length > 60) h += "<div class='legend'>showing the 60 most-changed of " + rows.length + " maps</div>";
+      if (!rows.length) h += "<div class='legend' style='margin-top:8px'>No named map cells changed. Any differences are code, constants, checksum fields or unnamed regions - see the range table above.</div>";
       h += "<div class='row' style='margin-top:10px'><button id='cmpMerge' class='ghost small'" + (rows.length ? "" : " disabled") + ">Copy " + rows.length + " changed map(s) from the reference into this file</button>" +
         "<span class='legend'>whole map copied cell-for-cell, then the checksums are re-sealed</span></div>";
     }
     $("#cmpBody").innerHTML = h;
+    if ($("#cmpReport")) $("#cmpReport").onclick = function () {
+      var lines = ["EDC15P Web - change audit", "current: " + S.name + ".bin", "current SHA-256: " + window.EDC_FORENSICS.sha256(S.buf), "reference: " + S.refName, "reference SHA-256: " + window.EDC_FORENSICS.sha256(S.ref), "",
+        "SUMMARY", "differing bytes: " + audit.bytes, "regions: " + audit.regionCount, "map bytes: " + audit.kinds.map, "custom-code bytes: " + audit.kinds["custom-code"], "checksum field bytes: " + audit.kinds.checksum, "outside identified maps: " + audit.kinds["outside-maps"], "", "CHANGED RANGES (file offsets)"];
+      audit.ranges.forEach(function (r) { lines.push(hex(r.start) + "-" + hex(r.end) + " | " + r.len + " B | " + r.kind + " | " + r.detail); });
+      lines.push("", "CHANGED NAMED MAPS (old -> new; samples)"); rows.forEach(function (r) { lines.push(r.name + " | " + r.changed + "/" + r.cells + " cells | max delta " + r.maxd + " " + r.u + " | " + r.samples.join("; ")); });
+      if (findings.length) { lines.push("", "CUSTOM CODE FINDINGS"); findings.forEach(function (f) { lines.push(f.title + " | " + f.detail); }); }
+      lines.push("", "Classification is an offline aid, not ECU approval. Verify checksums and bench-test before flashing.");
+      download(String(S.name || "file").replace(/\.[^.]+$/, "") + "_change_audit.txt", "text/plain", lines.join("\r\n"));
+    };
     if ($("#cmpMerge")) $("#cmpMerge").onclick = function () {
       pushUndo("merge maps from reference");
       var n = 0, cells = 0;
       S.maps.forEach(function (m) {
         if (m.source === "structural" || !m.name) return;
         var changed = false;
-        for (var k = 0; k < m.nx * m.ny; k++) { var o = m.a + 2 * k; if (S.buf[o] !== S.ref[o] || S.buf[o + 1] !== S.ref[o + 1]) { changed = true; break; } }
+        for (var k = 0; k < m.nx * m.ny; k++) { var o = m.a + mapSpan(m) * k; for (var q = 0; q < mapSpan(m); q++) if (S.buf[o + q] !== S.ref[o + q]) changed = true; if (changed) break; }
         if (!changed) return;
-        for (var k2 = 0; k2 < m.nx * m.ny * 2; k2++) S.buf[m.a + k2] = S.ref[m.a + k2];
+        for (var k2 = 0; k2 < m.nx * m.ny * mapSpan(m); k2++) S.buf[m.a + k2] = S.ref[m.a + k2];
         n++; cells += m.nx * m.ny;
       });
       if (S.lay && S.lay.complete) MM.resealAuto(S.buf);
@@ -6922,14 +7025,13 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
       inp.onchange = function () {
         var f = inp.files && inp.files[0]; if (!f) return;
         var r = new FileReader();
-        r.onload = function () { S.ref = new Uint8Array(r.result); S.refName = f.name; log("reference loaded: " + f.name); renderCompare(); };
+        r.onload = function () { S.ref = new Uint8Array(r.result); S.refName = f.name; log("reference loaded: " + f.name); renderCompare(); renderFile(); };
         r.readAsArrayBuffer(f);
       };
       inp.click();
     };
-    if ($("#cmpClear")) $("#cmpClear").onclick = function () { S.ref = null; S.refName = null; renderCompare(); };
+    if ($("#cmpClear")) $("#cmpClear").onclick = function () { S.ref = null; S.refName = null; renderCompare(); renderFile(); };
   }
-
   
   function renderDefs() {
     if (!S.buf) { $("#defsBody").innerHTML = "<div class='legend'>Open an image first.</div>"; return; }
