@@ -230,6 +230,10 @@
   var SIG_RESOLVERS = {
     "Clutch pedal": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x70,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
     "Brake pedal": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x80,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
+    "Cruise stalk — main switch": function (buf) { return bmovFlag(buf, [0x4A,0xF6,0xF0,0x70,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
+    "Cruise stalk — off / cancel": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x30,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
+    "Cruise stalk — set": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x00,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
+    "Cruise stalk — resume": function (buf) { return bmovFlag(buf, [0x4A,0xF1,0xF0,0x20,0xF2,0xF4,null,null,0xE6,0xF5,null,null,0xCA,0x00,null,null]); },
     "Glow-plug lamp duty": function (buf) { return uniqueImm16(buf, GLOW_PAT, 2); },
     "Rev-counter value sent to the dash": function (buf) { return uniqueImm16(buf, REV_PAT, 6); }
   };
@@ -448,6 +452,11 @@
     labels.forEach(function (l) { byLabel[l.label] = l.addr; });
     var refSem = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS["1037360018"];
     if (refSem && refSem.signals) refSem.signals.forEach(function (r) { byName[r.name] = r; if (r.bosch) byBosch[r.bosch] = r; });
+    var exactRef = null;
+    try {
+      var candidateRef = window.EDC_XRAY_REFS && window.EDC_XRAY_REFS[info.sw];
+      if (candidateRef && candidateRef.fingerprint === fingerprint(buf)) exactRef = candidateRef;
+    } catch (e) {}
     signals.forEach(function (s) {
       var ln = SIGNAL_LABEL[s.name];
       var sem = (ln && byBosch[ln]) || byName[s.name];
@@ -459,7 +468,12 @@
         s.addrSource = "label";
         s.found = true;
       } else if (SIG_RESOLVERS[s.name]) {
-        var sigAddr = SIG_RESOLVERS[s.name](buf);
+        // A fingerprint-matched report can explicitly say a switch is not
+        // present on that vehicle even though the generic decoder pattern
+        // exists in the software. Respect the report rather than guessing.
+        var exactRow = exactRef && (exactRef.signals || []).filter(function (q) { return q.name === s.name; })[0];
+        var contradicted = exactRow && /not found/i.test(String(exactRow.ram || ""));
+        var sigAddr = contradicted ? null : SIG_RESOLVERS[s.name](buf);
         if (sigAddr != null) {
           s.addr = sigAddr;
           s.addrSource = "signature";
