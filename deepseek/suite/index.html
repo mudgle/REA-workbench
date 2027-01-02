@@ -163,7 +163,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
 <body>
 <header>
   <div class="brand">
-    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 08:14</div>
+    <h1>EDC15P <span>Web</span></h1><div class="legend" id="buildStamp" style="font-size:11px;margin-top:2px">build 2027-01-02 08:37</div>
     <div class="sub">Maps · multimap · DTC · checksums — in your browser, nothing uploaded</div>
     <div class="topbar">
       <span id="modBadge" class="tag info hidden">modified</span>
@@ -6736,6 +6736,7 @@ window.EDC_ENGINES=[["AAT","EDC15M","VE","2461","5","492","81.0","95.5","19.0","
     }
     function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
     var h = "<div class='card'><h2>File X-ray</h2>" +
+      ((!x.mailboxes || !x.mailboxes.length) && !Object.keys(x.can || {}).length ? "<div class='warnbox'><b>No VAG CAN packer found in this image.</b> This older / non-CAN EDC15 variant is outside the CAN hook and signal scope of this X-ray. The few local patterns below are partial results, not a claim of full hook coverage.</div>" : "") +
       "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser.</div>" +
       "<div class='legend' style='margin-top:6px'><b>Evidence grades:</b> " + evidence("reference") + " fingerprint-matched supplied report · " + evidence("corpus") + " independent preview/count agreement · " + evidence("signature") + " deterministic opcode/xref signature · " + evidence("derived") + " per-image Bosch label join · " + evidence("structural") + " candidate or heuristic · " + evidence("unavailable") + " not computed.</div>" +
       "<div class='legend'>" +

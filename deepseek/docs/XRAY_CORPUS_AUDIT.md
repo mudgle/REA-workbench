@@ -184,3 +184,7 @@ not proof that every change is foreign code.
 ## Signal RAM resolution
 
 Besides the three Bosch-labelled signals (engine speed 581/601, road speed 581/601, accelerator pedal 579/601), the browser X-ray includes eight signature resolvers ported from the supplied edc15_xray work: Clutch pedal 576/601, Brake pedal 558/601, Glow-plug lamp duty 576/601, Rev-counter value sent to the dash 558/601, and four Cruise-stalk flags. All four cruise flags resolve on 557/601 files, three on 23 and none on 21 (580/601 get at least one); the 21 include the supplied old-A4 report whose exact signal rows say not found, which is respected rather than overridden. The resolvers reproduce every matching signal in all four exact reports and the CC/CJ known values. All are marked addrSource=signature; unresolved rows stay on the CAN frame buffer and are not claimed as RAM.
+
+## Non-CAN / older families
+
+The 43 files with fewer than six hook anchors all have zero detected CAN mailboxes and zero CAN frame buffers (`canMap` empty). They are older non-CAN EDC15 variants outside the scope of the VAG CAN packer used by the reference reports; the report provider rejects them with "No VAG CAN packer found — this does not look like a VAG EDC15 with CAN." The X-ray now shows that reason explicitly and labels any remaining local pattern matches as partial rather than claiming full hook coverage. These are not missing signatures on otherwise supported CAN ECUs.
