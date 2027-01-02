@@ -14,6 +14,7 @@ jobs:
     env:
       EDC15_FIXTURES_URL: ${{ secrets.EDC15_FIXTURES_URL }}
       EDC15_FIXTURES_SHA256: ${{ secrets.EDC15_FIXTURES_SHA256 }}
+      EDC15_FIXTURES_DEPLOY_KEY: ${{ secrets.EDC15_FIXTURES_DEPLOY_KEY }}
     defaults:
       run:
         working-directory: deepseek
@@ -32,6 +33,28 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 "$EDC15_FIXTURES_URL" -o /tmp/edc15-ci-fixtures.zip
+          if [ -n "${EDC15_FIXTURES_SHA256:-}" ]; then
+            echo "$EDC15_FIXTURES_SHA256  /tmp/edc15-ci-fixtures.zip" | sha256sum -c -
+          fi
+          unzip -q -o /tmp/edc15-ci-fixtures.zip -d .
+          test -f originals/test_019DF_1037360018.bin
+
+      - name: Checkout private firmware fixtures
+        if: ${{ env.EDC15_FIXTURES_DEPLOY_KEY != '' && env.EDC15_FIXTURES_URL == '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: mudgle/edc15-fixtures-private
+          ref: main
+          ssh-key: ${{ secrets.EDC15_FIXTURES_DEPLOY_KEY }}
+          path: edc15-fixtures-repo
+          persist-credentials: false
+
+      - name: Restore fixtures from private GitHub repository
+        if: ${{ env.EDC15_FIXTURES_DEPLOY_KEY != '' && env.EDC15_FIXTURES_URL == '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp ../edc15-fixtures-repo/edc15-ci-fixtures.zip /tmp/edc15-ci-fixtures.zip
           if [ -n "${EDC15_FIXTURES_SHA256:-}" ]; then
             echo "$EDC15_FIXTURES_SHA256  /tmp/edc15-ci-fixtures.zip" | sha256sum -c -
           fi
