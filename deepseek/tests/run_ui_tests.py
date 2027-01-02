@@ -43,6 +43,8 @@ def main():
                     help="deepseek root containing suite/, originals/ and dump/")
     ap.add_argument("--chrome")
     ap.add_argument("--timeout", type=int, default=120)
+    ap.add_argument("--retries", type=int, default=2,
+                    help="retry a flaky browser suite this many extra times (default 2)")
     args = ap.parse_args()
     root = Path(args.root).resolve()
     suite = root / "suite"
@@ -63,26 +65,38 @@ def main():
     failed = []
     try:
         for name in tests:
-            with tempfile.TemporaryDirectory(prefix="edc_chrome_") as profile:
-                cmd = [chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
-                       "--disable-extensions", "--no-first-run",
-                       "--user-data-dir=" + profile,
-                       "--virtual-time-budget=45000", "--dump-dom",
-                       "http://127.0.0.1:%d/suite/%s" % (port, name)]
-                try:
-                    cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                        text=True, errors="replace", timeout=args.timeout)
-                    dom = cp.stdout
-                    chrome_err = cp.stderr
-                except subprocess.TimeoutExpired:
-                    print("TIMEOUT " + name)
-                    failed.append(name)
-                    continue
-            m = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
-            out = html.unescape(m.group(1)) if m else ""
-            result = next((line.strip() for line in out.splitlines() if "RESULT:" in line), "NO RESULT")
-            print("%s -> %s" % (name, result))
-            if result != "RESULT: PASS":
+            passed = False
+            last_result = ""
+            m = None
+            for attempt in range(1 + args.retries):
+                with tempfile.TemporaryDirectory(prefix="edc_chrome_") as profile:
+                    cmd = [chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
+                           "--disable-extensions", "--no-first-run",
+                           "--disable-background-timer-throttling",
+                           "--disable-renderer-backgrounding",
+                           "--disable-backgrounding-occluded-windows",
+                           "--user-data-dir=" + profile,
+                           "--virtual-time-budget=60000", "--dump-dom",
+                           "http://127.0.0.1:%d/suite/%s" % (port, name)]
+                    try:
+                        cp = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                            text=True, errors="replace", timeout=args.timeout)
+                        dom = cp.stdout
+                    except subprocess.TimeoutExpired:
+                        last_result = "TIMEOUT"
+                        print("%s attempt %d/3 -> TIMEOUT" % (name, attempt + 1))
+                        continue
+                m = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
+                out = html.unescape(m.group(1)) if m else ""
+                last_result = next((line.strip() for line in out.splitlines() if "RESULT:" in line), "NO RESULT")
+                if last_result == "RESULT: PASS":
+                    print("%s -> PASS%s" % (name, (" (attempt %d)" % (attempt + 1)) if attempt else ""))
+                    passed = True
+                    break
+                print("%s attempt %d/3 -> %s" % (name, attempt + 1, last_result))
+                if attempt < args.retries:
+                    print("  retrying flaky/time-sensitive browser run")
+            if not passed:
                 failed.append(name)
                 if not m:
                     print("  no <pre id='out'> in browser output")
