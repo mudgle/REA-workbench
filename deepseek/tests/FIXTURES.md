@@ -9,21 +9,23 @@ repository secrets:
 - `EDC15_FIXTURES_URL` — direct download URL of the fixture ZIP
 - `EDC15_FIXTURES_SHA256` — optional but recommended SHA-256 of that ZIP
 
-`tools/make_fixture_bundle.py` creates the archive from only the 12 local
-fixtures referenced by the suites:
+`tools/make_fixture_bundle.py` creates the archive from only the local
+fixtures referenced by the suites (ECU images plus the three EDC definition packs and the generated multimap reference image):
 
 ```bat
 python tools\make_fixture_bundle.py
 ```
 
 Do not commit the archive or put it on the public site. A ZIP made from the
-current local fixtures is 2,283,868 bytes with SHA-256
-`C63F2460BEA5F896D3F3EA1A5769B46D3B50F0FBB44D8615B4D1220B7BBBEA91`.
+current local fixtures is 5,203,320 bytes with SHA-256
+`D23F549DC1FDEEE63B95C0BC46608D9EAD9E537C87BA11663ECAE94ED453EA6B`.
 
-The workflow's **Restore hosted firmware fixtures** step verifies the optional
-checksum, unzips the archive into the `deepseek` working directory and checks
-for the DF fixture before the test steps run. If the URL secret is absent the
-workflow still succeeds and shows a notice that the firmware suites were
+The workflow uses the private `mudgle/edc15-fixtures-private` repository through a
+read-only deploy key stored as `EDC15_FIXTURES_DEPLOY_KEY`. It checks out the
+archive, verifies `EDC15_FIXTURES_SHA256`, unzips it into `deepseek/`, then runs
+the Node suite and all 12 headless browser suites. A URL-based private download
+remains supported via `EDC15_FIXTURES_URL`. If neither secret exists, the
+workflow still builds/packages and shows a notice that the firmware suites were
 skipped.
 
 This archive contains proprietary ECU firmware. Use an unlisted/private URL,
