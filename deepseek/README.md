@@ -76,6 +76,8 @@ and byte-exact DTC disable records for the captured software versions.
 
 See [docs/XRAY_MULTIMAP_INPUTS.md](docs/XRAY_MULTIMAP_INPUTS.md) for which inputs are selectable in each multimap role, the evidence behind them, and the polarity/gauge caveats.
 
+The X-ray view now labels evidence as reference verified, corpus verified, signature derived, derived label, structural estimate or unavailable. See [docs/XRAY_PREVIEW_VALIDATION.md](docs/XRAY_PREVIEW_VALIDATION.md) for the 601-file / 541-unique-image validation against the public preview counts and its limitations.
+
 What is *not* ported (and why) is listed in the RE report: antilag / launch /
 rev limit / immo, K-line live data, the ECU emulator and the
 online licence/AI layer.

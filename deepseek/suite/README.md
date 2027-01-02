@@ -198,3 +198,7 @@ remain out of scope: they need hardware access, a server, or an internal ROM.
 ## Multimap input safety
 
 X-ray trigger dropdowns offer only detected switch flags; numeric measurements are not offered as bit triggers. Accelerator is offered only for the brake+accelerator threshold input. Manual override addresses remain editable, but installing with an address that is not an X-ray-resolved switch flag requires explicit confirmation. Polarity and gauge-mode caveats (including the `dimKLI` A/C input) are documented in `../docs/XRAY_MULTIMAP_INPUTS.md`.
+
+### Evidence grades in the X-ray
+
+The X-ray now labels every result instead of presenting all detections as equal: `reference verified` is a fingerprint-matched supplied report, `corpus verified` is reserved for independent preview/count agreement, `signature derived` is a deterministic pattern/xref result, `derived label` is a per-image Bosch message-map join, `structural estimate` is a candidate/heuristic and `unavailable` means not computed (including generic free RAM). Badges appear on signal rows, frame fields, hooks, derived labels, layout inference and free-space cards; tooltip/legend text is in the X-ray tab and export.

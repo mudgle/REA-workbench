@@ -47,6 +47,11 @@
   .tag.bad{background:rgba(248,81,73,.12);color:#ff7b72;border-color:rgba(248,81,73,.35)}
   .tag.info{background:rgba(229,72,77,.12);color:#ff9ba0;border-color:rgba(229,72,77,.35)}
   .tag.dim{color:var(--dim)}
+  .ev{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+  .ev.reference,.ev.corpus{background:rgba(63,185,80,.12);color:#56d364;border-color:rgba(63,185,80,.35)}
+  .ev.signature{background:rgba(76,154,255,.12);color:#79c0ff;border-color:rgba(76,154,255,.35)}
+  .ev.derived,.ev.structural{background:rgba(210,153,34,.12);color:#e3b341;border-color:rgba(210,153,34,.35)}
+  .ev.unavailable{color:var(--dim);border-style:dashed}
   #drop{border:1.5px dashed #4a3336;text-align:center;padding:44px 20px;cursor:pointer;border-radius:12px}
   #drop:hover,#drop.over{border-color:var(--blue);background:#1a1215}
   #drop b{color:var(--blue)}
@@ -372,6 +377,18 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
   };
 
   function hex(n, w) { return "0x" + (n >>> 0).toString(16).toUpperCase().padStart(w || 6, "0"); }
+  var EVIDENCE_LABELS = {
+    reference: "reference verified",
+    corpus: "corpus verified",
+    signature: "signature derived",
+    derived: "derived label",
+    structural: "structural estimate",
+    unavailable: "unavailable"
+  };
+  function evidence(level, label) {
+    var k = EVIDENCE_LABELS[level] ? level : "structural";
+    return "<span class='ev " + k + "'>" + esc(label || EVIDENCE_LABELS[k]) + "</span>";
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   function log(msg, cls) {
     var d = document.createElement("div"); d.className = cls || "";
@@ -4140,7 +4157,7 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
     var ffTotal = ref.freeFlash.reduce(function (n, r) { return n + r.len; }, 0);
     var frTotal = ref.freeRam.reduce(function (n, r) { return n + r.len; }, 0);
-    var h = "<div class='card'><h2>File X-ray — reference inventory</h2>" +
+    var h = "<div class='card'><h2>File X-ray — reference inventory</h2> " + evidence("reference") +
       "<div class='legend'>Full inventory from the supplied reference report for software <b>" + esc(ref.software) + "</b>. This profile is used only when the opened image matches that software exactly. Other versions use the generic local scanner below.</div>" +
       "<div class='xr-grid'>" +
       "<div class='xr-tile'><b>" + c.signals + " / 11</b><span>CAN signals traced</span></div>" +
@@ -4266,7 +4283,9 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     }
     function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1) + " KB" : n + " B"; }
     var h = "<div class='card'><h2>File X-ray</h2>" +
-      "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser." +
+      "<div class='legend'>Everything this offline scan can see inside the open image. No file data leaves the browser.</div>" +
+      "<div class='legend' style='margin-top:6px'><b>Evidence grades:</b> " + evidence("reference") + " fingerprint-matched supplied report · " + evidence("corpus") + " independent preview/count agreement · " + evidence("signature") + " deterministic opcode/xref signature · " + evidence("derived") + " per-image Bosch label join · " + evidence("structural") + " candidate or heuristic · " + evidence("unavailable") + " not computed.</div>" +
+      "<div class='legend'>" +
       (refMismatch ? " <b>A reference profile exists for this software, but this image differs from the exact original it was built from, so it is not applied.</b>" : "") + "</div>" +
       "<div class='xr-grid'>" +
       "<div class='xr-tile'><b>" + c.signals + " / 11</b><span>CAN signal bytes mapped</span></div>" +
@@ -4288,7 +4307,8 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       x.signals.map(function (s) {
         return "<tr><td class='" + (s.found ? "xr-ok" : "xr-no") + "'>" + (s.found ? "●" : "○") + " " + esc(s.name) +
           (s.note ? "<br><span class='legend'>" + esc(s.note) + "</span>" : "") + "</td><td class='legend'>" + esc(s.can) + "</td>" +
-          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + (s.label ? "<br><span class='legend'>" + esc(s.label) + "</span>" : "<br><span class='legend'>frame slot</span>") + "</td><td class='legend'>" + esc(s.bytes) +
+          "<td class='mono'>" + (s.found ? hex(s.addr) : "not found") + (s.label ? "<br><span class='legend'>" + esc(s.label) + "</span>" : "<br><span class='legend'>frame slot</span>") +
+          "<br>" + evidence(s.addrSource === "label" ? "derived" : (s.addrSource === "signature" ? "signature" : "structural")) + "</td><td class='legend'>" + esc(s.bytes) +
           (s.scaling ? "<br><b>" + esc(s.scaling) + "</b>" : "") + (s.patch ? "<br>" + esc(s.patch) : "") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
@@ -4296,10 +4316,10 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "<table class='plain' style='margin-top:8px'><thead><tr><th>Field</th><th>Frame / byte</th><th>RAM address</th></tr></thead><tbody>" +
       x.frameFields.map(function (f) {
         return "<tr><td class='" + (f.found ? "xr-ok" : "xr-no") + "'>" + esc(f.name) + "</td><td class='legend'>" + esc(f.frame) + " byte " + f.byte + "</td>" +
-          "<td class='mono'>" + (f.found ? hex(f.addr) : "not found") + "</td></tr>";
+          "<td class='mono'>" + (f.found ? hex(f.addr) : "not found") + (f.found ? " " + evidence("signature", "frame signature") : "") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
 
-    h += "<div class='card'><h2>Bosch RAM labels — derived</h2><div class='legend'>Joined from this image's own message-number → RAM table" +
+    h += "<div class='card'><h2>Bosch RAM labels — derived</h2> " + evidence("derived") + "<div class='legend'>Joined from this image's own message-number → RAM table" +
       (x.messageMap ? " at <span class='mono'>" + hex(x.messageMap.offset) + "</span> (" + x.messageMap.size + " rows)" : "") +
       " and the public GPLv3 Bosch message catalogue. The label vocabulary comes from the verified 188-label reference profile. Derived automatically for this software; not yet independently verified on this variant.</div>" +
       (x.labels.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>RAM</th><th>Label</th><th>Kind</th><th>Meaning</th></tr></thead><tbody>" +
@@ -4309,15 +4329,16 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
     h += "<div class='card'><h2>Hook anchors</h2><div class='legend'>Code sites this local scanner can identify from existing patterns.</div>" +
       (x.hooks.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>Anchor</th><th>CPU address</th><th>File offset</th><th>What it is</th></tr></thead><tbody>" +
         x.hooks.map(function (q) {
-          return "<tr><td>" + esc(q.name) + "</td><td class='mono'>" + (q.off != null ? hex(q.off) : "—") + "</td><td class='mono'>" + (q.fileOff != null ? hex(q.fileOff) : "—") + "</td><td class='legend'>" + esc(q.detail) + "</td></tr>";
+          var qev = q.extra ? evidence("structural", "extra local anchor") : evidence("signature", /xref/.test(q.source || q.detail || "") ? "signature + xref" : "signature derived");
+          return "<tr><td>" + esc(q.name) + "<br>" + qev + "</td><td class='mono'>" + (q.off != null ? hex(q.off) : "—") + "</td><td class='mono'>" + (q.fileOff != null ? hex(q.fileOff) : "—") + "</td><td class='legend'>" + esc(q.detail) + "</td></tr>";
         }).join("") + "</tbody></table>" : "<div class='warnbox'>No known hook anchor detected in this image.</div>") + "</div>";
 
-    h += "<div class='card'><h2>RAM anchors</h2><div class='legend'>Fixed hardware inputs plus CAN buffers located in this software's init code.</div>" +
+    h += "<div class='card'><h2>RAM anchors</h2> " + evidence("structural", "structural / signature") + "<div class='legend'>Fixed hardware inputs plus CAN buffers located in this software's init code.</div>" +
       "<table class='plain' style='margin-top:8px'><thead><tr><th>Item</th><th>Address</th><th>Note</th></tr></thead><tbody>" +
       x.ram.map(function (r) { return "<tr><td>" + esc(r.name) + "</td><td class='mono'>" + esc(r.addr) + "</td><td class='legend'>" + esc(r.note) + "</td></tr>"; }).join("") +
       "</tbody></table></div>";
 
-    h += "<div class='card'><h2>Codeblocks</h2><div class='legend'>Map windows, selector-bank pointers, IDs and gearbox type recovered from this image.</div>" +
+    h += "<div class='card'><h2>Codeblocks</h2> " + evidence("structural", "layout inference") + "<div class='legend'>Map windows, selector-bank pointers, IDs and gearbox type recovered from this image.</div>" +
       "<table class='plain' style='margin-top:8px'><thead><tr><th>Bank</th><th>Map window</th><th>DPP0-2</th><th>ID</th><th>Gearbox</th></tr></thead><tbody>" +
       gBanks.map(function (b, i) {
         return "<tr><td>" + (i + 1) + "</td><td class='mono'>" + hex(b.off) + "</td><td class='mono'>" + esc(dppTriple(b.dpp)) + "</td><td>" + esc(b.id == null ? "—" : b.id) + "</td><td>" + esc(b.type || "—") + "</td></tr>";
@@ -4331,12 +4352,12 @@ table.grid.heat th.corner{background:#241a1c;font-size:10px;white-space:nowrap}
       "<div class='legend' style='margin-top:6px'><b>Code changed vs stock:</b> " + esc(stockMsg) + ". Code fingerprints cover 0x10000–0x4FFFF; map/calibration differences outside that range are not counted here.</div>" +
       "<div class='legend' style='margin-top:6px'><b>CAN mailboxes:</b> " + (x.mailboxes.length ? x.mailboxes.map(function (m) { return "<span class='xr-chip'><span class='mono'>" + esc(m.id) + "</span> " + esc(m.name) + (m.addr ? " → " + esc(m.addr) : "") + "</span>"; }).join(" ") : "no mailbox addresses matched") + "</div></div>";
 
-    h += "<div class='card'><h2>Free flash</h2><div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " runs of at least 64 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
+    h += "<div class='card'><h2>Free flash</h2> " + evidence("structural", "candidate runs") + "<div class='legend'>" + c.freeFlash.toLocaleString() + " C3 bytes in the first " + x.free.runCount + " of " + x.free.totalRunCount + " runs of at least 64 bytes; largest run " + x.free.largest + " bytes. These are candidates, not a guarantee that a stub fits.</div>" +
       (x.free.runs.length ? "<table class='plain' style='margin-top:8px'><thead><tr><th>File offset</th><th>Run</th><th>Size</th></tr></thead><tbody>" +
         x.free.runs.map(function (r) { return "<tr><td class='mono'>" + hex(r.off) + "</td><td class='mono'>" + hex(r.off) + "–" + hex(r.off + r.len - 1) + "</td><td>" + r.len + " B</td></tr>"; }).join("") +
         "</tbody></table>" : "<div class='warnbox'>No C3 run of at least 64 bytes was found.</div>") + "</div>";
 
-    h += "<div class='card'><h2>Free RAM</h2><div class='legend'>Not reported for this SW. Verified generic free-RAM detection is not available because safe holes depend on code/data references, indirect accesses and tool workspace reservations that cannot be inferred reliably from the image alone. Only the four fingerprint-matched reference profiles above show verified free-RAM holes.</div></div>";
+    h += "<div class='card'><h2>Free RAM</h2> " + evidence("unavailable") + "<div class='legend'>Not reported for this SW. Verified generic free-RAM detection is not available because safe holes depend on code/data references, indirect accesses and tool workspace reservations that cannot be inferred reliably from the image alone. Only the four fingerprint-matched reference profiles above show verified free-RAM holes.</div></div>";
     h += "<div class='legend'>X-ray reports only the hook and RAM patterns this offline scanner knows. It does not claim that every possible code hook has been located.</div>";
     el.innerHTML = h;
     if ($("#xrayFilter")) $("#xrayFilter").oninput = function () {
